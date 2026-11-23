@@ -1,26 +1,34 @@
 # Reference Documents Index
-Last updated: April 23, 2026
+Last updated: 2026-11-23
 
 This file lists every reference and guide document in the repo.
 Read these when you need to understand how something works,
 add a new strategy, or troubleshoot a component.
 
+Start at the **repo-root** `README.md` (GitHub landing page), then this folder's
+`README.md` for install details.
+
 ---
 
-## 📖 Docs folder, Docs (Read First)
+## 📖 Docs folder (Read First)
 
 | File | Purpose |
 |---|---|
+| `../README.md` | GitHub landing page, ports, architecture sketch |
 | `README.md` | Installation guide, first-time setup, requirements |
+| `KRAKEN_RECONCILIATION.md` | Kraken fail-closed full/partial holds and halt recovery |
+| `BREAKOUT_PIPELINE.md` | BreakoutScanner → API :8181 → receiver → executor |
 | `CHAT_COMMANDS.md` | Every dashboard chat command with examples |
+| `WEB_DASHBOARD_TECHNICAL_REFERENCE.md` | Live HTML dashboard architecture and JSON endpoints |
+| `ADDING_A_STRATEGY.md` | Touchpoint checklist when adding a strategy |
+| `StuckTradesInstructions.txt` | Stuck-close order; never clear Kraken reconcile markers |
 | `REFERENCE_DOCS.md` | This file — index of all reference documents |
-| `PROJECT_SUMMARY.md` | Full architecture overview, all components explained |
-| `CLAUDE.md` | Claude Code context — for AI assistant sessions |
+| `project_summary.md` | Architecture overview (lowercase filename) |
+| `AGENTS.md` (repo root) | Codex/agent working notes — verify counts against source |
 | `.env.template` | Template for your API keys — copy to `.env` and fill in |
 | `config.py` | All configurable settings — position sizes, stop loss %, watchlists |
 | `requirements.txt` | Python package dependencies |
-| `FileMap.txt` | Quick file structure reference |
-| `CommandNotes.txt` | PowerShell commands for common tasks |
+| `FileMap.txt` | Older file-structure sketch; prefer `core/strategy_registry.py` |
 
 ---
 
@@ -29,23 +37,13 @@ add a new strategy, or troubleshoot a component.
 | File | Purpose |
 |---|---|
 | `strategies/INTEGRATION_GUIDE.py` | **How to add a new strategy** — read this before writing any new strategy |
-| `strategies/base_strategy.py` | Abstract base class all strategies inherit from — read to understand structure |
-| `strategies/strategy_engine.py` | Orchestrates all 11 strategies, auto-disable logic, performance tracking |
+| `docs/ADDING_A_STRATEGY.md` | Integration checklist (backtester, monitor, chat) |
+| `strategies/base_strategy.py` | Abstract base class all strategies inherit from |
+| `strategies/strategy_engine.py` | Live orchestrator — **25 instances**, dedupe, auto-disable |
+| `core/strategy_registry.py` | Canonical name map for backtester / dashboard / optimizer |
 
-### The 11 Strategies
-| File | Strategy | Status | Notes |
-|---|---|---|---|
-| `rsi_momentum.py` | RSI Momentum | Active | RSI reversal from extremes |
-| `bollinger_breakout.py` | Bollinger Breakout | Active | OBV triple filter added |
-| `ema_crossover.py` | EMA Crossover | Disabled | Fast/slow EMA cross |
-| `mean_reversion.py` | Mean Reversion | Active | Fades extreme deviations |
-| `scalp_master.py` | Scalp Master | Active | Tight stops, quick profits |
-| `swing_trader.py` | Swing Trader | Disabled | Wide stops, big targets |
-| `grid_bot.py` | Grid Bot | Disabled | Ranging markets only |
-| `dca_accumulator.py` | DCA Accumulator | Active | Blue chip dip buying |
-| `vwap_momentum.py` | VWAP Momentum | Active | VWAP + EMA 5/13/34 |
-| `hammer_reversal.py` | Hammer Reversal | Active | SOL/USD only, 5m |
-| `orb_breakout.py` | ORB Breakout | Active | GO whitelist stocks, 5m, VWAP exit |
+Enabled/disabled state is **not** this table. It is `bot_state.strategy_{name}_enabled`
+overriding each class default. Use startup logs or chat `list strategies`.
 
 ---
 
@@ -67,7 +65,8 @@ add a new strategy, or troubleshoot a component.
 |---|---|
 | `core/risk_manager.py` | ALL risk rules — position sizing, stop loss, daily limits |
 | `core/position_monitor.py` | Watches open trades — trailing stops, stale check, VWAP exit |
-| `core/settlement_tracker.py` | T+1 settlement tracking for IBKR cash accounts |
+| `core/settlement_tracker.py` | T+1 settlement tracking (`SETTLEMENT_DAYS=1` in config.py) |
+| `core/startup_reconciler.py` | Startup DB-vs-broker ghost-trade cleanup |
 
 ---
 
@@ -86,14 +85,12 @@ add a new strategy, or troubleshoot a component.
 
 | File | Purpose | When to use |
 |---|---|---|
-| `UnHaltBot.py` | Clears trading halt state | Bot halted and won't resume |
-| `flush_trade.py` | Force-close a stuck open trade in DB | Ghost position in dashboard |
-| `flush_closed_trade.py` | Remove a wrongly-closed trade | Bad DB entry |
-| `flush_session.py` | Reset today's session counters | P&L/trade count stuck |
-| `resume_trading.py` | Resume trading via command line | Haiku chat not working |
-| `dashboard_strategy_fix.py` | Enable/disable strategies via CLI | Haiku fumbled the command |
-| `TailLog.ps1` | Live log tail in PowerShell | Watching trades in real time |
-| `start_bot.bat` | Windows batch file to start bot | Double-click to launch |
+| Dashboard chat `resume trading` | `RiskManager.manual_resume()` | Bot halted while the engine is running |
+| `Scripts/UnHaltBot.py` | Clears SQLite `trading_halted` only | Offline / after crash; does not clear in-memory halt |
+| `Scripts/clear_stuck_trades.py` | Resets close-stuck flags; skips Kraken holds | Ghost retries after reading `StuckTradesInstructions.txt` |
+| `Scripts/Enable_Strat.py` / `Disable_Strat.py` | Toggle `strategy_{name}_enabled` | Chat `enable` / `disable` also works |
+| `StartBotEngine.ps1` | Launch `bot_engine.py` from repo root | Preferred over `start_bot.bat` (hard-coded path) |
+| `StartWebDashboard.ps1` | Launch dashboard on port 8125 | Day-to-day UI |
 
 ---
 
@@ -108,10 +105,10 @@ add a new strategy, or troubleshoot a component.
 
 ## ⬇️ Reading Order for New Installers
 
-1. `README.md` — install Python, clone repo, set up .env
-2. `.env.template` — understand what API keys are needed
-3. `config.py` — review all settings, adjust position sizes, watchlists
-4. `PROJECT_SUMMARY.md` — understand the full architecture
-5. `CHAT_COMMANDS.md` — learn how to talk to the bot
-6. `strategies/INTEGRATION_GUIDE.py` — when ready to add strategies
-7. `data/BROKER_INTEGRATION_GUIDE.py` — when ready to add brokers
+1. Repo-root `README.md` — ports, process map, risk defaults
+2. `docs/README.md` — install Python, clone repo, set up `.env`
+3. `.env.template` — understand what API keys are needed
+4. `config.py` — review all settings, adjust position sizes, watchlists
+5. `docs/BREAKOUT_PIPELINE.md` and `docs/KRAKEN_RECONCILIATION.md` — live ops
+6. `CHAT_COMMANDS.md` — how to talk to the bot
+7. `docs/ADDING_A_STRATEGY.md` / `strategies/INTEGRATION_GUIDE.py` — add strategies
