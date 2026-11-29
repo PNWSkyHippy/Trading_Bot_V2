@@ -79,8 +79,10 @@ class MultiSelectDropdown(ttk.Frame):
         """Returns the list of currently selected string values."""
         return [opt for opt in self.options if self.selected_vars[opt].get()]
 
-    def set(self, values: List[str]):
+    def set(self, values: Union[List[str], str]):
         """Sets the selected items programmatically."""
+        if isinstance(values, str):
+            values = [values]
         val_set = set(values or [])
         for opt, var in self.selected_vars.items():
             var.set(opt in val_set)
@@ -395,25 +397,40 @@ class FormPanel(ttk.Frame):
     def add_text(
         self,
         name: str,
-        label: str,
+        label: Optional[str] = None,
         default: str = "",
         placeholder: str = "",
         parent: Optional[tk.Widget] = None,
         on_change: Optional[Callable[[str], None]] = None,
+        **kwargs,
     ) -> ttk.Entry:
-        """Adds a single-line text input field."""
-        container = self._add_field_container(label, parent=parent)
-        var = tk.StringVar(value=default)
+        """Adds a single-line text input field with .set() and .get() methods."""
+        display_label = label if label is not None else name
+        default_val = kwargs.pop("value", default)
+        container = self._add_field_container(display_label, parent=parent)
+        var = tk.StringVar(value=str(default_val) if default_val is not None else "")
 
-        entry = ttk.Entry(container, textvariable=var)
+        entry = ttk.Entry(container, textvariable=var, **kwargs)
         entry.grid(row=1, column=0, sticky="ew")
         container.columnconfigure(0, weight=1)
+
+        entry.var = var
+
+        def _entry_set(val):
+            var.set("" if val is None else str(val))
+
+        entry.set = _entry_set
+        entry.get = var.get
 
         if on_change:
             var.trace_add("write", lambda *args: on_change(var.get()))
 
         self._fields[name] = ("text", entry, var)
         return entry
+
+    # Aliases for add_text
+    addText = add_text
+    Text = add_text
 
     def add_text_area(
         self,
@@ -441,12 +458,20 @@ class FormPanel(ttk.Frame):
         txt.grid(row=1, column=0, sticky="ew")
         container.columnconfigure(0, weight=1)
 
-        def _get():
-            return txt.get("1.0", "end-1c")
+        _orig_get = txt.get
+
+        def _get(*args):
+            if not args:
+                return _orig_get("1.0", "end-1c")
+            return _orig_get(*args)
 
         def _set(v):
             txt.delete("1.0", "end")
-            txt.insert("1.0", str(v))
+            if v is not None and str(v) != "":
+                txt.insert("1.0", str(v))
+
+        txt.set = _set
+        txt.get = _get
 
         self._fields[name] = ("custom", txt, (_get, _set))
         return txt
@@ -479,6 +504,17 @@ class FormPanel(ttk.Frame):
         )
         spin.grid(row=1, column=0, sticky="ew")
         container.columnconfigure(0, weight=1)
+
+        spin.var = var
+
+        def _spin_set(v):
+            try:
+                var.set(float(v) if is_float else int(v))
+            except Exception:
+                var.set(0)
+
+        spin.set = _spin_set
+        spin.get = var.get
 
         if on_change:
             var.trace_add(
@@ -583,6 +619,20 @@ class FormPanel(ttk.Frame):
             spin.bind("<Return>", _commit_spin)
             spin.bind("<FocusOut>", _commit_spin)
 
+        scale.var = var
+        orig_scale_set = scale.set
+
+        def _scale_set(v):
+            try:
+                val = _normalize_value(v)
+                orig_scale_set(val)
+                var.set(val)
+            except Exception:
+                pass
+
+        scale.set = _scale_set
+        scale.get = var.get
+
         self._fields[name] = ("slider", scale, var)
         return scale
 
@@ -610,6 +660,17 @@ class FormPanel(ttk.Frame):
         )
         combo.grid(row=1, column=0, sticky="ew")
         container.columnconfigure(0, weight=1)
+
+        combo.var = var
+        orig_combo_set = combo.set
+
+        def _combo_set(v):
+            val = str(v) if v is not None else ""
+            orig_combo_set(val)
+            var.set(val)
+
+        combo.set = _combo_set
+        combo.get = var.get
 
         if on_change:
             combo.bind("<<ComboboxSelected>>", lambda e: on_change(var.get()))
@@ -684,6 +745,14 @@ class FormPanel(ttk.Frame):
                 rb.grid(row=0, column=idx, sticky="w", padx=(0, 10))
             else:
                 rb.grid(row=idx, column=0, sticky="w", pady=(2, 2))
+
+        radio_frame.var = var
+
+        def _radio_set(v):
+            var.set(str(v) if v is not None else "")
+
+        radio_frame.set = _radio_set
+        radio_frame.get = var.get
 
         self._fields[name] = ("radio", radio_frame, var)
         return radio_frame
@@ -795,6 +864,15 @@ class FormPanel(ttk.Frame):
         if on_change:
             var.trace_add("write", lambda *args: on_change(var.get()))
 
+        box.var = var
+        box.entry = entry
+
+        def _file_set(v):
+            var.set(str(v) if v is not None else "")
+
+        box.set = _file_set
+        box.get = var.get
+
         self._fields[name] = ("file_picker", box, var)
         return box
 
@@ -903,6 +981,15 @@ class FormPanel(ttk.Frame):
         if on_change:
             var.trace_add("write", lambda *args: on_change(var.get()))
 
+        box.var = var
+        box.entry = entry
+
+        def _out_file_set(v):
+            var.set(str(v) if v is not None else "")
+
+        box.set = _out_file_set
+        box.get = var.get
+
         self._fields[name] = ("output_file_picker", box, var)
         return box
 
@@ -930,6 +1017,11 @@ class FormPanel(ttk.Frame):
             if set_value_fn
             else (lambda v: None)
         )
+
+        if not hasattr(custom_widget, "set"):
+            custom_widget.set = setter
+        if not hasattr(custom_widget, "get"):
+            custom_widget.get = getter
 
         self._fields[name] = ("custom", custom_widget, (getter, setter))
         return custom_widget
@@ -982,6 +1074,8 @@ class FormPanel(ttk.Frame):
 
         getter = lambda: bool(sw.get())
         setter = lambda v: sw.select() if v else sw.deselect()
+        sw.set = setter
+        sw.get = getter
         self._fields[name] = ("custom", sw, (getter, setter))
         return sw
 
@@ -1020,6 +1114,8 @@ class FormPanel(ttk.Frame):
 
         getter = lambda: seg.get()
         setter = lambda v: seg.set(v if v is not None else initial_val)
+        seg.set = setter
+        seg.get = getter
         self._fields[name] = ("custom", seg, (getter, setter))
         return seg
 
@@ -1056,6 +1152,8 @@ class FormPanel(ttk.Frame):
 
         getter = lambda: sl.get()
         setter = lambda v: sl.set(float(v) if v is not None else default)
+        sl.set = setter
+        sl.get = getter
         self._fields[name] = ("custom", sl, (getter, setter))
         return sl
 
@@ -1108,6 +1206,8 @@ class FormPanel(ttk.Frame):
 
         getter = lambda: float(pb.get())
         setter = lambda v: pb.set(self._parse_progress_val(v))
+        pb.set = setter
+        pb.get = getter
         self._fields[field_name] = ("custom", pb, (getter, setter))
         return pb
 
@@ -1143,6 +1243,8 @@ class FormPanel(ttk.Frame):
 
         getter = lambda: float(pb["value"]) / maximum
         setter = lambda v: pb.configure(value=self._parse_progress_val(v) * maximum)
+        pb.set = setter
+        pb.get = getter
         self._fields[name] = ("custom", pb, (getter, setter))
         return pb
 
@@ -1177,6 +1279,8 @@ class FormPanel(ttk.Frame):
 
         getter = lambda: en.get()
         setter = _set
+        en.set = setter
+        en.get = getter
         self._fields[name] = ("custom", en, (getter, setter))
         return en
 
@@ -1213,6 +1317,8 @@ class FormPanel(ttk.Frame):
 
         getter = lambda: tb.get("0.0", "end-1c")
         setter = _set
+        tb.set = setter
+        tb.get = getter
         self._fields[name] = ("custom", tb, (getter, setter))
         return tb
 

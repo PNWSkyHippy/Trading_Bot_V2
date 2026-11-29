@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    .tab { padding: 8px 14px; cursor: pointer; border-bottom: 2px solid transparent; font-weight: 500; font-size: 13px; transition: all 0.2s; white-space: nowrap; }
+    .tab.active { border-color: var(--primary); color: var(--primary); }
+    .tab:hover { color: var(--primary); }
+    .mc { border-radius: 12px; padding: 16px; border: 1px solid var(--border); background: var(--card); }
+    .bar { border-radius: 4px; transition: width 0.6s ease; min-width: 2px; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 9999px; font-size: 11px; font-weight: 600; margin-right: 4px; }
+    .glow { text-shadow: 0 0 8px currentColor; }
+    details summary { cursor: pointer; list-style: none; }
+    details summary::-webkit-details-marker { display: none; }
+    details summary::before { content: "▶ "; font-size: 11px; transition: transform 0.2s; display: inline-block; }
+    details[open] summary::before { transform: rotate(90deg); }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased p-0 m-0">
+<div class="max-w-[1400px] mx-auto p-5">
+
+  <!-- Header -->
+  <div class="mb-5">
+    <div class="flex items-center gap-3 mb-1">
+      <h1 class="text-2xl font-bold">🚀 Project Astral Drift</h1>
+      <span class="text-xs px-2 py-0.5 rounded-full font-mono" style="background: #00ffcc20; color: #00ffcc; border: 1px solid #00ffcc40">v0.6</span>
+    </div>
+    <p class="text-[var(--muted-foreground)] text-sm">DecentClone/index.html — Single-file WebGL game engine · Descent-style tunnel flight + arcade modes</p>
+    <p class="text-[var(--muted-foreground)] text-xs mt-0.5 font-mono">34,643 lines · 970 functions · 1.7 MB · 100% self-contained HTML</p>
+  </div>
+
+  <!-- Tabs -->
+  <div class="flex gap-0.5 border-b border-[var(--border)] mb-5 overflow-x-auto">
+    <div class="tab active" data-tab="overview" onclick="sw('overview')">Overview</div>
+    <div class="tab" data-tab="architecture" onclick="sw('architecture')">Architecture</div>
+    <div class="tab" data-tab="systems" onclick="sw('systems')">Game Systems</div>
+    <div class="tab" data-tab="functions" onclick="sw('functions')">Functions</div>
+    <div class="tab" data-tab="rendering" onclick="sw('rendering')">Rendering</div>
+    <div class="tab" data-tab="scale" onclick="sw('scale')">Scale</div>
+  </div>
+
+  <!-- OVERVIEW -->
+  <div id="tab-overview" class="tab-content">
+    <div class="grid grid-cols-2 md:grid-cols-5 gap-3 mb-5">
+      <div class="mc text-center"><div class="text-2xl font-bold" style="color:#00ffcc">34,643</div><div class="text-[var(--muted-foreground)] text-xs">Lines of Code</div></div>
+      <div class="mc text-center"><div class="text-2xl font-bold" style="color:#f59e0b">970</div><div class="text-[var(--muted-foreground)] text-xs">Functions</div></div>
+      <div class="mc text-center"><div class="text-2xl font-bold" style="color:#3b82f6">846</div><div class="text-[var(--muted-foreground)] text-xs">Lines of CSS</div></div>
+      <div class="mc text-center"><div class="text-2xl font-bold" style="color:#8b5cf6">~110</div><div class="text-[var(--muted-foreground)] text-xs">HTML Elements</div></div>
+      <div class="mc text-center"><div class="text-2xl font-bold" style="color:#ef4444">1.7 MB</div><div class="text-[var(--muted-foreground)] text-xs">File Size</div></div>
+    </div>
+
+    <!-- Line distribution -->
+    <div class="mc mb-5">
+      <h3 class="font-semibold text-base mb-4">Code Distribution</h3>
+      <div class="space-y-2">
+        <div><div class="flex justify-between text-sm mb-1"><span>CSS Styles (HUD, overlays, game-over, inventory…)</span><span class="text-[var(--muted-foreground)]">~846 lines · 2.4%</span></div><div class="w-full rounded-full h-4" style="background:var(--border)"><div class="bar h-4" style="width:2.4%;background:#8b5cf6"></div></div></div>
+        <div><div class="flex justify-between text-sm mb-1"><span>HTML Structure (HUD panels, dialogs, canvases)</span><span class="text-[var(--muted-foreground)]">~110 lines · 0.3%</span></div><div class="w-full rounded-full h-4" style="background:var(--border)"><div class="bar h-4" style="width:0.5%;background:#10b981"></div></div></div>
+        <div><div class="flex justify-between text-sm mb-1"><span>JavaScript Engine (rendering, physics, game logic)</span><span class="text-[var(--muted-foreground)]">~33,687 lines · 97.3%</span></div><div class="w-full rounded-full h-4" style="background:var(--border)"><div class="bar h-4" style="width:97.3%;background:#f59e0b"></div></div></div>
+      </div>
+    </div>
+
+    <!-- Subsystem breakdown -->
+    <div class="mc">
+      <h3 class="font-semibold text-base mb-4">Major Subsystems by Function Count</h3>
+      <div class="space-y-2" id="subsystem-bars"></div>
+    </div>
+  </div>
+
+  <!-- ARCHITECTURE -->
+  <div id="tab-architecture" class="tab-content hidden">
+    <div class="mc mb-5">
+      <h3 class="font-semibold text-base mb-3">Engine Architecture</h3>
+      <svg width="100%" height="620" viewBox="0 0 950 620">
+        <!-- Top: Entry & Game Loop -->
+        <rect x="340" y="5" width="270" height="38" rx="8" fill="#00ffcc" opacity="0.15" stroke="#00ffcc" stroke-width="1.5"/>
+        <text x="475" y="29" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">renderEngineLoop() — Main Game Loop</text>
+        <text x="475" y="29" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700"></text>
+
+        <!-- Arrows down -->
+        <line x1="310" y1="43" x2="140" y2="80" stroke="var(--muted-foreground)" stroke-width="1" marker-end="url(#ah)"/>
+        <line x1="475" y1="43" x2="475" y2="80" stroke="var(--muted-foreground)" stroke-width="1" marker-end="url(#ah)"/>
+        <line x1="640" y1="43" x2="810" y2="80" stroke="var(--muted-foreground)" stroke-width="1" marker-end="url(#ah)"/>
+
+        <!-- Layer 1: Input, Physics, State -->
+        <rect x="40" y="80" width="200" height="42" rx="8" fill="#3b82f6" opacity="0.15" stroke="#3b82f6" stroke-width="1"/>
+        <text x="140" y="98" text-anchor="middle" fill="currentColor" font-size="12" font-weight="600">Input System</text>
+        <text x="140" y="112" text-anchor="middle" fill="var(--muted-foreground)" font-size="10">Keyboard · Mouse · Gamepad · Touch</text>
+
+        <rect x="320" y="80" width="310" height="42" rx="8" fill="#f59e0b" opacity="0.15" stroke="#f59e0b" stroke-width="1"/>
+        <text x="475" y="98" text-anchor="middle" fill="currentColor" font-size="12" font-weight="600">Flight Physics & State</text>
+        <text x="475" y="112" text-anchor="middle" fill="var(--muted-foreground)" font-size="10">6DOF movement · drift · boost · collision · basis repair</text>
+
+        <rect x="710" y="80" width="200" height="42" rx="8" fill="#10b981" opacity="0.15" stroke="#10b981" stroke-width="1"/>
+        <text x="810" y="98" text-anchor="middle" fill="currentColor" font-size="12" font-weight="600">Player State</text>
+        <text x="810" y="112" text-anchor="middle" fill="var(--muted-foreground)" font-size="10">Shield · Hull · Lives · Score · Inventory</text>
+
+        <!-- Layer 2: Rendering (WebGL + Canvas) -->
+        <line x1="475" y1="122" x2="475" y2="155" stroke="var(--muted-foreground)" stroke-width="1" marker-end="url(#ah)"/>
+
+        <rect x="100" y="155" width="750" height="90" rx="10" fill="#ef4444" opacity="0.08" stroke="#ef4444" stroke-width="1.5"/>
+        <text x="475" y="175" text-anchor="middle" fill="#ef4444" font-size="13" font-weight="700">RENDERING ENGINE</text>
+
+        <rect x="120" y="185" width="220" height="50" rx="6" fill="#ef444420" stroke="#ef4444" stroke-width="0.8"/>
+        <text x="230" y="205" text-anchor="middle" fill="currentColor" font-size="11" font-weight="600">WebGL 3D Pipeline</text>
+        <text x="230" y="220" text-anchor="middle" fill="var(--muted-foreground)" font-size="9">Shaders · Textures · Meshes · Sweep tubes</text>
+
+        <rect x="365" y="185" width="220" height="50" rx="6" fill="#ef444420" stroke="#ef4444" stroke-width="0.8"/>
+        <text x="475" y="205" text-anchor="middle" fill="currentColor" font-size="11" font-weight="600">Canvas 2D Overlay</text>
+        <text x="475" y="220" text-anchor="middle" fill="var(--muted-foreground)" font-size="9">HUD · Crosshairs · Streaks · Stars · Map</text>
+
+        <rect x="610" y="185" width="220" height="50" rx="6" fill="#ef444420" stroke="#ef4444" stroke-width="0.8"/>
+        <text x="720" y="205" text-anchor="middle" fill="currentColor" font-size="11" font-weight="600">Procedural Generation</text>
+        <text x="720" y="220" text-anchor="middle" fill="var(--muted-foreground)" font-size="9">Rock textures · Normal maps · AO · FBM noise</text>
+
+        <!-- Layer 3: Game Modes -->
+        <line x1="475" y1="245" x2="475" y2="280" stroke="var(--muted-foreground)" stroke-width="1" marker-end="url(#ah)"/>
+
+        <rect x="30" y="280" width="890" height="100" rx="10" fill="#8b5cf6" opacity="0.08" stroke="#8b5cf6" stroke-width="1.5"/>
+        <text x="475" y="298" text-anchor="middle" fill="#8b5cf6" font-size="13" font-weight="700">GAME MODES</text>
+
+        <rect x="50" y="308" width="130" height="62" rx="6" fill="#8b5cf620" stroke="#8b5cf6" stroke-width="0.8"/>
+        <text x="115" y="326" text-anchor="middle" fill="currentColor" font-size="11" font-weight="600">🛸 Tunnel Flight</text>
+        <text x="115" y="340" text-anchor="middle" fill="var(--muted-foreground)" font-size="9">6DOF Descent-style</text>
+        <text x="115" y="352" text-anchor="middle" fill="var(--muted-foreground)" font-size="9">Primary mode</text>
+
+        <rect x="190" y="308" width="130" height="62" rx="6" fill="#8b5cf620" stroke="#8b5cf6" stroke-width="0.8"/>
+        <text x="255" y="326" text-anchor="middle" fill="currentColor" font-size="11" font-weight="600">👾 Galaga Phase</text>
+        <text x="255" y="340" text-anchor="middle" fill="var(--muted-foreground)" font-size="9">Wave-based arcade</text>
+        <text x="255" y="352" text-anchor="middle" fill="var(--muted-foreground)" font-size="9">Boss fights</text>
+
+        <rect x="330" y="308" width="130" height="62" rx="6" fill="#8b5cf620" stroke="#8b5cf6" stroke-width="0.8"/>
+        <text x="395" y="326" text-anchor="middle" fill="currentColor" font-size="11" font-weight="600">🐛 Gullet Phase</text>
+        <text x="395" y="340" text-anchor="middle" fill="var(--muted-foreground)" font-size="9">Pac-Man style maze</text>
+        <text x="395" y="352" text-anchor="middle" fill="var(--muted-foreground)" font-size="9">Arena builder</text>
+
+        <rect x="470" y="308" width="130" height="62" rx="6" fill="#8b5cf620" stroke="#8b5cf6" stroke-width="0.8"/>
+        <text x="535" y="326" text-anchor="middle" fill="currentColor" font-size="11" font-weight="600">🛡️ Defender Phase</text>
+        <text x="535" y="340" text-anchor="middle" fill="var(--muted-foreground)" font-size="9">Side-scroll shooter</text>
+        <text x="535" y="352" text-anchor="middle" fill="var(--muted-foreground)" font-size="9">Humanoid rescue</text>
+
+        <rect x="610" y="308" width="130" height="62" rx="6" fill="#8b5cf620" stroke="#8b5cf6" stroke-width="0.8"/>
+        <text x="675" y="326" text-anchor="middle" fill="currentColor" font-size="11" font-weight="600">🤖 Sentry Combat</text>
+        <text x="675" y="340" text-anchor="middle" fill="var(--muted-foreground)" font-size="9">AI turret enemies</text>
+        <text x="675" y="352" text-anchor="middle" fill="var(--muted-foreground)" font-size="9">Patrol paths</text>
+
+        <rect x="750" y="308" width="160" height="62" rx="6" fill="#8b5cf620" stroke="#8b5cf6" stroke-width="0.8"/>
+        <text x="830" y="326" text-anchor="middle" fill="currentColor" font-size="11" font-weight="600">🔧 Map Builder</text>
+        <text x="830" y="340" text-anchor="middle" fill="var(--muted-foreground)" font-size="9">Real-time tunnel editor</text>
+        <text x="830" y="352" text-anchor="middle" fill="var(--muted-foreground)" font-size="9">Portals · Sentries · Save/Load</text>
+
+        <!-- Layer 4: Supporting Systems -->
+        <line x1="475" y1="380" x2="475" y2="415" stroke="var(--muted-foreground)" stroke-width="1" marker-end="url(#ah)"/>
+
+        <rect x="30" y="415" width="440" height="90" rx="10" fill="#06b6d4" opacity="0.08" stroke="#06b6d4" stroke-width="1.5"/>
+        <text x="250" y="433" text-anchor="middle" fill="#06b6d4" font-size="12" font-weight="700">TUNNEL GEOMETRY</text>
+
+        <rect x="50" y="445" width="190" height="50" rx="6" fill="#06b6d420" stroke="#06b6d4" stroke-width="0.8"/>
+        <text x="145" y="462" text-anchor="middle" fill="currentColor" font-size="10" font-weight="500">Segment System</text>
+        <text x="145" y="476" text-anchor="middle" fill="var(--muted-foreground)" font-size="9">Tubes · Chambers · Rect Rooms</text>
+        <text x="145" y="488" text-anchor="middle" fill="var(--muted-foreground)" font-size="9">Junctions · Bends · Branches</text>
+
+        <rect x="260" y="445" width="190" height="50" rx="6" fill="#06b6d420" stroke="#06b6d4" stroke-width="0.8"/>
+        <text x="355" y="462" text-anchor="middle" fill="currentColor" font-size="10" font-weight="500">Spatial Index</text>
+        <text x="355" y="476" text-anchor="middle" fill="var(--muted-foreground)" font-size="9">Grid cells · Topology graph</text>
+        <text x="355" y="488" text-anchor="middle" fill="var(--muted-foreground)" font-size="9">Visibility culling · Sightlines</text>
+
+        <rect x="490" y="415" width="230" height="90" rx="10" fill="#ec4899" opacity="0.08" stroke="#ec4899" stroke-width="1.5"/>
+        <text x="605" y="433" text-anchor="middle" fill="#ec4899" font-size="12" font-weight="700">AUDIO ENGINE</text>
+        <rect x="505" y="445" width="200" height="50" rx="6" fill="#ec489920" stroke="#ec4899" stroke-width="0.8"/>
+        <text x="605" y="462" text-anchor="middle" fill="currentColor" font-size="10" font-weight="500">Procedural + Spatial</text>
+        <text x="605" y="476" text-anchor="middle" fill="var(--muted-foreground)" font-size="9">WebAudio API · 3D panning</text>
+        <text x="605" y="488" text-anchor="middle" fill="var(--muted-foreground)" font-size="9">Engine hum · Lasers · Explosions</text>
+
+        <rect x="740" y="415" width="180" height="90" rx="10" fill="#84cc16" opacity="0.08" stroke="#84cc16" stroke-width="1.5"/>
+        <text x="830" y="433" text-anchor="middle" fill="#84cc16" font-size="12" font-weight="700">PERSISTENCE</text>
+        <rect x="755" y="445" width="150" height="50" rx="6" fill="#84cc1620" stroke="#84cc16" stroke-width="0.8"/>
+        <text x="830" y="462" text-anchor="middle" fill="currentColor" font-size="10" font-weight="500">LocalStorage</text>
+        <text x="830" y="476" text-anchor="middle" fill="var(--muted-foreground)" font-size="9">Maps · Profiles · Leaderboard</text>
+        <text x="830" y="488" text-anchor="middle" fill="var(--muted-foreground)" font-size="9">Inventory · Exploration fog</text>
+
+        <!-- Bottom: HUD -->
+        <line x1="475" y1="505" x2="475" y2="540" stroke="var(--muted-foreground)" stroke-width="1" marker-end="url(#ah)"/>
+
+        <rect x="160" y="540" width="630" height="50" rx="10" fill="#f59e0b" opacity="0.08" stroke="#f59e0b" stroke-width="1.5"/>
+        <text x="475" y="558" text-anchor="middle" fill="#f59e0b" font-size="12" font-weight="700">HUD & UI LAYER</text>
+        <text x="475" y="575" text-anchor="middle" fill="var(--muted-foreground)" font-size="10">Player HUD · Dev HUD · Help System · Map Library · Join Editor · Inventory · Game Over · Mini-map</text>
+
+        <defs><marker id="ah" markerWidth="7" markerHeight="5" refX="7" refY="2.5" orient="auto"><polygon points="0 0,7 2.5,0 5" fill="var(--muted-foreground)"/></marker></defs>
+      </svg>
+    </div>
+  </div>
+
+  <!-- GAME SYSTEMS -->
+  <div id="tab-systems" class="tab-content hidden">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="mc" style="border-left: 3px solid #00ffcc">
+        <h3 class="font-semibold text-base mb-2" style="color:#00ffcc">🛸 Tunnel Flight Mode</h3>
+        <p class="text-sm text-[var(--muted-foreground)] mb-3">Primary 6DOF Descent-style flight through procedural tunnel networks. Full physics: thrust, drift, slingshot boost, wall scraping with shield drain, barrel rolls.</p>
+        <div class="text-xs space-y-1">
+          <div><span class="badge" style="background:#00ffcc20;color:#00ffcc">Physics</span> updateFlightPhysics, thrust, repairBasis, rolledShipBasis</div>
+          <div><span class="badge" style="background:#00ffcc20;color:#00ffcc">Camera</span> getFlightCameraFrame, mat4ViewFromShip, cockpitBasisLooksFlipped</div>
+          <div><span class="badge" style="background:#00ffcc20;color:#00ffcc">Controls</span> handleKeyDown (367 lines!), handleKeyUp, readGamepadInput</div>
+          <div><span class="badge" style="background:#00ffcc20;color:#00ffcc">Nav</span> findNextForwardSegmentIndex, shipInsideAnyTunnelTube</div>
+        </div>
+        <div class="text-xs text-[var(--muted-foreground)] mt-2">~200+ functions · Lines 1519–34405</div>
+      </div>
+      <div class="mc" style="border-left: 3px solid #f59e0b">
+        <h3 class="font-semibold text-base mb-2" style="color:#f59e0b">👾 Galaga Phase</h3>
+        <p class="text-sm text-[var(--muted-foreground)] mb-3">Classic top-down wave shooter with formation patterns, boss battles (burst fire, lasers, missiles, tractor beam), difficulty scaling.</p>
+        <div class="text-xs space-y-1">
+          <div><span class="badge" style="background:#f59e0b20;color:#f59e0b">Core</span> startGalagaPhase, tickGalagaPhase, endGalagaPhase</div>
+          <div><span class="badge" style="background:#f59e0b20;color:#f59e0b">Waves</span> galagaSpawnWave, galagaDifficulty</div>
+          <div><span class="badge" style="background:#f59e0b20;color:#f59e0b">Boss</span> galagaBossBurst, galagaBossLaser, galagaBossMissile, galagaBossTractor</div>
+          <div><span class="badge" style="background:#f59e0b20;color:#f59e0b">Render</span> renderGalagaFighter, renderGalagaPhase, renderGalagaHudFrame</div>
+        </div>
+        <div class="text-xs text-[var(--muted-foreground)] mt-2">~30 functions · Lines 7067–7945</div>
+      </div>
+      <div class="mc" style="border-left: 3px solid #10b981">
+        <h3 class="font-semibold text-base mb-2" style="color:#10b981">🐛 Gullet Phase</h3>
+        <p class="text-sm text-[var(--muted-foreground)] mb-3">Pac-Man inspired maze mode with procedural room generation, hunter AI enemies, jelly/maw creatures, power-ups, gates, mini-map fog of war, arena saving/loading.</p>
+        <div class="text-xs space-y-1">
+          <div><span class="badge" style="background:#10b98120;color:#10b981">Build</span> buildGulletArena, makeGulletRoom, gulletBuildLoop</div>
+          <div><span class="badge" style="background:#10b98120;color:#10b981">AI</span> gulletSpawnHunters, gulletAdvanceHunter</div>
+          <div><span class="badge" style="background:#10b98120;color:#10b981">Render</span> renderGulletPhase, renderGulletJelly, renderGulletMaw</div>
+          <div><span class="badge" style="background:#10b98120;color:#10b981">Map</span> snapshotMiniMapExplorationState, beginGulletMiniMapFog</div>
+        </div>
+        <div class="text-xs text-[var(--muted-foreground)] mt-2">~50 functions · Lines 7946–9185</div>
+      </div>
+      <div class="mc" style="border-left: 3px solid #ef4444">
+        <h3 class="font-semibold text-base mb-2" style="color:#ef4444">🛡️ Defender Phase</h3>
+        <p class="text-sm text-[var(--muted-foreground)] mb-3">Side-scrolling Defender clone with wrapping world, humanoid rescue, smart bombs, sprite drawing, scanner radar, deep-space backdrop, 3D tunnel perspective.</p>
+        <div class="text-xs space-y-1">
+          <div><span class="badge" style="background:#ef444420;color:#ef4444">Core</span> startDefenderPhase, tickDefenderPhase, defenderSpawnWave</div>
+          <div><span class="badge" style="background:#ef444420;color:#ef4444">Combat</span> fireDefenderSmartBomb, defenderApplyPlayerHit, checkLaserDefenderHits</div>
+          <div><span class="badge" style="background:#ef444420;color:#ef4444">Render</span> renderDefenderPhase, renderDefenderScanner, renderDefender3DTunnel</div>
+          <div><span class="badge" style="background:#ef444420;color:#ef4444">Audio</span> updateDefenderAudio, silenceDefenderAudio</div>
+        </div>
+        <div class="text-xs text-[var(--muted-foreground)] mt-2">~40 functions · Lines 9186–11265</div>
+      </div>
+      <div class="mc" style="border-left: 3px solid #ec4899">
+        <h3 class="font-semibold text-base mb-2" style="color:#ec4899">🤖 Sentry Combat System</h3>
+        <p class="text-sm text-[var(--muted-foreground)] mb-3">AI turret enemies placed in tunnels with patrol paths, line-of-sight tracking, muzzle flashes, beam rendering, damage with directional shielding.</p>
+        <div class="text-xs space-y-1">
+          <div><span class="badge" style="background:#ec489920;color:#ec4899">AI</span> tickSentries, sentryCorridorVisibleToPlayer</div>
+          <div><span class="badge" style="background:#ec489920;color:#ec4899">Combat</span> applySentryDamageToPlayer, sentryShieldDamageForHit, computeSentryHitDirectionDot</div>
+          <div><span class="badge" style="background:#ec489920;color:#ec4899">Render</span> renderSentryDrone, renderSentryBeams, renderSentryMuzzleFlashes</div>
+          <div><span class="badge" style="background:#ec489920;color:#ec4899">Builder</span> Sentry placement, patrol path editing via builder mode</div>
+        </div>
+        <div class="text-xs text-[var(--muted-foreground)] mt-2">~60 functions · Lines 6953–7066 + 28000–29450</div>
+      </div>
+      <div class="mc" style="border-left: 3px solid #3b82f6">
+        <h3 class="font-semibold text-base mb-2" style="color:#3b82f6">🔧 Map Builder</h3>
+        <p class="text-sm text-[var(--muted-foreground)] mb-3">Full in-game tunnel editor: create segments, bend/branch, set radius, place portals/sentries/targets, join endpoints, split/merge, library save/load/export/import.</p>
+        <div class="text-xs space-y-1">
+          <div><span class="badge" style="background:#3b82f620;color:#3b82f6">Edit</span> deleteAnchoredSegment, splitSegmentAtPoint, chooseEndpointPair</div>
+          <div><span class="badge" style="background:#3b82f620;color:#3b82f6">Portal</span> startPortalLinkMode, syncPortalFramesToSegments, deleteSelectedPortal</div>
+          <div><span class="badge" style="background:#3b82f620;color:#3b82f6">Map IO</span> saveTunnelMap, loadNamedTunnelMap, serializeTunnelMap, importTunnelMapFromJson</div>
+          <div><span class="badge" style="background:#3b82f620;color:#3b82f6">Library</span> showMapLibraryDialog, exportMapLibraryBackup, importMapLibraryBundle</div>
+        </div>
+        <div class="text-xs text-[var(--muted-foreground)] mt-2">~100+ functions · Lines 14549–16300+</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FUNCTIONS -->
+  <div id="tab-functions" class="tab-content hidden">
+    <div class="mc mb-3">
+      <input type="text" id="fn-search" placeholder="Search 970 functions..." oninput="filterFns()"
+        class="w-full px-3 py-2 rounded-lg text-sm" style="background:var(--background);border:1px solid var(--border);color:var(--foreground)"/>
+    </div>
+    <div id="fn-list" class="space-y-2"></div>
+  </div>
+
+  <!-- RENDERING -->
+  <div id="tab-rendering" class="tab-content hidden">
+    <div class="mc mb-5">
+      <h3 class="font-semibold text-base mb-3">Dual-Renderer Architecture</h3>
+      <svg width="100%" height="420" viewBox="0 0 900 420">
+        <rect x="280" y="5" width="340" height="35" rx="8" fill="#00ffcc15" stroke="#00ffcc" stroke-width="1.5"/>
+        <text x="450" y="28" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">renderEngineLoop() — requestAnimationFrame</text>
+
+        <line x1="300" y1="40" x2="200" y2="75" stroke="var(--muted-foreground)" stroke-width="1" marker-end="url(#ah)"/>
+        <line x1="600" y1="40" x2="700" y2="75" stroke="var(--muted-foreground)" stroke-width="1" marker-end="url(#ah)"/>
+
+        <!-- WebGL side -->
+        <rect x="30" y="75" width="340" height="330" rx="10" fill="#ef4444" opacity="0.06" stroke="#ef4444" stroke-width="1"/>
+        <text x="200" y="95" text-anchor="middle" fill="#ef4444" font-size="14" font-weight="700">WebGL 3D Renderer</text>
+        <text x="200" y="110" text-anchor="middle" fill="var(--muted-foreground)" font-size="10">#webgl-canvas · z-index: 0</text>
+
+        <rect x="50" y="120" width="140" height="35" rx="5" fill="#ef444420" stroke="#ef444060" stroke-width="0.8"/>
+        <text x="120" y="142" text-anchor="middle" fill="currentColor" font-size="10">Vertex Shader</text>
+
+        <rect x="210" y="120" width="140" height="35" rx="5" fill="#ef444420" stroke="#ef444060" stroke-width="0.8"/>
+        <text x="280" y="142" text-anchor="middle" fill="currentColor" font-size="10">Fragment Shader</text>
+
+        <rect x="50" y="168" width="300" height="30" rx="5" fill="#ef444415" stroke="#ef444040" stroke-width="0.5"/>
+        <text x="200" y="188" text-anchor="middle" fill="currentColor" font-size="10">Cylinder/Sphere/RectRoom/DoorFrame GPU Meshes</text>
+
+        <rect x="50" y="208" width="300" height="30" rx="5" fill="#ef444415" stroke="#ef444040" stroke-width="0.5"/>
+        <text x="200" y="228" text-anchor="middle" fill="currentColor" font-size="10">Sweep Tube Pipeline (fillet bends, distance mapping)</text>
+
+        <rect x="50" y="248" width="300" height="30" rx="5" fill="#ef444415" stroke="#ef444040" stroke-width="0.5"/>
+        <text x="200" y="268" text-anchor="middle" fill="currentColor" font-size="10">Procedural Rock Textures (color + AO + normals)</text>
+
+        <rect x="50" y="288" width="300" height="30" rx="5" fill="#ef444415" stroke="#ef444040" stroke-width="0.5"/>
+        <text x="200" y="308" text-anchor="middle" fill="currentColor" font-size="10">Texture Pack System (wall materials library)</text>
+
+        <rect x="50" y="328" width="300" height="30" rx="5" fill="#ef444415" stroke="#ef444040" stroke-width="0.5"/>
+        <text x="200" y="348" text-anchor="middle" fill="currentColor" font-size="10">WebGL Context Recovery (loss handling)</text>
+
+        <rect x="50" y="368" width="300" height="28" rx="5" fill="#ef444415" stroke="#ef444040" stroke-width="0.5"/>
+        <text x="200" y="386" text-anchor="middle" fill="currentColor" font-size="10">Visibility Culling + Spatial Index</text>
+
+        <!-- Canvas 2D side -->
+        <rect x="530" y="75" width="340" height="330" rx="10" fill="#3b82f6" opacity="0.06" stroke="#3b82f6" stroke-width="1"/>
+        <text x="700" y="95" text-anchor="middle" fill="#3b82f6" font-size="14" font-weight="700">Canvas 2D Overlay</text>
+        <text x="700" y="110" text-anchor="middle" fill="var(--muted-foreground)" font-size="10">#fallback-canvas · z-index: 5</text>
+
+        <rect x="550" y="120" width="300" height="30" rx="5" fill="#3b82f620" stroke="#3b82f640" stroke-width="0.8"/>
+        <text x="700" y="140" text-anchor="middle" fill="currentColor" font-size="10">Vector Wall Panels (streaks, FBM noise fills)</text>
+
+        <rect x="550" y="160" width="300" height="30" rx="5" fill="#3b82f620" stroke="#3b82f640" stroke-width="0.8"/>
+        <text x="700" y="180" text-anchor="middle" fill="currentColor" font-size="10">Star Streaks & Movement Overlay</text>
+
+        <rect x="550" y="200" width="300" height="30" rx="5" fill="#3b82f620" stroke="#3b82f640" stroke-width="0.8"/>
+        <text x="700" y="220" text-anchor="middle" fill="currentColor" font-size="10">Laser Crosshair & Aim System</text>
+
+        <rect x="550" y="240" width="300" height="30" rx="5" fill="#3b82f620" stroke="#3b82f640" stroke-width="0.8"/>
+        <text x="700" y="260" text-anchor="middle" fill="currentColor" font-size="10">Tunnel Targets, Branch Mouths, Ribs</text>
+
+        <rect x="550" y="280" width="300" height="30" rx="5" fill="#3b82f620" stroke="#3b82f640" stroke-width="0.8"/>
+        <text x="700" y="300" text-anchor="middle" fill="currentColor" font-size="10">Mini-Map HUD + Orientation Cube</text>
+
+        <rect x="550" y="320" width="300" height="30" rx="5" fill="#3b82f620" stroke="#3b82f640" stroke-width="0.8"/>
+        <text x="700" y="340" text-anchor="middle" fill="currentColor" font-size="10">Galaga / Gullet / Defender 2D Rendering</text>
+
+        <rect x="550" y="360" width="300" height="30" rx="5" fill="#3b82f620" stroke="#3b82f640" stroke-width="0.8"/>
+        <text x="700" y="380" text-anchor="middle" fill="currentColor" font-size="10">Builder Overlay (grid, ruler, axis, wireframe)</text>
+      </svg>
+    </div>
+  </div>
+
+  <!-- SCALE -->
+  <div id="tab-scale" class="tab-content hidden">
+    <div class="mc mb-4">
+      <h3 class="font-semibold text-base mb-4">Largest Subsystems by Line Range</h3>
+      <div class="space-y-2" id="scale-bars"></div>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="mc">
+        <h3 class="font-semibold text-base mb-3">Code Patterns</h3>
+        <div class="space-y-2 text-sm">
+          <div class="flex items-center gap-2"><span style="color:#10b981">✓</span> WebGL context loss/recovery handling</div>
+          <div class="flex items-center gap-2"><span style="color:#10b981">✓</span> Spatial indexing with grid cells for culling</div>
+          <div class="flex items-center gap-2"><span style="color:#10b981">✓</span> Procedural texture generation (FBM noise)</div>
+          <div class="flex items-center gap-2"><span style="color:#10b981">✓</span> Sweep tube GPU mesh builder with fillets</div>
+          <div class="flex items-center gap-2"><span style="color:#10b981">✓</span> 3-mode sightline visibility culling</div>
+          <div class="flex items-center gap-2"><span style="color:#10b981">✓</span> Spatial audio with 3D panning (WebAudio)</div>
+          <div class="flex items-center gap-2"><span style="color:#10b981">✓</span> Full gamepad support with deadzones</div>
+          <div class="flex items-center gap-2"><span style="color:#10b981">✓</span> Touch input with virtual joystick</div>
+          <div class="flex items-center gap-2"><span style="color:#f59e0b">⚠</span> Entire engine in a single 34K-line file</div>
+          <div class="flex items-center gap-2"><span style="color:#f59e0b">⚠</span> ~970 global-scope functions (no modules)</div>
+          <div class="flex items-center gap-2"><span style="color:#f59e0b">⚠</span> Heavy mutable global state (~100+ let/var)</div>
+        </div>
+      </div>
+      <div class="mc">
+        <h3 class="font-semibold text-base mb-3">Tech Stack</h3>
+        <div class="space-y-2 text-sm">
+          <div class="flex items-center gap-2"><span class="badge" style="background:#ef444420;color:#ef4444">3D</span> WebGL 1.0 — custom vertex/fragment shaders</div>
+          <div class="flex items-center gap-2"><span class="badge" style="background:#3b82f620;color:#3b82f6">2D</span> Canvas 2D — overlays, mini-map, arcade modes</div>
+          <div class="flex items-center gap-2"><span class="badge" style="background:#ec489920;color:#ec4899">Audio</span> WebAudio API — procedural + spatial 3D</div>
+          <div class="flex items-center gap-2"><span class="badge" style="background:#8b5cf620;color:#8b5cf6">UI</span> DOM + CSS — HUD panels, modals, accordions</div>
+          <div class="flex items-center gap-2"><span class="badge" style="background:#84cc1620;color:#84cc16">Storage</span> localStorage — maps, profiles, leaderboard</div>
+          <div class="flex items-center gap-2"><span class="badge" style="background:#f59e0b20;color:#f59e0b">Input</span> Keyboard + Mouse + Gamepad + Touch</div>
+          <div class="flex items-center gap-2"><span class="badge" style="background:#06b6d420;color:#06b6d4">Math</span> Custom vec3/mat4 library (no dependencies)</div>
+          <div class="flex items-center gap-2"><span class="badge" style="background:#10b98120;color:#10b981">Zero</span> No external libraries — 100% vanilla JS</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function sw(name) {
+  document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+  document.querySelectorAll('.tab').forEach(el => el.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.remove('hidden');
+  document.querySelector(`.tab[data-tab="${name}"]`).classList.add('active');
+}
+
+const subsystems = [
+  { name: "Tunnel Geometry & Segments", fns: 180, color: "#06b6d4", lines: "2066–3840" },
+  { name: "WebGL 3D Rendering", fns: 150, color: "#ef4444", lines: "2898–5660" },
+  { name: "Map Builder & Editor", fns: 120, color: "#3b82f6", lines: "14549–16300+" },
+  { name: "Flight Physics & Camera", fns: 80, color: "#f59e0b", lines: "1519–1775 + 13053–13600" },
+  { name: "Sentry AI & Combat", fns: 65, color: "#ec4899", lines: "6953–7066 + 28000–29450" },
+  { name: "Gullet Phase (Pac-Man)", fns: 55, color: "#10b981", lines: "7946–9185" },
+  { name: "Defender Phase (Side-scroll)", fns: 45, color: "#ef4444", lines: "9186–11265" },
+  { name: "Audio Engine", fns: 40, color: "#ec4899", lines: "5731–6370" },
+  { name: "Input System", fns: 38, color: "#3b82f6", lines: "11629–12400" },
+  { name: "Galaga Phase (Shooter)", fns: 30, color: "#f59e0b", lines: "7067–7945" },
+  { name: "HUD & Help System", fns: 30, color: "#8b5cf6", lines: "1040–1520" },
+  { name: "Canvas 2D Rendering", fns: 28, color: "#84cc16", lines: "29450–32600" },
+  { name: "Map Persistence & Library", fns: 25, color: "#84cc16", lines: "14693–15504" },
+  { name: "Portal System", fns: 25, color: "#8b5cf6", lines: "15056–16300" },
+  { name: "Player State & Inventory", fns: 22, color: "#00ffcc", lines: "6374–6960" },
+  { name: "Texture System", fns: 20, color: "#f97316", lines: "2066–2900" },
+  { name: "Mini-map", fns: 18, color: "#06b6d4", lines: "11461–11630 + 32602+" },
+  { name: "Leaderboard & Game Over", fns: 12, color: "#ef4444", lines: "6813–6960 + 11266+" },
+];
+
+const maxFn = subsystems[0].fns;
+document.getElementById('subsystem-bars').innerHTML = subsystems.map(s =>
+  `<div>
+    <div class="flex justify-between text-sm mb-1"><span>${s.name}</span><span class="text-[var(--muted-foreground)]">${s.fns} fns · L${s.lines}</span></div>
+    <div class="w-full rounded-full h-4" style="background:var(--border)"><div class="bar h-4" style="width:${Math.max(2,(s.fns/maxFn)*100)}%;background:${s.color}"></div></div>
+  </div>`
+).join('');
+
+const scaleData = [
+  { name: "Tunnel Geometry + WebGL Rendering", lines: 3600, color: "#ef4444" },
+  { name: "Map Builder + Editor Tools", lines: 2800, color: "#3b82f6" },
+  { name: "Defender Phase", lines: 2080, color: "#ef4444" },
+  { name: "Canvas 2D Render + Map Overlay", lines: 1800, color: "#84cc16" },
+  { name: "Sentry System (AI + Render)", lines: 1500, color: "#ec4899" },
+  { name: "Gullet Phase", lines: 1240, color: "#10b981" },
+  { name: "Flight Physics + Input", lines: 1100, color: "#f59e0b" },
+  { name: "Galaga Phase", lines: 880, color: "#f59e0b" },
+  { name: "CSS Styles", lines: 846, color: "#8b5cf6" },
+  { name: "Audio Engine", lines: 640, color: "#ec4899" },
+  { name: "Player State + Inventory", lines: 590, color: "#00ffcc" },
+  { name: "HUD + Help Catalog", lines: 480, color: "#8b5cf6" },
+];
+const maxScale = scaleData[0].lines;
+document.getElementById('scale-bars').innerHTML = scaleData.map(s =>
+  `<div>
+    <div class="flex justify-between text-sm mb-1"><span>${s.name}</span><span class="text-[var(--muted-foreground)]">~${s.lines.toLocaleString()} lines</span></div>
+    <div class="w-full rounded-full h-4" style="background:var(--border)"><div class="bar h-4" style="width:${Math.max(2,(s.lines/maxScale)*100)}%;background:${s.color}"></div></div>
+  </div>`
+).join('');
+
+// Function catalog
+const fnGroups = [
+  { cat: "WebGL Rendering", color: "#ef4444", fns: [
+    "webglCompileShader:2898", "webglCreateProgram:2910", "resetWebGLResourceState:2925", "bindWebGLContextRecovery:2942",
+    "mat4Multiply:2976", "makePerspectiveMatrix:3419", "buildCylinderGpuMesh:3677", "buildCappedTunnelEndGpuMesh:3734",
+    "buildRoundJunctionGpuMesh:3847", "buildDistanceBendConnectorGpuMesh:4005", "buildChamberSphereGpuMesh:4160",
+    "buildRectRoomGpuMesh:4312", "buildDoorFrameGpuMesh:4410", "configureWebGLTexture:4481", "uploadWebGLRockTexture:4499",
+    "initWebGLTunnelRenderer:4699", "renderDoorFramesWebGL:4782", "renderSweepTubesWebGL:5331", "renderTunnelWebGL:5424",
+    "buildSweepTubeGpuMesh:5098", "buildSweepPathSamples:5069", "sweepOrthonormalFrame:4922", "planSweepFillet:4935"
+  ]},
+  { cat: "Tunnel Geometry", color: "#06b6d4", fns: [
+    "rebuildTunnelSpatialIndex:3085", "tunnelSpatialCellKey:3037", "segmentSpatialBounds:3041",
+    "getSpatialSegmentIndicesNearPoint:3121", "getBranchMouthEntries:3146", "getTunnelTopologyNeighbors:3170",
+    "getJunctionBubbles:3234", "pointInJunctionBubble:3308", "pointWithinSegmentFootprint:3327",
+    "segmentIsChamber:29853", "segmentIsRectRoom:29870", "segmentIsRoundJunction:29983",
+    "makeTunnelSegment:14417", "sanitizeMapSegments:14293", "serializeTunnelMap:14549"
+  ]},
+  { cat: "Textures & Procedural", color: "#f97316", fns: [
+    "sampleRockNoise:2657", "createProceduralRockColorPattern:2666", "createProceduralRockAoPattern:2688",
+    "createProceduralRockNormalPattern:2710", "loadWallTexturePacks:2190", "loadTextureManifest:2498",
+    "getWallTextureEntry:2518", "getTextureImage:2558", "activateProceduralTunnelWallTextures:2767",
+    "planDistanceTextureRun:2363", "applyDistanceTextureRunPlan:2468"
+  ]},
+  { cat: "Flight Physics", color: "#f59e0b", fns: [
+    "updateFlightPhysics:34106", "thrust:34249", "repairBasis:13087", "rolledShipBasis:13127",
+    "buildWorldUpBasis:3469", "applyPlayerRollToBasis:3506", "getFlightCameraFrame:3515",
+    "mat4ViewFromShip:3543", "instant180Flip:13287", "forceCockpitBasisFromNose:13213",
+    "shipInsideAnyTunnelTube:30619", "findNextForwardSegmentIndex:30723"
+  ]},
+  { cat: "Audio Engine", color: "#ec4899", fns: [
+    "getWebAudioContext:5731", "resumeWebAudioContext:5743", "initSpatialAudio:5767",
+    "updateSpatialListener:5793", "createSpatialPanner:5827", "playSpatialSound:5843",
+    "startEngineHum:5865", "updateEngineHum:5900", "buildProceduralLaser:5914",
+    "buildProceduralWallScrape:5967", "buildProceduralBoost:6065", "playProceduralTargetExplosion:6156",
+    "playProceduralPortalWhoosh:6162", "unlockAudioContext:6287"
+  ]},
+  { cat: "Galaga Phase", color: "#f59e0b", fns: [
+    "startGalagaPhase:7103", "endGalagaPhase:7132", "tickGalagaPhase:7369",
+    "galagaSpawnWave:7161", "galagaFireBolt:7237", "galagaBossBurst:7269",
+    "galagaBossLaser:7275", "galagaBossMissile:7285", "galagaBossTractor:7295",
+    "galagaKillFighter:7324", "renderGalagaFighter:7623", "renderGalagaPhase:7734"
+  ]},
+  { cat: "Gullet Phase", color: "#10b981", fns: [
+    "buildGulletArena:8199", "makeGulletRoom:8064", "gulletBuildLoop:8407",
+    "startGulletPhase:8518", "endGulletPhase:8576", "tickGulletPhase:8878",
+    "gulletSpawnHunters:8457", "gulletAdvanceHunter:8816", "gulletOnPlayerDied:8851",
+    "renderGulletPhase:9041", "renderGulletJelly:8940", "renderGulletMaw:9005"
+  ]},
+  { cat: "Defender Phase", color: "#ef4444", fns: [
+    "startDefenderPhase:9526", "endDefenderPhase:9581", "tickDefenderPhase:9781",
+    "defenderSpawnWave:9457", "fireDefenderSmartBomb:9619", "defenderApplyPlayerHit:9692",
+    "renderDefenderPhase:10584", "renderDefenderScanner:10263", "renderDefender3DTunnel:10458",
+    "drawDefenderSprite:9244", "updateDefenderAudio:9277"
+  ]},
+  { cat: "Player & Combat", color: "#00ffcc", fns: [
+    "loadPlayerProfile:6560", "savePlayerProfile:6579", "startPilotSession:6592",
+    "applyShieldWallDrain:6677", "applyShieldExplosiveDamage:6686", "tickShieldRegen:6713",
+    "updateShieldHud:6731", "updateHullHud:6762", "resetPlayerCombatState:6782",
+    "showGameOverOverlay:6859", "triggerGameOver:11266", "continueAfterShipDestroyed:11300",
+    "renderInventoryOverlay:6503", "grantShipInventoryItem:6437"
+  ]},
+  { cat: "Input System", color: "#3b82f6", fns: [
+    "handleKeyDown:11916", "handleKeyUp:12283", "isKeyActive:12308",
+    "readGamepadInput:33688", "toggleMouseSteeringCapture:11640",
+    "clearKeyboardState:11705", "normalizeKey:11680",
+    "toggleAutoBoost:11768", "applyHudMode:11797"
+  ]},
+  { cat: "Map Builder", color: "#3b82f6", fns: [
+    "deleteAnchoredSegment:15556", "splitSegmentAtPoint:16043", "chooseEndpointPair:15963",
+    "activateBuilderEndpoint:15622", "cycleSelectedSegmentKind:15634",
+    "pruneDisconnectedSegments:15715", "applyMapGeometryChange:15528",
+    "saveTunnelMap:14693", "loadNamedTunnelMap:15249", "showMapLibraryDialog:15347",
+    "exportCurrentTunnelMap:15282", "importTunnelMapFromJson:15290"
+  ]},
+  { cat: "Canvas 2D Rendering", color: "#84cc16", fns: [
+    "renderTunnelWorld:32528", "renderBuilderWorld:32553", "renderMiniMapHud:32602",
+    "renderOrientationCube:32772", "renderXyzGizmoOverlay:32950", "renderMapOverlay:33253",
+    "renderMapEditGrid:33067", "renderRulerTool:33172", "renderBranchMouths:33730",
+    "renderSegmentRibs:33811", "renderTunnelTargets:33921", "renderLaserAimCrosshair:34014"
+  ]},
+  { cat: "Sentry System", color: "#ec4899", fns: [
+    "renderSentryDrone:28836", "renderSentryPatrolPathsMap:29240", "renderTunnelSentries:29302",
+    "renderSentryMuzzleFlashes:29335", "renderSentryBeams:29370",
+    "applySentryDamageToPlayer:6970", "computeSentryHitDirectionDot:6953",
+    "sentryCorridorVisibleToPlayer:30881"
+  ]},
+  { cat: "Math & Vector", color: "#8b5cf6", fns: [
+    "dot:13053", "cross:13057", "normalize:13065", "wrapAngle:13070", "rotateVector:13075",
+    "copyVec:13376", "addVec:13380", "subVec:13384", "scaleVec:13388",
+    "distanceSq:13392", "lerpVec:13419", "cubicPoint:13427"
+  ]},
+];
+
+function renderFns(filter = "") {
+  const el = document.getElementById('fn-list');
+  const lf = filter.toLowerCase();
+  let html = '';
+  fnGroups.forEach(g => {
+    const filtered = g.fns.filter(f => !filter || f.toLowerCase().includes(lf) || g.cat.toLowerCase().includes(lf));
+    if (!filtered.length) return;
+    html += `<div class="mc mb-2" style="border-left:3px solid ${g.color}">
+      <div class="font-semibold text-sm mb-2" style="color:${g.color}">${g.cat} <span class="text-[var(--muted-foreground)] font-normal">(${filtered.length})</span></div>
+      <div class="flex flex-wrap gap-1">
+        ${filtered.map(f => {
+          const [name, line] = f.split(':');
+          return `<span class="text-xs px-2 py-0.5 rounded font-mono" style="background:${g.color}10;border:1px solid ${g.color}30" title="Line ${line}">${name}<span class="text-[var(--muted-foreground)]">:${line}</span></span>`;
+        }).join('')}
+      </div>
+    </div>`;
+  });
+  if (!html) html = '<div class="mc text-center text-[var(--muted-foreground)]">No matching functions</div>';
+  el.innerHTML = html;
+}
+function filterFns() { renderFns(document.getElementById('fn-search').value); }
+renderFns();
+</script>
+</body>
+</html>

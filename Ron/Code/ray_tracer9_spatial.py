@@ -543,6 +543,9 @@ def main():
     print("  [Right-Click (Hold)]  : Thrust FORWARD into space!")
     print("  [Middle-Click / S]    : Thrust BACKWARD")
     print("  [SHIFT (Hold)]        : Turbo Thrust Boost!")
+    print("  [Arrow Keys / WASD]   : Optional Keyboard Flight")
+    print("  r [F]                   : Descend / Fly Down")
+    print("  f [R]                   : Ascend / Fly Up")
     print("  [ESC]                 : Exit")
     print("=" * 70 + "\n")
 
