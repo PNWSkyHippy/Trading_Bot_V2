@@ -4,6 +4,14 @@
 
 This file provides guidance to Codex (Codex.ai/code) when working with code in this repository.
 
+Operator docs (verify against source; this file drifts): repo-root `README.md`,
+`docs/KRAKEN_RECONCILIATION.md`, `docs/BREAKOUT_PIPELINE.md`, `docs/README.md`.
+Dashboard is `web_dashboard.py` on **http://localhost:8125**. Resume a live
+process with chat `resume trading` (`RiskManager.manual_resume`).
+`Scripts/UnHaltBot.py` only clears the SQLite session row. Live strategy count
+is the list in `strategies/strategy_engine.py` (25 instances), not the table
+below.
+
 ---
 
 ## Environment
@@ -60,16 +68,11 @@ python full_strategy_stress_test.py
 ## Utility Scripts
 
 ```bash
-# Check settlement status (T+2 cash account tracking)
+# Check settlement status (T+1; SETTLEMENT_DAYS in config.py)
 python -c "from core.settlement_tracker import settlement_tracker; import json; print(json.dumps(settlement_tracker.get_settlement_status(), indent=2))"
 
-# Flush/fix DB records
-python flush_closed_trade.py
-python flush_session.py
-python flush_trade.py
-
-# Unhalt bot (if circuit breaker tripped)
-python UnHaltBot.py
+# Unhalt: prefer dashboard chat "resume trading" (in-process manual_resume).
+# python Scripts/UnHaltBot.py   # SQLite session row only; live process may stay halted
 ```
 
 ---
@@ -82,7 +85,7 @@ python UnHaltBot.py
 market_scanner.py
     → strategy_engine.py         (runs all enabled strategies, deduplicates)
         → [bollinger_breakout, mean_reversion, scalp_master, dca_accumulator, ...]
-    → intelligence/claude_reviewer.py  (DISABLED — API limit, resets May 1 2026)
+    → intelligence/claude_reviewer.py  (market_scanner uses CLAUDE_REVIEWER_MODE="advisory")
     → risk_manager.py            (position sizing, circuit breakers — NEVER bypass)
     → trade_executor.py          (sends orders to Alpaca / Kraken)
     → database.py                (SQLite: data/trading_bot.db)
@@ -98,13 +101,13 @@ market_scanner.py
 | `core/risk_manager.py` | Every trade passes through here. Enforces position sizing, stop-loss, circuit breakers |
 | `core/position_monitor.py` | Runs every 30s; manages trailing stops. **Known issue:** `check_exit_conditions()` fires before `calculate_trailing_stop()`, so TP extensions don't ride momentum |
 | `core/broker_manager.py` | Multi-broker abstraction (Alpaca stocks, Kraken crypto) |
-| `core/settlement_tracker.py` | T+2 cash account tracking to avoid PDT violations |
+| `core/settlement_tracker.py` | T+1 cash account tracking (`SETTLEMENT_DAYS=1`) |
 | `data/database.py` | SQLite wrapper — singleton `db` object imported everywhere |
-| `strategies/strategy_engine.py` | Runs all 8 strategy instances, deduplicates signals, auto-disables underperformers |
+| `strategies/strategy_engine.py` | Runs 25 strategy instances, deduplicates signals, auto-disables underperformers |
 | `strategies/base_strategy.py` | `BaseStrategy` and `TradeSignal` dataclasses — all strategies extend this |
 | `intelligence/ml_scorer.py` | Random Forest signal scorer; retrains daily at 18:00 ET |
 | `intelligence/condition_detector.py` | Market condition classifier (trending/ranging/volatile) |
-| `intelligence/claude_reviewer.py` | Codex autonomous signal reviewer — **currently disabled** |
+| `intelligence/claude_reviewer.py` | Codex signal reviewer — **advisory** (`CLAUDE_REVIEWER_ENABLED=True`, `CLAUDE_REVIEWER_MODE="advisory"`) |
 | `intelligence/chat_interface.py` | Conversational interface for bot commands via dashboard |
 
 ### Strategy Status
@@ -145,17 +148,12 @@ The machine runs Pacific Time. `schedule.at()` calls in `bot_engine.py` use **PT
 
 ## Codex Reviewer (intelligence/claude_reviewer.py)
 
-**Status: DISABLED** — API limit hit April 17, 2026. Resets May 1, 2026.
+**Status: advisory** — `CLAUDE_REVIEWER_ENABLED=True` and
+`CLAUDE_REVIEWER_MODE="advisory"` in `config.py`. `market_scanner.py` still
+calls the reviewer; set `CLAUDE_REVIEWER_MODE="strict"` to restore hard vetoes.
 
-Before the May 1 rebuild, the architecture must change:
-1. Rules engine pre-filters ~1000 candidates to ~50 before Codex sees them
-2. Batch 4-5 signals per API call
-3. Morning briefing fires on schedule (10 AM ET), not on first signal
-4. Delta-only payloads (send only changed context)
-5. JSON-only responses in auto mode (no narrative)
-6. Target: 15-25 API calls/day at $0.50-2/day
-
-Current design: conservative fallback — any failure = SKIP, never default to APPROVE. Level 2 autonomy: veto power only, cannot initiate trades.
+Any reviewer failure remains conservative: skip / do not default to APPROVE.
+Level 2 autonomy: veto/size advice only, cannot initiate trades.
 
 ---
 
