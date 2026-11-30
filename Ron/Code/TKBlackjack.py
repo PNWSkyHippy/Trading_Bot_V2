@@ -1807,7 +1807,7 @@ class BlackjackCanvasTool(ToolView):
                 h.payout_result = ""
                 h.is_standing = False
             st.insurance_bet = 0
-                st.insurance_profit = 0
+            st.insurance_profit = 0
             st.is_settled = False
 
         self.engine.dealer_hand.clear()

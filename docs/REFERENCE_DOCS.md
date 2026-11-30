@@ -1,5 +1,5 @@
 # Reference Documents Index
-Last updated: 2026-11-23
+Last updated: 2026-11-30
 
 This file lists every reference and guide document in the repo.
 Read these when you need to understand how something works,
@@ -18,6 +18,7 @@ Start at the **repo-root** `README.md` (GitHub landing page), then this folder's
 | `README.md` | Installation guide, first-time setup, requirements |
 | `KRAKEN_RECONCILIATION.md` | Kraken fail-closed full/partial holds and halt recovery |
 | `BREAKOUT_PIPELINE.md` | BreakoutScanner → API :8181 → receiver → executor |
+| `CARD_GAMES.md` | Tk blackjack / solitaire under `Ron/Code/` (not the trading engine) |
 | `CHAT_COMMANDS.md` | Every dashboard chat command with examples |
 | `WEB_DASHBOARD_TECHNICAL_REFERENCE.md` | Live HTML dashboard architecture and JSON endpoints |
 | `ADDING_A_STRATEGY.md` | Touchpoint checklist when adding a strategy |
@@ -112,3 +113,16 @@ overriding each class default. Use startup logs or chat `list strategies`.
 5. `docs/BREAKOUT_PIPELINE.md` and `docs/KRAKEN_RECONCILIATION.md` — live ops
 6. `CHAT_COMMANDS.md` — how to talk to the bot
 7. `docs/ADDING_A_STRATEGY.md` / `strategies/INTEGRATION_GUIDE.py` — add strategies
+
+---
+
+## 🃏 Card table (`Ron/Code/`, not live trading)
+
+| File | Purpose |
+|---|---|
+| `docs/CARD_GAMES.md` | How to launch, rules as coded, tests, asset pitfalls |
+| `Ron/Code/TKSolitaire.py` | Felt menu + Klondike solitaire |
+| `Ron/Code/TKBlackjack.py` | Four-station blackjack engine + canvas |
+| `Ron/Code/test_TKBlackjack_insurance.py` | Insurance peek / push payouts |
+| `Ron/Code/test_TKBlackjack_rebet.py` | Rebet must not reuse credited win chips |
+| `Ron/Code/test_TKSolitaire_drag.py` | Drag, undo, foundation, fireworks |

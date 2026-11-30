@@ -5,7 +5,8 @@
 This file provides guidance to Codex (Codex.ai/code) when working with code in this repository.
 
 Operator docs (verify against source; this file drifts): repo-root `README.md`,
-`docs/KRAKEN_RECONCILIATION.md`, `docs/BREAKOUT_PIPELINE.md`, `docs/README.md`.
+`docs/KRAKEN_RECONCILIATION.md`, `docs/BREAKOUT_PIPELINE.md`, `docs/README.md`,
+`docs/CARD_GAMES.md` (Tk blackjack/solitaire in `Ron/Code/`, not the engine).
 Dashboard is `web_dashboard.py` on **http://localhost:8125**. Resume a live
 process with chat `resume trading` (`RiskManager.manual_resume`).
 `Scripts/UnHaltBot.py` only clears the SQLite session row. Live strategy count
