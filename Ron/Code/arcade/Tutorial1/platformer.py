@@ -4,7 +4,7 @@ Platformer Game
 python -m arcade.examples.platform_tutorial.14_multiple_levels
 """
 import arcade
-
+from pathlib import Path
 # Constants
 WINDOW_WIDTH = 1280
 WINDOW_HEIGHT = 720
@@ -19,6 +19,7 @@ PLAYER_MOVEMENT_SPEED = 5
 GRAVITY = 1
 PLAYER_JUMP_SPEED = 20
 
+LOCAL_MAP = Path(__file__).resolve().parent / "pymunk_test_map.json"
 
 class GameView(arcade.Window):
     """
@@ -77,8 +78,13 @@ class GameView(arcade.Window):
         }
 
         # Load our TileMap
+        if LOCAL_MAP.exists():
+            map_name = LOCAL_MAP
+        else:
+            map_name = ":resources:/tiled_maps/pymunk_test_map.json"
+
         self.tile_map = arcade.load_tilemap(
-            f":resources:tiled_maps/map2_level_{self.level}.json",
+            map_name,
             scaling=TILE_SCALING,
             layer_options=layer_options,
         )
