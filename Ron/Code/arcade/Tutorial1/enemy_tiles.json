@@ -1,0 +1,371 @@
+{
+ "columns": 0,
+ "grid": {
+  "height": 1,
+  "orientation": "orthogonal",
+  "width": 1
+ },
+ "margin": 0,
+ "name": "enemy_tiles",
+ "spacing": 0,
+ "tilecount": 13,
+ "tiledversion": "1.10.2",
+ "tileheight": 128,
+ "tilewidth": 128,
+ "type": "tileset",
+ "version": "1.10",
+ "tiles": [
+  {
+   "id": 0,
+   "type": "zombie",
+   "image": "enemy_tiles_assets/zombie.png",
+   "imagewidth": 96,
+   "imageheight": 128,
+   "properties": [
+    {
+     "name": "sprite_set",
+     "type": "string",
+     "value": "zombie"
+    },
+    {
+     "name": "health",
+     "type": "int",
+     "value": 3
+    },
+    {
+     "name": "speed",
+     "type": "float",
+     "value": 1.5
+    },
+    {
+     "name": "steps",
+     "type": "string",
+     "value": "right:300:1, left:300:1"
+    }
+   ]
+  },
+  {
+   "id": 1,
+   "type": "robot_laser",
+   "image": "enemy_tiles_assets/robot_laser.png",
+   "imagewidth": 96,
+   "imageheight": 128,
+   "properties": [
+    {
+     "name": "sprite_set",
+     "type": "string",
+     "value": "robot"
+    },
+    {
+     "name": "health",
+     "type": "int",
+     "value": 5
+    },
+    {
+     "name": "speed",
+     "type": "float",
+     "value": 1.0
+    },
+    {
+     "name": "steps",
+     "type": "string",
+     "value": "right:200:2, left:200:2"
+    },
+    {
+     "name": "projectile",
+     "type": "string",
+     "value": "laser"
+    },
+    {
+     "name": "fire_rate",
+     "type": "float",
+     "value": 1.0
+    },
+    {
+     "name": "fire_direction",
+     "type": "string",
+     "value": "facing"
+    },
+    {
+     "name": "damage",
+     "type": "int",
+     "value": 15
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "type": "soldier_bullets",
+   "image": "enemy_tiles_assets/soldier_bullets.png",
+   "imagewidth": 96,
+   "imageheight": 128,
+   "properties": [
+    {
+     "name": "sprite_set",
+     "type": "string",
+     "value": "male_adventurer"
+    },
+    {
+     "name": "health",
+     "type": "int",
+     "value": 4
+    },
+    {
+     "name": "face_player",
+     "type": "bool",
+     "value": true
+    },
+    {
+     "name": "projectile",
+     "type": "string",
+     "value": "bullet"
+    },
+    {
+     "name": "fire_rate",
+     "type": "float",
+     "value": 2.0
+    },
+    {
+     "name": "fire_direction",
+     "type": "string",
+     "value": "player"
+    },
+    {
+     "name": "damage",
+     "type": "int",
+     "value": 5
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "type": "rocket_lobber",
+   "image": "enemy_tiles_assets/rocket_lobber.png",
+   "imagewidth": 96,
+   "imageheight": 128,
+   "properties": [
+    {
+     "name": "sprite_set",
+     "type": "string",
+     "value": "female_person"
+    },
+    {
+     "name": "health",
+     "type": "int",
+     "value": 6
+    },
+    {
+     "name": "steps",
+     "type": "string",
+     "value": "wait:0:1"
+    },
+    {
+     "name": "projectile",
+     "type": "string",
+     "value": "rocket"
+    },
+    {
+     "name": "fire_rate",
+     "type": "float",
+     "value": 0.5
+    },
+    {
+     "name": "fire_direction",
+     "type": "string",
+     "value": "facing"
+    },
+    {
+     "name": "fire_angle",
+     "type": "float",
+     "value": 55.0
+    },
+    {
+     "name": "damage",
+     "type": "int",
+     "value": 25
+    },
+    {
+     "name": "fire_range",
+     "type": "int",
+     "value": 1200
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "type": "fireball_turret_up",
+   "image": "enemy_tiles_assets/fireball_turret_up.png",
+   "imagewidth": 96,
+   "imageheight": 128,
+   "properties": [
+    {
+     "name": "sprite_set",
+     "type": "string",
+     "value": "male_person"
+    },
+    {
+     "name": "health",
+     "type": "int",
+     "value": 8
+    },
+    {
+     "name": "steps",
+     "type": "string",
+     "value": "wait:0:1"
+    },
+    {
+     "name": "projectile",
+     "type": "string",
+     "value": "fireball"
+    },
+    {
+     "name": "fire_rate",
+     "type": "float",
+     "value": 0.5
+    },
+    {
+     "name": "fire_direction",
+     "type": "string",
+     "value": "up"
+    },
+    {
+     "name": "fire_angle",
+     "type": "float",
+     "value": 0.0
+    },
+    {
+     "name": "damage",
+     "type": "int",
+     "value": 20
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "type": "crate_key",
+   "image": "enemy_tiles_assets/crate_key.png",
+   "imagewidth": 128,
+   "imageheight": 128,
+   "properties": [
+    {
+     "name": "health",
+     "type": "int",
+     "value": 3
+    },
+    {
+     "name": "drops",
+     "type": "string",
+     "value": "key"
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "type": "crate_coins",
+   "image": "enemy_tiles_assets/crate_coins.png",
+   "imagewidth": 128,
+   "imageheight": 128,
+   "properties": [
+    {
+     "name": "health",
+     "type": "int",
+     "value": 2
+    },
+    {
+     "name": "drops",
+     "type": "string",
+     "value": "coins:5"
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "type": "crate_health",
+   "image": "enemy_tiles_assets/crate_health.png",
+   "imagewidth": 128,
+   "imageheight": 128,
+   "properties": [
+    {
+     "name": "health",
+     "type": "int",
+     "value": 2
+    },
+    {
+     "name": "drops",
+     "type": "string",
+     "value": "health:50"
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "type": "pickup_health",
+   "image": "enemy_tiles_assets/pickup_health.png",
+   "imagewidth": 64,
+   "imageheight": 64,
+   "properties": [
+    {
+     "name": "health",
+     "type": "float",
+     "value": 25.0
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "type": "pickup_weapon_fireball",
+   "image": "enemy_tiles_assets/pickup_star.png",
+   "imagewidth": 128,
+   "imageheight": 128,
+   "properties": [
+    {
+     "name": "weapon",
+     "type": "string",
+     "value": "fireball"
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "type": "pickup_weapon_laser",
+   "image": "enemy_tiles_assets/pickup_star.png",
+   "imagewidth": 128,
+   "imageheight": 128,
+   "properties": [
+    {
+     "name": "weapon",
+     "type": "string",
+     "value": "laser"
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "type": "pickup_weapon_rocket",
+   "image": "enemy_tiles_assets/pickup_star.png",
+   "imagewidth": 128,
+   "imageheight": 128,
+   "properties": [
+    {
+     "name": "weapon",
+     "type": "string",
+     "value": "rocket"
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "type": "pickup_level_up",
+   "image": "enemy_tiles_assets/pickup_gem.png",
+   "imagewidth": 128,
+   "imageheight": 128,
+   "properties": [
+    {
+     "name": "level_up",
+     "type": "string",
+     "value": "current"
+    }
+   ]
+  }
+ ]
+}

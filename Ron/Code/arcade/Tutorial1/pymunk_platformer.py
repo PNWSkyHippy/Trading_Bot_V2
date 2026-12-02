@@ -516,27 +516,13 @@ class GameWindow(arcade.Window):
         # reverse course.
         for moving_sprite in self.moving_sprites_list:
             if (
-                moving_sprite.boundary_right
-                and moving_sprite.change_x > 0
-                and moving_sprite.right > moving_sprite.boundary_right
-            ):
-                moving_sprite.change_x *= -1
-            elif (
-                moving_sprite.boundary_left
-                and moving_sprite.change_x < 0
-                and moving_sprite.left > moving_sprite.boundary_left
+                (moving_sprite.boundary_right or moving_sprite.boundary_left)
+                and (moving_sprite.right > moving_sprite.boundary_right or moving_sprite.left < moving_sprite.boundary_left)
             ):
                 moving_sprite.change_x *= -1
             if (
-                moving_sprite.boundary_top
-                and moving_sprite.change_y > 0
-                and moving_sprite.top > moving_sprite.boundary_top
-            ):
-                moving_sprite.change_y *= -1
-            elif (
-                moving_sprite.boundary_bottom
-                and moving_sprite.change_y < 0
-                and moving_sprite.bottom < moving_sprite.boundary_bottom
+                (moving_sprite.boundary_top or  moving_sprite.boundary_bottom)
+                and (moving_sprite.top > moving_sprite.boundary_top or moving_sprite.bottom < moving_sprite.boundary_bottom)
             ):
                 moving_sprite.change_y *= -1
 

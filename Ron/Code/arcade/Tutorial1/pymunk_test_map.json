@@ -3,22 +3,6 @@
  "infinite":false,
  "layers":[
         {
-         "compression":"zlib",
-         "data":"eJztwTEBAAAAwqD1T20ND6AAAIB3Awu4AAE=",
-         "encoding":"base64",
-         "height":15,
-         "id":6,
-         "name":"walls",
-         "offsetx":1,
-         "offsety":1,
-         "opacity":1,
-         "type":"tilelayer",
-         "visible":true,
-         "width":50,
-         "x":0,
-         "y":0
-        }, 
-        {
          "draworder":"topdown",
          "id":4,
          "name":"Moving Platforms",
@@ -51,6 +35,35 @@
                  "width":128,
                  "x":1408.43,
                  "y":595.095
+                }, 
+                {
+                 "gid":192,
+                 "height":120,
+                 "id":2,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"boundary_bottom",
+                         "type":"float",
+                         "value":100
+                        }, 
+                        {
+                         "name":"boundary_top",
+                         "type":"float",
+                         "value":800
+                        }, 
+                        {
+                         "name":"change_y",
+                         "type":"float",
+                         "value":3
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":128,
+                 "x":4104.43,
+                 "y":1779.095
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -60,7 +73,7 @@
         }, 
         {
          "compression":"zlib",
-         "data":"eJxjZ2BIYBgGgH3UH4MKEPKHFhDr0McpFAFy40MViA2gWI1EvZJALIFEUwOg+0OTSubSGwy3\/DFU4wEGhkt8kAsMiMSGSNgMCcPEhhoAxvuCgXYDNcBg8MdRIN4GxUdIUI+sdqD9AXLTfiDeAcX7GPD7BVk9slpa+2MbAYzsB2S\/EKseWS1ynsemlxIAAF5sMFM=",
+         "data":"eJxjZ2BIYBgGgH3UH4MKEPKHFhDrAPEBJDwYAbnxoQrEBlCsRqJeSSCWQKKpAWD+OATla1LJXHqDkZA\/hlLcjIT4gAFNLGwDIrEhEkYG2MQoAfSKD6A9C2hsfgItzUeyZwGNzU8gpOYoEG+D4iNEmAlTj6x2oP0BctN+IN4BxfsY8PsFWT2yWlr7YxsBjOwHZL8Qqx5ZLXKex6aXEgAA\/cU1CA==",
          "encoding":"base64",
          "height":15,
          "id":1,
@@ -74,7 +87,35 @@
         }, 
         {
          "compression":"zlib",
-         "data":"eJxjYBgFQwVsGWgHUAlsHmgHUAmM+mNwgeHiD6OBdgCVwKg\/BhcY9cfgAqP+GAXkAgDyLgTf",
+         "data":"eJxjYBgFo2AUjIJRMApGwUCDoIF2AJXAqD8GFxj1x\/ACADNkAZs=",
+         "encoding":"base64",
+         "height":15,
+         "id":10,
+         "name":"ExitWalls",
+         "opacity":1,
+         "type":"tilelayer",
+         "visible":true,
+         "width":50,
+         "x":0,
+         "y":0
+        }, 
+        {
+         "compression":"zlib",
+         "data":"eJxjYBgFo4B2YD0FejdQzRWjYBSMglEwCkbBKBjMYBMeuWS6uWLwAwDoVwJ1",
+         "encoding":"base64",
+         "height":15,
+         "id":9,
+         "name":"Keys",
+         "opacity":1,
+         "type":"tilelayer",
+         "visible":true,
+         "width":50,
+         "x":0,
+         "y":0
+        }, 
+        {
+         "compression":"zlib",
+         "data":"eJxjYBgFo2AUkAOMBtoBVAKj\/hgFo2AUjIJRMAqGBgAAj2wAlw==",
          "encoding":"base64",
          "height":15,
          "id":3,
@@ -88,7 +129,7 @@
         }, 
         {
          "compression":"zlib",
-         "data":"eJxjYBg5YNVAO4BKYOVAO4AEsJ5E9dOR2Buo6RAqAeaBdsAoIBqMpLiagYSx8QcbsBloB4yCUTAKBh3YREA+mS6uGPwAAH1hCDE=",
+         "data":"eJxjYBg5YNVAO4BKYOVAO4CGYPpAO4AAYB5oB4wCosFoXA1eYDPQDhgFo2AUjIIhCgCkxAIt",
          "encoding":"base64",
          "height":15,
          "id":2,
@@ -99,9 +140,37 @@
          "width":50,
          "x":0,
          "y":0
+        }, 
+        {
+         "compression":"zlib",
+         "data":"eJxjYBgFo2AUjIJRMJTBDCSMjT8KRsEoGAWjYHgAAAkzA5E=",
+         "encoding":"base64",
+         "height":15,
+         "id":7,
+         "name":"Coins",
+         "opacity":1,
+         "type":"tilelayer",
+         "visible":true,
+         "width":50,
+         "x":0,
+         "y":0
+        }, 
+        {
+         "compression":"zlib",
+         "data":"eJztw6ENAAAIA7Bdxf+nYWcxqDZpAgB8mApwtbxWAKM=",
+         "encoding":"base64",
+         "height":15,
+         "id":8,
+         "name":"Don't Touch",
+         "opacity":1,
+         "type":"tilelayer",
+         "visible":true,
+         "width":50,
+         "x":0,
+         "y":0
         }],
- "nextlayerid":7,
- "nextobjectid":2,
+ "nextlayerid":11,
+ "nextobjectid":3,
  "orientation":"orthogonal",
  "renderorder":"left-up",
  "tiledversion":"1.12.2",

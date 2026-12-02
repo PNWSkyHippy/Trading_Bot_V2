@@ -1,0 +1,1235 @@
+{
+ "backgroundcolor": "#ddffff",
+ "compressionlevel": -1,
+ "height": 15,
+ "infinite": false,
+ "layers": [
+  {
+   "compression": "zlib",
+   "data": "eJxjYBgFo2AUjIJRMApGwXACnWj8bijuGAC3oAOQ25qR+CB31UBxEwPxbpwLxPPw4PlIaueRoK+GCIxPP8xuALbUGsc=",
+   "encoding": "base64",
+   "height": 15,
+   "id": 1,
+   "name": "Platforms",
+   "opacity": 1,
+   "type": "tilelayer",
+   "visible": true,
+   "width": 40,
+   "x": 0,
+   "y": 0
+  },
+  {
+   "compression": "zlib",
+   "data": "eJxjYBgFo2AUjIJRMApGwSggH/BSWd1wAAAjYAAb",
+   "encoding": "base64",
+   "height": 15,
+   "id": 3,
+   "name": "Coins",
+   "opacity": 1,
+   "type": "tilelayer",
+   "visible": true,
+   "width": 40,
+   "x": 0,
+   "y": 0
+  },
+  {
+   "compression": "zlib",
+   "data": "eJxjYBgFo2AUjIJRMApGwXADS5HwYARLkPBwBACPMAPc",
+   "encoding": "base64",
+   "height": 15,
+   "id": 4,
+   "name": "Foreground",
+   "opacity": 1,
+   "type": "tilelayer",
+   "visible": true,
+   "width": 40,
+   "x": 0,
+   "y": 0
+  },
+  {
+   "compression": "zlib",
+   "data": "eJxjYBgFo2AUjIJRMApGwSjAD6pppHa4AgAYawD3",
+   "encoding": "base64",
+   "height": 15,
+   "id": 5,
+   "name": "Background",
+   "opacity": 1,
+   "type": "tilelayer",
+   "visible": false,
+   "width": 40,
+   "x": 0,
+   "y": 0
+  },
+  {
+   "compression": "zlib",
+   "data": "eJxjYBgFo2AUjIJRMApGwSgYfqAXitHZ9AAACP8CNQ==",
+   "encoding": "base64",
+   "height": 15,
+   "id": 2,
+   "name": "Don't Touch",
+   "opacity": 1,
+   "type": "tilelayer",
+   "visible": false,
+   "width": 40,
+   "x": 0,
+   "y": 0
+  }
+ ],
+ "nextlayerid": 6,
+ "nextobjectid": 1,
+ "orientation": "orthogonal",
+ "renderorder": "right-down",
+ "tiledversion": "1.4.3",
+ "tileheight": 128,
+ "tilesets": [
+  {
+   "columns": 0,
+   "firstgid": 1,
+   "grid": {
+    "height": 1,
+    "orientation": "orthogonal",
+    "width": 1
+   },
+   "margin": 0,
+   "name": "tiles",
+   "spacing": 0,
+   "tilecount": 166,
+   "tileheight": 128,
+   "tiles": [
+    {
+     "id": 0,
+     "image": "map2_level_2_assets/items/coinBronze.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 1,
+     "image": "map2_level_2_assets/items/coinGold.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 2,
+     "image": "map2_level_2_assets/items/coinSilver.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 3,
+     "image": "map2_level_2_assets/items/flagGreen_down.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 4,
+     "image": "map2_level_2_assets/items/flagGreen1.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 5,
+     "image": "map2_level_2_assets/items/flagGreen2.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 6,
+     "image": "map2_level_2_assets/items/flagRed_down.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 7,
+     "image": "map2_level_2_assets/items/flagRed1.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 8,
+     "image": "map2_level_2_assets/items/flagRed2.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 9,
+     "image": "map2_level_2_assets/items/flagYellow_down.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 10,
+     "image": "map2_level_2_assets/items/flagYellow1.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 11,
+     "image": "map2_level_2_assets/items/flagYellow2.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 12,
+     "image": "map2_level_2_assets/items/gemBlue.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 13,
+     "image": "map2_level_2_assets/items/gemGreen.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 14,
+     "image": "map2_level_2_assets/items/gemRed.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 15,
+     "image": "map2_level_2_assets/items/gemYellow.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 16,
+     "image": "map2_level_2_assets/items/keyBlue.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 17,
+     "image": "map2_level_2_assets/items/keyGreen.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 18,
+     "image": "map2_level_2_assets/items/keyRed.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 19,
+     "image": "map2_level_2_assets/items/keyYellow.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 20,
+     "image": "map2_level_2_assets/items/star.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 21,
+     "image": "map2_level_2_assets/tiles/boxCrate.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 22,
+     "image": "map2_level_2_assets/tiles/boxCrate_double.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 23,
+     "image": "map2_level_2_assets/tiles/boxCrate_single.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 24,
+     "image": "map2_level_2_assets/tiles/brickBrown.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 25,
+     "image": "map2_level_2_assets/tiles/brickGrey.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 26,
+     "image": "map2_level_2_assets/tiles/bridgeA.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 27,
+     "image": "map2_level_2_assets/tiles/bridgeB.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 28,
+     "image": "map2_level_2_assets/tiles/bush.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 29,
+     "image": "map2_level_2_assets/tiles/cactus.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 30,
+     "image": "map2_level_2_assets/tiles/dirt.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 31,
+     "image": "map2_level_2_assets/tiles/dirtCenter.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 32,
+     "image": "map2_level_2_assets/tiles/dirtCenter_rounded.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 33,
+     "image": "map2_level_2_assets/tiles/dirtCliff_left.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 34,
+     "image": "map2_level_2_assets/tiles/dirtCliff_right.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 35,
+     "image": "map2_level_2_assets/tiles/dirtCliffAlt_left.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 36,
+     "image": "map2_level_2_assets/tiles/dirtCliffAlt_right.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 37,
+     "image": "map2_level_2_assets/tiles/dirtCorner_left.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 38,
+     "image": "map2_level_2_assets/tiles/dirtCorner_right.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 39,
+     "image": "map2_level_2_assets/tiles/dirtHalf.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 40,
+     "image": "map2_level_2_assets/tiles/dirtHalf_left.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 41,
+     "image": "map2_level_2_assets/tiles/dirtHalf_mid.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 42,
+     "image": "map2_level_2_assets/tiles/dirtHalf_right.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 43,
+     "image": "map2_level_2_assets/tiles/dirtHill_left.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 44,
+     "image": "map2_level_2_assets/tiles/dirtHill_right.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 45,
+     "image": "map2_level_2_assets/tiles/dirtLeft.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 46,
+     "image": "map2_level_2_assets/tiles/dirtMid.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 47,
+     "image": "map2_level_2_assets/tiles/dirtRight.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 48,
+     "image": "map2_level_2_assets/tiles/doorClosed_mid.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 49,
+     "image": "map2_level_2_assets/tiles/doorClosed_top.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 50,
+     "image": "map2_level_2_assets/tiles/grass.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 51,
+     "image": "map2_level_2_assets/tiles/grass_sprout.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 52,
+     "image": "map2_level_2_assets/tiles/grassCenter.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 53,
+     "image": "map2_level_2_assets/tiles/grassCenter_round.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 54,
+     "image": "map2_level_2_assets/tiles/grassCliff_left.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 55,
+     "image": "map2_level_2_assets/tiles/grassCliff_right.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 56,
+     "image": "map2_level_2_assets/tiles/grassCliffAlt_left.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 57,
+     "image": "map2_level_2_assets/tiles/grassCliffAlt_right.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 58,
+     "image": "map2_level_2_assets/tiles/grassCorner_left.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 59,
+     "image": "map2_level_2_assets/tiles/grassCorner_right.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 60,
+     "image": "map2_level_2_assets/tiles/grassHalf.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 61,
+     "image": "map2_level_2_assets/tiles/grassHalf_left.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 62,
+     "image": "map2_level_2_assets/tiles/grassHalf_mid.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 63,
+     "image": "map2_level_2_assets/tiles/grassHalf_right.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 64,
+     "image": "map2_level_2_assets/tiles/grassHill_left.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 65,
+     "image": "map2_level_2_assets/tiles/grassHill_right.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 66,
+     "image": "map2_level_2_assets/tiles/grassLeft.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 67,
+     "image": "map2_level_2_assets/tiles/grassMid.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 68,
+     "image": "map2_level_2_assets/tiles/grassRight.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 69,
+     "image": "map2_level_2_assets/tiles/ladderMid.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 70,
+     "image": "map2_level_2_assets/tiles/ladderTop.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 71,
+     "image": "map2_level_2_assets/tiles/lava.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 72,
+     "image": "map2_level_2_assets/tiles/lavaTop_high.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 73,
+     "image": "map2_level_2_assets/tiles/lavaTop_low.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 74,
+     "image": "map2_level_2_assets/tiles/leverLeft.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 75,
+     "image": "map2_level_2_assets/tiles/leverMid.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 76,
+     "image": "map2_level_2_assets/tiles/leverRight.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 77,
+     "image": "map2_level_2_assets/tiles/lockRed.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 78,
+     "image": "map2_level_2_assets/tiles/lockYellow.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 79,
+     "image": "map2_level_2_assets/tiles/mushroomRed.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 80,
+     "image": "map2_level_2_assets/tiles/planet.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 81,
+     "image": "map2_level_2_assets/tiles/planetCenter.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 82,
+     "image": "map2_level_2_assets/tiles/planetCenter_rounded.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 83,
+     "image": "map2_level_2_assets/tiles/planetCliff_left.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 84,
+     "image": "map2_level_2_assets/tiles/planetCliff_right.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 85,
+     "image": "map2_level_2_assets/tiles/planetCliffAlt_left.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 86,
+     "image": "map2_level_2_assets/tiles/planetCliffAlt_right.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 87,
+     "image": "map2_level_2_assets/tiles/planetCorner_left.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 88,
+     "image": "map2_level_2_assets/tiles/planetCorner_right.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 89,
+     "image": "map2_level_2_assets/tiles/planetHalf.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 90,
+     "image": "map2_level_2_assets/tiles/planetHalf_left.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 91,
+     "image": "map2_level_2_assets/tiles/planetHalf_mid.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 92,
+     "image": "map2_level_2_assets/tiles/planetHalf_right.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 93,
+     "image": "map2_level_2_assets/tiles/planetHill_left.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 94,
+     "image": "map2_level_2_assets/tiles/planetHill_right.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 95,
+     "image": "map2_level_2_assets/tiles/planetLeft.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 96,
+     "image": "map2_level_2_assets/tiles/planetMid.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 97,
+     "image": "map2_level_2_assets/tiles/planetRight.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 98,
+     "image": "map2_level_2_assets/tiles/plantPurple.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 99,
+     "image": "map2_level_2_assets/tiles/rock.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 100,
+     "image": "map2_level_2_assets/tiles/sand.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 101,
+     "image": "map2_level_2_assets/tiles/sandCenter.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 102,
+     "image": "map2_level_2_assets/tiles/sandCenter_rounded.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 103,
+     "image": "map2_level_2_assets/tiles/sandCliff_left.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 104,
+     "image": "map2_level_2_assets/tiles/sandCliff_right.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 105,
+     "image": "map2_level_2_assets/tiles/sandCliffAlt_left.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 106,
+     "image": "map2_level_2_assets/tiles/sandCliffAlt_right.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 107,
+     "image": "map2_level_2_assets/tiles/sandCorner_left.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 108,
+     "image": "map2_level_2_assets/tiles/sandCorner_right.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 109,
+     "image": "map2_level_2_assets/tiles/sandHalf.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 110,
+     "image": "map2_level_2_assets/tiles/sandHalf_left.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 111,
+     "image": "map2_level_2_assets/tiles/sandHalf_mid.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 112,
+     "image": "map2_level_2_assets/tiles/sandHalf_right.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 113,
+     "image": "map2_level_2_assets/tiles/sandHill_left.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 114,
+     "image": "map2_level_2_assets/tiles/sandHill_right.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 115,
+     "image": "map2_level_2_assets/tiles/sandLeft.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 116,
+     "image": "map2_level_2_assets/tiles/sandMid.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 117,
+     "image": "map2_level_2_assets/tiles/sandRight.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 118,
+     "image": "map2_level_2_assets/tiles/signExit.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 119,
+     "image": "map2_level_2_assets/tiles/signLeft.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 120,
+     "image": "map2_level_2_assets/tiles/signRight.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 121,
+     "image": "map2_level_2_assets/tiles/snow.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 122,
+     "image": "map2_level_2_assets/tiles/snow_pile.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 123,
+     "image": "map2_level_2_assets/tiles/snowCenter.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 124,
+     "image": "map2_level_2_assets/tiles/snowCenter_rounded.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 125,
+     "image": "map2_level_2_assets/tiles/snowCliff_left.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 126,
+     "image": "map2_level_2_assets/tiles/snowCliff_right.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 127,
+     "image": "map2_level_2_assets/tiles/snowCliffAlt_left.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 128,
+     "image": "map2_level_2_assets/tiles/snowCliffAlt_right.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 129,
+     "image": "map2_level_2_assets/tiles/snowCorner_left.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 130,
+     "image": "map2_level_2_assets/tiles/snowCorner_right.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 131,
+     "image": "map2_level_2_assets/tiles/snowHalf.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 132,
+     "image": "map2_level_2_assets/tiles/snowHalf_left.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 133,
+     "image": "map2_level_2_assets/tiles/snowHalf_mid.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 134,
+     "image": "map2_level_2_assets/tiles/snowHalf_right.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 135,
+     "image": "map2_level_2_assets/tiles/snowHill_left.png",
+     "imageheight": 128,
+     "imagewidth": 128,
+     "objectgroup": {
+      "draworder": "index",
+      "name": "",
+      "objects": [
+       {
+        "height": 0,
+        "id": 1,
+        "name": "",
+        "polygon": [
+         {
+          "x": 0,
+          "y": 0
+         },
+         {
+          "x": 128,
+          "y": 128
+         },
+         {
+          "x": 0,
+          "y": 128
+         }
+        ],
+        "rotation": 0,
+        "type": "",
+        "visible": true,
+        "width": 0,
+        "x": 0,
+        "y": 0
+       }
+      ],
+      "opacity": 1,
+      "type": "objectgroup",
+      "visible": true,
+      "x": 0,
+      "y": 0
+     }
+    },
+    {
+     "id": 136,
+     "image": "map2_level_2_assets/tiles/snowHill_right.png",
+     "imageheight": 128,
+     "imagewidth": 128,
+     "objectgroup": {
+      "draworder": "index",
+      "name": "",
+      "objects": [
+       {
+        "height": 0,
+        "id": 1,
+        "name": "",
+        "polygon": [
+         {
+          "x": 0,
+          "y": 0
+         },
+         {
+          "x": 128,
+          "y": -128
+         },
+         {
+          "x": 128,
+          "y": 0
+         }
+        ],
+        "rotation": 0,
+        "type": "",
+        "visible": true,
+        "width": 0,
+        "x": 0,
+        "y": 128
+       }
+      ],
+      "opacity": 1,
+      "type": "objectgroup",
+      "visible": true,
+      "x": 0,
+      "y": 0
+     }
+    },
+    {
+     "id": 137,
+     "image": "map2_level_2_assets/tiles/snowLeft.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 138,
+     "image": "map2_level_2_assets/tiles/snowMid.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 139,
+     "image": "map2_level_2_assets/tiles/snowRight.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 140,
+     "image": "map2_level_2_assets/tiles/spikes.png",
+     "imageheight": 128,
+     "imagewidth": 128,
+     "objectgroup": {
+      "draworder": "index",
+      "name": "",
+      "objects": [
+       {
+        "height": 0,
+        "id": 1,
+        "name": "",
+        "polygon": [
+         {
+          "x": 0,
+          "y": 0
+         },
+         {
+          "x": 20.1818,
+          "y": -60
+         },
+         {
+          "x": 41.0909,
+          "y": 1.09091
+         },
+         {
+          "x": 61.6364,
+          "y": -59.2727
+         },
+         {
+          "x": 84.5455,
+          "y": 1.45455
+         },
+         {
+          "x": 106.364,
+          "y": -62
+         },
+         {
+          "x": 127.273,
+          "y": 2.72727
+         },
+         {
+          "x": 127.636,
+          "y": 4.54545
+         },
+         {
+          "x": -0.363636,
+          "y": 4.54545
+         }
+        ],
+        "rotation": 0,
+        "type": "",
+        "visible": true,
+        "width": 0,
+        "x": 0.363636,
+        "y": 123.455
+       }
+      ],
+      "opacity": 1,
+      "type": "objectgroup",
+      "visible": true,
+      "x": 0,
+      "y": 0
+     }
+    },
+    {
+     "id": 141,
+     "image": "map2_level_2_assets/tiles/stone.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 142,
+     "image": "map2_level_2_assets/tiles/stoneCenter.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 143,
+     "image": "map2_level_2_assets/tiles/stoneCenter_rounded.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 144,
+     "image": "map2_level_2_assets/tiles/stoneCliff_left.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 145,
+     "image": "map2_level_2_assets/tiles/stoneCliff_right.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 146,
+     "image": "map2_level_2_assets/tiles/stoneCliffAlt_left.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 147,
+     "image": "map2_level_2_assets/tiles/stoneCliffAlt_right.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 148,
+     "image": "map2_level_2_assets/tiles/stoneCorner_left.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 149,
+     "image": "map2_level_2_assets/tiles/stoneCorner_right.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 150,
+     "image": "map2_level_2_assets/tiles/stoneHalf.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 151,
+     "image": "map2_level_2_assets/tiles/stoneHalf_left.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 152,
+     "image": "map2_level_2_assets/tiles/stoneHalf_mid.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 153,
+     "image": "map2_level_2_assets/tiles/stoneHalf_right.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 154,
+     "image": "map2_level_2_assets/tiles/stoneHill_left.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 155,
+     "image": "map2_level_2_assets/tiles/stoneHill_right.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 156,
+     "image": "map2_level_2_assets/tiles/stoneLeft.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 157,
+     "image": "map2_level_2_assets/tiles/stoneMid.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 158,
+     "image": "map2_level_2_assets/tiles/stoneRight.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 159,
+     "image": "map2_level_2_assets/tiles/switchGreen.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 160,
+     "image": "map2_level_2_assets/tiles/switchGreen_pressed.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 161,
+     "image": "map2_level_2_assets/tiles/switchRed.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 162,
+     "image": "map2_level_2_assets/tiles/switchRed_pressed.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 163,
+     "image": "map2_level_2_assets/tiles/water.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 164,
+     "image": "map2_level_2_assets/tiles/waterTop_high.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    },
+    {
+     "id": 165,
+     "image": "map2_level_2_assets/tiles/waterTop_low.png",
+     "imageheight": 128,
+     "imagewidth": 128
+    }
+   ],
+   "tilewidth": 128
+  }
+ ],
+ "tilewidth": 128,
+ "type": "map",
+ "version": 1.4,
+ "width": 40
+}
