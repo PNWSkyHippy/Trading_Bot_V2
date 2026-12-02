@@ -1621,6 +1621,7 @@ class BlackjackCanvasTool(ToolView):
     description = "Full-featured multi-hand Blackjack with in-station splitting, insurance, chip exchange, interactive canvas graphics, and 60fps animations"
 
     def build_ui(self):
+
         self.columnconfigure(0, weight=1)
         self.rowconfigure(0, weight=1)
 
