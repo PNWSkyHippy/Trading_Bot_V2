@@ -474,6 +474,16 @@ def hollow_inner(obj, t, opening="none"):
     Boxes, cylinders and spheres get even walls; cones, prisms and lathes shrink toward
     their axis (thinner where narrow).  opening: which end the inner copy pokes out of
     (top = along the object's own axis)."""
+    if isinstance(obj, mesh_io.Mesh3d):        # imported / turtle mesh: true even walls (needs a closed solid)
+        fac, why = obj_facets(obj)
+        if fac is None:
+            raise TypeError(why)
+        try:
+            verts, tris = boolmesh.erode(fac, t, opening)
+        except boolmesh.BoolError as exc:
+            raise TypeError(f"hollow needs a closed solid mesh - {exc}")
+        return mesh_io.Mesh3d(verts, [tuple(int(i) for i in r) for r in tris], name="inner",
+                              bc=obj.bc, fc=obj.fc, src=obj.src)
     k_name = solids3d.kind_of(obj) if solids3d.is_solid(obj) else None
     nums = solids3d.to_nums(obj) if k_name else None
     radial = True                              # same shrink both ways across the axis
@@ -1496,6 +1506,7 @@ class App:
         self.view = None               # director camera while drawing its preview, else None
         self.director = None           # open Camera Director window (director3d.Director)
         self.lathe_tool = None         # open Lathe tool window (lathe3d.LatheTool)
+        self.turtle_studio = None      # open Turtle Studio window (turtle_gui.TurtleStudioWindow)
         self.ghosts = []               # [(name, obj)] previews drawn but not in the scene
         self.render_settings = dict(pov_export.DEFAULT_RENDER)   # radiosity/photons/max_trace (F6)
         self._render_win_settings = None                         # the Lighting dialog, reused while open
@@ -1685,6 +1696,7 @@ class App:
 
         menu("Tools",
              ("Lathe tool…", self.open_lathe, acc("T", "F7")),
+             ("Turtle Studio…", self.open_turtle_studio),
              ("Camera Director…", self.open_director, acc("D", "F8")))
 
         menu("Render",
@@ -4915,6 +4927,34 @@ class App:
         if scale and abs(scale - 1.0) > 1e-12:
             e.transforms.append(["scale", num(scale)])
         return e
+
+    def turtle_adapter(self):
+        """The session object turtle3d.commit needs (Entry / entries / mesh_dir / _rebuild), backed by this App."""
+        app = self
+
+        class _Sess:
+            """turtle3d.commit's view of this App."""
+            Entry = Entry
+            entries = app.entries
+            mesh_dir = MESH_DIR
+
+            @staticmethod
+            def _rebuild(e):
+                """Rebuild an entry's object after the turtle changes it."""
+                app.rebuild(e)
+        return _Sess
+
+    def open_turtle_studio(self):
+        """Tools > Turtle Studio: design 3D objects with a turtle (turtle_gui); one window, raised if open."""
+        import turtle_gui
+        try:
+            if self.turtle_studio is not None and self.turtle_studio.top.winfo_exists():
+                self._to_front(self.turtle_studio.top)
+                return
+        except tk.TclError:
+            pass
+        self.turtle_studio = turtle_gui.TurtleStudioWindow(self)
+        self._to_front(self.turtle_studio.top)
 
     def run_turtle_dialog(self):
         """Run a 3D LOGO program (turtle3d) and add its meshes to the scene, grouped."""

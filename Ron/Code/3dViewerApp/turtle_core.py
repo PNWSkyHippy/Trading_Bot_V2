@@ -256,11 +256,13 @@ class Studio:
         """Undo every action since `mark` (a whole console line or program).  Returns the count."""
         n = 0
         while len(self.journal) > mark:
-            self._revert(self.journal.pop())
+            self._revert(self.journal.pop(), batch=True)
             n += 1
+        if n:                              # one pass, not one per step (a runaway loop is 60k steps)
+            self.chunks = [c for c in self.chunks if not c.dead]
         return n
 
-    def _revert(self, e):
+    def _revert(self, e, batch=False):
         t = self.turtles.get(e["t"])
         if t is not None:
             t.p, t.A, t.joint = e["p"], e["A"], e["joint"]
@@ -274,10 +276,11 @@ class Studio:
             if e["stamps"] is not None:
                 t.stamps = dict(e["stamps"])
         if e["added"]:
-            ids = {id(c) for c in e["added"]}
             for c in e["added"]:
                 c.dead = True
-            self.chunks = [c for c in self.chunks if id(c) not in ids]
+            if not batch:
+                ids = {id(c) for c in e["added"]}
+                self.chunks = [c for c in self.chunks if id(c) not in ids]
         for c in e["removed"]:
             c.dead = False
             self.chunks.append(c)

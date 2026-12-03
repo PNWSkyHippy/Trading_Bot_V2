@@ -129,6 +129,13 @@ def _center_xyz(obj):
 
 # ---- the session ------------------------------------------------------------
 
+def _bbox_mid(points):
+    """Middle of the box around a list of xyz points (a group's centre)."""
+    lo = [min(p[i] for p in points) for i in range(3)]
+    hi = [max(p[i] for p in points) for i in range(3)]
+    return tuple((a + b) / 2 for a, b in zip(lo, hi))
+
+
 class Session:
     """An in-memory scene the commands build.  Pure data + viewer3d's builders."""
 
@@ -333,6 +340,135 @@ class Session:
         except turtle3d.TurtleError as exc:
             raise CmdError(str(exc))
 
+    # -- grouping / booleans / hollow / copies (headless twins of the GUI's Group, CSG, Hollow, Replicate)
+    def _members(self, ref):
+        """Entries named by ref: an object name, or @group (every member of that group)."""
+        if ref.startswith("@"):
+            es = [e for e in self.entries if ref[1:] in V.gsegs(e)]
+            if not es:
+                raise CmdError(f"no group '{ref[1:]}'")
+            return es
+        return [self._find(ref)]
+
+    def group(self, names, group):
+        """Put the named objects (or @groups) into `group` ('a/b' = nested; '' = ungroup)."""
+        group = (group or "").strip().replace(",", "_")
+        es = []
+        for n in names:
+            es += self._members(n)
+        for e in es:
+            e.group = group
+        return f"{len(es)} object(s) -> group '{group}'" if group else f"{len(es)} object(s) ungrouped"
+
+    def csg(self, tool, op, target):
+        """tool (name or @group) <op: combine|cut|overlap|none> target (name or @group)."""
+        op = op.lower()
+        if op not in ("combine", "cut", "overlap", "none"):
+            raise CmdError("csg op must be combine, cut, overlap or none")
+        tools = self._members(tool)
+        g = tool[1:] if tool.startswith("@") else ""
+        if op != "none":
+            self._members(target)                           # must exist
+            own = {e.name for e in tools} | ({"@" + g} if g else set())
+            if target in own:
+                raise CmdError("a tool can't target itself")
+        for e in tools:
+            e.csg = None if op == "none" else (op, target, g)
+        return f"{tool} {op}s {target}" if op != "none" else f"{tool}: CSG removed"
+
+    def hollow(self, name, wall, opening="none"):
+        """Make the (closed) solid hollow with walls `wall` thick; opening none|top|bottom|both; wall 0 = solid."""
+        if opening not in V.HOLLOW_OPEN:
+            raise CmdError(f"opening must be one of {', '.join(V.HOLLOW_OPEN)}")
+        e = self._find(name)
+        if wall <= 0:
+            e.hollow = None
+            return f"'{name}' is solid again"
+        try:
+            for o in (e.obj, e.twin_obj):
+                if o is not None:
+                    V.hollow_inner(o, wall, opening)          # does it fit?
+        except (ValueError, TypeError) as exc:
+            raise CmdError(f"hollow: {exc}")
+        e.hollow = (float(wall), opening)
+        return f"'{name}' hollow, walls {num(wall)}, open {opening}"
+
+    def replicate(self, ref, n, step=(0, 0, 0), size=1.0, group=""):
+        """n copies of an object (or a whole @group), each `step` further along; size = scale per copy.
+        CSG links and whole groups are renamed per copy.  Copies share the sidecar mesh file."""
+        import copy
+        n = int(n)
+        if not 1 <= n <= 500:
+            raise CmdError("copies must be 1..500")
+        if size <= 0:
+            raise CmdError("size must be above 0")
+        src = self._members(ref)
+        ids = {id(e) for e in src}
+        segs = list(dict.fromkeys(g for e in src for g in V.gsegs(e)))
+        whole = [g for g in segs if all(id(o) in ids for o in self.entries if g in V.gsegs(o))]
+        gtaken = {g for e in self.entries for g in V.gsegs(e)}
+        ntaken = {e.name for e in self.entries}
+
+        def fresh(base, taken):
+            b, k = re.sub(r"_\d+$", "", base), 2
+            while f"{b}_{k}" in taken:
+                k += 1
+            taken.add(f"{b}_{k}")
+            return f"{b}_{k}"
+
+        new = []
+        for i in range(1, n + 1):
+            smap = {g: fresh(g, gtaken) for g in whole}
+            nmap = {e.name: fresh(e.name, ntaken) for e in src}
+            batch = []
+            for e in src:
+                c = copy.copy(e)
+                c.name = nmap[e.name]
+                c.nums = list(e.nums)
+                c.transforms = [list(r) for r in e.transforms]
+                if any(abs(s) > 0 for s in step):
+                    c.transforms.append(["move"] + [num(s * i) for s in step])
+                c.group = "/".join(smap.get(g, g) for g in V.gsegs(e))
+                if e.csg:
+                    op, tgt, g = e.csg
+                    tgt = "@" + smap.get(tgt[1:], tgt[1:]) if tgt.startswith("@") else nmap.get(tgt, tgt)
+                    c.csg = (op, tgt, smap.get(g, g) if g else "")
+                c.obj = c.twin_obj = None
+                batch.append(c)
+            if abs(size ** i - 1.0) > 1e-12:
+                for c in batch:
+                    self._rebuild(c)
+                mid = _center_xyz(batch[0].obj) if len(batch) == 1 else tuple(
+                    float(v) for v in _bbox_mid([_center_xyz(c.obj) for c in batch]))
+                for c in batch:
+                    c.transforms.append(["scale", num(size ** i)] + V._pivot_fields(mid))
+            for c in batch:
+                self._rebuild(c)
+            new += batch
+        self.entries += new
+        outer = (group or "").strip().replace(",", "_").replace("/", "_")
+        if outer:
+            for e in src + new:
+                if outer not in V.gsegs(e):
+                    e.group = "/".join([outer] + V.gsegs(e)) if V.gsegs(e) else outer
+        return f"replicated {len(src)} object(s) x{n}" + (f" into group '{outer}'" if outer else "")
+
+    def validate(self, name=None):
+        """Is each object (after CSG/hollow) a single watertight closed solid?  Returns a report line per object."""
+        import boolmesh
+        out = []
+        entries = [self._find(name)] if name else list(self.entries)
+        groups, skipped = V.scene_groups(self.entries, 1.0, only=entries if name else None)
+        for gname, fac in groups:
+            try:
+                m = boolmesh.to_manifold(fac)
+                out.append(f"  {gname}: OK watertight, {len(fac)} tris, volume {m.volume():.3f}")
+            except boolmesh.BoolError as exc:
+                out.append(f"  {gname}: NOT closed - {exc}")
+        for sname, why in skipped:
+            out.append(f"  {sname}: skipped - {why}")
+        return "\n".join(out) if out else "nothing to check"
+
     # -- dispatch
     def _dispatch(self, tok):
         verb = tok[0].lower()
@@ -390,6 +526,37 @@ class Session:
         if verb == "turtle":
             need(1, "a .logo file")
             return self.turtle(rest[0])
+        if verb == "group":                       # group <name|@grp>[,<name>...] <group>   (group '' via 'ungroup')
+            need(2, "object name(s) and a group name")
+            return self.group([s for s in rest[0].split(",") if s], rest[1])
+        if verb == "ungroup":
+            need(1, "object name(s)")
+            return self.group([s for s in rest[0].split(",") if s], "")
+        if verb == "csg":                         # csg <tool|@grp> <combine|cut|overlap|none> <target|@grp>
+            need(2, "a tool, an operation and a target")
+            if rest[1].lower() == "none":
+                return self.csg(rest[0], "none", "")
+            need(3, "a tool, an operation and a target")
+            return self.csg(rest[0], rest[1], rest[2])
+        if verb == "hollow":                      # hollow <name> <wall> [none|top|bottom|both]
+            need(2, "a name and a wall thickness")
+            return self.hollow(rest[0], float(rest[1]), rest[2].lower() if len(rest) > 2 else "none")
+        if verb == "replicate":                   # replicate <name|@grp> <n> [step dx,dy,dz] [size f] [group g]
+            need(2, "a name and a copy count")
+            step, size, grp, i = (0, 0, 0), 1.0, "", 2
+            while i < len(rest):
+                k = rest[i].lower()
+                if k == "step":
+                    step = _xyz(rest[i + 1]); i += 2
+                elif k == "size":
+                    size = float(rest[i + 1]); i += 2
+                elif k == "group":
+                    grp = rest[i + 1]; i += 2
+                else:
+                    raise CmdError(f"unexpected '{rest[i]}' in replicate")
+            return self.replicate(rest[0], float(rest[1]), step, size, grp)
+        if verb == "validate":
+            return self.validate(rest[0] if rest else None)
         raise CmdError(f"unknown command '{verb}'")
 
     def _p_add(self, rest):

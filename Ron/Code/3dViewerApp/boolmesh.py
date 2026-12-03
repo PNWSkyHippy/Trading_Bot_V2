@@ -76,6 +76,65 @@ def to_facets(man):
     return out
 
 
+_ERODE_CACHE = {}
+
+
+def erode(facets, t, opening="none"):
+    """The cavity of a hollow mesh solid: every wall pulled in by t (even walls, any shape).
+    opening: none | top | bottom | both - the cavity is carried on through that end along world Z
+    (a mesh has no axis of its own, so 'top' is +Z).  Returns (verts, tris) numpy arrays.
+    Raises BoolError / ValueError when the solid isn't closed or the walls leave no room."""
+    if _m is None:
+        raise BoolError("manifold3d is not installed (pip install manifold3d)")
+    P = _array(facets)
+    key = (P.tobytes().__hash__(), len(P), round(float(t), 9), opening)
+    hit = _ERODE_CACHE.get(key)
+    if hit is not None:
+        return hit
+    man = to_manifold(P)
+    lo, hi = man.bounding_box()[:3], man.bounding_box()[3:]
+    span = np.array(hi) - np.array(lo)
+    if t <= 0 or np.any(span <= 2 * t):
+        raise ValueError(f"walls of {t:g} leave no room inside (size {', '.join(f'{v:g}' for v in span)})")
+    ball = _m.Manifold.sphere(float(t) * 1.03, 12)       # a little over t: the ball is an inscribed polyhedron
+    inner = man.minkowski_difference(ball)
+    if inner.is_empty():
+        raise ValueError(f"walls of {t:g} leave no room inside")
+    if opening != "none":
+        ib = inner.bounding_box()
+        zlo, zhi = ib[2], ib[5]
+        eps = 1e-3 * (zhi - zlo)
+        reach = float(hi[2] - lo[2]) + 2 * t + 1.0
+        parts = [inner]
+        if opening in ("top", "both"):
+            cs = inner.slice(zhi - eps)
+            parts.append(_m.Manifold.extrude(cs, reach).translate((0.0, 0.0, zhi - eps)))
+        if opening in ("bottom", "both"):
+            cs = inner.slice(zlo + eps)
+            parts.append(_m.Manifold.extrude(cs, reach).translate((0.0, 0.0, zlo + eps - reach)))
+        inner = _union(parts)
+    # Minkowski output carries zero-area slivers; the viewer's exporters drop those, which would
+    # leave holes.  Simplify until the facet round-trip is a closed solid again.
+    big = float(max(span))
+    for rel in (1e-6, 1e-5, 1e-4, 1e-3):
+        cand = inner.simplify(rel * big)
+        try:
+            to_manifold(to_facets(cand))
+        except BoolError:
+            continue
+        inner = cand
+        break
+    else:
+        raise BoolError("could not build a clean cavity for this shape")
+    mesh = inner.to_mesh()
+    out = (np.asarray(mesh.vert_properties, float)[:, :3].copy(),
+           np.asarray(mesh.tri_verts, np.intp).copy())
+    if len(_ERODE_CACHE) > 16:
+        _ERODE_CACHE.clear()
+    _ERODE_CACHE[key] = out
+    return out
+
+
 def _union(ms):
     """Return the union of a list of manifolds (the one item itself if only one)."""
     return ms[0] if len(ms) == 1 else _m.Manifold.batch_boolean(ms, _m.OpType.Add)
