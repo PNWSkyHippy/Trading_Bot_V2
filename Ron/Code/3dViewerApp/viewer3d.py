@@ -6516,6 +6516,7 @@ class App:
             self._director_cmd(cmd[4:], args)
         else:
             fn = {"props": self.open_props, "lathe": self.open_lathe, "director": self.open_director,
+                  "turtle_studio": self.open_turtle_studio,
                   "prism": self.prism_beam, "exportmesh": self.export_mesh_dialog,
                   "importmesh": self.import_mesh_dialog,
                   "render": self.render_pov, "select_all": self.select_all,

@@ -97,7 +97,8 @@ def _strip_comment(raw):
 
 
 def tokenize(text):
-    """Text -> [(kind, value, line, glued)]; kind = num | word | str | op."""
+    """Text -> [(kind, value, line, flag)]; kind = num | word | str | op.
+    flag: an op glued to what follows it (" -3"), or a word written with a leading ':'."""
     toks = []
     for ln, raw in enumerate(text.splitlines(), 1):
         line = _strip_comment(raw)
@@ -119,7 +120,7 @@ def tokenize(text):
                 toks.append(("word", m.group("hex").lower(), ln, False))
             elif m.group("word") is not None:
                 w = m.group("word")
-                toks.append(("word", w.lower().lstrip(':"'), ln, False))
+                toks.append(("word", w.lower().lstrip(':"'), ln, w[0] == ":"))
             else:
                 toks.append(("op", m.group("op"), ln, glued))
     return toks
@@ -184,15 +185,33 @@ class Parser:
         self._prescan()
 
     def _prescan(self):
+        """Read every to/part header first, so a procedure can be called before its definition."""
         t = self.t
-        for i, tk in enumerate(t):
-            if tk[0] == "word" and tk[1] in ("to", "part") and i + 1 < len(t):
-                n, j = 0, i + 2
-                while j < len(t) and t[j][0] == "word" and t[j][1] not in ("end", "endpart") \
-                        and t[j][2] == t[i][2]:
-                    n += 1
-                    j += 1
-                self.arity[t[i + 1][1]] = n
+        defs = [i for i, tk in enumerate(t)
+                if tk[0] == "word" and tk[1] in ("to", "part") and i + 1 < len(t)]
+        for i in defs:
+            self.arity.setdefault(t[i + 1][1], 0)
+        self.headers = {i: self._params(i + 2, t[i][2]) for i in defs}   # `to` index -> names
+        for i, names in self.headers.items():
+            self.arity[t[i + 1][1]] = len(names)
+
+    def _params(self, i, ln):
+        """Parameter names of a to/part header, from token `i` on line `ln`.  If the body starts on
+        the next line, every word is a name.  If it follows on the same line, the names are the
+        :words, then any other words up to the first command."""
+        j = i
+        while j < len(self.t) and self.t[j][2] == ln:
+            j += 1
+        rest = self.t[i:j]
+        one_line = any(tk[0] != "word" or tk[1] in ("end", "endpart") for tk in rest)
+        names = []
+        for kind, value, _, colon in rest:
+            if kind != "word" or value in ("end", "endpart"):
+                break
+            if one_line and not colon and (self._stmt_word(value) or value in QUERIES):
+                break
+            names.append(value)
+        return names
 
     # -- plumbing
     def peek(self):
@@ -400,10 +419,9 @@ class Parser:
         if w == "ontimer":
             return ("ontimer", self.expr(), self.block(), ln)
         if w in ("to", "part"):
+            params = self.headers.get(self.i - 1, [])
             name = self.word()
-            params = []
-            while self.peek()[0] == "word" and self.peek()[2] == ln:
-                params.append(self.word())
+            self.i += len(params)
             body = self.body("end" if w == "to" else "endpart")
             return ("def", w, name, params, body, ln)
         if w == "group":

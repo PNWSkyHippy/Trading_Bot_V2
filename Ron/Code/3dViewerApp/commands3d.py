@@ -34,6 +34,24 @@ Verbs (one per line; '#' starts a comment):
     open <file.csv>
     export <file.stl|.obj> [scale <s>] [only <name>[,<name>...]]
     turtle <file.logo>      run a 3D LOGO program (see turtle3d.py) -> grouped mesh objects
+    group <name|@grp>[,<name>...] <group>   |  ungroup <name>[,<name>...]
+    csg <tool|@grp> <combine|cut|overlap|none> <target|@grp>
+    hollow <name> <wall> [none|top|bottom|both]      (mesh openings run along world Z)
+    replicate <name|@grp> <n> [step dx,dy,dz] [size f] [group g]
+    validate [name]         is each solid closed / watertight (printable)?
+
+  Turtle studio (a live 3D turtle that persists between lines; same engine as the viewer's
+  Tools > Turtle Studio window, see turtle_session.py):
+    tt <LOGO...>            run one line of 3D LOGO on the studio turtle (fd rt up roll goto pensize
+                            color circle sphere cylinder beginfill ... see turtle3d.py)
+    ttblock ... endtt       the lines between are ONE LOGO program (for to..end, repeat blocks)
+    tundo [n]               undo the last n tt/ttblock steps      tclear = erase drawing, keep pose
+    treset                  new turtle, empty drawing             tstats / tprops / tsource
+    tset key=val ...        set properties: pencolor fillcolor pensize detail fillmode fillthick
+                            speed shape joints pen visible x y z heading pitch roll
+    tsave <f.logo> | tload <f.logo> [add]
+    tcommit [prefix <p>] [nobake] [clear]     the drawing -> normal scene objects (mesh3d), which
+                            then take move/rotate/scale/group/csg/hollow/replicate/export like any other
 
 Shapes are centred on `at` (default origin); cylinders/cones/prisms/pyramids
 stand up the +Z axis.  rotate/scale default to the object's own centre.
@@ -85,6 +103,28 @@ def _xyz(tok):
         return tuple(float(p) for p in parts)
     except ValueError:
         raise CmdError(f"bad coordinate '{tok}'")
+
+
+def _kv(tokens):
+    """['pensize=2', 'pen=false', 'pencolor=red'] -> {'pensize': 2.0, 'pen': False, 'pencolor': 'red'}."""
+    out = {}
+    for t in tokens:
+        if "=" not in t:
+            raise CmdError(f"expected key=value but got '{t}'")
+        k, v = t.split("=", 1)
+        k, low = k.strip().lower(), v.strip().lower()
+        if k in ("joints", "pen", "visible"):
+            if low not in ("true", "false", "on", "off", "1", "0", "yes", "no"):
+                raise CmdError(f"{k} wants true/false, not '{v}'")
+            out[k] = low in ("true", "on", "1", "yes")
+        elif k in ("pencolor", "fillcolor", "color", "fillmode", "shape"):
+            out[k] = v.strip()
+        else:
+            try:
+                out[k] = float(v)
+            except ValueError:
+                raise CmdError(f"{k} wants a number, not '{v}'")
+    return out
 
 
 def _pivot(tok):
@@ -143,6 +183,7 @@ class Session:
         self.entries = []
         self.mesh_dir = mesh_dir or V.MESH_DIR
         V.MESH_DIR = self.mesh_dir      # build() resolves mesh3d sidecars against this
+        self._tt = None                 # the studio turtle (turtle_session.TurtleSession), made on first use
 
     # -- helpers
     def _unique(self, base):
@@ -339,6 +380,80 @@ class Session:
             return turtle3d.run_file(path, self)
         except turtle3d.TurtleError as exc:
             raise CmdError(str(exc))
+
+    # -- turtle studio (the live, persistent turtle; see turtle_session.py)
+    @property
+    def studio(self):
+        """The studio turtle session (created on first use)."""
+        if self._tt is None:
+            import turtle3d
+            from turtle_session import TurtleSession
+            self._tt = TurtleSession(base_dir=turtle3d.LIB_DIR if os.path.isdir(turtle3d.LIB_DIR) else HERE)
+        return self._tt
+
+    def _tcall(self, fn, *a, **k):
+        """Call a TurtleSession method, turning its errors into CmdError."""
+        from turtle_core import TurtleError
+        try:
+            return fn(*a, **k)
+        except TurtleError as exc:
+            raise CmdError(str(exc))
+
+    def tt(self, text):
+        """Run LOGO text on the studio turtle (one undo step).  Returns what it printed, or 'ok (n steps)'."""
+        return str(self._tcall(self.studio.run, text))
+
+    def tundo(self, n=1):
+        """Undo the last n tt steps."""
+        k = self.studio.undo(n)
+        return f"undid {k} step(s); {self.studio.stats()}"
+
+    def tclear(self):
+        """Erase the studio drawing but keep the turtle's pose and pen."""
+        self.studio.clear()
+        return "drawing cleared (pose and pen kept)"
+
+    def treset(self):
+        """Fresh studio turtle: origin, nothing drawn, no history."""
+        self.studio.reset()
+        return "studio reset"
+
+    def tset(self, **kw):
+        """Set turtle properties (see TurtleSession.set)."""
+        lines = self._tcall(self.studio.set, **kw)
+        return "; ".join(lines) if lines else "nothing to set"
+
+    def tprops(self):
+        """The turtle's properties, one per line."""
+        p = self.studio.props()
+        keys = ("turtle", "x", "y", "z", "heading", "pitch", "roll", "pen", "pencolor", "fillcolor", "pensize",
+                "detail", "fillmode", "fillthick", "joints", "filling", "items", "stamps", "lines")
+        return "\n".join(f"  {k} = {p[k]:.6g}" if isinstance(p[k], float) else f"  {k} = {p[k]}" for k in keys)
+
+    def tsource(self):
+        """The studio design as LOGO text."""
+        return self.studio.source()
+
+    def tsave(self, path):
+        """Save the studio design as a .logo file."""
+        return self._tcall(self.studio.save, path)
+
+    def tload(self, path, replace=True):
+        """Load a .logo file into the studio (replace the design, or add to it)."""
+        if not os.path.isfile(path):
+            raise CmdError(f"no such file: {path}")
+        self._tcall(self.studio.load, path, replace=replace)
+        return f"loaded {path}; {self.studio.stats()}"
+
+    def tcommit(self, prefix="", bake=True, clear=False):
+        """Turn the studio drawing into scene objects.  Returns the commit summary."""
+        if not self.studio.st.live():
+            raise CmdError("nothing drawn yet")
+        try:
+            res = self.studio.commit(self, name_prefix=prefix, bake=bake, clear=clear)
+        except Exception as exc:                                   # noqa: BLE001
+            raise CmdError(f"commit failed: {exc}")
+        return str(res)
 
     # -- grouping / booleans / hollow / copies (headless twins of the GUI's Group, CSG, Hollow, Replicate)
     def _members(self, ref):
@@ -557,6 +672,44 @@ class Session:
             return self.replicate(rest[0], float(rest[1]), step, size, grp)
         if verb == "validate":
             return self.validate(rest[0] if rest else None)
+        # ---- turtle studio (tt / ttblock are handled in run(), which needs the raw line)
+        if verb == "tundo":
+            return self.tundo(int(rest[0]) if rest else 1)
+        if verb == "tclear":
+            return self.tclear()
+        if verb == "treset":
+            return self.treset()
+        if verb == "tstats":
+            return self.studio.stats()
+        if verb == "tprops":
+            return self.tprops()
+        if verb == "tsource":
+            return self.tsource()
+        if verb == "tset":
+            need(1, "key=value pairs")
+            return self.tset(**_kv(rest))
+        if verb == "tsave":
+            need(1, "a file path")
+            return self.tsave(rest[0])
+        if verb == "tload":
+            need(1, "a .logo file")
+            return self.tload(rest[0], replace=not (len(rest) > 1 and rest[1].lower() == "add"))
+        if verb == "tcommit":
+            prefix, bake, clear, i = "", True, False, 0
+            while i < len(rest):
+                k = rest[i].lower()
+                if k == "prefix":
+                    need(i + 2, "a name after 'prefix'")
+                    prefix = rest[i + 1]; i += 2
+                elif k == "nobake":
+                    bake = False; i += 1
+                elif k == "clear":
+                    clear = True; i += 1
+                else:
+                    raise CmdError(f"unexpected '{rest[i]}' in tcommit")
+            return self.tcommit(prefix, bake, clear)
+        if verb in ("tt", "ttblock"):
+            raise CmdError(f"{verb} must start the line (give it LOGO text)")
         raise CmdError(f"unknown command '{verb}'")
 
     def _p_add(self, rest):
@@ -635,7 +788,29 @@ class Session:
     def run(self, text):
         """Run a block of commands.  Never raises: each line's outcome is collected."""
         results = []
+        block, block_start = None, ""
         for raw in text.splitlines():
+            head = raw.strip().split(None, 1)
+            word = head[0].lower() if head else ""
+            if block is not None:                           # inside ttblock ... endtt: raw LOGO lines
+                if word == "endtt":
+                    try:
+                        results.append(CmdResult(block_start, True, self.tt("\n".join(block))))
+                    except Exception as exc:                # noqa: BLE001
+                        results.append(CmdResult(block_start, False, f"{type(exc).__name__}: {exc}"))
+                    block = None
+                else:
+                    block.append(raw)
+                continue
+            if word == "ttblock":
+                block, block_start = [], f"ttblock ({len(results) + 1})"
+                continue
+            if word == "tt":                                # LOGO does its own comments (and #hex colours)
+                try:
+                    results.append(CmdResult(raw.strip(), True, self.tt(head[1] if len(head) > 1 else "")))
+                except Exception as exc:                    # noqa: BLE001
+                    results.append(CmdResult(raw.strip(), False, f"{type(exc).__name__}: {exc}"))
+                continue
             line = re.split(r"(?:^|\s)#", raw, 1)[0].strip()
             if not line:
                 continue
@@ -643,6 +818,8 @@ class Session:
                 results.append(CmdResult(line, True, self._dispatch(_tokens(line))))
             except Exception as exc:                        # noqa: BLE001 - per-line report
                 results.append(CmdResult(line, False, f"{type(exc).__name__}: {exc}"))
+        if block is not None:
+            results.append(CmdResult(block_start, False, "CmdError: ttblock has no closing 'endtt' (nothing was run)"))
         return CmdReport(results)
 
 

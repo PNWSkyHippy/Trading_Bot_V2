@@ -2,9 +2,9 @@
 
 A Tk window on top of turtle_session.TurtleSession (all logic lives there, headless-tested):
   Console   type LOGO, Enter runs it (Up/Down = history); output / errors are listed above
-  Pad       buttons + keys for move / turn / pitch / roll / pen / fill / stamp, and a PLAN VIEW you
-            can click (click = goto, Shift+click = jump without drawing, right-click = fire the
-            program's `onscreenclick`)
+  Pad       buttons + keys for move / turn / pitch / roll / pen / fill / stamp, a command line, and
+            a 3D VIEW (turtle_view.py) you can rotate / pan / zoom and click (click = goto,
+            Shift+click = jump without drawing, right-click = fire the program's `onscreenclick`)
   Pen       every property of the turtle in a form (colours, radius, sides, fill mode + thickness,
             speed, cursor shape, joints, pen, visible, and the pose x y z heading pitch roll)
   Script    the design as LOGO text - edit it and Rebuild
@@ -24,6 +24,7 @@ from tkinter import ttk, filedialog, messagebox
 import turtle3d
 from turtle_core import TurtleError
 from turtle_session import TurtleSession, FILL_MODES, SHAPES
+from turtle_view import TurtleView, tidy
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 AUTOSAVE = os.path.join(HERE, "turtle_studio_autosave.logo")
@@ -45,12 +46,16 @@ class TurtleStudioWindow:
         self._ghost_ids = set()
         self._pending = None
         self.vars = {}
+        self.v_cmd = tk.StringVar(master=self.top)     # shared by the Console and Pad command lines
         self._build()
         self.top.bind("<Key>", self._on_key)
         self.top.bind("<Control-z>", lambda _e: self.undo())
+        self.top.bind("<F1>", lambda _e: self.help("turtle commands"))
+        self._bind_view_keys()
         self.sync()
         self.say("Turtle Studio ready.  Type LOGO below (e.g.  pensize 2  color red  fd 20  rt 90  fd 10)\n"
-                 "or use the Pad / Pen tabs.  Help: F1 -> 'turtle studio'.  Commit sends it to the scene.", "dim")
+                 "or use the Pad / Pen tabs (the Pad has a 3D view).  F1 = list of all commands and keys.\n"
+                 "Commit sends the drawing to the scene.", "dim")
         if ask_restore:
             self._offer_restore()
 
@@ -81,7 +86,6 @@ class TurtleStudioWindow:
         row = ttk.Frame(f)
         row.pack(side="bottom", fill="x", pady=(4, 0))
         ttk.Label(row, text="turtle>").pack(side="left")
-        self.v_cmd = tk.StringVar()
         self.entry = ttk.Entry(row, textvariable=self.v_cmd)
         self.entry.pack(side="left", fill="x", expand=True, padx=4)
         ttk.Button(row, text="Run", command=self.run_entry).pack(side="left")
@@ -122,16 +126,36 @@ class TurtleStudioWindow:
                 ttk.Button(grid, text=txt, command=fn).grid(row=ri, column=ci, sticky="we", padx=1, pady=1)
         for ci in range(4):
             grid.columnconfigure(ci, weight=1)
-        ttk.Label(f, text="Plan view (looking down Z):  click = goto   Shift+click = jump, no line   "
-                          "right-click = onscreenclick", foreground="#7f848e").pack(anchor="w", pady=(8, 0))
-        self.plan = tk.Canvas(f, width=420, height=330, bg=BG, highlightthickness=1, highlightbackground="#444")
-        self.plan.pack(fill="both", expand=True, pady=4)
-        self.plan.bind("<Button-1>", lambda e: self._plan_click(e, False))
-        self.plan.bind("<Shift-Button-1>", lambda e: self._plan_click(e, True))
-        self.plan.bind("<Button-3>", self._plan_event)
-        self.plan.bind("<Button-2>", self._plan_event)
-        self.plan.bind("<Configure>", lambda _e: self.draw_plan())
-        self._plan_map = None
+        bar = ttk.Frame(f)
+        bar.pack(fill="x", pady=(8, 0))
+        ttk.Label(bar, text="3D view").pack(side="left", padx=(0, 8))
+        self.view = TurtleView(f, self.s, self._view_goto, self._view_click)
+        for txt, name in (("Top", "top"), ("Front", "front"), ("Side", "side"), ("Iso", "iso")):
+            ttk.Button(bar, text=txt, width=6, command=lambda n=name: self.view.preset(n)).pack(side="left", padx=1)
+        ttk.Button(bar, text="Fit", width=6, command=self.view.fit).pack(side="left", padx=1)
+        ttk.Label(f, text="drag = rotate    right-drag = pan    wheel = zoom\n"
+                          "click = goto    Shift+click = jump, no line    right-click = onscreenclick",
+                  foreground="#7f848e").pack(anchor="w", pady=(2, 0))
+        row = ttk.Frame(f)
+        row.pack(side="bottom", fill="x")
+        ttk.Label(row, text="turtle>").pack(side="left")
+        entry = ttk.Entry(row, textvariable=self.v_cmd)
+        entry.pack(side="left", fill="x", expand=True, padx=4)
+        ttk.Button(row, text="Run", command=self.run_entry).pack(side="left")
+        entry.bind("<Return>", lambda _e: self.run_entry())
+        entry.bind("<Up>", lambda e: None if e.state & 0x0004 else self._history(-1))
+        entry.bind("<Down>", lambda e: None if e.state & 0x0004 else self._history(1))
+        self.v_last = tk.StringVar()
+        ttk.Label(f, textvariable=self.v_last, foreground="#5c6370", anchor="w").pack(side="bottom", fill="x")
+        self.view.canvas.pack(fill="both", expand=True, pady=4)
+        self._pad_tab = f
+        nb.bind("<<NotebookTabChanged>>", self._tab_changed)
+
+    def _tab_changed(self, _e=None):
+        """Showing the Pad: draw the view and give it the keyboard, so the movement keys work."""
+        if self.nb.select() == str(self._pad_tab):
+            self.view.canvas.focus_set()
+            self.view.draw()
 
     def _build_pen(self, nb):
         f = ttk.Frame(nb)
@@ -201,6 +225,7 @@ class TurtleStudioWindow:
                         ("Open .logo…", self.open_file), ("Add .logo…", lambda: self.open_file(replace=False)),
                         ("Save .logo…", self.save_file)):
             ttk.Button(b, text=txt, command=fn).pack(side="left", padx=1)
+        ttk.Button(b, text="Commands (F1)", command=lambda: self.help("turtle commands")).pack(side="right", padx=1)
         c = ttk.LabelFrame(top, text="Commit to the scene")
         c.pack(fill="x", padx=6, pady=(0, 6))
         self.v_prefix = tk.StringVar(value="")
@@ -212,10 +237,11 @@ class TurtleStudioWindow:
         ttk.Checkbutton(c, text="Clear drawing after", variable=self.v_clear).pack(side="left")
         ttk.Button(c, text="Commit", command=self.commit).pack(side="right", padx=4, pady=3)
         ttk.Button(c, text="Help", command=lambda: self.help()).pack(side="right")
-
     # ================================================================ console
     def say(self, text, tag=""):
-        """Append a line to the console."""
+        """Append a line to the console (results and errors also show under the Pad's 3D view)."""
+        if tag != "cmd" and hasattr(self, "v_last"):
+            self.v_last.set(text.strip().split("\n")[0][:110])
         self.out.configure(state="normal")
         self.out.insert("end", text + "\n", tag)
         self.out.configure(state="disabled")
@@ -279,7 +305,7 @@ class TurtleStudioWindow:
         """Pen up if down, down if up."""
         self.cmd("pu" if self.s.t.pen else "pd")
 
-    # ================================================================ keys / plan view
+    # ================================================================ keys / 3D view
     def _typing(self):
         w = self.top.focus_get()
         return isinstance(w, (tk.Entry, ttk.Entry, tk.Text, ttk.Combobox, tk.Spinbox))
@@ -305,76 +331,42 @@ class TurtleStudioWindow:
                 self.say(f"  error in onkey '{e.char}': {exc}", "err")
         return None
 
-    def _plan_xy(self, e):
-        m = self._plan_map
-        if not m:
+    def _view_key(self, action, *args, always=False):
+        """A Ctrl+key view command.  Ctrl+arrows are left alone while editing text."""
+        if not always and self._typing():
             return None
-        cx, cy, s = m
-        return (e.x - cx) / s, -(e.y - cy) / s
+        getattr(self.view, action)(*args)
+        return "break"
 
-    def _plan_click(self, e, jump):
-        p = self._plan_xy(e)
-        if p is None:
-            return
-        z = self.s.props()["z"]
-        self.cmd(f"{'teleport' if jump else 'goto'} {p[0]:.4g} {p[1]:.4g} {z:.4g}")
+    def _bind_view_keys(self):
+        for key, action, args in (("Left", "rotate", (-15, 0)), ("Right", "rotate", (15, 0)),
+                                  ("Up", "rotate", (0, 15)), ("Down", "rotate", (0, -15))):
+            self.top.bind(f"<Control-{key}>", lambda _e, a=action, g=args: self._view_key(a, *g))
+        for key, action, args in (("Key-1", "preset", ("top",)), ("Key-2", "preset", ("front",)),
+                                  ("Key-3", "preset", ("side",)), ("Key-4", "preset", ("iso",)),
+                                  ("Key-0", "fit", ()), ("equal", "zoom", (1.25,)), ("plus", "zoom", (1.25,)),
+                                  ("minus", "zoom", (0.8,))):
+            self.top.bind(f"<Control-{key}>", lambda _e, a=action, g=args: self._view_key(a, *g, always=True))
 
-    def _plan_event(self, e):
-        p = self._plan_xy(e)
-        if p is None:
-            return
-        z = self.s.props()["z"]
+    def _view_goto(self, p, jump):
+        """A click in the 3D view: go (or jump) to that point on the work plane."""
+        self.cmd(f"{'teleport' if jump else 'goto'} " + " ".join(tidy(v) for v in p))
+
+    def _view_click(self, p):
+        """A right-click in the 3D view: fire the program's onscreenclick handlers."""
         try:
-            n = self.s.click(p[0], p[1], z)
+            n = self.s.click(float(p[0]), float(p[1]), float(p[2]))
         except TurtleError as exc:
             self.say(f"  error in onscreenclick: {exc}", "err")
             return
-        self.say(f"  click at {p[0]:.3g}, {p[1]:.3g}: " + (f"{n} handler(s) ran" if n else "no onscreenclick handler"), "dim")
+        self.say("  click at " + ", ".join(f"{v:.3g}" for v in p) + ": "
+                 + (f"{n} handler(s) ran" if n else "no onscreenclick handler"), "dim")
         self.sync()
 
-    def draw_plan(self):
-        """Top-down sketch: footprints of the drawn pieces, the axes and the turtle."""
-        c = self.plan
-        c.delete("all")
-        W, H = max(c.winfo_width(), 50), max(c.winfo_height(), 50)
-        b = self.s.bounds()
-        pos = self.s.t.p
-        xs, ys = [pos[0], 0.0], [pos[1], 0.0]
-        if b is not None:
-            xs += [b[0][0], b[1][0]]
-            ys += [b[0][1], b[1][1]]
-        ext = max(max(abs(v) for v in xs + ys) * 1.15, 10.0)
-        s = min(W, H) / 2.0 / ext
-        cx, cy = W / 2.0, H / 2.0
-        self._plan_map = (cx, cy, s)
-        step = 10 ** int(__import__("math").floor(__import__("math").log10(ext / 2)))
-        step = step * (5 if ext / step > 10 else 1) if ext / step > 10 else step
-        g = step
-        while g <= ext:
-            for v in (g, -g):
-                c.create_line(cx + v * s, 0, cx + v * s, H, fill="#2c313a")
-                c.create_line(0, cy - v * s, W, cy - v * s, fill="#2c313a")
-            g += step
-        c.create_line(0, cy, W, cy, fill="#c0504d")
-        c.create_line(cx, 0, cx, H, fill="#4da650")
-        live = self.s.st.live()
-        stride = max(1, len(live) // 3000)
-        for ch in live[::stride]:
-            if not len(ch.tris):
-                continue
-            P = ch.tris.reshape(-1, 3)
-            lo, hi = P.min(axis=0), P.max(axis=0)
-            col = _tk_color(self.top, ch.color)
-            c.create_rectangle(cx + lo[0] * s, cy - hi[1] * s, cx + hi[0] * s, cy - lo[1] * s,
-                               outline=col, fill="")
-        f = self.s.t.A[:, 0]
-        n = (f[0] ** 2 + f[1] ** 2) ** 0.5 or 1.0
-        fx, fy = f[0] / n, f[1] / n
-        px, py = cx + pos[0] * s, cy - pos[1] * s
-        L = 11
-        c.create_polygon(px + fx * L, py - fy * L, px - fx * L * .6 - fy * L * .6, py + fy * L * .6 - fx * L * .6,
-                         px - fx * L * .6 + fy * L * .6, py + fy * L * .6 + fx * L * .6,
-                         fill="#ffd866" if self.s.t.pen else "#7f848e", outline="")
+    def draw_view(self):
+        """Redraw the 3D view if it is on screen (it is drawn afresh when its tab is shown)."""
+        if self.view.canvas.winfo_ismapped():
+            self.view.draw()
 
     # ================================================================ properties form
     def sync_props(self):
@@ -510,14 +502,14 @@ class TurtleStudioWindow:
 
     # ================================================================ refresh
     def sync(self):
-        """Update everything that shows the turtle: status, forms, plan view, 3D ghost, autosave."""
+        """Update everything that shows the turtle: status, forms, 3D view, ghost, autosave."""
         p = self.s.props()
         self.status.configure(
             text=f"pos {p['x']:.4g}, {p['y']:.4g}, {p['z']:.4g}   hdg {p['heading']:.4g}  pitch {p['pitch']:.4g}  "
                  f"roll {p['roll']:.4g}   pen {'DOWN' if p['pen'] else 'up'} {p['pencolor']} r={p['pensize']:.3g}"
                  f"{'  FILLING' if p['filling'] else ''}\n{self.s.stats()}")
         self.sync_props()
-        self.draw_plan()
+        self.draw_view()
         self._save_auto()
         self.schedule_preview()
 
@@ -576,10 +568,3 @@ class TurtleStudioWindow:
         self.app.redraw()
 
 
-def _tk_color(widget, name):
-    """A Tk-safe colour for a LOGO colour name (falls back to white)."""
-    try:
-        widget.winfo_rgb(name)
-        return name
-    except tk.TclError:
-        return "white"

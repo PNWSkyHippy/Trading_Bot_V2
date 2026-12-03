@@ -11,6 +11,8 @@ import tkinter as tk
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
+import numpy as np                             # noqa: E402
+
 import turtle_gui                              # noqa: E402
 from commands3d import Session                 # noqa: E402
 from turtle_session import TurtleSession       # noqa: E402
@@ -59,6 +61,86 @@ def pump(root, n=5):
         root.update()
         root.after(40)
         root.update()
+
+
+class Ev:
+    """A fake mouse event."""
+
+    def __init__(self, x, y, state=0, delta=0):
+        self.x, self.y, self.state, self.delta = int(round(x)), int(round(y)), state, delta
+
+
+def screen_of(v, point):
+    W, H = v.size()
+    xy, _d = v.cam.project(np.array(point, float), W, H)
+    return float(xy[0]), float(xy[1])
+
+
+def click(v, sx, sy, button=1, state=0):
+    v._down(Ev(sx, sy, state), button)
+    v._up(Ev(sx, sy, state))
+
+
+def drag(v, x0, y0, x1, y1, button=1, state=0):
+    v._down(Ev(x0, y0, state), button)
+    v._drag(Ev(x1, y1, state))
+    v._up(Ev(x1, y1, state))
+
+
+def view_checks(root, w):
+    """The 3D view: presets, clicks on the work plane, rotate / pan / zoom."""
+    v = w.view
+    w.cmd("home\nteleport 0 0 0", echo=False)
+    root.update()
+    for name, target, plane in (("top", (10, 20, 0), 2), ("front", (10, 0, 15), 1), ("side", (0, 12, 8), 0),
+                                ("iso", (-6, 14, 0), 2)):
+        w.cmd("teleport 0 0 0", echo=False)
+        v.preset(name)
+        v.draw()
+        check(v.cam.work_axis() == plane, f"{name}: work plane axis {v.cam.work_axis()}")
+        click(v, *screen_of(v, target))
+        got = w.s.t.p
+        tol = 1.5 / v.cam.scale                 # one pixel of rounding
+        check(np.abs(got - target).max() < tol, f"{name} click goto {got.round(2)} wanted {target}")
+    n = w.s.props()["items"]
+    click(v, *screen_of(v, (5, 5, 0)), state=1)
+    check(w.s.props()["items"] == n and abs(w.s.t.p[0] - 5) < 0.3, "shift+click jumps without drawing")
+
+    pose = w.s.t.p.copy()
+    az, el = v.cam.az, v.cam.el
+    drag(v, 100, 100, 160, 140)
+    check(v.cam.az != az and v.cam.el != el and np.allclose(w.s.t.p, pose), "drag rotates and does not move the turtle")
+    c0 = v.cam.center.copy()
+    drag(v, 100, 100, 150, 100, button=3)
+    check(not np.allclose(v.cam.center, c0) and not v.cam.auto, "right-drag pans")
+    c0 = v.cam.center.copy()
+    drag(v, 100, 100, 100, 150, state=1)
+    check(not np.allclose(v.cam.center, c0), "shift+drag pans")
+    W, H = v.size()
+    under = v.point_at(120, 90)
+    s0 = v.cam.scale
+    v._wheel(Ev(120, 90, delta=120), True)
+    check(v.cam.scale > s0, "wheel zooms in")
+    check(np.allclose(v.point_at(120, 90), under, atol=1e-6), "zoom keeps the point under the cursor")
+    v.fit()
+    check(v.cam.auto, "Fit frames the drawing again")
+    sx, sy = screen_of(v, w.s.t.p)
+    check(0 <= sx <= W and 0 <= sy <= H, "turtle on screen after Fit")
+    check(len(v.canvas.find_withtag("turtle")) == 3 and len(v.canvas.find_all()) > 30, "view drew turtle + solids")
+
+    w.cmd("onclick_seen = 0", echo=False)
+    click(v, 50, 50, button=3)
+    check("onscreenclick" in w.v_last.get(), f"right-click reports ({w.v_last.get()!r})")
+
+    v.preset("iso")
+    w.cmd("cube 5", echo=False)
+    v.draw()
+    _p, _i, closed, _n = v._triangles()
+    check(closed.all(), "all shells closed")
+    w._view_key("rotate", 15, 0, always=True)
+    w._view_key("zoom", 1.25, always=True)
+    w._view_key("preset", "top", always=True)
+    check(v.cam.el == 90, "Ctrl-key view commands")
 
 
 def main():
@@ -131,17 +213,7 @@ def main():
     w.apply_props()
     check(w.s.props()["fillmode"] == "hull", "fill mode combo")
 
-    # plan view click
-    root.update()
-    w.draw_plan()
-    cx, cy, s = w._plan_map
-
-    class E:
-        x = cx + 10 * s
-        y = cy - 20 * s
-    w._plan_click(E, False)
-    p = w.s.props()
-    check(abs(p["x"] - 10) < 0.2 and abs(p["y"] - 20) < 0.2, f"plan click goto ({p['x']:.2f}, {p['y']:.2f})")
+    view_checks(root, w)
 
     # script tab
     w.show_script()

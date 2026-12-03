@@ -1337,6 +1337,7 @@ def main():
                 send("CMD lights")
         if section("windows", "Windows"):
             for label, cmd in (("Camera Director", "director"), ("Lathe tool", "lathe"),
+                               ("Turtle Studio", "turtle_studio"),
                                ("Render POV-Ray", "render"), ("Viewer window", "viewer")):
                 if g.button(label):
                     if cmd == "render":

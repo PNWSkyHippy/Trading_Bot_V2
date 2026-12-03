@@ -350,9 +350,12 @@ def _d_scripts(c):
 # --------------------------------------------------------------- topics
 TOPICS = {}
 
-def _topic(tid, title, body, draw=None):
-    """Register a help topic: id, title, body text and an optional diagram function."""
-    TOPICS[tid] = {"title": title, "body": body.strip("\n"), "draw": draw}
+def _topic(tid, title, body, draw=None, mono=False):
+    """Register a help topic: id, title, body text and an optional diagram function.
+
+    mono=True is for reference tables: fixed-width text and no diagram area.
+    """
+    TOPICS[tid] = {"title": title, "body": body.strip("\n"), "draw": draw, "mono": mono}
 
 _topic("overview", "Welcome / Overview", """
 A sandbox for building 3-D scenes out of simple parts and rendering them.
@@ -769,6 +772,199 @@ turtle_lib/gen_example.py.  Negative arguments: "goto 5 -3 0" is three numbers;
 write 5-3 or 5 - 3 to subtract.  A part must be defined before it is placed.
 """, None)
 
+_topic("turtle studio", "Turtle Studio - design by turtle", """
+Every command and key is listed in "Turtle commands & keys" (F1 inside the studio).
+
+Tools menu -> "Turtle Studio...".  A live 3D turtle you steer by typing, clicking buttons
+or using the arrow keys.  What it draws shows in the 3D view (and the Taichi preview) as a
+ghost until you press Commit; Commit turns it into ordinary scene objects.
+
+Tabs:
+  Console   type LOGO ("fd 20", "rt 90", "up 45", "circle 10", "sphere 5"); Up/Down recall
+            old lines; every line is one undo step.  A bad line changes nothing.
+  Pad       a 3D view of the drawing, step / turn sizes and buttons for move, pitch,
+            roll, pen, fill and stamps.  In the view: drag = rotate, right-drag = pan,
+            wheel = zoom, click = walk there.  Top / Front / Side / Iso / Fit buttons.
+            Arrow keys / PgUp / PgDn / , . / Home / Space steer the turtle.
+  Pen      every property in a form: pen + fill colour (... picks), pensize, detail, fill
+            mode (flat / hull / ...), fill thickness, joints, pen, pose x y z heading pitch roll.
+            Apply sends only the boxes you changed; "Revert boxes" resets the form.
+  Script    shows the whole design as LOGO text.  "Rebuild from this text" replaces the design
+            (the old one comes back if the text has an error); "Run this text" appends.
+
+Bottom row: Undo, Clear drawing, Reset, Open / Add / Save .logo.  The design is autosaved
+(turtle_studio_autosave.logo) and offered back after a crash.
+
+Commit: type a name prefix, tick "Fuse into solids" for watertight bodies, "Clear drawing
+after" to start fresh.  You get one mesh object per colour (prefix + turtle_<colour>).  Those
+take Move / Rotate / Scale / Group / CSG / Hollow / Replicate / Export STL exactly like a
+box or sphere.  Tip: overlap the parts you want fused - merely touching faces are fragile.
+
+LOGO essentials: the turtle starts at the origin facing +X, left = +Y, up = +Z ("up 90"
+points it at +Z).  Stamps (cube box sphere cylinder cone) start AT the turtle and extend
+FORWARD.  beginfill..endfill (fillthick t) makes a solid; push/pop save and restore the
+turtle; repeat n [..], to name :a .. end, make, if, for.  Functions need parentheses:
+sqrt(16).  Colours are names or #rrggbb.  Bare "xcor" "heading" ... print a value.
+
+Hollow note: a hollow mesh opens along WORLD Z, so build the part standing up.
+
+Headless / AI: the same studio is in the command layer (commands3d.py: tt, ttblock..endtt,
+tundo, tclear, treset, tset, tprops, tsource, tsave, tload, tcommit) and the MCP server
+(mcp3d_server.py: turtle_cmd, turtle_commit, ...).  rocket_holder.cmds designs a printable
+rocket toothbrush holder that way.
+""", None)
+
+_topic("turtle commands", "Turtle commands & keys", """
+Type these in the Studio's Console or "turtle>" line, or in a .logo script.
+Upper or lower case both work.  Several commands can share one line.
+n, a, r, s... = a number, a variable or an expression.  Angles are in degrees.
+Start: at 0 0 0, facing +X, left = +Y, up = +Z.  ; or # starts a comment.
+
+MOVE
+  fd n        forward n            (also: forward)
+  bk n        back n               (also: back, backward)
+  goto x y z  go to a point, drawing if the pen is down  (setpos, setposition)
+  teleport x y z      jump to a point, never draws
+  setx v / sety v / setz v         change one coordinate
+  home        back to 0 0 0 facing +X (draws no tube)
+
+TURN
+  rt a        turn right           (right)
+  lt a        turn left            (left, yaw)
+  up a        pitch the nose up    (pitch)   NOT pen up - that is pu
+  down a      pitch the nose down            NOT pen down - that is pd
+  roll a      roll about the forward axis (+ = right)
+  setheading a (seth)   setpitch a (-90..90)   setroll a      absolute angles
+  setorientation h p r  heading, pitch and roll at once
+
+CURVES
+  circle r            full circle, turning left, flat
+  arc r extent        part of a circle, extent in degrees
+  arcs r extent steps same, with a set number of straight segments
+  circlev r           vertical circle          arcv r extent   vertical arc
+  A negative r bends the other way.
+
+PEN AND COLOUR
+  pu / pd       pen up / pen down         (penup, pendown)
+  pensize r     tube RADIUS (0 draws nothing)    width d   tube diameter
+  pencolor c    tube colour      fillcolor c   solid and fill colour
+  color c       sets both
+                c = a name (red), #rrggbb, or three numbers r g b (0..1)
+  joints on|off     round joints between tube pieces
+  detail n          number of sides on round things (3 or more)
+
+SOLIDS  (made in the fill colour)
+  cube s        sphere r          centred on the turtle
+  box dx dy dz  cylinder r h  cone r h      start at the turtle, go FORWARD
+  dot d         a ball of diameter d in the pen colour (plain "dot" works too)
+
+FILLED SHAPES
+  beginfill ... endfill    fill the path walked between  (begin_fill, end_fill)
+  fillthick t              thickness of the fill (0 = flat sheet)
+  fillmode auto|slab|hull|flat
+      auto  slab if fillthick > 0, else flat      slab  solid plate
+      flat  open sheet (not printable)            hull  solid wrapped around
+                                                        all the points
+  begin_poly ... end_poly   record a polygon
+  addshape name            save that polygon as a stamp shape (register_shape)
+
+STAMPS AND THE TURTLE SHAPE
+  shape name    arrow classic turtle circle sphere square cube triangle cone
+                cylinder pyramid, or one you added
+  shapesize s   shapestretch sx sy sz   tilt a   settiltangle a
+  shear f       (shearfactor)
+  shapetransform (9 numbers)          resizemode w
+  stamp         leave a copy of the shape here; its number is stampid
+  clearstamp n  clearstamps  clearstampn n (+n oldest, -n newest)
+  showturtle / hideturtle   (st / ht)
+  speed n       0..10, cosmetic only
+
+TEXT
+  write 'HELLO'   3D letters in the pen colour      fontsize h   letter height
+
+UNDO AND CLEAR
+  undo          take back the last step        setundobuffer n
+  clear         erase this turtle's drawing, stay where you are
+  reset         erase and go back to the start
+  clearscreen   erase everything, events and timers too
+  resetscreen   reset, and remove extra turtles
+
+REMEMBER A SPOT, MORE TURTLES
+  push / pop         save / restore position, direction, pen and colour
+  clone name         copy the turtle      select name   drive that one
+                     (the first turtle is named turtle)
+
+VARIABLES, LOOPS, PROCEDURES
+  make side 10        set a variable (let); use it as side or :side
+  repeat 4 [ fd side lt 90 ]
+  for i 1 5 [ fd i rt 90 ]            for i 0 10 step 2 [ print i ]
+  while side < 20 [ fd side make side side + 5 ]
+  if side > 5 [ cube 1 ] else [ sphere 1 ]
+  print xcor, ycor, 2 * pi
+
+  Define a procedure on one line (console) or over several (Script tab, file):
+      to square :s repeat 4 [ fd :s lt 90 ] end
+      to square :s
+        repeat 4 [ fd :s lt 90 ]
+      end
+  Then "square 5" runs it. On one line, write parameters with the colon
+  (:s), so they are not mistaken for commands.
+
+PARTS AND GROUPS
+  part name :a ... endpart    a reusable assembly (one line or several)
+  place name args [as inst] [mirror l|f|u] [scale s]
+  group name ... endgroup     keep these pieces together
+  use file                    load file.logo (this folder or turtle_lib)
+
+MATHS
+  + - * / % ^ ( )     == != < > <= >=     pi true false
+  sin cos tan asin acos atan atan2 sqrt abs min max int floor ceil round
+  pow exp log rand hypot        parentheses needed: sqrt(16), rand(1,10)
+  Negative numbers: "goto 5 -3 0" is three numbers; to subtract write 5 - 3.
+
+VALUES YOU CAN USE OR PRINT  (type one alone on a line to see it)
+  xcor ycor zcor heading pitch roll isdown filling isvisible
+  pensize width fillthick speed detail stamps items
+  distance(x,y,z)   towards(x,y)   towardspitch(x,y,z)
+
+SCREEN SETTINGS
+  degrees   radians   fullcircle n        angle units
+  mode standard|logo      logo: heading 0 = +Y, turning clockwise
+  colormode 1|255         range of r g b numbers
+  bgcolor title tracer update delay listen   accepted, no effect expected here
+
+EVENTS
+  onkey 'a' [ fd 5 ]          press a in the view (not while typing in a box)
+  onscreenclick [ goto clickx clicky clickz ]    right-click in the view
+  ontimer 500 [ fd 5 ]        runs when you then type  mainloop
+                              (done, bye and exitonclick do the same)
+  onclick, onkeypress, onkeyrelease are accepted, but nothing in the Studio
+  triggers them.
+
+KEYS  (when you are not typing in a box)
+  Up / Down          forward / back by Step
+  Left / Right       turn left / right by Turn
+  PgUp / PgDn        pitch up / down by Turn
+  , and .            roll left / right by Turn
+  Home               go home           Space      pen up / down
+  Enter              run the command line
+  Up / Down          (in the command line) recall earlier lines
+  Ctrl+Z             undo              F1         this page
+
+3D VIEW  (Pad tab)
+  drag                       rotate
+  right or middle drag       pan       (also Shift+drag)
+  mouse wheel                zoom toward the pointer
+  click                      walk there       Shift+click   jump, no line
+  right click                runs onscreenclick
+  Ctrl+1 / 2 / 3 / 4         Top / Front / Side / Iso view
+  Ctrl+0                     Fit everything
+  Ctrl+= / Ctrl+-            zoom in / out
+  Ctrl+arrows                rotate and tilt the view
+  A click lands on the plane named in the view (floor, front or side), at the
+  turtle's own height, so turn the view first to draw in another direction.
+""", None, mono=True)
+
 _topic("lights", "Lights - lamps in the scene (F5)", """
 The Lights panel (F5, or the "Lights" button on the POV row) is where you add,
 remove and shape the individual lamps.  Out of the box the scene uses an
@@ -874,7 +1070,7 @@ separate.  The app reopens whatever scene you last worked in.
 # index: (section label, [topic ids])
 GROUPS = [
     ("Getting started", ["overview", "navigate", "tree", "keys", "files"]),
-    ("Building", ["add", "scripts"]),
+    ("Building", ["add", "scripts", "turtle", "turtle studio", "turtle commands"]),
     ("Changing objects", ["transforms", "pivot", "replicate", "ring", "align"]),
     ("Combining", ["groups", "twin", "csg", "hollow"]),
     ("Looks", ["colors", "material", "layers"]),
@@ -922,8 +1118,9 @@ class HelpWindow:
                             bg=BG, padx=8, pady=6, height=8)
         sb = ttk.Scrollbar(tf, orient=tk.VERTICAL, command=self.text.yview)
         self.text.configure(yscrollcommand=sb.set)
+        sb.pack(side=tk.RIGHT, fill=tk.Y)          # first, so wide text can't squeeze it out
         self.text.pack(side=tk.LEFT, fill=tk.BOTH, expand=True)
-        sb.pack(side=tk.RIGHT, fill=tk.Y)
+        self.text_frame = tf
         pane.add(right, weight=1)
 
         self._iid = {}                 # topic id -> tree row id
@@ -961,6 +1158,15 @@ class HelpWindow:
         self.current = tid
         self.title_lbl.config(text=t["title"])
         self.canvas.delete("all")
+        if t["mono"]:                       # a reference page: all text, no diagram
+            self.canvas.pack_forget()
+            self.text.config(font=("Consolas", 10))
+            self.top.update_idletasks()
+            if self.top.winfo_width() < 900 and self.top.winfo_height() < 700:
+                self.top.geometry("900x700")    # room for 78 columns and more rows
+        else:
+            self.canvas.pack(pady=(6, 6), before=self.text_frame)
+            self.text.config(font=("Segoe UI", 10))
         if t["draw"]:
             try:
                 t["draw"](self.canvas)

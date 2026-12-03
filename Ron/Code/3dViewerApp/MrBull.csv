@@ -576,10 +576,7 @@ pov,studio:Chrome,1
 group,g4/g4_2
 move,0,0,1.6
 scale,0.7,point,0,-6,2.3
-move,-0.4,-7.6,0
-move,0.4,3,0
-move,0,3.6,0
-move,0,0,-1.166
+move,0,-1,-1.166
 mesh3d,spherecap1_4,white,skyblue
 mesh,spherecap1_4_slice_20261101-054520.stl
 pov,studio:Chrome,1
@@ -993,3 +990,5 @@ pov,studio:Chrome,1
 group,g4/g4_35/g4_36
 zrot,340,point,0,0,0
 move,0,0,-1.166
+mesh3d,testurtle,white,teal
+mesh,turtle_testurtle_20261203-060503_0.stl
