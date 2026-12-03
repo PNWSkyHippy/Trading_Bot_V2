@@ -1,33 +1,53 @@
 """turtle3d.py - a 3D LOGO for the viewer.  Pure numpy, no Tk.
 
-A turtle walks in 3D leaving tubes, stamps solids, fills flat polygons, and whole
-sub-assemblies (PART) can be placed again and again - mirrored, scaled - nested into
-torso / head / arm hierarchies.  Output is triangle meshes grouped by instance path, so
+A turtle walks in 3D leaving tubes, stamps its shape, fills solid polygons, writes 3D text,
+and whole sub-assemblies (PART) can be placed again and again - mirrored, scaled - nested
+into torso / head / arm hierarchies.  Output is triangle meshes grouped by instance path, so
 it rides the viewer's colour / transform / Taichi / POV-Ray / STL rails unchanged.
+
+This module is the LANGUAGE (tokenizer, parser, interpreter).  The turtle machinery itself -
+every command, undo, fills, stamps, events - lives in turtle_core.Studio, shared with the
+Python API (`turtle_core.Turtle`, 2D-turtle method names) and the viewer's Turtle Studio.
+Geometry (tubes, slabs, hulls, shapes, text, watertight bake) is turtle_geom.
 
 A program is plain text, so a Python script can write one (fractals, equations ...):
     import turtle3d
     turtle3d.run_file("mickey.logo", session)          # -> scene entries (Session or App)
     facets = turtle3d.facets(open("x.logo").read())    # -> [(a,b,c,normal)] for STL/OBJ
+    lg = turtle3d.Logo(); lg.exec("fd 10  rt 90  fd 10")   # persistent: lg.st is the Studio
 
 Language (case-insensitive; ';' or '#' starts a comment; free-form whitespace)
   Frame     turtle starts at 0,0,0 facing +X, left = +Y, up = +Z
-  Move      fd n | bk n | goto x y z | home | pu | pd              (pd = pen draws a tube)
-  Turn      rt a | lt a   (yaw)    up a | down a   (pitch)    roll a   (bank, + = right)
-  Pen       pensize r | color name | joints on|off | detail n (sides, default 12)
-  Stamps    cube s | box dx dy dz | sphere r | cylinder r h | cone r h
-            (cube/sphere centred on the turtle; box/cylinder/cone run FORWARD from it,
-             centred sideways and up - so a limb is "cylinder 2 20")
-  Flat      beginfill  fd/rt ... endfill      (polygon of the path; fillthick t = solid slab)
-  State     push | pop   (save / restore turtle position, heading, pen, colour)
-  Control   repeat n [ ... ] | if expr [ ... ] else [ ... ] | for i a b [ ... ] (step s)
-            make name expr | to name :a :b ... end   (then:  name 3 4)
+  Move      fd n | bk n | goto x y z | teleport x y z | setx/sety/setz v | home | pu | pd
+  Turn      rt a | lt a (= yaw a)   up a | down a (= pitch a)   roll a   (bank, + = right)
+  Absolute  setheading a | setpitch a | setroll a | setorientation h p r
+  Curves    circle r | arc r extent | arcs r extent steps | circlev r | arcv r extent
+            (circle/arc turn LEFT in the flat plane; circlev/arcv in the vertical one)
+  Pen       pensize r (tube RADIUS) | width d (diameter) | pencolor c | fillcolor c | color c
+            joints on|off | detail n (sides, default 12)    colours: name, #rrggbb or r g b
+  Solids    cube s | box dx dy dz | sphere r | cylinder r h | cone r h | dot [d]
+            (cube/sphere centred on the turtle; box/cylinder/cone run FORWARD from it)
+  Shapes    shape name | shapesize s | shapestretch sx sy sz | shear f | tilt a | stamp
+            clearstamp id | clearstamps | clearstampn n | showturtle | hideturtle
+            shapes: classic arrow turtle circle sphere square cube triangle cone cylinder pyramid
+  Fill      beginfill  fd/rt ... endfill   fillmode auto|slab|hull|flat   fillthick t
+            begin_poly ... end_poly  addshape name   (a polygon becomes a stampable shape)
+  Text      write 'HELLO' | fontsize h              (3D stroke letters, in forward/up plane)
+  Undo      undo | setundobuffer n | clear | reset | clearscreen | resetscreen
+  Turtles   clone name | select name                 (several turtles share one drawing)
+  Screen    degrees | radians | fullcircle n | mode standard|logo | colormode 1|255 | bgcolor c
+  State     push | pop     queries (use in expressions or alone to print):
+            xcor ycor zcor heading pitch roll isdown filling isvisible pensize width speed
+            distance(x,y,z) towards(x,y,z) towardspitch(x,y,z)
+  Control   repeat n [ ... ] | while expr [ ... ] | if expr [ ... ] else [ ... ]
+            for i a b [ ... ] (step s) | make name expr | to name :a :b ... end | print ...
+  Events    onkey 'a' [ ... ] | onclick [ ... ] | onscreenclick [ ... ] | ontimer ms [ ... ]
   Parts     part name :a :b ... endpart            (a reusable assembly, own local frame)
             place name [args] [as inst] [mirror l|f|u ...] [scale s]
             group name ... endgroup                 (just a folder in the scene tree)
             use file                                (splice in turtle_lib/file.logo or ./file.logo)
-  Maths     + - * / % ^ ( ) comparisons == != < > <= >= ; sin cos tan asin acos atan (degrees),
-            sqrt abs min max int round pow exp log rand pi ; variables as :x or x
+  Maths     + - * / % ^ ( ) comparisons == != < > <= >= ; sin cos tan asin acos atan atan2
+            (degrees), sqrt abs min max int floor ceil round pow exp log rand hypot pi
 
   `place` puts a copy of the part at the turtle's position and orientation.  Local axes of
   a part are f (forward = its x), l (left = its y), u (up = its z).  `mirror l` flips the
@@ -42,30 +62,45 @@ import time
 
 import numpy as np
 
+import turtle_geom as G
+from turtle_core import (COMMANDS, QUERIES, QUERY_FUNCS, MAX_DEPTH, MAX_STEPS, Chunk, Screen,  # noqa: F401
+                         Studio, Turtle, TurtleError, TState, baked, default_studio, merged,
+                         orient_matrix, orient_of, reset_default)
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 LIB_DIR = os.path.join(HERE, "turtle_lib")
-
-
-class TurtleError(Exception):
-    pass
-
-
-MAX_STEPS = 2_000_000
-MAX_DEPTH = 400
-
 
 # ---------------------------------------------------------------- tokenizer
 _TOK = re.compile(r"""\s*(?:
     (?P<num>\d+\.?\d*(?:[eE][-+]?\d+)?|\.\d+)
+  | (?P<str>'[^']*')
+  | (?P<hex>\#[0-9A-Fa-f]{3}(?:[0-9A-Fa-f]{3})?(?![0-9A-Za-z_]))
   | (?P<word>[:"]?[A-Za-z_][A-Za-z0-9_]*)
   | (?P<op><=|>=|==|!=|[-+*/%^(),<>=\[\]])
 )""", re.X)
+_HEX_AT = re.compile(r"#[0-9A-Fa-f]{3}(?:[0-9A-Fa-f]{3})?(?![0-9A-Za-z_])")
+_COLOR_PREV = re.compile(r"\b(?:color|pencolor|fillcolor|bgcolor)\s+$", re.I)
+
+
+def _strip_comment(raw):
+    """Cut a line at its comment: ';' or '#', except inside 'quotes' or a #hex colour after `color`."""
+    q = False
+    for i, ch in enumerate(raw):
+        if ch == "'":
+            q = not q
+        elif not q:
+            if ch == ";":
+                return raw[:i]
+            if ch == "#" and not (_HEX_AT.match(raw, i) and _COLOR_PREV.search(raw[:i])):
+                return raw[:i]
+    return raw
 
 
 def tokenize(text):
+    """Text -> [(kind, value, line, glued)]; kind = num | word | str | op."""
     toks = []
     for ln, raw in enumerate(text.splitlines(), 1):
-        line = re.split(r"[;#]", raw, 1)[0]
+        line = _strip_comment(raw)
         pos = 0
         while pos < len(line):
             if not line[pos:].strip():
@@ -74,10 +109,14 @@ def tokenize(text):
             if not m:
                 raise TurtleError(f"line {ln}: can't read '{line[pos:].strip()[:20]}'")
             start, pos = m.start(m.lastgroup), m.end()
-            glued = (start > 0 and line[start - 1] in " 	" and pos < len(line)
-                     and line[pos] not in " 	")      # " -3": a new (negative) argument
+            glued = (start > 0 and line[start - 1] in " \t" and pos < len(line)
+                     and line[pos] not in " \t")      # " -3": a new (negative) argument
             if m.group("num") is not None:
                 toks.append(("num", float(m.group("num")), ln, False))
+            elif m.group("str") is not None:
+                toks.append(("str", m.group("str")[1:-1], ln, False))
+            elif m.group("hex") is not None:
+                toks.append(("word", m.group("hex").lower(), ln, False))
             elif m.group("word") is not None:
                 w = m.group("word")
                 toks.append(("word", w.lower().lstrip(':"'), ln, False))
@@ -117,29 +156,31 @@ def _find_lib(name, base_dir):
 
 
 # ---------------------------------------------------------------- parser
-ARITY = {"fd": 1, "forward": 1, "bk": 1, "back": 1, "rt": 1, "right": 1, "lt": 1, "left": 1,
-         "up": 1, "down": 1, "roll": 1, "pu": 0, "pd": 0, "penup": 0, "pendown": 0, "home": 0,
-         "goto": 3, "pensize": 1, "detail": 1, "cube": 1, "box": 3, "sphere": 1,
-         "cylinder": 2, "cone": 2, "beginfill": 0, "endfill": 0, "fillthick": 1,
-         "push": 0, "pop": 0}
-WORD_ARG = {"color": 1, "joints": 1}
+# canonical command table comes from turtle_core; the language also takes these optional args
+OPTIONAL = {"dot": "N", "clone": "W"}
+KEYWORDS = {"repeat", "while", "if", "else", "for", "step", "make", "let", "to", "end", "part",
+            "endpart", "group", "endgroup", "place", "use", "print", "onkey", "onkeypress",
+            "onkeyrelease", "onclick", "onscreenclick", "ontimer"}
 FUNCS = {
     "sin": lambda a: math.sin(math.radians(a)), "cos": lambda a: math.cos(math.radians(a)),
     "tan": lambda a: math.tan(math.radians(a)), "asin": lambda a: math.degrees(math.asin(a)),
     "acos": lambda a: math.degrees(math.acos(a)), "atan": lambda a: math.degrees(math.atan(a)),
+    "atan2": lambda a, b: math.degrees(math.atan2(a, b)), "hypot": math.hypot,
     "sqrt": math.sqrt, "abs": abs, "min": min, "max": max, "int": lambda a: float(int(a)),
+    "floor": lambda a: float(math.floor(a)), "ceil": lambda a: float(math.ceil(a)),
     "round": lambda a: float(round(a)), "pow": pow, "exp": math.exp, "log": math.log,
     "rand": lambda a=1.0, b=None: random.uniform(a, b) if b is not None else random.uniform(0, a),
 }
 CONSTS = {"pi": math.pi, "true": 1.0, "false": 0.0}
 PLACE_KW = ("as", "mirror", "scale")
+_EVENT_KEYS = ("onkey", "onkeypress", "onkeyrelease")
 
 
 class Parser:
-    def __init__(self, toks):
+    def __init__(self, toks, arity=None):
         self.t = toks
         self.i = 0
-        self.arity = {}                      # user to/part name -> parameter count
+        self.arity = dict(arity or {})       # user to/part name -> parameter count
         self._prescan()
 
     def _prescan(self):
@@ -176,6 +217,20 @@ class Parser:
         if tk[0] != "word":
             raise TurtleError(f"line {tk[2]}: expected a name")
         return tk[1]
+
+    def _stmt_word(self, w):
+        return w in COMMANDS or w in KEYWORDS or w in self.arity
+
+    def _expr_start(self, ln):
+        """True if the next token begins an expression on line `ln` (for optional arguments)."""
+        tk = self.peek()
+        if tk[0] == "eof" or tk[2] != ln:
+            return False
+        if tk[0] == "num":
+            return True
+        if tk[0] == "op":
+            return tk[1] in ("(", "-", "+")
+        return tk[0] == "word" and not self._stmt_word(tk[1])
 
     # -- expressions (precedence climbing)
     def expr(self):
@@ -225,7 +280,7 @@ class Parser:
             self.expect_op(")")
             return e
         if tk[0] == "word":
-            if self.is_op("(") and tk[1] in FUNCS:
+            if self.is_op("(") and (tk[1] in FUNCS or tk[1] in QUERY_FUNCS):
                 self.take()
                 args = []
                 if not self.is_op(")"):
@@ -234,8 +289,10 @@ class Parser:
                         self.take()
                         args.append(self.expr())
                 self.expect_op(")")
-                return ("call", tk[1], args)
+                return ("call" if tk[1] in FUNCS else "qcall", tk[1], args)
             return ("var", tk[1], tk[2])
+        if tk[0] == "str":
+            raise TurtleError(f"line {tk[2]}: a quoted text is not a number")
         raise TurtleError(f"line {tk[2]}: expected a number or variable")
 
     # -- statements
@@ -266,17 +323,54 @@ class Parser:
             out.append(self.stmt())
         return out
 
+    def _arg(self, kind, ln):
+        """One command argument of the given kind letter."""
+        if kind == "n":
+            return self.expr()
+        tk = self.peek()
+        if kind == "w":
+            tk = self.take()
+            if tk[0] in ("word", "str"):
+                return str(tk[1])
+            if tk[0] == "num":
+                return f"{tk[1]:g}"
+            raise TurtleError(f"line {tk[2]}: expected a name")
+        if kind == "s":
+            if tk[0] in ("str", "word"):
+                self.take()
+                return str(tk[1])
+            return ("fmt", self.expr())
+        if kind == "c":
+            if tk[0] in ("word", "str"):
+                self.take()
+                return str(tk[1])
+            return ("rgb", [self.expr(), self.expr(), self.expr()])
+        raise TurtleError(f"line {ln}: internal: bad argument kind '{kind}'")
+
     def stmt(self):
         tk = self.take()
         if tk[0] != "word":
             raise TurtleError(f"line {tk[2]}: unexpected '{tk[1]}'")
         w, ln = tk[1], tk[2]
-        if w in ARITY:
-            return ("cmd", w, [self.expr() for _ in range(ARITY[w])], ln)
-        if w in WORD_ARG:
-            return ("cmd", w, [self.word() if self.peek()[0] == "word" else self.take()[1]], ln)
+        if w in QUERIES and (w not in COMMANDS or not self._expr_start(ln)):
+            return ("print", [("var", w, ln)], ln)          # a bare query: print it
+        if w in COMMANDS:
+            canon, kinds = COMMANDS[w]
+            opt = OPTIONAL.get(canon, "")
+            if opt:
+                args = []
+                if opt == "N" and self._expr_start(ln):
+                    args.append(self.expr())
+                elif opt == "W" and self.peek()[2] == ln and (
+                        self.peek()[0] == "str" or (self.peek()[0] == "word"
+                                                    and not self._stmt_word(self.peek()[1]))):
+                    args.append(self._arg("w", ln))
+                return ("cmd", canon, args, ln)
+            return ("cmd", canon, [self._arg(k, ln) for k in kinds], ln)
         if w == "repeat":
             return ("repeat", self.expr(), self.block(), ln)
+        if w == "while":
+            return ("while", self.expr(), self.block(), ln)
         if w == "if":
             cond, yes, no = self.expr(), self.block(), []
             if self.peek()[0] == "word" and self.peek()[1] == "else":
@@ -292,6 +386,19 @@ class Parser:
             return ("for", var, a, b, step, self.block(), ln)
         if w in ("make", "let"):
             return ("make", self.word(), self.expr(), ln)
+        if w == "print":
+            items = [self._arg("s" if self.peek()[0] == "str" else "n", ln)]
+            while self.is_op(","):
+                self.take()
+                items.append(self._arg("s" if self.peek()[0] == "str" else "n", ln))
+            return ("print", items, ln)
+        if w in _EVENT_KEYS:
+            key = self._arg("w", ln).lower()
+            return ("on", w, key, self.block(), ln)
+        if w in ("onclick", "onscreenclick"):
+            return ("on", w, None, self.block(), ln)
+        if w == "ontimer":
+            return ("ontimer", self.expr(), self.block(), ln)
         if w in ("to", "part"):
             name = self.word()
             params = []
@@ -323,105 +430,20 @@ class Parser:
         raise TurtleError(f"line {ln}: unknown command '{w}'")
 
 
-# ---------------------------------------------------------------- geometry helpers
-def _unit(v):
-    n = np.linalg.norm(v)
-    return v / n if n > 0 else v
-
-
-def _box_pts(f0, f1, w, h):
-    """12 triangles of a box spanning f0..f1, lateral +-w/2, vertical +-h/2, in (f,l,u)."""
-    x0, x1, y, z = f0, f1, w / 2, h / 2
-    P = np.array([[x0, -y, -z], [x1, -y, -z], [x1, y, -z], [x0, y, -z],
-                  [x0, -y, z], [x1, -y, z], [x1, y, z], [x0, y, z]], float)
-    quads = [(0, 3, 2, 1), (4, 5, 6, 7), (0, 1, 5, 4), (2, 3, 7, 6), (1, 2, 6, 5), (3, 0, 4, 7)]
-    return np.array([P[[a, b, c]] for q in quads for a, b, c in ((q[0], q[1], q[2]), (q[0], q[2], q[3]))])
-
-
-def _sphere_pts(r, n):
-    n = max(6, n)
-    rings = max(4, n // 2)
-    tris = []
-    for i in range(rings):
-        a0, a1 = math.pi * i / rings, math.pi * (i + 1) / rings
-        for j in range(n):
-            b0, b1 = 2 * math.pi * j / n, 2 * math.pi * (j + 1) / n
-            p = lambda a, b: (r * math.sin(a) * math.cos(b), r * math.sin(a) * math.sin(b),  # noqa: E731
-                              r * math.cos(a))
-            p00, p01, p10, p11 = p(a0, b0), p(a0, b1), p(a1, b0), p(a1, b1)
-            if i > 0:
-                tris.append((p00, p01, p10))
-            if i < rings - 1:
-                tris.append((p01, p11, p10))
-    # local sphere is built about +z; orientation is irrelevant for a sphere
-    return _fix_winding(np.array(tris, float), np.zeros(3))
-
-
-def _cyl_pts(r0, r1, h, n):
-    """Cylinder / cone along +f from 0..h (axis f); cross-section in (l,u). r1=0 -> cone."""
-    n = max(3, n)
-    tris = []
-    ang = [2 * math.pi * k / n for k in range(n + 1)]
-    ring = lambda r, f: [(f, r * math.cos(a), r * math.sin(a)) for a in ang]  # noqa: E731
-    A, B = ring(r0, 0.0), ring(r1, h)
-    for k in range(n):
-        if r1 > 1e-12:
-            tris.append((A[k], B[k], B[k + 1]))
-        tris.append((A[k], B[k + 1], A[k + 1]) if r1 > 1e-12 else (A[k], B[0], A[k + 1]))
-        tris.append(((0.0, 0.0, 0.0), A[k + 1], A[k]))
-        if r1 > 1e-12:
-            tris.append(((h, 0.0, 0.0), B[k], B[k + 1]))
-    return np.array(tris, float)
-
-
-def _fix_winding(tris, centre):
-    """Make a closed, roughly convex mesh face outward (used for the primitives)."""
-    if not len(tris):
-        return tris
-    nrm = np.cross(tris[:, 1] - tris[:, 0], tris[:, 2] - tris[:, 0])
-    mid = tris.mean(1) - centre
-    flip = np.einsum("ij,ij->i", nrm, mid) < 0
-    out = tris.copy()
-    out[flip] = out[flip][:, [0, 2, 1]]
-    return out
-
-
 # ---------------------------------------------------------------- interpreter
-class Chunk:
-    __slots__ = ("path", "color", "tris")
+class Logo:
+    """A persistent LOGO interpreter on a Studio: definitions, variables and the drawing survive
+    between exec() calls, so a console can feed it one line at a time."""
 
-    def __init__(self, path, color, tris):
-        self.path, self.color, self.tris = path, color, tris
-
-
-class Turtle:
-    def __init__(self):
-        self.p = np.zeros(3)
-        self.A = np.eye(3)                 # columns: forward, left, up
-        self.pen = True
-        self.size = 0.5
-        self.color = "white"
-        self.joints = True
-        self.detail = 12
-        self.thick = 0.0
-
-    def copy(self):
-        t = Turtle()
-        t.p, t.A = self.p.copy(), self.A.copy()
-        t.pen, t.size, t.color, t.joints, t.detail, t.thick = (
-            self.pen, self.size, self.color, self.joints, self.detail, self.thick)
-        return t
-
-
-class Interp:
-    def __init__(self, parser, collect=None):
-        self.parser = parser
+    def __init__(self, studio=None, base_dir=None):
+        self.st = studio or Studio()
         self.defs = {}
-        self.chunks = []
-        self.steps = 0
-        self.depth = 0
+        self.arity = {}
+        self.genv = {}
         self.counter = {}
-        self.collect = collect
+        self.depth = 0
+        self.steps = 0
+        self.base_dir = base_dir
 
     # -- expression eval
     def ev(self, n, env):
@@ -435,54 +457,81 @@ class Interp:
                     return scope[name]
             if name in CONSTS:
                 return CONSTS[name]
+            if name in QUERIES:
+                return self.st.query(name)
             raise TurtleError(f"line {n[2]}: '{name}' has no value (use make {name} ...)")
         if k == "neg":
             return -self.ev(n[1], env)
         if k == "call":
-            return float(FUNCS[n[1]](*[self.ev(a, env) for a in n[2]]))
+            try:
+                return float(FUNCS[n[1]](*[self.ev(a, env) for a in n[2]]))
+            except (ValueError, ZeroDivisionError, OverflowError, TypeError) as exc:
+                raise TurtleError(f"maths error in {n[1]}(): {exc}")
+        if k == "qcall":
+            return float(self.st.query(n[1], *[self.ev(a, env) for a in n[2]]))
         op, a, b = n[1], self.ev(n[2], env), self.ev(n[3], env)
         try:
-            if op == "+": return a + b
-            if op == "-": return a - b
-            if op == "*": return a * b
-            if op == "/": return a / b
-            if op == "%": return math.fmod(a, b)
-            if op == "^": return a ** b
+            if op == "+":
+                return a + b
+            if op == "-":
+                return a - b
+            if op == "*":
+                return a * b
+            if op == "/":
+                return a / b
+            if op == "%":
+                return math.fmod(a, b)
+            if op == "^":
+                return a ** b
         except (ZeroDivisionError, OverflowError, ValueError) as exc:
             raise TurtleError(f"maths error in '{a} {op} {b}': {exc}")
         return float({"<": a < b, ">": a > b, "<=": a <= b, ">=": a >= b,
                       "==": abs(a - b) < 1e-9, "!=": abs(a - b) >= 1e-9}[op])
+
+    def _arg(self, a, env):
+        if isinstance(a, str):
+            return a
+        if a[0] == "rgb":
+            return tuple(self.ev(x, env) for x in a[1])
+        if a[0] == "fmt":
+            return f"{self.ev(a[1], env):g}"
+        return self.ev(a, env)
 
     # -- definitions
     def predefine(self, stmts):
         for s in stmts:
             if s[0] == "def":
                 self.defs[s[2]] = s
-            elif s[0] in ("group",):
+            elif s[0] == "group":
                 self.predefine(s[2])
 
     # -- execution
-    def run(self, stmts, env, tu, base, path):
+    def run(self, stmts, env):
         for s in stmts:
             self.steps += 1
             if self.steps > MAX_STEPS:
                 raise TurtleError("program too long (step limit hit - infinite loop?)")
-            self.exec(s, env, tu, base, path)
+            self.execute(s, env)
 
-    def exec(self, s, env, tu, base, path):
-        k = s[0]
+    def execute(self, s, env):
+        k, st = s[0], self.st
         if k == "cmd":
-            vals = [a if isinstance(a, str) else self.ev(a, env) if isinstance(a, tuple) else a
-                    for a in s[2]]
+            vals = [self._arg(a, env) for a in s[2]]
             try:
-                self.command(s[1], vals, tu, base, path)
+                r = st.do(s[1], *vals)
             except TurtleError as exc:
-                raise TurtleError(f"line {s[3]}: {exc}")
+                msg = str(exc)
+                raise TurtleError(msg if msg.startswith("line ") else f"line {s[3]}: {msg}")
+            if s[1] == "stamp":
+                env[-1]["stampid"] = float(r)
         elif k == "repeat":
             for _ in range(int(round(self.ev(s[1], env)))):
-                self.run(s[2], env, tu, base, path)
+                self.run(s[2], env)
+        elif k == "while":
+            while self.ev(s[1], env):
+                self.run(s[2], env)
         elif k == "if":
-            self.run(s[2] if self.ev(s[1], env) else s[3], env, tu, base, path)
+            self.run(s[2] if self.ev(s[1], env) else s[3], env)
         elif k == "for":
             a, b, step = self.ev(s[2], env), self.ev(s[3], env), self.ev(s[4], env)
             if step == 0:
@@ -492,223 +541,130 @@ class Interp:
             env2 = env + [scope]
             while (v <= b + 1e-9) if step > 0 else (v >= b - 1e-9):
                 scope[s[1]] = v
-                self.run(s[5], env2, tu, base, path)
+                self.run(s[5], env2)
                 v += step
         elif k == "make":
             env[-1][s[1]] = self.ev(s[2], env)
+        elif k == "print":
+            vals = [a if isinstance(a, str) else (f"{self.ev(a, env):g}" if a[0] != "fmt"
+                                                  else self._arg(a, env)) for a in s[1]]
+            line = " ".join(vals)
+            st.log.append(line)
+            st._hook("print", line)
         elif k == "def":
             self.defs[s[2]] = s
         elif k == "group":
-            self.run(s[2], env, tu, base, path + (s[1],))
+            keep = st.path
+            st.path = keep + (s[1],)
+            try:
+                self.run(s[2], env)
+            finally:
+                st.path = keep
         elif k == "call":
             d = self.defs.get(s[1])
             if not d:
                 raise TurtleError(f"line {s[3]}: '{s[1]}' is not defined")
             self.depth += 1
             if self.depth > MAX_DEPTH:
+                self.depth = 0
                 raise TurtleError("recursion too deep")
             scope = dict(zip(d[3], [self.ev(a, env) for a in s[2]]))
-            self.run(d[4], [{}, scope], tu, base, path)      # procedures see only their own args
-            self.depth -= 1
+            try:
+                self.run(d[4], [{}, scope])          # procedures see only their own args
+            finally:
+                self.depth = max(0, self.depth - 1)
         elif k == "place":
-            self.place(s, env, tu, base, path)
+            self.place(s, env)
+        elif k == "on":
+            self._on(s, env)
+        elif k == "ontimer":
+            st.ontimer(self._closure(s[2], env, st.t.name, ()), int(self.ev(s[1], env)))
 
-    def place(self, s, env, tu, base, path):
+    def _closure(self, stmts, env, turtle, argnames):
+        """A Python callable that runs a command block as `turtle`, binding args to variables."""
+        def fn(*a):
+            st = self.st
+            keep = st._cur
+            st._cur = st.turtles.get(turtle, keep)
+            try:
+                self.run(stmts, env + [dict(zip(argnames, a))])
+            finally:
+                st._cur = keep
+        return fn
+
+    def _on(self, s, env):
+        st = self.st
+        _k, kind, key, stmts, _ln = s
+        if kind in _EVENT_KEYS:
+            st.on({"onkey": "key", "onkeypress": "keypress", "onkeyrelease": "keyrelease"}[kind],
+                  key, self._closure(stmts, env, st.t.name, ()), add=True)
+        elif kind == "onclick":
+            st.on("click", (st.t.name, 1), self._closure(stmts, env, st.t.name, ("clickx", "clicky", "clickz")))
+        else:
+            st.on("screenclick", 1, self._closure(stmts, env, st.t.name, ("clickx", "clicky", "clickz")))
+
+    def place(self, s, env):
         _, name, args, inst, mirror, scale, ln = s
+        st = self.st
         d = self.defs.get(name)
         if not d or d[1] != "part":
             raise TurtleError(f"line {ln}: '{name}' is not a part")
+        tu = st.t
         base_name = inst or name
-        n = self.counter.get((path, base_name), 0)
-        self.counter[(path, base_name)] = n + 1
+        n = self.counter.get((st.path, base_name), 0)
+        self.counter[(st.path, base_name)] = n + 1
         iname = base_name if n == 0 else f"{base_name}_{n + 1}"
         F = np.diag([-1.0 if "f" in mirror else 1.0, -1.0 if "l" in mirror else 1.0,
                      -1.0 if "u" in mirror else 1.0])
         k = float(self.ev(scale, env) if isinstance(scale, tuple) else scale)
-        R, t = base
+        R, t = st.base
         # a mirror reflects the whole placement (position and orientation) in the current
         # part's own frame, so a part placed at +l with `mirror l` lands at -l.
-        child = (R @ F @ tu.A * k, R @ (F @ tu.p) + t)
+        child_base = (R @ F @ tu.A * k, R @ (F @ tu.p) + t)
         scope = dict(zip(d[3], [self.ev(a, env) for a in args]))
-        child_tu = Turtle()
-        child_tu.color, child_tu.size, child_tu.detail, child_tu.joints = (
-            tu.color, tu.size, tu.detail, tu.joints)
+        child = st.child_state(tu)
+        keep = (st._cur, st.base, st.path)
+        st.begin_compound()                           # the whole part is ONE undo step
+        st._cur, st.base, st.path = child, child_base, st.path + (iname,)
         self.depth += 1
         if self.depth > MAX_DEPTH:
+            self.depth = 0
             raise TurtleError("recursion too deep")
-        self.run(d[4], [{}, scope], child_tu, child, path + (iname,))
-        self.depth -= 1
+        try:
+            self.run(d[4], [{}, scope])
+        finally:
+            self.depth = max(0, self.depth - 1)
+            st._cur, st.base, st.path = keep
+            st.end_compound()
 
-    # -- commands
-    def emit(self, tu, base, path, local_tris):
-        """local_tris: (T,3,3) in the turtle's (f,l,u) frame at tu.p."""
-        R, t = base
-        P = (local_tris @ tu.A.T + tu.p) @ R.T + t
-        if np.linalg.det(R) < 0:
-            P = P[:, [0, 2, 1]]
-        self.chunks.append(Chunk(path, tu.color, P))
-
-    def emit_world(self, tu, base, path, pts_local):
-        R, t = base
-        P = pts_local @ R.T + t
-        if np.linalg.det(R) < 0:
-            P = P[:, [0, 2, 1]]
-        self.chunks.append(Chunk(path, tu.color, P))
-
-    def command(self, c, v, tu, base, path):
-        A = tu.A
-        if c in ("fd", "forward", "bk", "back"):
-            d = v[0] if c in ("fd", "forward") else -v[0]
-            new = tu.p + A[:, 0] * d
-            if tu.pen and abs(d) > 1e-12 and tu.size > 0:
-                self._tube(tu, base, path, tu.p, new)
-            tu.p = new
-            if self.fill is not None:
-                self.fill.append(tu.p.copy())
-        elif c in ("rt", "right", "lt", "left"):
-            a = math.radians(v[0] if c in ("lt", "left") else -v[0])
-            ca, sa = math.cos(a), math.sin(a)
-            f, l = A[:, 0].copy(), A[:, 1].copy()
-            A[:, 0], A[:, 1] = f * ca + l * sa, l * ca - f * sa
-        elif c in ("up", "down"):
-            a = math.radians(v[0] if c == "up" else -v[0])
-            ca, sa = math.cos(a), math.sin(a)
-            f, u = A[:, 0].copy(), A[:, 2].copy()
-            A[:, 0], A[:, 2] = f * ca + u * sa, u * ca - f * sa
-        elif c == "roll":
-            a = math.radians(v[0])
-            ca, sa = math.cos(a), math.sin(a)
-            l, u = A[:, 1].copy(), A[:, 2].copy()
-            A[:, 1], A[:, 2] = l * ca + u * sa, u * ca - l * sa
-        elif c in ("pu", "penup"):
-            tu.pen = False
-        elif c in ("pd", "pendown"):
-            tu.pen = True
-        elif c == "home":
-            tu.p, tu.A = np.zeros(3), np.eye(3)
-        elif c == "goto":
-            new = np.array(v[:3], float)
-            if tu.pen and tu.size > 0 and np.linalg.norm(new - tu.p) > 1e-12:
-                self._tube(tu, base, path, tu.p, new)
-            tu.p = new
-            if self.fill is not None:
-                self.fill.append(tu.p.copy())
-        elif c == "pensize":
-            tu.size = max(0.0, v[0])
-        elif c == "detail":
-            tu.detail = int(max(3, v[0]))
-        elif c == "color":
-            tu.color = str(v[0])
-        elif c == "joints":
-            tu.joints = str(v[0]) not in ("off", "0", "false", "no")
-        elif c == "fillthick":
-            tu.thick = max(0.0, v[0])
-        elif c == "cube":
-            h = v[0]
-            self.emit(tu, base, path, _box_pts(-h / 2, h / 2, h, h))
-        elif c == "box":
-            self.emit(tu, base, path, _box_pts(0.0, v[0], v[1], v[2]))
-        elif c == "sphere":
-            self.emit(tu, base, path, _sphere_pts(v[0], tu.detail))
-        elif c in ("cylinder", "cone"):
-            r, h = v
-            tris = _cyl_pts(r, r if c == "cylinder" else 0.0, h, tu.detail)
-            self.emit(tu, base, path, _fix_winding(tris, np.array([h / 2, 0.0, 0.0])))
-        elif c == "beginfill":
-            self.fill = [tu.p.copy()]
-        elif c == "endfill":
-            self._endfill(tu, base, path)
-        elif c == "push":
-            self.stack.append(tu.copy())
-        elif c == "pop":
-            if not self.stack:
-                raise TurtleError("pop with nothing pushed")
-            t2 = self.stack.pop()
-            tu.p, tu.A = t2.p, t2.A
-            tu.pen, tu.size, tu.color, tu.joints, tu.detail, tu.thick = (
-                t2.pen, t2.size, t2.color, t2.joints, t2.detail, t2.thick)
-
-    fill = None
-    stack = None
-
-    def _tube(self, tu, base, path, a, b):
-        axis = b - a
-        h = float(np.linalg.norm(axis))
-        z = axis / h
-        helper = np.array([1.0, 0, 0]) if abs(z[0]) < 0.9 else np.array([0, 1.0, 0])
-        x = _unit(np.cross(helper, z))
-        y = np.cross(z, x)
-        M = np.stack([z, x, y], axis=1)                    # local (f,l,u) -> world, f along the tube
-        tris = _fix_winding(_cyl_pts(tu.size, tu.size, h, tu.detail), np.array([h / 2, 0.0, 0.0]))
-        world = tris @ M.T + a
-        if tu.joints:
-            sph = _sphere_pts(tu.size, tu.detail)
-            world = np.concatenate([world, sph + a, sph + b])
-        self.emit_world(tu, base, path, world)
-
-    def _endfill(self, tu, base, path):
-        pts = np.array(self.fill or [], float)
-        self.fill = None
-        if len(pts) > 1 and np.allclose(pts[0], pts[-1]):
-            pts = pts[:-1]
-        if len(pts) < 3:
-            raise TurtleError("endfill: need at least 3 points")
-        # Newell normal
-        N = np.zeros(3)
-        for i in range(len(pts)):
-            a, b = pts[i], pts[(i + 1) % len(pts)]
-            N += np.cross(a, b)
-        if np.linalg.norm(N) < 1e-12:
-            raise TurtleError("endfill: points are in a straight line")
-        n = _unit(N)
-        if np.dot(n, tu.A[:, 2]) < 0:
-            n = -n
-            pts = pts[::-1]
-        c = pts.mean(0)
-        t = tu.thick
-        tris = []
-        top = pts + n * t
-        for i in range(len(pts)):
-            j = (i + 1) % len(pts)
-            tris.append((c + n * t, top[i], top[j]))            # top face (CCW about n)
-            if t > 0:
-                tris.append((c, pts[j], pts[i]))                # bottom face
-                tris.append((pts[i], pts[j], top[j]))           # side
-                tris.append((pts[i], top[j], top[i]))
-            else:
-                tris.append((c, pts[j], pts[i]))                # flat: back face too
-        self.emit_world(tu, base, path, np.array(tris, float))
+    # -- entry point
+    def exec(self, text, base_dir=None):
+        """Parse and run `text` (any number of statements); definitions and variables persist."""
+        toks = _splice_uses(tokenize(text), base_dir or self.base_dir)
+        prog = Parser(toks, self.arity)
+        stmts = prog.program()
+        self.arity.update(prog.arity)
+        self.predefine(stmts)
+        self.steps = 0
+        self.st.steps = 0
+        self.depth = 0
+        self.run(stmts, [self.genv])
 
 
 # ---------------------------------------------------------------- public API
 def interpret(source, base_dir=None):
     """Run a program; returns the list of Chunk (path tuple, colour name, (T,3,3) triangles)."""
-    toks = _splice_uses(tokenize(source), base_dir)
-    prog = Parser(toks)
-    stmts = prog.program()
-    it = Interp(prog)
-    it.stack = []
-    it.predefine(stmts)
-    it.run(stmts, [{}], Turtle(), (np.eye(3), np.zeros(3)), ())
-    return it.chunks
+    lg = Logo(Studio(fill_thick=0.0), base_dir)
+    lg.exec(source, base_dir)
+    return lg.st.live()
 
 
-def merged(chunks):
-    """Merge chunks by (instance path, colour) -> [(path, colour, tris)] in first-seen order."""
-    order, acc = [], {}
-    for c in chunks:
-        k = (c.path, c.color)
-        if k not in acc:
-            acc[k] = []
-            order.append(k)
-        acc[k].append(c.tris)
-    return [(p, col, np.concatenate(acc[(p, col)])) for p, col in order]
-
-
-def facets(source, base_dir=None):
+def facets(source, base_dir=None, bake=False):
     """[(a,b,c,normal)] for the whole program - ready for mesh_io.write_stl / write_obj."""
     out = []
-    for _p, _c, tris in merged(interpret(source, base_dir)):
+    chunks = interpret(source, base_dir)
+    rows = [(p, c, t) for p, c, t, _i in baked(chunks)] if bake else merged(chunks)
+    for _p, _c, tris in rows:
         out += _tri_facets(tris)
     return out
 
@@ -723,57 +679,91 @@ def _tri_facets(tris):
     return out
 
 
-def _entry_name(path, color, multi, taken):
-    base = (path[-1] if path else "turtle")
+def _entry_name(path, color, multi, taken, default="turtle"):
+    base = (path[-1] if path else default)
     if multi:
-        base += "_" + color
+        base += "_" + re.sub(r"[^\w]", "", color)
     name, i = base, 2
     while name in taken:
         name, i = f"{base}_{i}", i + 1
     return name
 
 
-def run(source, session, base_dir=None, name_prefix=""):
-    """Interpret `source` and add its meshes to `session` as mesh3d entries.
+class CommitResult(str):
+    """The one-line summary of commit()/run(), with counts: .made .tris .names .open .bad"""
+    made = tris = 0
+    names = open = bad = ()
 
-    `session` is a commands3d.Session (or anything with .entries, .mesh_dir, ._unique, ._rebuild).
-    Returns a one-line summary."""
+
+def commit(studio, session, name_prefix="", bake=True, default_name="turtle", chunks=None):
+    """Turn the studio's drawing into scene objects: one mesh3d entry per (instance, colour).
+
+    With bake=True each entry's overlapping closed shells (tubes, joints, stamps, slabs) are
+    unioned into ONE watertight solid, so it works with CSG / hollow / STL export.  Flat
+    (open) sheets can't be watertight; they're kept and reported in .open.
+    `session` is a commands3d.Session (or anything with .entries, .mesh_dir, ._rebuild)."""
     import mesh_io
-    Entry = getattr(session, 'Entry', None)
+    Entry = getattr(session, "Entry", None)
     if Entry is None:
         import viewer3d as V
         Entry = V.Entry
-    parts = merged(interpret(source, base_dir))
-    if not parts:
-        return "turtle drew nothing"
+    chunks = studio.live() if chunks is None else chunks
+    if bake:
+        rows = baked(chunks)
+    else:
+        rows = [(p, c, t, {"closed": 0, "open": 0, "bad": 0, "baked": False}) for p, c, t in merged(chunks)]
+    if not rows:
+        return CommitResult("turtle drew nothing")
     os.makedirs(session.mesh_dir, exist_ok=True)
     by_path = {}
-    for p, col, _t in parts:
+    for p, col, _t, _i in rows:
         by_path.setdefault(p, set()).add(col)
     stamp = time.strftime("%Y%m%d-%H%M%S")
     taken = {e.name for e in session.entries}
-    made, tris_n = 0, 0
-    for idx, (path, col, tris) in enumerate(parts):
+    made, tris_n, names, openg, badg = 0, 0, [], [], []
+    for idx, (path, col, tris, info) in enumerate(rows):
         fac = _tri_facets(tris)
         if not fac:
             continue
-        name = name_prefix + _entry_name(path, col, len(by_path[path]) > 1, taken)
+        name = name_prefix + _entry_name(path, col, len(by_path[path]) > 1, taken, default_name)
         taken.add(name)
-        fn = f"turtle_{name}_{stamp}_{idx}.stl"
+        fn = f"turtle_{re.sub(r'[^A-Za-z0-9_.-]', '_', name)}_{stamp}_{idx}.stl"
         mesh_io.write_stl(os.path.join(session.mesh_dir, fn), [(name, fac)], binary=True, name=name)
-        e = Entry("mesh3d", name, col if col != "white" else "white", "teal", [])
+        e = Entry("mesh3d", name, col, "teal", [])
         e.mesh_src = fn
         e.group = "/".join(path)
         session._rebuild(e)
         session.entries.append(e)
         made += 1
         tris_n += len(fac)
-    return f"turtle built {made} mesh object(s), {tris_n} triangles"
+        names.append(name)
+        if info.get("open"):
+            openg.append(name)
+        if info.get("bad"):
+            badg.append(name)
+    msg = f"turtle built {made} mesh object(s), {tris_n} triangles"
+    if openg:
+        msg += f"; open sheets (not watertight) in: {', '.join(openg)}"
+    if badg:
+        msg += f"; could not fuse: {', '.join(badg)}"
+    r = CommitResult(msg)
+    r.made, r.tris, r.names, r.open, r.bad = made, tris_n, tuple(names), tuple(openg), tuple(badg)
+    return r
 
 
-def run_file(path, session):
+def run(source, session, base_dir=None, name_prefix="", bake=True):
+    """Interpret `source` and add its meshes to `session` as mesh3d entries.
+
+    `session` is a commands3d.Session (or anything with .entries, .mesh_dir, ._rebuild).
+    Returns a one-line summary (a CommitResult)."""
+    lg = Logo(Studio(fill_thick=0.0), base_dir)
+    lg.exec(source, base_dir)
+    return commit(lg.st, session, name_prefix, bake)
+
+
+def run_file(path, session, bake=True):
     with open(path, "r", encoding="utf-8") as fh:
-        return run(fh.read(), session, base_dir=os.path.dirname(os.path.abspath(path)))
+        return run(fh.read(), session, base_dir=os.path.dirname(os.path.abspath(path)), bake=bake)
 
 
 def main(argv=None):
@@ -792,7 +782,7 @@ def main(argv=None):
         return 0
     import mesh_io
     with open(src, "r", encoding="utf-8") as fh:
-        fac = facets(fh.read(), os.path.dirname(os.path.abspath(src)))
+        fac = facets(fh.read(), os.path.dirname(os.path.abspath(src)), bake=True)
     groups = [("turtle", fac)]
     n = mesh_io.write_obj(out, groups) if ext == ".obj" else mesh_io.write_stl(out, groups)
     print(f"wrote {n} facets -> {out}")

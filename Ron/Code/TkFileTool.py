@@ -1,19 +1,33 @@
+import stat
 import tkinter as tk
 from tkinter import ttk
+
 from quick_tk import QuickApp, ToolView
 
-import stat
 FILE_ATTRIBUTE_HIDDEN = getattr(stat, "FILE_ATTRIBUTE_HIDDEN", 0x2)
 import argparse
-import os, sys
+import codecs
+import copy
 import fnmatch
-from datetime import datetime
+import io
+import os
+import queue
+import re
 import subprocess
-import io, queue, threading
-from contextlib import redirect_stdout, redirect_stderr
+import sys
+import threading
 from concurrent.futures import ThreadPoolExecutor
-from local_functions import run_magnifyer, colorize, Timed, bytes_to_str, str_to_bytes, clean_ansi
+from contextlib import redirect_stderr, redirect_stdout
+from datetime import datetime
 
+from local_functions import (
+    Timed,
+    bytes_to_str,
+    clean_ansi,
+    colorize,
+    run_magnifyer,
+    str_to_bytes,
+)
 
 """
 TODO:
@@ -76,6 +90,12 @@ class MyFileUtilityTool(ToolView):
         self.form.grid(row=0, column=0, sticky="nsew", padx=(0, 10))
         self.form.add_text("filename", "Search Pattern", 
         default=f"{self.p.filename}", on_change=self.do_filename)
+        self.form.add_text(
+            "grep", "Grep text (blank disables)", default=self.p.grep or "",
+            on_change=self.do_grep)
+        self.form.add_checkbox(
+            "grep_glob", "Use glob rules in grep text (* ? [abc])",
+            default=self.p.grep_glob, on_change=self.do_grep_glob)
         self.form.add_file_picker(
                 name="directory", label="Seach Location", mode="directory",
                 default=f"{self.p.directory}", on_change=self.do_directory)
@@ -393,7 +413,7 @@ class MyFileUtilityTool(ToolView):
                                                                     Usage: TkFileTool.py [OPTIONS] [pattern] [path]
         
      Arguments:
-        [pattern]  the search pattern (a regular expression, unless '--glob' is used; optional)
+        [pattern]  exact file name or glob (* ? [abc]); optional with --grep, -E or -t
         [path]...  the root directories for the filesystem search (optional)
         
     Options:epil
@@ -403,6 +423,12 @@ class MyFileUtilityTool(ToolView):
         TkFileTool.py -o <output file name> (stdout default)
         TkFileTool.py -c (cat file contents if found)
         TkFileTool.py -E <extension> (filter results by file extension)
+        TkFileTool.py --grep "keyword" -E txt,py [folder] (text-only content search)
+        TkFileTool.py --grep "error*timeout?" --grep-glob -i "*.log" [folder]
+            Grep prints path:line:text. -i applies to file names and contents.
+            Glob matches within one line. Blank GUI Grep text disables grep.
+            UTF-8 and BOM-marked UTF-16/32 supported; binary/undecodable files skipped.
+            Tree, cat and command modes operate on the grep-matching files.
         TkFileTool.py -f <output file format>  (txt, csv, json, jsonl, yaml, yml)
         TkFileTool.py -d (return a dir of specified directory)
         TkFileTool.py -v (verbose output <file name , size, date>)
@@ -813,6 +839,12 @@ class MyFileUtilityTool(ToolView):
     def do_filename(self, inputs):
         self.p.filename = inputs
 
+    def do_grep(self, inputs):
+        self.p.grep = inputs if inputs != "" else None
+
+    def do_grep_glob(self, inputs):
+        self.p.grep_glob = bool(inputs)
+
     def do_directory(self, inputs):
         self.p.directory = inputs
 
@@ -875,16 +907,18 @@ class MyFileUtilityTool(ToolView):
         self._searching = True
         self.console.write_line("Searching...")
         # the search runs on its own thread so the window stays alive
-        threading.Thread(target=self.search_worker, daemon=True).start()
+        # Freeze all filters on the GUI thread; later edits apply to the next run.
+        search_options = copy.copy(self.p)
+        threading.Thread(target=self.search_worker, args=(search_options,), daemon=True).start()
         self.after(100, self.check_results)
 
-    def search_worker(self):
+    def search_worker(self, search_options):
         # background thread: never touch widgets here, just hand the text back
         try:
-            result = self.p.run_search(is_gui=True)
+            result = search_options.run_search(is_gui=True)
         except (Exception, SystemExit) as e:
             result = f"Error: {e}"
-        self._results.put(result)
+        self._results.put((result, search_options))
 
     def print_chunk(self):
         # GUI thread: print 500 lines at a time so the window keeps moving
@@ -897,11 +931,13 @@ class MyFileUtilityTool(ToolView):
     def check_results(self):
         # GUI thread: look for a finished search every 100 ms
         try:
-            result = self._results.get_nowait()
+            result, search_options = self._results.get_nowait()
         except queue.Empty:
             self.after(100, self.check_results)
             return
         self._searching = False
+        self.p.found_files = search_options.found_files
+        self.p.grep_matches = search_options.grep_matches
         if result != None:
             self._lines = result.split("\n")
             self.print_chunk()
@@ -937,6 +973,61 @@ def safe_print_stderr(content):
 To Code Yet
 
 """
+
+_NON_TEXT_CHARACTERS = re.compile(r"[\x00-\x08\x0b\x0e-\x1f\x7f]")
+_BINARY_EXTENSIONS = frozenset({
+    ".exe", ".dll", ".so", ".pyc", ".bin", ".pdf", ".zip", ".gz", ".7z",
+    ".rar", ".tar", ".png", ".jpg", ".jpeg", ".gif", ".bmp", ".ico",
+    ".webp", ".mp3", ".mp4", ".wav", ".avi", ".ogg", ".woff", ".ttf",
+    ".doc", ".docx", ".xls", ".xlsx", ".ppt", ".pptx", ".db", ".sqlite",
+})
+
+
+def grep_text_file(path, pattern, use_glob=False, ignorecase=False):
+    """Return (line number, text) matches only after validating the entire file.
+
+    Search UTF-8 and BOM-marked UTF-16/32. Reject known binary containers,
+    invalid encodings and embedded non-text controls, even after an early hit.
+    Glob mode searches within each line; literal mode treats wildcards literally.
+    Memory use is proportional to matching output plus the longest input line.
+    """
+    if os.path.splitext(path)[1].lower() in _BINARY_EXTENSIONS:
+        return []
+    needle = pattern.casefold() if ignorecase else pattern
+    matcher = re.compile(fnmatch.translate(f"*{needle}*")) if use_glob else None
+    matches = []
+    try:
+        with open(path, "rb") as raw:
+            if not stat.S_ISREG(os.fstat(raw.fileno()).st_mode):
+                return []
+            prefix = raw.read(4096)
+            if prefix.startswith((b"%PDF-", b"PK\x03\x04", b"MZ", b"\x89PNG",
+                                  b"GIF87a", b"GIF89a", b"\xff\xd8\xff", b"\x1f\x8b")):
+                return []
+            if prefix.startswith((codecs.BOM_UTF32_LE, codecs.BOM_UTF32_BE)):
+                encoding = "utf-32"
+            elif prefix.startswith((codecs.BOM_UTF16_LE, codecs.BOM_UTF16_BE)):
+                encoding = "utf-16"
+            else:
+                encoding = "utf-8-sig"
+            raw.seek(0)
+            with io.TextIOWrapper(raw, encoding=encoding, errors="strict") as stream:
+                for number, line in enumerate(stream, 1):
+                    if _NON_TEXT_CHARACTERS.search(line):
+                        return []
+                    text = line.rstrip("\r\n")
+                    candidate = text.casefold() if ignorecase else text
+                    matched = (matcher.match(candidate) is not None
+                               if matcher is not None else needle in candidate)
+                    if matched:
+                        matches.append((number, text))
+    except UnicodeError:
+        return []  # Undecodable content is not eligible for this text-only search.
+    except OSError as exc:
+#        safe_print_stderr(f"Error reading text file {path}: {exc}\n")
+        return []
+    return matches
+
 
 def is_binary_file(filepath):
     """Check if a file appears to contain binary data."""
@@ -1122,7 +1213,7 @@ class Manipulate_files:
             exec_batch_on_files(self.exec_batch, found_files, output_file=out_to)
 
     def run_search(self, is_gui):
-        if not self.dodir and not self.filename and self.type:
+        if not self.dodir and not self.filename and (self.type or self.grep is not None):
             self.filename = "*"      # a type filter alone (e.g. dirs only) needs no name
         if not self.dodir and not self.filename:
             if is_gui:
@@ -1182,6 +1273,12 @@ class Manipulate_files:
                     tree_res = self.write_tree_out(found_files)
                     if is_gui:
                         return clean_ansi(tree_res)
+                elif self.grep is not None and not self.docat:
+                    output_rows = [f"{path}:{number}:{text}"
+                                   for path, *_ in found_files
+                                   for number, text in self.grep_matches[path]]
+                    return self.write_out("\n".join(output_rows),
+                                          raw_files=[f[0] for f in found_files])
                 else:
                     output_rows = []
                     if self.verbose or self.do_long:
@@ -1213,6 +1310,13 @@ class Manipulate_files:
                     return(retval)
 
             else:
+                if self.grep is not None:
+                    message = (f"No text lines matching {self.grep!r} found in "
+                               f"'{self.directory}' with the current file filters.")
+                    if is_gui:
+                        return message
+                    safe_print_stderr(message + "\n")
+                    return
                 entity_type = "directories" if self.type == "dir" else "files"
                 if is_gui:
                     return f"Error: No {entity_type} named '{self.filename}' found in directory '{self.directory}'." 
@@ -1252,8 +1356,7 @@ class Manipulate_files:
     Usage: TkFileTool.py [OPTIONS] [pattern] [path]
 
     Arguments:
-        [pattern]  the search pattern (a regular expression, unless '--glob' is 
-            used; optional)
+        [pattern]  exact file name or glob (* ? [abc]); optional with --grep, -E or -t
         [path]...  the root directories for the filesystem search (optional)
 
     Options:epil
@@ -1265,6 +1368,12 @@ class Manipulate_files:
         TkFileTool.py -o <output file name> (stdout default)
         TkFileTool.py -c (cat file contents if found)
         TkFileTool.py -E <extension> (filter results by file extension)
+        TkFileTool.py --grep "keyword" -E txt,py [folder] (text-only content search)
+        TkFileTool.py --grep "error*timeout?" --grep-glob -i "*.log" [folder]
+            Grep prints path:line:text. -i applies to names and contents.
+            Globs match within a line; UTF-8 and BOM-marked UTF-16/32 are supported.
+            Binary/undecodable files are skipped. Tree, cat and command modes
+            operate on the grep-matching files.
         TkFileTool.py -f <output file format>  (txt, csv, json, jsonl, yaml, yml)
         TkFileTool.py -d (return a dir of specified directory)
         TkFileTool.py -v (verbose output <file name , size, date>)
@@ -1324,6 +1433,12 @@ class Manipulate_files:
               metavar="",
               help="\tname of file to search for",
        )
+        parser.add_argument(
+            "--grep", metavar="TEXT",
+            help="Search text-file contents for TEXT (literal substring by default)")
+        parser.add_argument(
+            "--grep-glob", action="store_true",
+            help="Use * ? [abc] [!abc] in --grep; match within each line")
 
         parser.add_argument(
             "-c",
@@ -1519,14 +1634,26 @@ class Manipulate_files:
                 argv[i:i + 2] = [f"--size={argv[i + 1]}"]
             i += 1
         args = parser.parse_args(argv)
+        if args.grep == "":
+            parser.error("--grep requires nonempty text")
+        if args.grep_glob and args.grep is None:
+            parser.error("--grep-glob requires --grep TEXT")
+        if args.grep is not None and args.dir:
+            parser.error("--grep cannot be combined with -d/--dir")
+        self.grep = args.grep
+        self.grep_glob = args.grep_glob
+        self.grep_matches = {}
+        if (args.grep is not None and args.name and args.fname is not None
+                and args.path is None and os.path.isdir(args.fname)):
+            args.path, args.fname = args.fname, None
         # With -E or -t the name pattern is optional: "TkFileTool.py -E txt,json [folder]" or "TkFileTool.py -t d [folder]" lists every match
-        if (args.extension or args.type) and not args.name:
+        if (args.extension or args.type or args.grep is not None) and not args.name:
             if args.fname is not None and args.path is None and os.path.isdir(args.fname):
                 args.path, args.fname = args.fname, None    # lone bare word is the folder
             if args.fname is None:
                 args.fname = "*"
         elif args.fname is None and not args.name:
-            parser.error("the following arguments are required: fname (or use -E or -t)")
+            parser.error("the following arguments are required: fname (or use -E, -t or --grep)")
         self.run_gui = args.gui if args.gui else False
         self.sortmod = args.sortmod if args.sortmod else False
         self.sortalpha = args.sortalpha if args.sortalpha else False
@@ -1821,9 +1948,9 @@ class Manipulate_files:
                 chars = len(contents)
                 return lines, words, chars
         except Exception as e:
-            if self.verbose:
-                sys.stderr.write(f"Error reading {path}: {e}\n")
-                sys.stderr.flush()
+#            if self.verbose:
+#                sys.stderr.write(f"Error reading {path}: {e}\n")
+#                sys.stderr.flush()
             return 0, 0, 0
 
     def get_extension(self, filename):
@@ -1917,6 +2044,10 @@ class Manipulate_files:
         """
 
         found_files = []
+        self.grep_matches = {}
+        grep = self.grep
+        grep_glob = self.grep_glob
+        ignorecase = self.ignorecase
         if self.ignoregit:
             if self.verbose:
                 sys.stderr.write("\nGitignore: bypassed; searching the complete directory tree\n")
@@ -1967,8 +2098,8 @@ class Manipulate_files:
                         except OSError:
                             continue
                     else:
-                        sys.stderr.write(f"Error reading file stats for {path}: skipping\n")
-                        sys.stderr.flush()
+#                        sys.stderr.write(f"Error reading file stats for {path}: skipping\n")
+#                        sys.stderr.flush()
                         continue
                 file_sz = statinfo.st_size
                 mod_time = datetime.fromtimestamp(statinfo.st_mtime)
@@ -2003,6 +2134,13 @@ class Manipulate_files:
                     continue
                 have = f.lower() if self.ignorecase else f
                 if fnmatch.fnmatchcase(have, want) if wild else have == want:
+                        if grep is not None:
+                            if not stat.S_ISREG(file_mode):
+                                continue
+                            matches = grep_text_file(path, grep, grep_glob, ignorecase)
+                            if not matches:
+                                continue
+                            self.grep_matches[path] = matches
                         if stat.S_ISREG(file_mode) and (self.do_long or self.verbose):
                             lines, words, chars = self.count_file_contents(path)
                         else:
@@ -2166,7 +2304,8 @@ class Manipulate_files:
                         content = f.read()
                     out_buff += f'\n\n#--- Contents of {file} ---\n' + content
                 except Exception as e:
-                    safe_print_stderr(f"Error reading {file}: {e}\n")
+#                    safe_print_stderr(f"Error reading {file}: {e}\n")
+                    pass
             payload = out_buff
         else:
             payload = inp_str
@@ -2184,7 +2323,8 @@ class Manipulate_files:
                 import yaml
                 formatted = yaml.dump(lines)
             elif self.format == "csv":
-                import csv, io
+                import csv
+                import io
                 buf = io.StringIO()
                 writer = csv.writer(buf)
                 for l in lines:
@@ -2352,6 +2492,10 @@ class Manipulate_files:
         criteria = []
         if self.filename and self.filename != "*":
             criteria.append(f"pattern: '{self.filename}'")
+        if self.grep is not None:
+            line_count = sum(len(lines) for lines in self.grep_matches.values())
+            criteria.append(f"grep {'glob' if self.grep_glob else 'literal'}: {self.grep!r}"
+                            f" ({line_count} matching lines)")
         if self.type:
             type_names = {
                 "f": "regular files", "file": "regular files",

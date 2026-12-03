@@ -31,7 +31,7 @@ namespace NinjaTrader.NinjaScript.AddOns
             "MNQ 12-26", "NQ 12-26",
             "MYM 12-26", "YM 12-26", 
             "M2K 12-26", "RTY 12-26",
-            "MGC 12-26", "GC 12-26", "MNK 12-26",
+            "MGC 02-27", "GC 02-27", "MNK 12-26",
             "NKD 12-26", "MBT 12-26", "MET 12-26"
         };
 

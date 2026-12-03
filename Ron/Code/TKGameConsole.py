@@ -19,6 +19,7 @@ from typing import NamedTuple, Tuple
 
 from TKSolitaire import CANVAS_HEIGHT, Solitaire  # also puts quick_tk on sys.path
 from TKBlackjack import launch_blackjack
+from TKKlondike import Klondike
 from quick_tk import QuickApp, ToolView
 
 CONSOLE_TITLE = "TK Game Console"
@@ -84,7 +85,7 @@ class GameMenu(ToolView):
     """Felt-table launcher for the available games."""
 
     title = "Games"
-    CARD_GAMES = ("Blackjack", "Solitaire")
+    CARD_GAMES = ("Blackjack", "Solitaire", "Klondike")
     GAME_CHOICES = CARD_GAMES + tuple(game.name for game in EXTERNAL_GAMES)
     FELT = "#0d472a"
     RAIL = "#3b2411"
@@ -234,10 +235,10 @@ class GameMenu(ToolView):
 
         if game_name in self.CARD_GAMES:
             app.return_to_game_menu = lambda app=app: launch_game_menu(app)
-            if game_name == "Solitaire":
+            if game_name in ("Solitaire", "Klondike"):
                 app.root.title(CONSOLE_TITLE)
                 app.root.geometry(CONSOLE_SIZE)
-                app.set_single_tool(Solitaire)
+                app.set_single_tool(Solitaire if game_name == "Solitaire" else Klondike)
             else:
                 launch_blackjack(app)
         else:

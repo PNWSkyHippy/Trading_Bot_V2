@@ -216,14 +216,14 @@
       },
       "GC": {
         "enabled": false,
-        "instrument": "GC 12-26",
+        "instrument": "GC 02-27",
         "broker_symbol": "GCZ6",
         "ledger_path": "emt_trades_gc_local.jsonl",
         "control_state_key": "scanner_emt_gc_enabled_local"
       },
       "MGC": {
         "enabled": false,
-        "instrument": "MGC 12-26",
+        "instrument": "MGC 02-27",
         "broker_symbol": "MGCZ6",
         "ledger_path": "emt_trades_mgc_local.jsonl",
         "control_state_key": "scanner_emt_mgc_enabled_local"

@@ -1,14 +1,18 @@
-from local_functions import describe
-from collections import deque
-import random, math
-import os, sys
-import time
-from pathlib import Path
-import tkinter as tk
-from tkinter import ttk, messagebox
-from PIL import Image, ImageTk, ImageDraw, ImageFont
+import math
+import os
+import random
+import sys
 import threading
-from typing import Dict, List, Optional, Tuple, Any
+import time
+import tkinter as tk
+from collections import deque
+from pathlib import Path
+from tkinter import messagebox, ttk
+from typing import Any, Dict, List, Optional, Tuple
+
+from PIL import Image, ImageDraw, ImageFont, ImageTk
+
+from local_functions import describe
 
 # Add parent directories to sys.path to import quick_tk
 DEBUG_MODE = True
@@ -265,6 +269,7 @@ class SolitaireCanvas(tk.Canvas):
     def _bind_mouse_events(self):
         """Binds all mouse interaction handlers."""
         self.bind("<Button-1>", self._on_mouse_down)
+        self.bind("<Button-3>", self._on_right_mouse_down)
         self.bind("<B1-Motion>", self._on_mouse_drag)
         self.bind("<ButtonRelease-1>", self._on_mouse_up)
         self.bind("<Double-Button-1>", self._on_mouse_double_click)
@@ -432,6 +437,8 @@ class SolitaireCanvas(tk.Canvas):
             source[-1][1] = FACEUP
         if target_kind == "foundation":
             self.tool_view.total_score += 10
+        if source_kind == "foundation":
+            self.tool_view.total_score -= 10   # card left the foundation
 
         self.tool_view._record_move(
             source,
@@ -551,6 +558,22 @@ class SolitaireCanvas(tk.Canvas):
             self.drag_data = None
             self.render_all()
 
+    def  _on_right_mouse_down(self, event: tk.Event):
+
+        if self.anim_in_progress:
+            return
+
+        self.drag_data = None
+        selection = self._source_at(event.x, event.y)
+
+        cx, cy = self.card_deck_pos
+        if (
+            cx - CARD_WIDTH // 2 <= event.x <= cx + CARD_WIDTH // 2
+			and cy - CARD_HEIGHT // 2 <= event.y <= cy + CARD_HEIGHT // 2
+		):
+            self.tool_view.deal_playcards()
+        self.render_all()
+
     def _on_mouse_double_click(self, event: tk.Event):
         """Move a selected card to its first legal destination or deal the stock."""
         if self.anim_in_progress:
@@ -613,7 +636,7 @@ class SolitaireCanvas(tk.Canvas):
         self._draw_felt_background()
         self.tool_view.draw_card_table(self)
         self._draw_drag_ghost()
-        if self.tool_view.total_score == 520:
+        if self.tool_view.is_won():
             self.tool_view.set_status("Congratulations! You've won the game!")
             if not self.fireworks_active and not self.fireworks_finished:
                 self._start_fireworks()
@@ -967,6 +990,7 @@ class SolitaireCanvas(tk.Canvas):
 
 class Solitaire(ToolView):
     title = "Solitaire"
+    draw_count = 3   # cards turned from the deck per deal: 3 (classic) or 1
 
     def __init__(self, parent=None, app=None):
         super().__init__(parent, app=app)
@@ -1130,7 +1154,7 @@ class Solitaire(ToolView):
 
     def _build_action_buttons(self):
         self.deal_button = ttk.Button(
-            self.control_bar, text="Deal 3 Cards", command=self.deal_playcards
+            self.control_bar, text=self._deal_button_text(), command=self.deal_playcards
         )
         self.deal_button.grid(row=0, column=0, padx=4, pady=4)
 
@@ -1153,6 +1177,29 @@ class Solitaire(ToolView):
                 self.control_bar, text="Test Win Game", command=self.test_win_game
             )
             self.test_win_button.grid(row=0, column=4, padx=4, pady=4)
+
+        self.draw_mode_button = ttk.Button(
+            self.control_bar, text=self._draw_mode_button_text(),
+            command=self.toggle_draw_mode
+        )
+        self.draw_mode_button.grid(row=0, column=5, padx=4, pady=4)
+
+    def _deal_button_text(self):
+        return "Deal 1 Card" if self.draw_count == 1 else f"Deal {self.draw_count} Cards"
+
+    def _draw_mode_button_text(self):
+        return "Switch to Draw 3" if self.draw_count == 1 else "Switch to Draw 1"
+
+    def toggle_draw_mode(self):
+        """Swap between draw-1 and draw-3 and start a fresh game."""
+        self.draw_count = 1 if self.draw_count == 3 else 3
+        self.deal_button.config(text=self._deal_button_text())
+        self.draw_mode_button.config(text=self._draw_mode_button_text())
+        self.reset_game()
+
+    def is_won(self):
+        """The game is won when every foundation holds all 13 cards."""
+        return all(len(pile) == 13 for pile in self.aces_stack_list)
 
     def test_win_game(self):
         """Force a win condition for testing the fireworks animation."""
@@ -1227,8 +1274,13 @@ class Solitaire(ToolView):
         self.undo_history.pop()
         for _ in cards:
             destination.pop()
-        for offset, card in enumerate(cards):
-            source.insert(move["source_index"] + offset, card)
+        if source is self.play_stack:
+            # Deals since the move may have piled new cards on the waste;
+            # the returned card goes back on top so it stays playable.
+            source.extend(cards)
+        else:
+            for offset, card in enumerate(cards):
+                source.insert(move["source_index"] + offset, card)
 
         exposed_card = move["exposed_card"]
         if exposed_card is not None:
@@ -1254,9 +1306,8 @@ class Solitaire(ToolView):
                     [self.cards.deal(1), self.FaceUp if j == i else self.FaceDown]
                 )
 
-        self.play_stack.append([self.cards.deal(1), self.FaceUp])
-        self.play_stack.append([self.cards.deal(1), self.FaceUp])
-        self.play_stack.append([self.cards.deal(1), self.FaceUp])
+        for _ in range(self.draw_count):
+            self.play_stack.append([self.cards.deal(1), self.FaceUp])
         self.canvas.render_all()
 
     def deal_playcards(self):
@@ -1266,7 +1317,7 @@ class Solitaire(ToolView):
             )
             self.play_stack.clear()
 
-        if self.cards.remaining < 3:
+        if self.cards.remaining < self.draw_count:
             while self.cards.remaining:
                   self.play_stack.append([self.cards.deal(1), self.FaceUp])
             play_sound_fx("deal")
@@ -1274,7 +1325,7 @@ class Solitaire(ToolView):
             return
 
         played_card = False
-        for _ in range(min(3, self.cards.remaining)):
+        for _ in range(min(self.draw_count, self.cards.remaining)):
             self.play_stack.append([self.cards.deal(1), self.FaceUp])
             played_card = True
         if played_card:

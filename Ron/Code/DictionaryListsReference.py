@@ -63,59 +63,58 @@ print(
     + "]\n"
 )
 
-
+print("for trade in trades:")
 for trade in trades:
-    print(f"trade['symbol'] = {trade['symbol']} trade['pnl'] = {trade['pnl']}")
-    print(trade["symbol"], trade["pnl"])
+    print(f"trade['symbol'] = {trade['symbol']}, trade['pnl'] = {trade['pnl']}")
 
-print(f"trades = {trades}\n")
-print(f"trades[0] = {trades[0]}\n")
-print(f'trades[0]["symbol"] = {trades[0]["symbol"]}\n\n')
+print(f"\ntrades = {trades}")
+print(f"trades[0] = {trades[0]}")
+print(f'trades[0]["symbol"] = {trades[0]["symbol"]}\n')
 
 
+print("for trade in trades:")
 for trade in trades:
     if trade["symbol"] == "ETH/USD":
-        print(f'"Found:", trade) = "Found:", {trade}')
+        print('\tif trade["symbol"] == "ETH/USD":')
+        print(f'\t\tFound trade =  {trade}\n')
 
 winners = [trade for trade in trades if trade["won"]]
 print('winners = [trade for trade in trades if trade["won"]]')
 print(f"Winners:  {winners}")
 
 
-print(
-    'total_pnl = sum(trade["pnl"] for trade in trades)\n'
-    + '\tprint("Total P&L:", total_pnl\n)'
-    + "======================================================\n\n"
-)
 
-print('total_pnl = sum(trade["pnl"] for trade in trades)')
+print('\ntotal_pnl = sum(trade["pnl"] for trade in trades)')
 total_pnl = sum(trade["pnl"] for trade in trades)
-print("Total P&L:\n\n", total_pnl)
+print("Total P&L: ", total_pnl)
 # Then deliberately break expressions—try trades["symbol"] or trades[0][0]—and study the errors. Understanding why those fail will
 # drive home the distinction between numeric list indexes and dictionary keys very quickly.
 
 my_list = [1, 2, 3]
-print("my_list = {my_list}\ntype(my_list) = {type(my_list)}")
-print("for nums in my_list:")
+print(f"\nmy_list = {my_list}\ntype(my_list) = {type(my_list)}")
+
+print("\nfor nums in my_list:")
 for nums in my_list:
     print(f"nums = {nums}")
 
 my_dict = {"a": 1, "b": 2, "c": 3}
 print(f"\nmy_dict = {my_dict}\ntype(my_dict) = {type(my_dict)}")
-print("for my_keys, my_values in my_dict.items():")
+
+print("\nfor my_keys, my_values in my_dict.items():")
 for my_keys, my_values in my_dict.items():
-    print(f"my_keys = {my_keys} my_values = {my_values}")
+    print(f"\tmy_keys = {my_keys} - my_values = {my_values}")
 
 
 my_list_of_dicts = [{"a": 1}, {"b": 2}, {"c": 3}]
-print(
-    f"\nmy_list_of_dicts = {my_list_of_dicts}\ntype(my_list_of_dicts) = {type(my_list_of_dicts)}"
-)
-print("for trade in my_list_of_dicts:")
+print(f"\nmy_list_of_dicts = {my_list_of_dicts}\ntype(my_list_of_dicts) = {type(my_list_of_dicts)}")
+
+print("\nfor trade in my_list_of_dicts:")
 for trade in my_list_of_dicts:
-    print(f"trade = {trade}")
+    print(f"\ttrade = {trade}")
+    print("\tfor my_keys, my_values in trade.items():")
     for my_keys, my_values in trade.items():
-        print(f"my_keys = {my_keys} my_values = {my_values}")
+        print(f"\t\tmy_keys = {my_keys} - my_values = {my_values}")
+    
 
 my_dict_of_lists = {
     "a": [1, 2, 3],
@@ -125,8 +124,10 @@ my_dict_of_lists = {
 print(
     f"\nmy_dict_of_lists = {my_dict_of_lists}\ntype(my_dict_of_lists) = {type(my_dict_of_lists)}\n"
 )
-print(f"my_dict = {my_dict} my_dict = s[my_dict]")
-for my_dict in my_dict_of_lists:
+print("for my_dict in my_dict_of_lists:")
+for my_dict, my_lists in my_dict_of_lists.items():
+    print(f'{my_dict_of_lists[my_dict][0]}')
+    print("\t for my_values in my_dict_of_lists[my_dict]:")
     for my_values in my_dict_of_lists[my_dict]:
         print(f"my_values = {my_values}")
 
@@ -157,7 +158,6 @@ print(
     f"my_list_of_lists_of_dicts[0][0] = {my_list_of_lists_of_dicts[0][0]}\ntype(my_list_of_lists_of_dicts[0][0])"
     f" = {type(my_list_of_lists_of_dicts[0][0])}\n"
 )
-
 
 my_dict_of_lists_of_dicts = {
     "a": [{"x": 1}],

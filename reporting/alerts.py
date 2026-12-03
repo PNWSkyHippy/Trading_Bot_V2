@@ -33,6 +33,7 @@
 import logging
 import os
 import smtplib
+import sys
 from collections import deque
 from datetime import datetime, timezone
 from email.mime.multipart import MIMEMultipart
@@ -41,7 +42,7 @@ from threading import Lock
 from typing import Dict, List, Optional
 
 import config
-import sys
+
 # Add project root to Python path and change working directory to root.
 # This allows scripts in Scripts/ to import from data/, core/, strategies/ etc.
 _project_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -477,6 +478,7 @@ class AlertManager:
             logger.error(f"Alert email failed: {e}")
 
         # Send SMS via email-to-SMS gateway
+        """
         if self._sms_configured and sms_body:
             try:
                 sms_msg            = MIMEMultipart()
@@ -491,7 +493,7 @@ class AlertManager:
                 logger.info(f"SMS alert sent to {self.sms_recipient}")
             except Exception as e:
                 logger.error(f"SMS alert failed: {e}")
-
+        """
         return email_sent
 
 
