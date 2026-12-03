@@ -1,16 +1,16 @@
-# Graph Report - Trading_Bot_V2  (2026-12-02)
+# Graph Report - Trading_Bot_V2  (2026-12-03)
 
 ## Corpus Check
-- 1533 files · ~15,035,974 words
+- 1540 files · ~14,745,429 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 42509 nodes · 90198 edges · 1791 communities (1437 shown, 354 thin omitted)
-- Extraction: 93% EXTRACTED · 7% INFERRED · 0% AMBIGUOUS · INFERRED: 6696 edges (avg confidence: 0.69)
+- 43083 nodes · 91358 edges · 1815 communities (1465 shown, 350 thin omitted)
+- Extraction: 93% EXTRACTED · 7% INFERRED · 0% AMBIGUOUS · INFERRED: 6766 edges (avg confidence: 0.69)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `02309af8`
+- Built from commit: `51633ae9`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -48,7 +48,7 @@
 - db_panel_tui.py
 - viewer3d_before_steer.py
 - CandleStore
-- .collect
+- viewer3d_before_dirdeclutter.py
 - Part 1: Sub-Minute Signal Delivery
 - test_map_entity_sanitizers.js
 - EATStrategy
@@ -70,8 +70,8 @@
 - TheNextWeek/external/stb_image.h
 - AlertManager
 - ClaudeReviewer
-- .refresh
-- Menu
+- .redraw
+- MenuNode
 - EMTStrategyTests
 - strategy_matrix.py
 - Scripts/remove_trade.py
@@ -87,7 +87,7 @@
 - Core Alert Types
 - .refresh
 - vfe.cpp
-- viewer3d_before_typedtf.py
+- .collect
 - FCRStrategy
 - analyze_trades.py
 - App
@@ -110,13 +110,13 @@
 - PY101 - Week 1 Master Reference: Python Foundations & Console I/O
 - Job
 - Perturb_Normal
-- clone
+- bl
 - PythonEMTBridge
 - POVSceneStudio
 - Astral Drift Technical Reference
 - three.min.js
 - Prism3d
-- Vec3
+- math.inc
 - StrategyOptimizer
 - FuturesScannerGui
 - PositionMonitor
@@ -131,7 +131,7 @@
 - futures_signal_engine.py
 - .refresh
 - parser_expressions.cpp
-- Ray
+- Studio
 - TwoBarStopEngine
 - Phase Progression: Arcade Classics From The Inside
 - Astral Drift — Project Notes
@@ -142,7 +142,7 @@
 - AdaptiveRegime
 - Prism3d
 - The Blueprint: 3D Ray Tracing Technical Reference & Roadmap
-- .updateProjectionMatrix
+- us
 - Game Design Document: Project Astral Drift (Working Title)
 - Trading Dashboard — Technical Reference
 - App
@@ -150,7 +150,7 @@
 - test_recovery_reconciliation_guards.py
 - App
 - ORBBreakout
-- ScenePhotonSettings
+- Interval
 - ema_ribbon_breakout.py
 - App
 - hit_record
@@ -158,12 +158,12 @@
 - Astral Drift unified audit task list
 - TASKS_FOR_CODEX_AND_CLAIUDE.md
 - tweaks-panel.jsx
-- NonlinearGrayAImage
+- FileRGBFTImage
 - set_api_key.py
 - viewer3d_before_parity.py
 - App
 - Trace
-- Backtester
+- TechnicalAnalysis
 - App
 - Parser::Parse_Obj
 - import_log_events.py
@@ -180,7 +180,7 @@
 - data.jsx
 - window-manager.jsx
 - CameraPathEditor
-- Interval
+- RtwImage
 - Director
 - gamedata.py
 - test_rect_junction_corner_handoff.js
@@ -191,10 +191,10 @@
 - test_segment_join_seam_policy.js
 - App
 - KrakenExecutor
-- stbi__gif_load_next
+- Turtle
 - HistoricalFuturesExporter
 - test_gullet_exact_room_containment.js
-- NonlinearGrayImage
+- NonlinearRGBImage
 - POVMS_Object
 - .get_x
 - ._xyz
@@ -215,7 +215,7 @@
 - NinjaTrader → Python Futures Scanner
 - camera_path.py
 - log_event_context.py
-- Manipulate_files
+- TkFileTool.py
 - sn
 - Ray
 - test_texture_distance_runs.js
@@ -225,7 +225,7 @@
 - mathutil.h
 - Adversarial Systems Audit Log
 - Astral Drift map data folder
-- pdf
+- TheRestOfYourLife/hittable.h
 - .SendEmtHistory
 - CS101 - Week 3 Master Reference: Decisions and Loops in Python
 - signal_engine.py
@@ -239,10 +239,10 @@
 - git_push.py
 - inject_tradovate_token.py
 - print_watchlist_csv.py
-- .ev
+- turtle3d.py
 - src/local_functions.py
 - .SenderLoop
-- stbi__jpeg
+- stbi__err
 - Code/remove_trade.py
 - AGENTS.md
 - DecentClone/start_astral.sh
@@ -251,7 +251,7 @@
 - audit_ecb_live.py
 - check_open_trades.py
 - clean_orphan_candles.py
-- tkray_tracer.py
+- make_scene1
 - cleanup_candle_store.py
 - TheRestOfYourLife/external/stb_image_write.h
 - fix_ghost_positions.py
@@ -272,19 +272,19 @@
 - INTEGRATION_GUIDE.py
 - test_webgl_blank_frame_guard.js
 - TheRestOfYourLife/texture.h
-- stbi__jpeg
+- stbi__err
 - TheNextWeek/texture.h
-- ._build_ui
+- viewer3d_before_sky.py
 - test_webgl_cap_depth_path.js
 - Task
 - App
-- SphericalCap3d
-- .redraw
+- .get_radius
+- .refresh
 - SceneData
 - test_sweep_wall_scrape_padding.js
 - fmt
 - 🛠️ UI Components & Features
-- random_double
+- TheRestOfYourLife/rtweekend.h
 - TheNextWeek/material.h
 - data_structures_reference.py
 - schoolproj.py
@@ -306,10 +306,10 @@
 - RenderBackend
 - spline.cpp
 - Prism3d
-- T
-- viewer3d_before_panel.py
+- GenericRGBColour
+- .collect
 - OpOverloaded
-- viewer3d_before_rescale.py
+- .collect
 - insertion_sort
 - fnintern.cpp
 - MInvTransPoint
@@ -326,18 +326,18 @@
 - quad
 - viewer3d_before_tipick.py
 - pov_export_before_clouds.py
-- LightSource
+- NonlinearGrayAImage
 - RtwImage
 - stbi__jpeg
-- .redraw
+- .refresh
 - sweep_tube_webgl.js
-- povmain.cpp
+- configbase.h
 - sphere
 - ._xyz
 - Hashable
 - Manipulate_files
 - TheNextWeek/main.cc
-- .redraw
+- NonlinearGrayImage
 - stbi_uc
 - interval
 - sphere
@@ -346,15 +346,15 @@
 - hittable_list
 - CS101 - Week 4 Master Reference: Sequence Data Structures, Slicing & Mutation Mechanics
 - stbi__err
-- stbi__err
-- stbi__err
+- stbi__zbuf
+- stbi__zbuf
 - mac_before_sync_20261102/viewer3d.py
-- .poly2d
+- turtle_geom.py
 - constant_medium
 - .push
 - .collect
 - constant_medium
-- _real_stock_authority
+- test_kraken_full_exit.py
 - aabb
 - perlin
 - python/__init__.py
@@ -372,14 +372,14 @@
 - Cone
 - ray
 - test_candle_manager_session_hourly_resample.py
-- math.inc
+- Vec3
 - update-trading-bot-map.sh
 - ray
 - MCPClient
 - pattern.cpp
 - CurvedCylinder3d
 - ImageConverterTool
-- TechnicalAnalysis
+- scanners/market_scanner.py
 - Fractal
 - .refresh
 - trading_bot_v2 — Project State Summary
@@ -393,7 +393,7 @@
 - OpOverloaded
 - test_rect_junction_scrape_handoff.js
 - TraceThreadData
-- viewer3d_before_solids.py
+- .collect
 - CurvedCylinder3d
 - NonlinearRGBAImage
 - 🎮 How to Run and Interact with the Demos
@@ -443,7 +443,7 @@
 - Prism
 - SphereSweep
 - UnixOptionsProcessor
-- ToMathColour
+- Cube3d
 - textstream.cpp
 - Read
 - UnixDisplay
@@ -454,18 +454,18 @@
 - Lc
 - Parametric
 - test_prune_disconnected_segments.js
-- .collect
+- CurvedTorus3d
 - vfeUnixSession
 - Ray
 - Lathe3d
-- DBL
+- hypercomplex.cpp
 - Animation
 - vfeRenderOptions
 - PY103 - Week 4 Master Reference: Object-Oriented Programming Principles & Architecture
 - jpeg.cpp
 - Sphere
 - cross
-- GenericRGBFTColour
+- T
 - GenericColour
 - ColourMapImage
 - trace.h
@@ -491,7 +491,7 @@
 - BlackjackCanvas
 - BSPTree
 - GeometryTests
-- Lathe
+- .do_POST
 - test_kraken_scanner_partial.py
 - coretypes.h
 - Finish_Struct
@@ -502,16 +502,16 @@
 - GapWatchlist
 - taichi_preview_before_sky.py
 - Vector3d
-- viewer3d_before_hollow.py
+- .collect
 - BACKTEST TEST MATRIX
 - pigment.cpp
-- Mesh_Data_Struct
+- Mesh_Triangle_Struct
 - .refresh
 - superellipsoid.cpp
 - local_functions.Copy.py
 - Camera
 - randomsequence.cpp
-- ._build_menubar
+- Screen
 - CS101 / PY104 - Week 1 Master Reference: Professional Software Engineering Foundations
 - box.cpp
 - RiskManager
@@ -525,20 +525,20 @@
 - octree.cpp
 - FileBackedPixelContainer
 - Point3d
-- RadiosityFunction
+- radiosity.cpp
 - TrueType
 - .toJSON
 - Intersection
 - FE101 - Week 1 Master Reference: From Python to Modern JavaScript Fundamentals
-- Disc
+- .collect
 - TrueTypeInfo
 - CS101 - Week 3 Master Reference: Advanced Data Structures, Filtering, Grouping & Functional Pipelines
 - configure
 - Vector3d
-- Path
+- ASCIItoUCS2String
 - Entry
 - OpOverloaded
-- vfe.h
+- vfeDisplay
 - BCyl_Struct
 - install
 - GenericMessenger
@@ -559,7 +559,7 @@
 - Vector3d
 - FunctionEntry
 - Any
-- ot_block_struct
+- octree.h
 - Mesh
 - ray_tracer9_spatial.py
 - App
@@ -574,40 +574,40 @@
 - Entry
 - TradeMaintenanceEngine
 - config.py
-- GenericRGBTColour
-- PortableNoise
+- colour.h
+- Circle3d
 - Read
 - .animation_text
 - help3d.py
 - ScannerGUI
-- run_tf
+- viewer3d_before_panel.py
 - App
 - GenericTransColour
 - jc
-- RunLedger
+- test_backtester_p1a_behavior.py
 - test_tunnel_arcade.js
 - ExchangeCapabilities
 - LiveRayTraceViewer
 - OpOverloaded
 - Autonomous Day Trading Bot v2
-- string
+- viewer3d_before_mac.py
 - .get
 - Circle3d
 - astral_wormhole.py
 - .refresh
-- ColourBlendMapConstPtr
+- BasicPattern
 - CandleManager
 - Director
 - Hashable
 - test_defender_3d_tunnel_and_bitmaps.js
 - App
-- Manipulate_files
+- STBIDEF
 - .render_all
 - PY104 - Week 2 Master Reference: Dictionaries, Data Retrieval, and Loop Integration
 - watchdog_bot_engine.py
 - vfecontrol.cpp
 - PY104 - Week 2 Master Reference: Dictionaries, Data Retrieval, and Loop Integration
-- ._paint
+- .poly2d
 - Current Queue
 - SubHand
 - pov_mem.cpp
@@ -630,22 +630,22 @@
 - director3d_before_taichi.py
 - point
 - Usage
-- Director
+- .show_png
 - OpOverloaded
 - comet.py
 - dither.h
 - App
-- boundingbox.cpp
-- Aabb
+- .do_GET
+- vec3
 - combat.py
 - AGENTS.md
 - IStream
 - test_camera_path.py
 - CurvedTorus3d
 - ecb_strategy.py
-- configbase.h
+- CardGame
 - OpOverloaded
-- .set_data
+- RunLedger
 - FunctionCode
 - CustomTkinterShowcase
 - .sel_entry
@@ -660,7 +660,7 @@
 - MyGame
 - IsoSurface
 - ._wrap
-- Cube3d
+- _Geometry3d
 - .refresh
 - test_missile_homing_visuals_and_damage.js
 - ._ask
@@ -668,17 +668,17 @@
 - Polygon
 - PY101 - Master Reference: Python Programming Foundations & Advanced Concepts
 - PY102 - Week 4 Master Reference: Searching and Sorting Algorithms in Python
-- .dir_item
+- ._queue_tf
 - PY102 - Week 4 Master Reference: Searching and Sorting Algorithms in Python
 - ._extract_value
 - iterator
 - depcomp
-- syspovconfig.h
+- RadiosityFunction
 - KernStruct
 - Trading Bot V2 — Technical Reference
 - .floordiv
 - render
-- .frame
+- lathe3d.py
 - Using and maintaining your Trade Analyzer
 - Polyhedron3d
 - viewer3d_before_undo.py
@@ -705,8 +705,8 @@
 - bot_functions.ps1
 - Hostinger Ubuntu 24.04 Server Migration
 - Torus3d
-- fmt
-- AlpacaExecutor
+- ._paint
+- IBKRExecutor
 - Adding a New Strategy — Complete Integration Checklist
 - SKILL.md
 - Backtester Live-Parity Audit — Read Only
@@ -722,7 +722,7 @@
 - test_sentry_swept_collision_and_hit_feedback.js
 - App
 - Square3d
-- .run_script
+- ._preview_picks
 - STBIDEF
 - PY102 - Week 3 Master Reference: Algorithmic Complexity, Data Structures & Optimization
 - Line3d
@@ -733,7 +733,7 @@
 - moov.cpp
 - Player
 - num
-- viewer3d_before_tidrag.py
+- _net_steps
 - SceneRadiositySettings
 - MainWorkspaceTool
 - FE101 - Week 2 Master Reference: Modern Data Structures, Iteration Mechanics, Destructuring, Memory References, and First-Class Functions
@@ -776,7 +776,7 @@
 - .drop_parts
 - Any
 - 3. Idiomatic Implementation & State Tracing
-- HFData
+- .deepcopy
 - Director
 - imageutil.cpp
 - MovieMakerStudio
@@ -784,17 +784,17 @@
 - animals.py
 - PY102 - Week 3 Master Reference: Algorithmic Complexity, Data Structures & Optimization
 - povdebug.h
-- commands3d.py
-- Mesh_Triangle_Struct
-- .run_script
-- Entry
+- turtle_core.py
+- .dir_item
+- run_tf
+- .ok
 - .collect
-- hypercomplex.cpp
+- _net_steps
 - ._paint
 - parse
-- Interior
+- .rebuild
 - ._paint
-- run_tf
+- viewer3d_before_typedtf.py
 - App
 - App
 - .collect
@@ -803,7 +803,7 @@
 - Ellipsoid3d
 - viewer3d_before_csg.py
 - Rope
-- .dir_item
+- CardTableCanvas
 - pov_export_before_hollow.py
 - HST200 - Week 2 Master Reference: Postwar to Digital Era - Shifting Economics, Technology, Governance, and Trust in America
 - pov_export_before_replicate.py
@@ -813,8 +813,8 @@
 - director3d_before_replicate.py
 - 3dViewerApp/pov_export.py
 - PFC-101 - Master Reference: Prop Firm Futures Trading Execution & Risk Systems
-- .collect
-- Entry
+- .poly2d
+- ._apply_props
 - .eye
 - ColoredPixel
 - ColoredPixel
@@ -841,7 +841,7 @@
 - Reference Documents Index
 - water_wave.py
 - EAT Strategy — Draft Spec
-- ._preview_picks
+- close_position
 - render
 - ProcessRenderOptions
 - .run_script
@@ -861,8 +861,8 @@
 - PY102 - Week 1 Master Reference: Foundations of Data Structures & Array Mechanics
 - Sphere3d
 - compile
-- Entry
-- .dir_item
+- viewer3d_before_hollow.py
+- .group_entries
 - MyApplication
 - ISO_ThreadData
 - Torus3d
@@ -878,7 +878,7 @@
 - Torus3d
 - 5. File-by-File Reference
 - Sphere3d
-- .changed
+- Director
 - pycamp
 - TradeSignal
 - aabb
@@ -886,7 +886,7 @@
 - Entry
 - PY102 - Week 4 Master Reference: Searching and Sorting Algorithms in Python
 - tui.py
-- ._snap_key
+- Pile
 - PY102 - Week 2 Master Reference: Linear Data Structures (Stacks & Queues)
 - CS101 / PY104 - Week 1 Master Reference: Professional Software Engineering Foundations
 - PY104 - Week 2 Master Reference: Dictionaries, Data Retrieval, and Loop Integration
@@ -897,12 +897,12 @@
 - PY102 - Week 4 Master Reference: Searching and Sorting Algorithms in Python
 - Director
 - TimelineEngine
-- ._paint
+- lightsource.cpp
 - PY102 - Week 2 Master Reference: Linear Data Structures (Stacks & Queues)
-- .draw_preview
+- .posed
 - .abs
 - taichi_preview_before_typedtf.py
-- .run_script
+- ot_block_struct
 - Square3d
 - MainView
 - .collect
@@ -911,35 +911,35 @@
 - CS101 / PY104 - Week 1 Master Reference: Professional Software Engineering Foundations
 - .refresh
 - Claude implementation handoff — 2026-07-17
-- .rebuild
-- ._paint
+- viewer3d_before_rescale.py
+- .poly2d
 - sort_inc.py
 - play_sound_fx
 - Plane3d
 - Plane3d
 - Plane3d
 - .dir_item
-- PhotonSortingTask
-- ._build_ui
+- .dir_item
+- run_tf
 - .render_pov
-- .fill_light
+- .changed
 - taichi_preview.py
 - taichi_preview_before_tisync.py
 - taichi_preview_before_undo.py
 - PY104 - Week 2 Master Reference: Dictionaries, Data Retrieval, and Loop Integration
 - .poly2d
 - ._fill_tracks
-- TheRestOfYourLife/hittable.h
+- t_turtle_core.py
 - BreakoutSenderSafetyTests
 - .rebuild
 - Read
 - .collect
-- .collect
+- .poly2d
 - taichi_preview_before_tirotscale.py
-- ._paint
-- .collect
+- .poly2d
+- .poly2d
 - warp.cpp
-- ._load_views
+- ._ask
 - .rebuild
 - .render_all
 - taichi_preview_before_panel.py
@@ -948,28 +948,28 @@
 - Shape
 - director3d_before_giffps.py
 - BlackjackGameEngine
-- .collect
+- viewer3d_before_tidrag.py
 - .animation_text
 - TimelineClip
 - Vehicle
 - taichi_preview_before_tidrag.py
-- .collect
+- ._paint
 - PY102 - Week 3 Master Reference: Algorithmic Complexity, Data Structures & Optimization
 - Vehicle
-- map_strategy.py
+- .render_pov
 - imagemessagehandler.cpp
 - .eq
-- BasicPattern
-- Parser
+- ColourPattern
+- TurtleError
 - .poly2d
 - Night Watch Paid-Model Handoff Prompt
 - 20. Known Issues & Gotchas
 - mac_before_sync_20261102/director3d.py
-- GlyphStruct
+- GlyphOutline
 - Code/ray_tracer2.py
 - BlackjackGameEngine
 - ray_tracer4.py
-- JuliaPattern
+- is_us_equity_regular_session_now
 - Gemma Working Prompts
 - viewer3d_before_dirobjs.py
 - .eq
@@ -981,21 +981,21 @@
 - 3dViewerApp: handoff notes for Claude Code on the Mac
 - SubHand
 - .anim_transform
-- .anim_transform
+- fmt
 - CrackleCellCoord
 - FrameSettings
 - fmt
 - alert_sound.py
 - .eq
-- GenericTurbulenceWarp
+- .dir_item
 - Manipulate_files
 - Session
-- TradeReportTable
+- .render_pov
 - .eq
 - MLSignalScorer
 - CS101 - Week 3 Master Reference: Decisions and Loops in Python
 - .render_pov
-- scalp_master.py
+- BacktestRunContext
 - .render_pov
 - ._snap_key
 - User
@@ -1003,10 +1003,10 @@
 - num
 - center_of
 - 3dViewerApp/director3d.py
-- viewer3d_before_sky.py
+- .collect
 - SolitaireDragTests
 - Buf
-- num
+- Entry
 - Breakout scanner pipeline
 - .draw_timeline
 - EMT Hostinger Runbook
@@ -1022,9 +1022,9 @@
 - def2lambda.py
 - CS101 - Week 3 Master Reference: Decisions and Loops in Python
 - CS101 - Week 4 Master Reference: Foundations of Software Engineering & The Full Development Pipeline
-- num
+- QualityFlags
 - Contrarian backtest: October 19, 2026 crypto breakout trades
-- vfedisplay.cpp
+- vdmr_strategy.py
 - num
 - .redraw
 - Kraken close reconciliation
@@ -1032,7 +1032,7 @@
 - User
 - shapes.py
 - Stack
-- ._paint
+- .poly2d
 - .cam_d
 - bubble_sort.py
 - ui_scroll_before_dirobjs.py
@@ -1042,8 +1042,8 @@
 - C
 - ._use
 - .analyse
-- PyMag
-- PyMag
+- .position
+- get_chart_data
 - Director
 - Trading Bot V2
 - User
@@ -1056,7 +1056,7 @@
 - 22. Emergency Procedures
 - director3d_before_clouds.py
 - paint
-- .say
+- .poly2d
 - .draw_in_viewer
 - ensure_yearly_db_exists
 - Durable Event Identity Patch — Status (2026-07-17)
@@ -1070,7 +1070,7 @@
 - .dir_item
 - .truth
 - SafeUnsignedProduct
-- stbi__load_main
+- stbi__malloc
 - 7. Step-by-Step Code Tracing Challenges & Diagnostics
 - Dog
 - Employee
@@ -1092,9 +1092,9 @@
 - AssetManager
 - bbox
 - backtest_contrarian_replay.py
-- .draw_in_viewer
+- RadiosityCache
 - box
-- .sel_entry
+- .dir_item
 - ._snap_key
 - bbox
 - .truth
@@ -1112,7 +1112,7 @@
 - .ge
 - movie_maker_before_encoderfix.py
 - digital-signature/main.py
-- .refresh
+- Entry
 - fastapi-rest-api/main.py
 - User
 - Worker
@@ -1155,7 +1155,7 @@
 - .sub
 - CS101 - Week 3 Master Reference: Advanced Data Structures, Filtering, Grouping & Functional Pipelines
 - .xor
-- .fit_view
+- .apply_material_to_element
 - ex02_grid_subframes.py
 - PlayerWeapons
 - metrics.py
@@ -1165,7 +1165,7 @@
 - parquet-demo/main.py
 - render
 - .index
-- .animation_text
+- test_metrics.py
 - Read
 - .sel_entry
 - .index
@@ -1189,7 +1189,7 @@
 - Person
 - flask-rest-api/main.py
 - WeekDay
-- num
+- ._switch_scene
 - dependencies
 - .append
 - .clear
@@ -1207,31 +1207,31 @@
 - bson_demo.py
 - yaml_demo.py
 - json-encode/main.py
-- gpu_particle_burst.py
+- ._on_mouse_double_click
 - cloudshadow.py
 - RestApiConfig
 - Case Studies Already Found
 - .attrgetter
-- stbi__load_main
+- stbi__malloc
 - .contains
 - .countOf
-- ._snap_key
-- .floordiv
-- fmt
+- .changed
+- radiosity.h
+- .sel_entry
 - .gt
-- .iadd
+- .render_all
 - .ilshift
-- .dir_item
+- .run_script
 - .imod
 - .ior
 - .ipow
-- director3d_before_steer.py
+- Cube3d
 - .isub
 - SimpleVector
 - .le
 - .lfshift
 - MyGame
-- Timer
+- .render_pov
 - .mod
 - .mul
 - .ne
@@ -1241,7 +1241,7 @@
 - .pow
 - .rshift
 - .setitem
-- .sub
+- TimelineEngine
 - .clip_screen
 - .xor
 - gen_example.py
@@ -1331,7 +1331,7 @@
 - main
 - MCP Client
 - Bezier_Node_Struct
-- AlertSystem
+- .__init__
 - Requests/README.md
 - Classes/README.md
 - Tutorial/README.md
@@ -1342,50 +1342,51 @@
 - 0001_initial.py
 - .frame_text
 - .transform_item
-- BasicPattern::BasicPattern
+- .say
 - decorators.py
 - SwingingRope
 - .collect_lathe
 - Code/query_db.py
 - CanvasSelector
-- GlyphOutline
-- .run_script
+- num
+- TimelineClip
 - .anim_transform
-- tiling_penrose1_pentagon1
+- param_sweep.py
 - Sor
-- Entry
+- ._apply_props
 - clip
 - lathe.h
 - .anim_transform
 - Open
 - fix_trades.py
-- .anim_transform
+- viewer3d_before_solids.py
 - FixedSimpleVector
 - .say
 - .run_script
 - ._use
 - .item_center
 - Aabb
-- ._paint
+- GenericRGBTColour
 - Any
 - 1. Abstract Foundations & Core Theory
 - dependencies
 - 1. Abstract Foundations & Core Theory
 - 7. Step-by-Step Code Tracing Challenges & Diagnostics
-- CheatSheetTool
+- randomsequence.h
 - 7. Step-by-Step Code Tracing Challenges & Diagnostics
 - 7. Step-by-Step Code Tracing Challenges & Diagnostics
-- .iconcat
-- Mesh_Index
+- GrepTests
+- CPUIDInfo
 - .imul
 - .itemgetter
-- ._on_mouse_up
-- Sym_Table_Entry
+- .open_preview
+- parser.h
 - sorts.py
 - PY102: Complete Course Master Reference & Technical Manual
 - project/test.js
 - 7. Step-by-Step Code Tracing Challenges & Diagnostics
 - 7. Step-by-Step Code Tracing Challenges & Diagnostics
+- CardDeck
 - mcp-client
 - Circle
 - 7. Step-by-Step Code Tracing Challenges & Diagnostics
@@ -1398,12 +1399,12 @@
 - 7. Step-by-Step Code Tracing Challenges & Diagnostics
 - 7. Step-by-Step Code Tracing Challenges & Diagnostics
 - 7. Step-by-Step Code Tracing Challenges & Diagnostics
-- Formal Definitions of Primary Concepts
+- TState
 - DiffusionDither::Filter
 - .redraw
-- .view_fill
+- .render_pov
 - helpdemo.py
-- .draw_in_viewer
+- director3d_before_dirobjs.py
 - DitherStrategy::ColourOffset
 - const_reverse_iterator
 - ray_tracer3.py
@@ -1412,9 +1413,9 @@
 - Formal Definitions & Theoretical Mechanics
 - dither.cpp
 - .points_by_object
-- .rebuild
+- .open_preview
 - FloydSteinbergDither
-- .anim_transform
+- num
 - chi2.cpp
 - CS101 - Week 2 Master Reference: Python Fundamentals: Division Modes, Functions, Scope, and Data Types
 - 7. Step-by-Step Code Tracing Challenges & Diagnostics
@@ -1422,14 +1423,14 @@
 - CS101 - Week 2 Master Reference: Python Fundamentals: Division Modes, Functions, Scope, and Data Types
 - 7. Step-by-Step Code Tracing Challenges & Diagnostics
 - 2. Real-World Mental Models & Conceptual Mapping
-- setup_logging
-- Decode
+- animation.cpp
+- T
 - setup_logging
 - size_type
 - ui_scroll.py
 - Deck
 - .release_rope
-- center_of
+- Frame
 - hit_sphere
 - 4. Defensive Programming & Common Traps
 - Execution State Trace & Terminal Output Simulation
@@ -1437,14 +1438,14 @@
 - 3. Idiomatic Python Implementation & State Tracing
 - 4. Defensive Programming & Common Traps
 - 4. Defensive Programming & Common Traps
-- num
+- Solitaire
 - 4. Defensive Programming & Common Traps
 - Execution State Trace & Terminal Output Simulation
 - 3. Idiomatic Python Implementation & State Tracing
 - 3. Idiomatic Python Implementation & State Tracing
 - 4. Defensive Programming & Common Traps
 - 4. Defensive Programming & Common Traps
-- Entry
+- .run_script
 - 3. Idiomatic Python Implementation & State Tracing
 - 5. Python Memory Mechanics, References & Scope
 - Scene
@@ -1456,7 +1457,7 @@
 - 6. Practical Integration / Mini Case Study
 - 4. Defensive Programming & Common Traps
 - .run_script
-- ._paint
+- meta-api-experiment.py
 - 7. Step-by-Step Code Tracing Challenges & Diagnostics
 - PY104: Complete Course Master Reference & Technical Manual
 - 3. Idiomatic Python Implementation & State Tracing
@@ -1478,58 +1479,58 @@
 - 3. Idiomatic Python Implementation & State Tracing
 - PrivateData
 - configcore.h
-- bbox
-- 3. Idiomatic Python Implementation & State Tracing
+- VwapConfirmedOrb
+- ._build_object_inspector
 - Challenge B: Modulo Cycles, Parity & State Mutations
 - .draw_in_viewer
 - 2. Real-World Mental Models & Conceptual Mapping
 - 2. Real-World Mental Models & Conceptual Mapping
 - Challenge B: Modulo Cycles, Parity & State Mutations
 - .render_pov
-- clip_tris
+- CardDeck
 - .anim_transform
-- num
-- 3. Idiomatic Python Implementation & State Tracing
+- fmt
+- cli-subprocess-experiment.py
 - iff.cpp
 - BlackjackInsuranceTests
-- .install
+- Recorder
 - cloneDefaultIndicators
 - 4. Defensive Programming & Common Traps
 - TheRestOfYourLife/external/stb_image.h
 - .anim_transform
-- cos_cubed.py
-- .changed
-- .pow
-- Code/local_functions.py
+- BSPProgress
+- shelloutprocessing.cpp
+- .draw_timeline
+- .card_entry_photo
 - Challenge C: Function Return vs. Print & Early Return Guard Clauses
 - Challenge C: Function Return vs. Print & Early Return Guard Clauses
 - .run_script
-- render
+- ShelloutAction
 - Circle
-- Perlin
+- test_backtester_crypto_history_pagination.py
 - MyGame
 - .__init__
 - .lt
-- 4. Defensive Programming & Common Traps
+- bbox
 - .animation_text
 - .call
 - .delitem
-- .iand
-- .imatmul
-- ColourChannelIsValid
-- InitializePatternGenerators
+- POVRayVersion
+- string
+- movie_maker.py
+- play_sound_fx
 - .dir_look
-- import_pyc
-- WoodPattern
+- _terminal_get
+- RadiosityCache::BlockPool::PoolUnit
 - .and_
 - .getitem
 - .ifloordiv
 - .itruediv
-- .ixor
+- BSphere_Tree_Struct
 - .irshift
 - .length_hint
 - .methodcaller
-- PY101: Complete Course Master Reference & Technical Manual
+- stbi__gif_load_next
 - 6. Practical Integration / Mini Case Study
 - MyGame
 - MyGame
@@ -1538,12 +1539,34 @@
 - .neg
 - KernTableStruct
 - POVMSUtil_SetFormatString
-- .drop_parts
+- pov_scene_studio.py
 - .iand
-- test_TKBlackjack_rebet.py
+- GameTests
 - The Great Skeleton War/README.md
-- .view_from_frame
-- MInvers3
+- HandleProcessEvent
+- setup_logging
+- CPUInfo::Data
+- PostReadFrame
+- ObjectDebugHelper
+- .nav_redraw
+- bbox
+- .__init__
+- 4. Defensive Programming & Common Traps
+- .view_go
+- PY101: Complete Course Master Reference & Technical Manual
+- 4. Defensive Programming & Common Traps
+- 7. Step-by-Step Code Tracing Challenges & Diagnostics
+- 4. Defensive Programming & Common Traps
+- .__init__
+- _chronos_predict
+- .matmul
+- .or_
+- .truediv
+- .drop_parts
+- .__init__
+- ShelloutRunning
+- .is_cutter
+- .tree_items
 
 ## God Nodes (most connected - your core abstractions)
 1. `{` - 934 edges
@@ -1572,7 +1595,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (1791 total, 354 thin omitted)
+## Communities (1815 total, 350 thin omitted)
 
 ### Community 0 - "{"
 Cohesion: 0.00
@@ -1591,8 +1614,8 @@ Cohesion: 0.05
 Nodes (56): BacktestCharts(), calcADX(), calcATR(), calcBB(), calcEMA(), calcMACD(), calcRSI(), calcSMA() (+48 more)
 
 ### Community 4 - "test_candle_validation.py"
-Cohesion: 0.06
-Nodes (75): ClosedCandleSeries, Capture the current instant as a new scan's fixed cutoff, with subsecond…, Persistent CLOSED-candle data for strategy analysis. Never used to supply…, Alias for the module-level validate_closed_candles() factory, kept for call-…, Strict, fail-closed closed-bar validator. THE public entry point for turning…, validate_closed_candles(), _bars(), _cutoff_after() (+67 more)
+Cohesion: 0.05
+Nodes (105): ClosedCandleSeries, Capture the current instant as a new scan's fixed cutoff, with subsecond…, Persistent CLOSED-candle data for strategy analysis. Never used to supply…, Alias for the module-level validate_closed_candles() factory, kept for call-…, Strict, fail-closed closed-bar validator. THE public entry point for turning…, validate_closed_candles(), _all_weekdays_in_range(), _bars() (+97 more)
 
 ### Community 5 - "FormPanel"
 Cohesion: 0.04
@@ -1607,20 +1630,20 @@ Cohesion: 0.15
 Nodes (9): ConcurrentDictionary, bool, int, string, Thread, Timer, TimeSpan, OutboundMessage (+1 more)
 
 ### Community 8 - "StockCalendarAuthority"
-Cohesion: 0.10
-Nodes (64): _bar_close_epoch_in_session(), Authoritative close-time epoch for the bar opening at `open_epoch` within the…, Primary stock-session authority per B5's decided rule. See module docstring.…, StockCalendarAuthority, _et_epoch(), _FakeAPI, _FakeCalEntry, _mock_alerts() (+56 more)
+Cohesion: 0.09
+Nodes (70): _bar_close_epoch_in_session(), _latest_closed_bar_open_in_session(), Enumerate the open-time epoch of every intraday bar in a session [open_epoch,…, Authoritative close-time epoch for the bar opening at `open_epoch` within the…, Open-time epoch of the latest bar in the session whose close time is at or…, Primary stock-session authority per B5's decided rule. See module docstring.…, _session_bar_opens(), StockCalendarAuthority (+62 more)
 
 ### Community 9 - "Point3d"
 Cohesion: 0.01
-Nodes (269): queue, Event, PaneWriter, Recorder, build(), chunks3(), Event, make_cube() (+261 more)
+Nodes (217): Event, PaneWriter, Event, PaneWriter, Recorder, ColoredPixel, Cube3d, Line3d (+209 more)
 
 ### Community 10 - "Prism3d"
-Cohesion: 0.00
-Nodes (391): Circle3d, Cone3d, cross(), CurvedCylinder3d, CurvedTorus3d, Cylinder3d, dot(), Ellipsoid3d (+383 more)
+Cohesion: 0.01
+Nodes (360): Circle3d, Cone3d, cross(), CurvedCylinder3d, Cylinder3d, dot(), Ellipsoid3d, _Geometry3d (+352 more)
 
 ### Community 11 - "parser_tokenizer.cpp"
 Cohesion: 0.04
-Nodes (77): COND_TYPE, Destroy_Float(), DBL, POVMSContext, ASCIItoUCS2String(), IStream, OStream, TrueTypeFont (+69 more)
+Nodes (65): COND_TYPE, Destroy_Float(), DBL, Add_Entry, Begin_String, Begin_String_Fast, Copy_Entry, Create_Entry (+57 more)
 
 ### Community 12 - "App"
 Cohesion: 0.10
@@ -1648,7 +1671,7 @@ Nodes (44): _coerce_ohlc_numeric(), EntryQuoteSnapshot, HeldPositionPrice, _is_f
 
 ### Community 18 - "copy"
 Cohesion: 0.03
-Nodes (13): ai, as(), copy(), cs, ec, je, jn(), Ll (+5 more)
+Nodes (12): ai, as(), copy(), cs, ec, je, jn(), Ne (+4 more)
 
 ### Community 19 - "RSIDipSpikeV4Strategy"
 Cohesion: 0.09
@@ -1660,15 +1683,15 @@ Nodes (14): BreakoutSender, Path, Live kill switch. The standalone scanner can k
 
 ### Community 21 - "en"
 Cohesion: 0.04
-Nodes (36): br(), ca, cl, constructor(), ds(), ei, en, fi() (+28 more)
+Nodes (40): br(), $c(), ca, cl, constructor(), ds(), ei, en (+32 more)
 
 ### Community 22 - "BrokerManager"
 Cohesion: 0.08
 Nodes (17): BrokerManager, Register a new broker or update an existing one. broker_type: stock, crypto, or…, Remove a broker registration (does not affect open trades)., List all registered brokers (redacts secrets)., Get enabled brokers, optionally filtered by type., Persist broker configs to database., Get the latest tracked balance for a broker., Update tracked balance for a broker. (+9 more)
 
 ### Community 23 - "se"
-Cohesion: 0.03
-Nodes (6): dl, la, oi(), parseTextures(), se, yt
+Cohesion: 0.04
+Nodes (4): la, parseTextures(), se, yt
 
 ### Community 24 - "TradovateExecutor"
 Cohesion: 0.11
@@ -1676,23 +1699,23 @@ Nodes (16): bar(), EMTLiveTests, FakeExecutor, RecordingTradovate, stamp(), Brok
 
 ### Community 25 - "parser_materials.cpp"
 Cohesion: 0.03
-Nodes (159): IntVector3d, PATTERN_T, PavementPattern, PigmentBlendMapData, AVXPortableDNoise(), AVXPortableNoise(), DBL, Vector3d (+151 more)
+Nodes (156): IntVector3d, PATTERN_T, PavementPattern, PigmentBlendMapData, AVXPortableDNoise(), AVXPortableNoise(), DBL, Vector3d (+148 more)
 
 ### Community 26 - "App"
-Cohesion: 0.03
-Nodes (34): App, main(), Closing this window quits the whole program (it's the main window in Taichi…, Taichi is the main window. Launch the GPU preview and minimise this Tk menu; it…, fn() as a one-step job (runs after the jobs already queued)., Camera director's keys, aims and lights as tree rows (while the director is…, The selected director tree item (iid), or None., Cut / overlap tools draw as dashed wire only (the viewer can't carve faces). (+26 more)
+Cohesion: 0.04
+Nodes (22): App, main(), Closing this window quits the whole program (it's the main window in Taichi…, Camera director's keys, aims and lights as tree rows (while the director is…, Cut / overlap tools draw as dashed wire only (the viewer can't carve faces)., base_2, base_3... (any _N already on the end is dropped first); claims it in…, Widest side of the box around every object except infinite planes., Every position in a camera_path shot x f (about the origin, so either axis… (+14 more)
 
 ### Community 27 - "EMTStrategyEngine"
 Cohesion: 0.09
 Nodes (18): Deque, _clean_bar(), _ema_last(), EMTEvent, EMTStrategyEngine, _finite_number(), PaperTrade, _parse_timestamp() (+10 more)
 
 ### Community 28 - "Database"
-Cohesion: 0.05
-Nodes (25): Database, _now_local(), Any, Insert a new scanner alert. Returns the alert_id., Update status and optional fields on an existing alert., Link the most recent unlinked alert for symbol to a trade, marking it fired., Query scanner alerts with optional filters., Return current local time (Pacific Time on Ron's machine). Used for all DB… (+17 more)
+Cohesion: 0.03
+Nodes (57): derive_client_order_id(), hash_breakout_payload(), Stable sha256 of the canonicalized payload. Same event_id + same hash =>…, Deterministic client-order id derived from event_id. Stable across delivery…, Database, _now_local(), Any, Insert a new scanner alert. Returns the alert_id. (+49 more)
 
 ### Community 29 - "intelligence/claude_reviewer.py"
-Cohesion: 0.09
-Nodes (28): _build_market_snapshot(), ClaudeReviewer, _compact_signal_payload(), _extract_json_array(), _extract_json_object(), _fetch_alpha_movers(), MarketContext, _pct_change() (+20 more)
+Cohesion: 0.08
+Nodes (29): _build_market_snapshot(), ClaudeReviewer, _compact_signal_payload(), _extract_json_array(), _extract_json_object(), _fetch_alpha_movers(), MarketContext, _pct_change() (+21 more)
 
 ### Community 30 - "db_panel_tui.py"
 Cohesion: 0.28
@@ -1703,12 +1726,12 @@ Cohesion: 0.08
 Nodes (33): _box_basis(), build(), call(), chunks3(), load_scene(), main(), make_cube(), make_square() (+25 more)
 
 ### Community 32 - "CandleStore"
-Cohesion: 0.07
-Nodes (36): CandleStore, _cutoff_ts(), get_store(), _now_ts(), DataFrame, ============================================================= CANDLE STORE v1.0…, Return the shared CandleStore singleton (creates on first call)., Thread-safe persistent OHLCV cache backed by SQLite (WAL mode). Each connection… (+28 more)
+Cohesion: 0.08
+Nodes (34): CandleStore, _cutoff_ts(), _now_ts(), DataFrame, ============================================================= CANDLE STORE v1.0…, Thread-safe persistent OHLCV cache backed by SQLite (WAL mode). Each connection…, Open a connection with WAL and busy-timeout., Upsert candles into the store. df must have a DatetimeIndex and at minimum… (+26 more)
 
-### Community 33 - ".collect"
-Cohesion: 0.07
-Nodes (53): _bend_samples(), _box_basis(), center_of(), color_of(), cube_faces(), entry_center(), entry_from_obj(), _frame() (+45 more)
+### Community 33 - "viewer3d_before_dirdeclutter.py"
+Cohesion: 0.06
+Nodes (72): _bend_samples(), _box_basis(), build(), center_of(), chunks3(), color_of(), cube_faces(), entry_center() (+64 more)
 
 ### Community 34 - "Part 1: Sub-Minute Signal Delivery"
 Cohesion: 0.06
@@ -1723,16 +1746,16 @@ Cohesion: 0.14
 Nodes (13): EatPhase, bool, DateTime, double, Execution, int, MarketPosition, string (+5 more)
 
 ### Community 37 - "App"
-Cohesion: 0.05
-Nodes (19): App, call(), main(), Taichi is the main window. Launch the GPU preview and minimise this Tk menu; it…, Camera director's keys, aims and lights as tree rows (while the director is…, Call a library transform. Sphere3d has no _points(), so its center moves., Cut / overlap tools draw as dashed wire only (the viewer can't carve faces)., base_2, base_3... (any _N already on the end is dropped first); claims it in… (+11 more)
+Cohesion: 0.04
+Nodes (26): App, Entry, main(), Taichi is the main window. Launch the GPU preview and minimise this Tk menu; it…, fn() as a one-step job (runs after the jobs already queued)., Every layer in use, Default always first., Rebuild the Layer combobox and the show/hide checkboxes after the scene changed., Show/hide a layer by name (from the preview menu); keeps the Tk checkbox in… (+18 more)
 
 ### Community 38 - "PLLCycleStrategy"
 Cohesion: 0.11
 Nodes (20): _atr(), generate_signals(), PLLConservativeETHStrategy, PLLCycleMartingaleStrategy, PLLCycleParams, PLLCycleStrategy, DataFrame, ndarray (+12 more)
 
 ### Community 39 - "BreakoutReceiver"
-Cohesion: 0.04
-Nodes (68): datetime, breakout_sender.py (hardened v2) ================================== Sends…, ChecklistResult, escalation_meets_minimum(), is_breakout_stale(), core/breakout_decision.py ========================== Shared, pure decision…, True if `escalation` satisfies `min_escalation` (or no minimum is set). Shared…, Canonical result type for a single breakout-checklist step. Moved here from… (+60 more)
+Cohesion: 0.07
+Nodes (34): datetime, breakout_sender.py (hardened v2) ================================== Sends…, ChecklistResult, escalation_meets_minimum(), is_breakout_stale(), core/breakout_decision.py ========================== Shared, pure decision…, True if `escalation` satisfies `min_escalation` (or no minimum is set). Shared…, Canonical result type for a single breakout-checklist step. Moved here from… (+26 more)
 
 ### Community 40 - "DBPanel"
 Cohesion: 0.14
@@ -1751,8 +1774,8 @@ Cohesion: 0.13
 Nodes (14): date, Fetch a fresh window from Alpaca's get_calendar(), validate it for completeness…, True if `d` is a confirmed non-trading date per a fresh refresh, None if…, Walk backward from `start_date` (inclusive) up to `max_days` calendar days,…, Mirror of `_walk_back_to_prior_session`, walking forward. Used by…, Return (open_epoch, close_epoch) for date `d` if a fresh (per the configured…, Public accessor for the confirmed-closed-date fact. Returns None (unknown)…, True/False if the schedule for `cutoff`'s date is fresh enough to answer… (+6 more)
 
 ### Community 44 - "nl"
-Cohesion: 0.08
-Nodes (4): il(), ml, nl, Rl
+Cohesion: 0.05
+Nodes (6): clone(), il(), ml, nl, Wl, zl
 
 ### Community 45 - "OpOverloaded"
 Cohesion: 0.04
@@ -1760,15 +1783,15 @@ Nodes (45): main(), OpOverloaded, Any, OpOverloaded - A Universal, Inheritable P
 
 ### Community 46 - "Ce"
 Cohesion: 0.03
-Nodes (13): bs, Ce, dispose(), Et, ft(), hh, ia, ni (+5 more)
+Nodes (18): an, bs, Ce, dispose(), Ea(), Et, ft(), gl (+10 more)
 
 ### Community 47 - ".get_xyz"
 Cohesion: 0.02
-Nodes (55): ObjGroup3d, Return the average of the shape's points. Returns: Point3d: The center,…, Call one Point3d method on each distinct point of the shape. Args: method…, Rotate about world X through pivot; radians, in place, returns self. pivot=None…, Rotate about world Y through pivot; see xrot for pivot options., Rotate about world Z through pivot; see xrot for pivot options., Rotate about vecaxis, or a parallel axis through pivot, in radians. Use…, Scale about the world origin; preserve the existing 0.01..10 limit. (+47 more)
+Nodes (55): Recorder, ObjGroup3d, Return the average of the shape's points. Returns: Point3d: The center,…, Call one Point3d method on each distinct point of the shape. Args: method…, Rotate about world X through pivot; radians, in place, returns self. pivot=None…, Rotate about world Y through pivot; see xrot for pivot options., Rotate about world Z through pivot; see xrot for pivot options., Rotate about vecaxis, or a parallel axis through pivot, in radians. Use… (+47 more)
 
 ### Community 48 - "povms.c"
 Cohesion: 0.04
-Nodes (174): MessageClass, POVMS_CDECL, POVMS_EXPORT, POVMS_Sys_QueueNode_Default, POVMSAttributeListPtr, POVMSContextData, POVMSMemoryTraceHeader, POVMSNode (+166 more)
+Nodes (187): MessageClass, POVMS_CDECL, POVMS_EXPORT, POVMS_Sys_QueueNode_Default, POVMSAttributeList, POVMSAttributeListPtr, POVMSContextData, POVMSMemoryTraceHeader (+179 more)
 
 ### Community 49 - "PatternDetector"
 Cohesion: 0.08
@@ -1780,11 +1803,11 @@ Nodes (32): calc_areas(), calc_data(), calc_lengths(), calc_mass(), calc_speed()
 
 ### Community 51 - "Backtester"
 Cohesion: 0.04
-Nodes (62): BacktestResult, _BacktestCancelled, Backtester, BacktestResult, BacktestTrade, _bt_eod_close(), _bt_orb_vwap(), _bt_pivot_break() (+54 more)
+Nodes (60): BacktestResult, _BacktestCancelled, Backtester, BacktestResult, BacktestTrade, _bt_eod_close(), _bt_orb_vwap(), _bt_pivot_break() (+52 more)
 
 ### Community 52 - "TheNextWeek/external/stb_image.h"
-Cohesion: 0.07
-Nodes (68): FILE, stbi_io_callbacks, stbi_uc, STBIDEF, load_jpeg_image(), resample_row_1(), stbi__clamp(), stbi__cleanup_jpeg() (+60 more)
+Cohesion: 0.09
+Nodes (42): stbi__gif, stbi_uc, stbi__uint16, resample_row_1(), stbi__bitcount(), stbi__bmp_load(), stbi__clamp(), stbi__compute_y() (+34 more)
 
 ### Community 53 - "AlertManager"
 Cohesion: 0.10
@@ -1794,16 +1817,16 @@ Nodes (14): AlertManager, Queue alert when a new trade opens (sent in next diges
 Cohesion: 0.13
 Nodes (14): ClaudeReviewer, MarketContext, Autonomous signal review layer using Claude as the intelligence engine. Wraps…, Build or return cached morning market context. Cached for BRIEFING_CACHE_MIN…, Review a single trading signal. Returns APPROVE, REJECT, or SKIP. Conservative…, Call Claude with a comprehensive morning briefing prompt. Returns conservative…, Ask Claude to approve, reject, or skip a specific trading signal. Returns SKIP…, Make a single Claude API call with timeout enforcement. Returns None on ANY… (+6 more)
 
-### Community 55 - ".refresh"
-Cohesion: 0.08
-Nodes (23): fmt(), gsegs(), load_scene(), Recreate e.obj from its CSV row, then replay its transforms instantly., Rebuild tree + combobox choices + grid size, then redraw., Bends that continue off the end of e: move them rigidly so they stay attached…, Rebuild the ObjGroup3d lists from the entries' group tags (objects get re-made…, Which of e's groups 'whole group' works on: the one named in the Group box,… (+15 more)
-
-### Community 56 - "Menu"
+### Community 55 - ".redraw"
 Cohesion: 0.06
-Nodes (16): BooleanVar, Menu, Any, Tk, Adds a menu action that automatically opens a file browser and passes the…, Adds a menu action that automatically opens a Save As dialog and passes the…, Adds a visual dividing line., Creates and attaches a cascading submenu. (+8 more)
+Nodes (29): fmt(), gsegs(), Recreate e.obj from its CSV row, then replay its transforms instantly., Rebuild tree + combobox choices + grid size, then redraw., Camera director's keys, aims and lights as tree rows (while the director is…, Rebuild the ObjGroup3d lists from the entries' group tags (objects get re-made…, Which of e's groups 'whole group' works on: the one named in the Group box,…, e plus its group mates (e first) when group mode is on, else just e. (+21 more)
+
+### Community 56 - "MenuNode"
+Cohesion: 0.06
+Nodes (22): BooleanVar, Menu, Node, Adds a top-level menu dropdown (e.g. 'File', 'Edit') and returns MenuNode for…, Adds a top-level menu dropdown (e.g. 'File', 'Edit', 'Help') and returns…, MenuNode, Any, Tk (+14 more)
 
 ### Community 57 - "EMTStrategyTests"
-Cohesion: 0.14
+Cohesion: 0.15
 Nodes (4): bar(), EMTStrategyTests, FakeMirrorDB, stamp()
 
 ### Community 58 - "strategy_matrix.py"
@@ -1816,15 +1839,15 @@ Nodes (23): connect(), get_alpaca_orders(), get_alpaca_positions(), get_db_open_
 
 ### Community 60 - ".redraw"
 Cohesion: 0.04
-Nodes (42): fmt(), gsegs(), Start a blank scene in a new timestamped file; the current scene file is left…, Recreate e.obj from its CSV row, then replay its transforms instantly., Rebuild tree + combobox choices + grid size, then redraw., Bends that continue off the end of e: move them rigidly so they stay attached…, Chop entry e at the plane through c with normal nd: the half the normal points…, Make entry e the plain mesh3d of manifold man (position, name, colors, group… (+34 more)
+Nodes (42): fmt(), gsegs(), Start a blank scene in a new timestamped file; the current scene file is left…, Recreate e.obj from its CSV row, then replay its transforms instantly., Rebuild tree + combobox choices + grid size, then redraw., Bends that continue off the end of e: move them rigidly so they stay attached…, Chop entry e at the plane through c with normal nd: the half the normal points…, Closed solid of entry e (twin unioned, hollow subtracted) in world coordinates. (+34 more)
 
 ### Community 61 - "class3d.py"
 Cohesion: 0.02
-Nodes (100): DecagonalPrism3d, degtorad(), DodecagonalPrism3d, Dodecahedron3d, EnneadecagonalPrism3d, Hemisphere3d, HendecagonalPrism3d, HeptadecagonalPrism3d (+92 more)
+Nodes (99): DecagonalPrism3d, degtorad(), DodecagonalPrism3d, Dodecahedron3d, EnneadecagonalPrism3d, Hemisphere3d, HendecagonalPrism3d, HeptadecagonalPrism3d (+91 more)
 
 ### Community 62 - "test_web_dashboard_backtest_behavior_profile.py"
-Cohesion: 0.19
-Nodes (8): _FakeBacktester, _NoDataBacktester, Deterministic API/UI contract tests for versioned backtest behavior., _run(), test_api_defaults_to_legacy_profile_and_returns_it(), test_api_forwards_live_parity_profile_and_returns_it(), test_api_rejects_unknown_profile_before_starting_a_run(), test_api_reports_data_failure_instead_of_misleading_empty_result()
+Cohesion: 0.10
+Nodes (19): _FakeBacktester, _NoDataBacktester, Deterministic API/UI contract tests for versioned backtest behavior., _run(), test_api_defaults_to_legacy_profile_and_returns_it(), test_api_forwards_live_parity_profile_and_returns_it(), test_api_rejects_unknown_profile_before_starting_a_run(), test_api_reports_data_failure_instead_of_misleading_empty_result() (+11 more)
 
 ### Community 63 - "Prism3d"
 Cohesion: 0.02
@@ -1832,15 +1855,15 @@ Nodes (44): DecagonalPrism3d, DodecagonalPrism3d, Dodecahedron3d, Enneadecagonal
 
 ### Community 64 - "TraceThreadData"
 Cohesion: 0.02
-Nodes (158): TraceThreadData, Recompute_BBox(), operator(), operator(), Promote_Local_Lights(), Intersection, IStack, ObjectPtr (+150 more)
+Nodes (183): FORCEINLINE, TraceThreadData, Recompute_BBox(), operator(), operator(), CompoundObject, CSG, LightSource (+175 more)
 
 ### Community 65 - "archive_db_rollover.py"
 Cohesion: 0.22
 Nodes (23): archive_breakout_event_execution(), archive_scanner_alerts(), archive_session_state(), archive_simple_table(), archive_trades_and_children(), backup_live_db(), checkpoint_wal(), ensure_archive_table() (+15 more)
 
 ### Community 66 - "BoundingBox"
-Cohesion: 0.04
-Nodes (73): FORCEINLINE, Plane, BBox_Tree_Struct, BBox, Entries, Infinite, Node, BoundingBox (+65 more)
+Cohesion: 0.03
+Nodes (99): ConstBBoxTreePtr, Plane, Qelem, BBox_Tree_Struct, BBox, Entries, Infinite, Node (+91 more)
 
 ### Community 67 - "SettlementTracker"
 Cohesion: 0.13
@@ -1859,12 +1882,12 @@ Cohesion: 0.06
 Nodes (28): bbox(), fmt(), gsegs(), Recreate e.obj from its CSV row, then replay its transforms instantly., Rebuild tree + combobox choices + grid size, then redraw., The selected director tree item (iid), or None., Bends that continue off the end of e: move them rigidly so they stay attached…, Rebuild the ObjGroup3d lists from the entries' group tags (objects get re-made… (+20 more)
 
 ### Community 71 - "vfe.cpp"
-Cohesion: 0.03
-Nodes (128): Console, POVMSType, SceneData, ParserMessageHandler, DebugInfo, Error, FatalError, HandleMessage (+120 more)
+Cohesion: 0.02
+Nodes (142): Console, POVMSType, SceneData, ParserMessageHandler, DebugInfo, Error, FatalError, HandleMessage (+134 more)
 
-### Community 72 - "viewer3d_before_typedtf.py"
-Cohesion: 0.06
-Nodes (60): _bend_samples(), _box_basis(), build(), center_of(), chunks3(), color_of(), cube_faces(), entry_from_obj() (+52 more)
+### Community 72 - ".collect"
+Cohesion: 0.10
+Nodes (37): _bend_samples(), center_of(), color_of(), cube_faces(), entry_from_obj(), hollow_inner(), is_lib_plane(), is_round() (+29 more)
 
 ### Community 73 - "FCRStrategy"
 Cohesion: 0.15
@@ -1875,20 +1898,20 @@ Cohesion: 0.20
 Nodes (19): dtime, assign_time_block(), build_report(), compute_stats(), detect_patterns(), format_section(), format_stats_block(), format_table() (+11 more)
 
 ### Community 75 - "App"
-Cohesion: 0.04
-Nodes (21): App, Entry, main(), fn() as a one-step job (runs after the jobs already queued)., One Properties window; it follows the tree selection while open., (Re)build the fields from the selected object's current geometry., Run path as __main__, capture prints, record transforms, harvest objects., Hide objects that are building blocks (same instance) of another harvested… (+13 more)
+Cohesion: 0.05
+Nodes (17): App, Entry, load_scene(), fn() as a one-step job (runs after the jobs already queued)., Run path as __main__, capture prints, record transforms, harvest objects., Lathe tool: edits the selected lathe, or makes a new one., Select the tree row of the object under the cursor (Shift/Ctrl adds to the…, Send the scene again if the preview window is open (after an edit). (+9 more)
 
 ### Community 76 - "vfeSession"
 Cohesion: 0.02
-Nodes (101): ConsoleQueue, DisplayCreator, GenericQueue, POVMS_Init(), vfeDisplay, condition, Console, mutex (+93 more)
+Nodes (102): ConsoleQueue, DisplayCreator, GenericQueue, POVMS_Init(), vfeDisplay, condition, Console, mutex (+94 more)
 
 ### Community 77 - "MarketState"
 Cohesion: 0.07
 Nodes (29): aggregate(), assess(), current_assessments(), dashboard(), ema(), emt_watchdog(), evaluate_symbols(), futures_session_is_active() (+21 more)
 
 ### Community 78 - "App"
-Cohesion: 0.05
-Nodes (16): App, main(), Camera director's keys, aims and lights as tree rows (while the director is…, Cut / overlap tools draw as dashed wire only (the viewer can't carve faces)., base_2, base_3... (any _N already on the end is dropped first); claims it in…, Every position in a camera_path shot x f (about the origin, so either axis…, Lathe tool: edits the selected lathe, or makes a new one., Select the tree row of the object under the cursor (Shift/Ctrl adds to the… (+8 more)
+Cohesion: 0.04
+Nodes (20): App, main(), fn() as a one-step job (runs after the jobs already queued)., base_2, base_3... (any _N already on the end is dropped first); claims it in…, Run path as __main__, capture prints, record transforms, harvest objects., Hide objects that are building blocks (same instance) of another harvested…, Lathe tool: edits the selected lathe, or makes a new one., Select the tree row of the object under the cursor (Shift/Ctrl adds to the… (+12 more)
 
 ### Community 79 - "kds_mean_reversion.py"
 Cohesion: 0.18
@@ -1896,15 +1919,15 @@ Nodes (14): _adx(), _atr(), _ema(), generate_signals(), KDSMeanReversionParams, 
 
 ### Community 80 - "Parser"
 Cohesion: 0.02
-Nodes (306): BraceStackEntry, CS_ENTRY, DebugTextStreamBuffer, DefaultsVersion, InputFileData, Macro, POV_ARRAY, BOUNDS_VOLUME() (+298 more)
+Nodes (379): BraceStackEntry, CS_ENTRY, DebugTextStreamBuffer, DefaultsVersion, InputFileData, Macro, POV_ARRAY, POVMSContext (+371 more)
 
 ### Community 81 - "App"
 Cohesion: 0.05
-Nodes (17): App, call(), Camera director's keys, aims and lights as tree rows (while the director is…, One Properties window; it follows the tree selection while open., Call a library transform. Sphere3d has no _points(), so its center moves., Cut / overlap tools draw as dashed wire only (the viewer can't carve faces)., base_2, base_3... (any _N already on the end is dropped first); claims it in…, Widest side of the box around every object except infinite planes. (+9 more)
+Nodes (14): App, main(), Camera director's keys, aims and lights as tree rows (while the director is…, Cut / overlap tools draw as dashed wire only (the viewer can't carve faces)., base_2, base_3... (any _N already on the end is dropped first); claims it in…, Every position in a camera_path shot x f (about the origin, so either axis…, Run path as __main__, capture prints, record transforms, harvest objects., Hide objects that are building blocks (same instance) of another harvested… (+6 more)
 
 ### Community 82 - "run_backtest_matrix.py"
-Cohesion: 0.10
-Nodes (35): Backtester, BacktestRunContext, clear_cancel(), Isolated cancel state for one backtest run. Two contexts never share an…, Signal the running backtest to stop at the next cancel checkpoint. Cancels the…, Reset the default context's cancel flag — call at the start of every new…, request_cancel(), main() (+27 more)
+Cohesion: 0.23
+Nodes (19): Backtester, append_csv(), append_jsonl(), build_combos(), build_param_combos(), Combo, default_symbols(), main() (+11 more)
 
 ### Community 83 - "viewer3d_before_bigscene.py"
 Cohesion: 0.07
@@ -1912,11 +1935,11 @@ Nodes (55): _box_basis(), build(), center_of(), chunks3(), color_of(), cube_face
 
 ### Community 84 - ".refresh"
 Cohesion: 0.07
-Nodes (26): fmt(), gsegs(), Recreate e.obj from its CSV row, then replay its transforms instantly., Rebuild tree + combobox choices + grid size, then redraw., The selected director tree item (iid), or None., Rebuild the ObjGroup3d lists from the entries' group tags (objects get re-made…, Which of e's groups 'whole group' works on: the one named in the Group box,…, e plus its group mates (e first) when group mode is on, else just e. (+18 more)
+Nodes (26): fmt(), gsegs(), load_scene(), Recreate e.obj from its CSV row, then replay its transforms instantly., Rebuild tree + combobox choices + grid size, then redraw., The selected director tree item (iid), or None., Rebuild the ObjGroup3d lists from the entries' group tags (objects get re-made…, Which of e's groups 'whole group' works on: the one named in the Group box,… (+18 more)
 
 ### Community 85 - "pattern.h"
-Cohesion: 0.03
-Nodes (83): DensityFileStruct, AgatePattern, agateTurbScale, GetDefaultBlendMap, Precompute, AOIPattern, BoxedPattern, BozoPattern (+75 more)
+Cohesion: 0.02
+Nodes (103): DensityFileStruct, AgatePattern, agateTurbScale, GetDefaultBlendMap, Precompute, AOIPattern, BoxedPattern, BozoPattern (+95 more)
 
 ### Community 86 - "dxf_to_astral_map.py"
 Cohesion: 0.24
@@ -1927,8 +1950,8 @@ Cohesion: 0.16
 Nodes (17): _decrypt_segments(), _encrypt_segments(), ExplorationPayload, _get_db(), get_exploration(), health(), _merge_segments(), post_exploration() (+9 more)
 
 ### Community 88 - "BaseEventScanner"
-Cohesion: 0.02
-Nodes (88): canonicalize_breakout_payload(), derive_breakout_event_ids(), ensure_breakout_event_identity(), _identity_component(), Any, core/event_identity.py ======================= Shared helpers for durable…, Raise ValueError on any NaN/Infinity found anywhere in the payload., Immutable, hash-stable view of a breakout payload: excludes receiver… (+80 more)
+Cohesion: 0.03
+Nodes (67): canonicalize_breakout_payload(), derive_breakout_event_ids(), ensure_breakout_event_identity(), _identity_component(), Any, core/event_identity.py ======================= Shared helpers for durable…, Raise ValueError on any NaN/Infinity found anywhere in the payload., Immutable, hash-stable view of a breakout payload: excludes receiver… (+59 more)
 
 ### Community 89 - "The Great Skeleton War/player.py"
 Cohesion: 0.05
@@ -1951,20 +1974,20 @@ Cohesion: 0.10
 Nodes (7): IntervalError, Job, A periodic job as used by :class:`Scheduler`. :param interval: A quantity of a…, PeriodicJobs are sortable based on the scheduled time they run next., Schedule the job to run at an irregular (randomized) interval. The job's…, An improper interval was used, :return: ``True`` if the job should be run now.
 
 ### Community 94 - "Perturb_Normal"
-Cohesion: 0.03
-Nodes (89): PIGMENT, BlendMap, Blend_Map_Entries, BlendMap<DATA_T>::BlendMap(), BlendMap<DATA_T>::Set(), Set, Type, Copy_Blend_Map() (+81 more)
-
-### Community 95 - "clone"
 Cohesion: 0.06
-Nodes (9): bl, clone(), dc, gl, hl, kl, mc(), us() (+1 more)
+Nodes (62): PIGMENT, BlendMap, Blend_Map_Entries, BlendMap<DATA_T>::BlendMap(), BlendMap<DATA_T>::Set(), Set, Type, Copy_Blend_Map() (+54 more)
+
+### Community 95 - "bl"
+Cohesion: 0.15
+Nodes (3): bl, dc, mc()
 
 ### Community 96 - "PythonEMTBridge"
 Cohesion: 0.13
 Nodes (11): BarsRequest, Bars, BarsSeries, BarsUpdateEventArgs, BlockingCollection, bool, DateTime, int (+3 more)
 
 ### Community 97 - "POVSceneStudio"
-Cohesion: 0.04
-Nodes (34): DoubleVar, PovSceneParser, POVSceneStudio, Frame, Image, Path, Spinbox, Tk (+26 more)
+Cohesion: 0.09
+Nodes (5): POVSceneStudio, Spawns the official POV-Ray 3.7 Windows GUI Editor (pvengine64.exe)., Sends active editor text to main tkray_tracer for rendering WITHOUT overwriting…, POV-Ray Scene Editor, Material/Object Builder, Inspector, and Quick Previewer., Open the POV-Ray Scene Studio & Visual Builder.
 
 ### Community 98 - "Astral Drift Technical Reference"
 Cohesion: 0.05
@@ -1976,35 +1999,35 @@ Nodes (13): applyState(), childrenConnectedCallback(), connectedCallback(), flus
 
 ### Community 100 - "Prism3d"
 Cohesion: 0.03
-Nodes (33): DecagonalPrism3d, DodecagonalPrism3d, EnneadecagonalPrism3d, HendecagonalPrism3d, HeptadecagonalPrism3d, HexadecagonalPrism3d, HexagonalPrism3d, IcosagonalPrism3d (+25 more)
+Nodes (30): DecagonalPrism3d, DodecagonalPrism3d, EnneadecagonalPrism3d, HendecagonalPrism3d, HeptadecagonalPrism3d, HexadecagonalPrism3d, HexagonalPrism3d, IcosagonalPrism3d (+22 more)
 
-### Community 101 - "Vec3"
+### Community 101 - "math.inc"
 Cohesion: 0.05
-Nodes (41): Camera, linear_to_gamma(), write_color(), ConstantMedium, Hittable, HitRecord, HittableList, Hittable (+33 more)
+Nodes (18): linear_to_gamma(), write_color(), HitRecord, ABC, # NOTE: the parameter `outward_normal` is assumed to have unit length., Ray, degrees_to_radians(), random_double() (+10 more)
 
 ### Community 102 - "StrategyOptimizer"
-Cohesion: 0.04
-Nodes (53): main(), _NumpyEncoder, ============================================================= OPTIMIZER WORKER…, Serialize numpy scalars that standard json can't handle., Atomic-ish write: write to .tmp then rename., result_to_dict(), write_progress(), OptimizeResult (+45 more)
+Cohesion: 0.05
+Nodes (41): get_store(), Return the shared CandleStore singleton (creates on first call)., main(), _NumpyEncoder, ============================================================= OPTIMIZER WORKER…, Serialize numpy scalars that standard json can't handle., Atomic-ish write: write to .tmp then rename., result_to_dict() (+33 more)
 
 ### Community 103 - "FuturesScannerGui"
 Cohesion: 0.20
 Nodes (3): FuturesScannerGui, number(), Click-driven, advisory-only Tkinter frontend for the futures scanner.
 
 ### Community 104 - "PositionMonitor"
-Cohesion: 0.03
-Nodes (69): _is_market_open(), _easter_date(), is_us_equity_market_holiday(), is_us_equity_regular_session_now(), _last_weekday(), _nth_weekday(), _observed(), date (+61 more)
+Cohesion: 0.04
+Nodes (46): _get_position_age_seconds(), _is_breakout_trade(), _is_externally_managed_future(), _parse_entry_time_local(), PositionMonitor, DataFrame, datetime, Catch trades where the thesis was wrong from the start. At 30 minutes: if trade… (+38 more)
 
 ### Community 105 - "full_strategy_stress_test.py"
 Cohesion: 0.22
 Nodes (15): agg(), _exp(), main(), _pf(), DataFrame, ============================================================= FULL ADVERSARIAL…, Apply slippage friction. Returns adjusted PF and expectancy., Fetch OHLCV data from Yahoo Finance. (+7 more)
 
 ### Community 106 - "Scripts/market_scanner.py"
-Cohesion: 0.17
+Cohesion: 0.13
 Nodes (18): coingecko_get(), fetch_kraken_funding_rates(), fetch_stock_universe(), main(), print_table(), DataFrame, Series, Daily Market Scanner — Stocks + Crypto =======================================… (+10 more)
 
 ### Community 107 - "ViewData"
 Cohesion: 0.02
-Nodes (110): recursive_mutex, BBOX_TREE, BlockIdSet, BlockInfo, RGBTColour, shared_ptr, Vector2d, Vector3d (+102 more)
+Nodes (118): recursive_mutex, BBOX_TREE, BlockIdSet, BlockInfo, RGBTColour, shared_ptr, Vector2d, Vector3d (+110 more)
 
 ### Community 108 - "Torus3d"
 Cohesion: 0.02
@@ -2015,32 +2038,32 @@ Cohesion: 0.04
 Nodes (93): Parser, acosh(), asinh(), atanh(), DBL, DBL, FILE, FUNCTION (+85 more)
 
 ### Community 110 - "stbi__context"
-Cohesion: 0.11
-Nodes (50): stbi__context, stbi__gif, stbi__uint16, stbi__bitcount(), stbi__bmp_info(), stbi__bmp_load(), stbi__bmp_test(), stbi__bmp_test_raw() (+42 more)
+Cohesion: 0.13
+Nodes (51): stbi__context, stbi__at_eof(), stbi__bmp_info(), stbi__bmp_load(), stbi__bmp_test(), stbi__bmp_test_raw(), stbi__check_png_header(), stbi__copyval() (+43 more)
 
 ### Community 111 - "app.jsx"
 Cohesion: 0.17
 Nodes (9): _applyTheme(), DEFAULT_THEME, _loadSavedTheme(), _saveTheme(), THEME_LABELS, THEME_SLIDERS, ThemeConfigPanel(), ThemeManager() (+1 more)
 
 ### Community 112 - "SolitaireCanvas"
-Cohesion: 0.05
-Nodes (29): CardDeck, play_sound_fx(), Any, Event, Widget, Draw the stock, play pile, foundations, and tableau onto the canvas., Force a win condition for testing the fireworks animation., Return to the opening game menu, or close the app if unavailable. (+21 more)
+Cohesion: 0.20
+Nodes (6): Any, The central visual workstation: handles table rendering, in-station split…, Move a legal card or face-up tableau sequence and record one undo., Apply the first legal double-click destination for a selected card., Commit a legal drop, leaving invalid drops and undo history unchanged., SolitaireCanvas
 
 ### Community 113 - "futures_signal_engine.py"
 Cohesion: 0.24
 Nodes (17): adx_last(), aggregate_completed(), assess_confluence(), choppiness_last(), _clean_bars(), ema_series(), _number(), _parse_time() (+9 more)
 
 ### Community 114 - ".refresh"
-Cohesion: 0.08
-Nodes (21): fmt(), gsegs(), Recreate e.obj from its CSV row, then replay its transforms instantly., Rebuild tree + combobox choices + grid size, then redraw., Camera director's keys, aims and lights as tree rows (while the director is…, Bends that continue off the end of e: move them rigidly so they stay attached…, Rebuild the ObjGroup3d lists from the entries' group tags (objects get re-made…, Which of e's groups 'whole group' works on: the one named in the Group box,… (+13 more)
+Cohesion: 0.09
+Nodes (18): fmt(), num(), _pivot_fields(), Number -> short CSV text., Recreate e.obj from its CSV row, then replay its transforms instantly., Rebuild tree + combobox choices + grid size, then redraw., Camera director's keys, aims and lights as tree rows (while the director is…, One Properties window; it follows the tree selection while open. (+10 more)
 
 ### Community 115 - "parser_expressions.cpp"
-Cohesion: 0.03
-Nodes (131): ColourBlendMapData, GenericPigmentBlendMapPtr, NormalBlendMapData, BlendMapTypeId, ColourBlendMapConstPtr, DBL, EXPRESS, GenericNormalBlendMapPtr (+123 more)
+Cohesion: 0.05
+Nodes (64): ColourBlendMapData, GenericPigmentBlendMapPtr, NormalBlendMapData, BlendMapTypeId, ColourBlendMapConstPtr, EXPRESS, GenericNormalBlendMapPtr, MAP_T (+56 more)
 
-### Community 116 - "Ray"
-Cohesion: 0.07
-Nodes (23): const point3& origin() const, Ray, color, RotateY, Translate, main(), Dielectric, DiffuseLight (+15 more)
+### Community 116 - "Studio"
+Cohesion: 0.03
+Nodes (13): Chunks currently in the drawing., Forget every drawn chunk and the undo history (turtles keep their pose)., [(world tris, color)] of the visible turtle cursors (shape at pose) for the GUI., The "screen": turtles, the drawing (a list of Chunks), the undo journal, events., Open a new undo entry for the current turtle (once per top-level command)., Group everything drawn until end_compound() into ONE undo step (e.g. a placed…, A bookmark for undo_to(): the journal length now., Local (f,l,u)-frame shells at the turtle's pose -> a Chunk. (+5 more)
 
 ### Community 117 - "TwoBarStopEngine"
 Cohesion: 0.16
@@ -2059,16 +2082,16 @@ Cohesion: 0.16
 Nodes (10): HTMLParser, choose_example(), choose_key(), code_block(), concept_text(), esc(), lesson_text(), OutlineParser (+2 more)
 
 ### Community 121 - "stbi__context"
-Cohesion: 0.12
-Nodes (48): stbi__context, stbi__pngchunk, stbi__at_eof(), stbi__bmp_info(), stbi__bmp_test(), stbi__bmp_test_raw(), stbi__check_png_header(), stbi__decode_jpeg_header() (+40 more)
+Cohesion: 0.14
+Nodes (48): stbi__context, stbi__at_eof(), stbi__bmp_info(), stbi__bmp_test(), stbi__bmp_test_raw(), stbi__check_png_header(), stbi__get16be(), stbi__get16le() (+40 more)
 
 ### Community 123 - "xc"
 Cohesion: 0.03
-Nodes (9): bind(), getValue(), jo, Ko, nc, wo, xc, xo (+1 more)
+Nodes (7): jo, Ko, nc, wo, xc, xo, yc
 
 ### Community 124 - "RenderTask"
-Cohesion: 0.05
-Nodes (46): LightSource, ObjectPtr, CooperateFunction, DBL, PhotonEstimationTask, cooperate, EstimatePhotonsForObjectAndLight, photonCountEstimate (+38 more)
+Cohesion: 0.03
+Nodes (66): SceneData, TraceThreadData, LightSource, ObjectPtr, CooperateFunction, DBL, PhotonEstimationTask, cooperate (+58 more)
 
 ### Community 125 - "AdaptiveRegime"
 Cohesion: 0.18
@@ -2076,15 +2099,15 @@ Nodes (8): AdaptiveRegime, DataFrame, Series, Adaptive Regime — Trend-Long Sto
 
 ### Community 126 - "Prism3d"
 Cohesion: 0.03
-Nodes (31): DecagonalPrism3d, DodecagonalPrism3d, EnneadecagonalPrism3d, HendecagonalPrism3d, HeptadecagonalPrism3d, HexadecagonalPrism3d, HexagonalPrism3d, IcosagonalPrism3d (+23 more)
+Nodes (40): DecagonalPrism3d, DodecagonalPrism3d, EnneadecagonalPrism3d, HendecagonalPrism3d, HeptadecagonalPrism3d, HexadecagonalPrism3d, HexagonalPrism3d, Hit_Record (+32 more)
 
 ### Community 127 - "The Blueprint: 3D Ray Tracing Technical Reference & Roadmap"
 Cohesion: 0.05
 Nodes (36): 1. Dot Product ($\mathbf{a} \cdot \mathbf{b}$), 1. The Core Mental Model: How Ray Tracing Works, 1. Translation (Moving) by $(\Delta x, \Delta y, \Delta z)$:, 2.1 Vectors vs. Points, 2.2 The Two Essential Vector Operations, 2.3 4x4 Transformation Matrices (Homogeneous Coordinates), 2. 3D Linear Algebra & Transformation Reference, 2. Cross Product ($\mathbf{a} \times \mathbf{b}$) (+28 more)
 
-### Community 128 - ".updateProjectionMatrix"
-Cohesion: 0.10
-Nodes (4): Jl, Kn, vl(), Yl
+### Community 128 - "us"
+Cohesion: 0.07
+Nodes (6): Jl, kl, Kn, us(), vl(), Yl
 
 ### Community 129 - "Game Design Document: Project Astral Drift (Working Title)"
 Cohesion: 0.12
@@ -2096,7 +2119,7 @@ Nodes (15): Action wiring (buttons → Python), Architecture in one paragraph, C
 
 ### Community 131 - "App"
 Cohesion: 0.04
-Nodes (23): App, Closing this window quits the whole program (it's the main window in Taichi…, Taichi is the main window. Launch the GPU preview and minimise this Tk menu; it…, fn() as a one-step job (runs after the jobs already queued)., Camera director's keys, aims and lights as tree rows (while the director is…, Cut / overlap tools draw as dashed wire only (the viewer can't carve faces)., Widest side of the box around every object except infinite planes., Run path as __main__, capture prints, record transforms, harvest objects. (+15 more)
+Nodes (17): App, Closing this window quits the whole program (it's the main window in Taichi…, Cut / overlap tools draw as dashed wire only (the viewer can't carve faces)., Widest side of the box around every object except infinite planes., Run path as __main__, capture prints, record transforms, harvest objects., Generator: apply tf in small steps via the library, one frame per step., World-space forward (view dir), level forward, and right vectors., Two-finger trackpad scroll (Tk 9): vertical swipe zooms. (+9 more)
 
 ### Community 132 - "BreakoutScannerSafetyTests"
 Cohesion: 0.22
@@ -2108,31 +2131,31 @@ Nodes (13): assert_guarded_trades_unchanged(), load_script(), main(), Determinis
 
 ### Community 134 - "App"
 Cohesion: 0.04
-Nodes (17): App, main(), Camera director's keys, aims and lights as tree rows (while the director is…, Cut / overlap tools draw as dashed wire only (the viewer can't carve faces)., base_2, base_3... (any _N already on the end is dropped first); claims it in…, Every position in a camera_path shot x f (about the origin, so either axis…, Run path as __main__, capture prints, record transforms, harvest objects., Lathe tool: edits the selected lathe, or makes a new one. (+9 more)
+Nodes (19): App, Entry, main(), Camera director's keys, aims and lights as tree rows (while the director is…, One Properties window; it follows the tree selection while open., (Re)build the fields from the selected object's current geometry., Bends that continue off the end of e: move them rigidly so they stay attached…, base_2, base_3... (any _N already on the end is dropped first); claims it in… (+11 more)
 
 ### Community 135 - "ORBBreakout"
 Cohesion: 0.23
 Nodes (7): ORBBreakout, DataFrame, Series, Opening Range Breakout — Strategy 11. 5m bars (stocks) | 15m bars (crypto).…, Normalise timestamps for session calculations. Stocks → America/New_York (strip…, Return today's session bars only., Intraday VWAP anchored to session open.
 
-### Community 136 - "ScenePhotonSettings"
+### Community 136 - "Interval"
 Cohesion: 0.05
-Nodes (46): DBL, LightSource, ObjectPtr, string, Vector3d, LightTargetCombo, computeMergedFlags, dtheta (+38 more)
+Nodes (40): Camera, Aabb, BvhNode, Hittable, Camera, ConstantMedium, Hittable, HittableList (+32 more)
 
 ### Community 137 - "ema_ribbon_breakout.py"
 Cohesion: 0.24
 Nodes (10): _adx(), _atr(), _ema(), EMARibbonBreakoutParams, EMARibbonBreakoutStrategy, generate_signals(), DataFrame, Series (+2 more)
 
 ### Community 138 - "App"
-Cohesion: 0.05
-Nodes (17): App, Entry, One Properties window; it follows the tree selection while open., (Re)build the fields from the selected object's current geometry., Bends that continue off the end of e: move them rigidly so they stay attached…, base_2, base_3... (any _N already on the end is dropped first); claims it in…, Boxes = where the 3D view is (or the selected director camera key)., Every position in a camera_path shot x f (about the origin, so either axis… (+9 more)
+Cohesion: 0.04
+Nodes (22): App, call(), main(), Camera director's keys, aims and lights as tree rows (while the director is…, One Properties window; it follows the tree selection while open., Call a library transform. Sphere3d has no _points(), so its center moves., Cut / overlap tools draw as dashed wire only (the viewer can't carve faces)., base_2, base_3... (any _N already on the end is dropped first); claims it in… (+14 more)
 
 ### Community 139 - "hit_record"
 Cohesion: 0.09
-Nodes (27): aabb, interval, point3, ray, shared_ptr, vec3, hit_record, front_face (+19 more)
+Nodes (28): aabb, interval, point3, ray, shared_ptr, vec3, hit_record, front_face (+20 more)
 
 ### Community 140 - "stbi__context"
-Cohesion: 0.13
-Nodes (47): stbi__context, stbi__pngchunk, stbi__at_eof(), stbi__bmp_info(), stbi__check_png_header(), stbi__decode_jpeg_header(), stbi__decode_jpeg_image(), stbi__get16be() (+39 more)
+Cohesion: 0.14
+Nodes (48): stbi__context, stbi__at_eof(), stbi__bmp_info(), stbi__bmp_test(), stbi__bmp_test_raw(), stbi__check_png_header(), stbi__get16be(), stbi__get16le() (+40 more)
 
 ### Community 141 - "Astral Drift unified audit task list"
 Cohesion: 0.13
@@ -2146,9 +2169,9 @@ Nodes (14): 1. General Flight-Control Jitter Polish, 2. ABC Existing-Tunnel Move
 Cohesion: 0.14
 Nodes (9): ColorRow(), TweakColor(), TweakNumber(), TweakRadio(), TweaksPanel(), __twkIsLight(), useTweaks(), react (+1 more)
 
-### Community 144 - "NonlinearGrayAImage"
-Cohesion: 0.02
-Nodes (12): PixelContainer, FileRGBFTImage, pixels, GrayAImage, pixels, SetIndexedValue, NonlinearGrayAImage, gamma (+4 more)
+### Community 144 - "FileRGBFTImage"
+Cohesion: 0.04
+Nodes (6): PixelContainer, FileRGBFTImage, pixels, SetIndexedValue, RGBFTImage, pixels
 
 ### Community 145 - "set_api_key.py"
 Cohesion: 0.25
@@ -2156,27 +2179,27 @@ Nodes (14): cmd_delete(), cmd_list(), cmd_migrate(), cmd_set(), cmd_wizard(), _c
 
 ### Community 146 - "viewer3d_before_parity.py"
 Cohesion: 0.06
-Nodes (71): _bend_samples(), _box_basis(), build(), center_of(), chunks3(), color_of(), cube_faces(), entry_center() (+63 more)
+Nodes (65): _bend_samples(), _box_basis(), build(), center_of(), chunks3(), color_of(), cube_faces(), entry_center() (+57 more)
 
 ### Community 147 - "App"
 Cohesion: 0.05
-Nodes (16): App, main(), Camera director's keys, aims and lights as tree rows (while the director is…, One Properties window; it follows the tree selection while open., base_2, base_3... (any _N already on the end is dropped first); claims it in…, Every position in a camera_path shot x f (about the origin, so either axis…, Lathe tool: edits the selected lathe, or makes a new one., Select the tree row of the object under the cursor (Shift/Ctrl adds to the… (+8 more)
+Nodes (14): App, Entry, fn() as a one-step job (runs after the jobs already queued)., One Properties window; it follows the tree selection while open., (Re)build the fields from the selected object's current geometry., Lathe tool: edits the selected lathe, or makes a new one., Select the tree row of the object under the cursor (Shift/Ctrl adds to the…, The Camera Director's frames (eye, look-at, up, vfov) for playing in the… (+6 more)
 
 ### Community 148 - "Trace"
 Cohesion: 0.07
-Nodes (112): LightColorCacheListList, Attenuate_Light(), DBL, LightSource, cubic_spline(), dot(), COLC, ColourChannel (+104 more)
+Nodes (115): LightColorCacheListList, Sqr(), AverageNearBlock, RadiosityFunction::SampleDirectionGenerator::GetDirection(), TPATTERN, UnWarp_Normal(), Warp_EPoint(), Warp_Normal() (+107 more)
 
-### Community 149 - "Backtester"
-Cohesion: 0.12
-Nodes (17): Backtester, BacktestResult, BacktestTrade, DataFrame, ============================================================= BACKTESTING…, Score a single bar for backtest entry signals. Uses relaxed thresholds suited…, Run a full backtest for one symbol., Simulates your exact trading strategy on historical data. Uses the same… (+9 more)
+### Community 149 - "TechnicalAnalysis"
+Cohesion: 0.10
+Nodes (17): DataFrame, Series, Pure technical indicator calculations. No external dependencies., Return the number of seconds in one bar for the given timeframe string., Remove the last bar from df if it is still forming (not yet closed). A bar…, _strip_forming_bar(), TechnicalAnalysis, _tf_to_seconds() (+9 more)
 
 ### Community 150 - "App"
-Cohesion: 0.04
-Nodes (22): App, call(), main(), Camera director's keys, aims and lights as tree rows (while the director is…, One Properties window; it follows the tree selection while open., Call a library transform. Sphere3d has no _points(), so its center moves., Cut / overlap tools draw as dashed wire only (the viewer can't carve faces)., base_2, base_3... (any _N already on the end is dropped first); claims it in… (+14 more)
+Cohesion: 0.05
+Nodes (16): App, Entry, load_scene(), main(), Camera director's keys, aims and lights as tree rows (while the director is…, base_2, base_3... (any _N already on the end is dropped first); claims it in…, Every position in a camera_path shot x f (about the origin, so either axis…, Lathe tool: edits the selected lathe, or makes a new one. (+8 more)
 
 ### Community 151 - "Parser::Parse_Obj"
-Cohesion: 0.09
-Nodes (32): Copy_Material(), Interior, InteriorPtr, MATERIAL, TRANSFORM, Create_Material(), Destroy_Interior(), Destroy_Material() (+24 more)
+Cohesion: 0.11
+Nodes (25): Copy_Material(), Interior, InteriorPtr, MATERIAL, TRANSFORM, Create_Material(), Destroy_Interior(), Destroy_Material() (+17 more)
 
 ### Community 152 - "import_log_events.py"
 Cohesion: 0.30
@@ -2208,19 +2231,19 @@ Nodes (7): CatalystChecker, CatalystResult, scanners/catalyst_checker.py =======
 
 ### Community 160 - "BotEngine"
 Cohesion: 0.04
-Nodes (39): BotEngine, _et_now_str(), _paper_brokers_in_capital_breakdown(), Return enabled paper brokers whose balances are separate simulations. Their…, Fire at 07:00 PT (10:00 ET) weekdays to pre-warm the Claude briefing cache., Run check_positions in a background thread so a slow price fetch can't block…, Start a scheduled job unless the prior run is still active., Close all open stock positions before market close. Two-pass approach: Pass 1:… (+31 more)
+Nodes (42): BotEngine, _et_now_str(), _paper_brokers_in_capital_breakdown(), Return enabled paper brokers whose balances are separate simulations. Their…, Fire at 07:00 PT (10:00 ET) weekdays to pre-warm the Claude briefing cache., Run check_positions in a background thread so a slow price fetch can't block…, Start a scheduled job unless the prior run is still active., Close all open stock positions before market close. Two-pass approach: Pass 1:… (+34 more)
 
 ### Community 161 - ".redraw"
 Cohesion: 0.05
-Nodes (29): Start a blank scene in a new timestamped file; the current scene file is left…, Open a specific scene .csv and work in it from now on (autosave + undo follow…, Recreate e.obj from its CSV row, then replay its transforms instantly., Rebuild tree + combobox choices + grid size, then redraw., The selected director tree item (iid), or None., Bends that continue off the end of e: move them rigidly so they stay attached…, Chop entry e at the plane through c with normal nd: the half the normal points…, Make entry e the plain mesh3d of manifold man (position, name, colors, group… (+21 more)
+Nodes (30): Start a blank scene in a new timestamped file; the current scene file is left…, Rebuild tree + combobox choices + grid size, then redraw., Camera director's keys, aims and lights as tree rows (while the director is…, The selected director tree item (iid), or None., CMD quickcut [keep] [stay]: the selected solid is the scissors. Every other…, CMD slice <cx cy cz nx ny nz flip> [more planes...]: all cuts, one undo step., Every layer in use, Default always first., Rebuild the Layer combobox and the show/hide checkboxes after the scene changed. (+22 more)
 
 ### Community 162 - "viewer3d_before_pickfix.py"
 Cohesion: 0.08
 Nodes (44): _box_basis(), build(), center_of(), chunks3(), color_of(), cube_faces(), entry_from_obj(), is_lib_plane() (+36 more)
 
 ### Community 163 - "viewer3d_before_selpanel.py"
-Cohesion: 0.06
-Nodes (71): _bend_samples(), _box_basis(), build(), center_of(), chunks3(), color_of(), cube_faces(), entry_center() (+63 more)
+Cohesion: 0.07
+Nodes (60): _bend_samples(), _box_basis(), build(), center_of(), chunks3(), color_of(), cube_faces(), entry_center() (+52 more)
 
 ### Community 164 - "data.jsx"
 Cohesion: 0.17
@@ -2234,17 +2257,17 @@ Nodes (9): backupLayoutState(), loadState(), MAIN_LAYOUT_20260617, RECOVERED_LAY
 Cohesion: 0.11
 Nodes (5): CameraPathEditor, Parse into a copy first, so a half-typed value cannot corrupt a shot., A reference object, light markers, and origin axes in world coordinates., Move the whole path into the existing scene's coordinate neighborhood., Keep the new editor separate from image-editing and render callbacks.
 
-### Community 167 - "Interval"
-Cohesion: 0.05
-Nodes (20): Interval, Dielectric, Isotropic, Material, Perlin, RtwImage, CheckerTexture, ImageTexture (+12 more)
+### Community 167 - "RtwImage"
+Cohesion: 0.08
+Nodes (9): Perlin, RtwImage, Perlin, CheckerTexture, ImageTexture, NoiseTexture, ABC, SolidColor (+1 more)
 
 ### Community 168 - "Director"
-Cohesion: 0.09
-Nodes (10): app_pov_dir(), Director, After any edit: re-sample, redraw both views, remember the shot., Write one point and keep neighbouring moves joined (start of i == end of i-1)., The director camera for one frame, in the form App.draw_through wants., Called by App._paint: path, handles, lights and the current camera frustum., Move the grabbed point with the mouse in the 3D view's screen plane (Shift:…, safe_name() (+2 more)
+Cohesion: 0.07
+Nodes (19): app_bg(), app_pov_dir(), basis(), default_shot(), Director, director3d.py - the RayTrace Camera Director, inside viewer3d. Camera moves…, After any edit: re-sample, redraw both views, remember the shot., Write one point and keep neighbouring moves joined (start of i == end of i-1). (+11 more)
 
 ### Community 169 - "gamedata.py"
 Cohesion: 0.04
-Nodes (15): BombExplosion, MineExplosion, Missile, Raptor, Skeleton_Lord, Tower_Industrial_Special, Tower_Industrial_Super, Tower_Industrial_Trap (+7 more)
+Nodes (14): BombExplosion, MineExplosion, Missile, Skeleton_Lord, Tower_Industrial_Money, Tower_Industrial_Trap, Tower_Medieval_Person_1, Tower_Medieval_Special (+6 more)
 
 ### Community 170 - "test_rect_junction_corner_handoff.js"
 Cohesion: 0.22
@@ -2259,8 +2282,8 @@ Cohesion: 0.33
 Nodes (10): cmd_import(), cmd_setup(), cmd_show(), cmd_verify(), _generate_and_store(), _load_key(), _print_next_steps(), Scripts/setup_encryption.py ============================ First-run encryption… (+2 more)
 
 ### Community 173 - "camera"
-Cohesion: 0.06
-Nodes (38): camera, aspect_ratio, background, center, debug, defocus_angle, defocus_disk_u, defocus_disk_v (+30 more)
+Cohesion: 0.05
+Nodes (39): camera, aspect_ratio, background, center, debug, defocus_angle, defocus_disk_u, defocus_disk_v (+31 more)
 
 ### Community 174 - "Test-EMTScannerPipeline.ps1"
 Cohesion: 0.44
@@ -2275,12 +2298,12 @@ Cohesion: 0.09
 Nodes (8): App, Recreate e.obj from its CSV row, then replay its transforms instantly., Rebuild tree + combobox choices + grid size, then redraw., Bends that continue off the end of e: move them rigidly so they stay attached…, Rebuild the ObjGroup3d lists from the entries' group tags (objects get re-made…, Run path as __main__, capture prints, record transforms, harvest objects., World-space forward (view dir), level forward, and right vectors., Two-finger trackpad scroll (Tk 9): vertical swipe zooms.
 
 ### Community 177 - "KrakenExecutor"
-Cohesion: 0.03
-Nodes (96): KrakenExecutor, Extract a cumulative filled quantity from an order dict, treating a…, Resolve the definitive terminal state of a just-submitted order. 1. If the…, Append a durable, greppable record of an order whose final fill state could not…, Return exact CCXT and raw-Kraken aliases for an order pair., Cancel scanner-partial orders and report ambiguity explicitly., Close a scanner partial with fail-closed terminal-fill semantics., Cancel every open order on Kraken for the given symbol. Called before closing a… (+88 more)
+Cohesion: 0.02
+Nodes (108): ============================================================= BROKER MANAGER…, ============================================================= EXCHANGE…, KrakenExecutor, ============================================================= KRAKEN EXECUTOR…, Extract a cumulative filled quantity from an order dict, treating a…, Resolve the definitive terminal state of a just-submitted order. 1. If the…, Append a durable, greppable record of an order whose final fill state could not…, Return exact CCXT and raw-Kraken aliases for an order pair. (+100 more)
 
-### Community 178 - "stbi__gif_load_next"
-Cohesion: 0.36
-Nodes (9): stbi__gif, stbi__uint16, stbi__fill_gif_background(), stbi__gif_header(), stbi__gif_load(), stbi__gif_load_next(), stbi__gif_parse_colortable(), stbi__out_gif_code() (+1 more)
+### Community 178 - "Turtle"
+Cohesion: 0.04
+Nodes (7): A turtle in a Studio with the 2D `turtle` method names, plus the 3D ones (yaw /…, No argument: pen up (2D turtle). With an angle: pitch the nose up (3D)., No argument: pen down (2D turtle). With an angle: pitch the nose down (3D)., Like circle() but in the vertical (forward/up) plane., 2D pensize == width: the pen DIAMETER., The current shape as triangles (T,3,3) in unit-size local coordinates., Turtle
 
 ### Community 179 - "HistoricalFuturesExporter"
 Cohesion: 0.22
@@ -2290,17 +2313,17 @@ Nodes (5): AddOnBase, NinjaTrader.NinjaScript.AddOns, Bars, string, HistoricalFu
 Cohesion: 0.18
 Nodes (8): context, cube, floorShaft, fs, html, powerDurations, sideHall, vm
 
-### Community 181 - "NonlinearGrayImage"
+### Community 181 - "NonlinearRGBImage"
 Cohesion: 0.02
-Nodes (23): DitherStrategy, GammaCurvePtr, Image, IntEncode(), IntEncodeDown(), BitMapImage, pixels, RGBFTColour (+15 more)
+Nodes (17): DitherStrategy, GammaCurvePtr, Image, IntEncode(), IntEncodeDown(), RGBFTColour, RGBTColour, T (+9 more)
 
 ### Community 182 - "POVMS_Object"
-Cohesion: 0.06
-Nodes (106): POVMSAttributeList, POVMSData, StartParser, POVMSType, GetProgressTime(), ParserTime(), CreateScene, RenderOptions() (+98 more)
+Cohesion: 0.05
+Nodes (114): POVMSData, StartParser, GetFrameRenderOptions, list, Path, POVMSType, SceneData, FileMessageHandler (+106 more)
 
 ### Community 183 - ".get_x"
-Cohesion: 0.06
-Nodes (31): hit_sphere(), Write one pixel color as 0-255 integers to stderr. Args: stdout (str): Unused;…, Return the color seen along a ray. Args: r (Ray3d): The ray being tested. world…, Squared radius (center to edge vertex)., Circumradius: base center to a vertex., Find where a ray meets a sphere. Args: center (Point3d): The center point.…, Set up the camera and viewport, then render the scene. The image is written to…, Return the line's length. Returns: float: The length. (+23 more)
+Cohesion: 0.05
+Nodes (34): hit_sphere(), Write one pixel color as 0-255 integers to stderr. Args: stdout (str): Unused;…, Return the color seen along a ray. Args: r (Ray3d): The ray being tested. world…, Squared radius (center to edge vertex)., Circumradius: base center to a vertex., Find where a ray meets a sphere. Args: center (Point3d): The center point.…, Initialize the line with copies of its end points. Args: start (Point3d | list…, Set up the camera and viewport, then render the scene. The image is written to… (+26 more)
 
 ### Community 184 - "._xyz"
 Cohesion: 0.04
@@ -2308,7 +2331,7 @@ Nodes (11): Circle3d, Cone3d, Cylinder3d, Bottom ring = 0..N-1, top ring = N..2N
 
 ### Community 185 - "TheNextWeek/hittable.h"
 Cohesion: 0.09
-Nodes (27): aabb, interval, point3, ray, shared_ptr, vec3, hit_record, front_face (+19 more)
+Nodes (28): aabb, interval, point3, ray, shared_ptr, vec3, hit_record, front_face (+20 more)
 
 ### Community 186 - "flush_candle_symbol.py"
 Cohesion: 0.42
@@ -2323,8 +2346,8 @@ Cohesion: 0.04
 Nodes (44): 1. Abstract Foundations & Core Theory, 1. Conditional Branching (`if`, `elif`, `else`), 2. Operators & Boolean Logic, 2. Real-World Mental Models & Conceptual Mapping, 3. Equality vs. Identity (`==` vs. `is`), 3. Idiomatic Python Implementation & State Tracing, 4. Decision Tables: Exclusivity and Completeness, 4. Defensive Programming & Common Traps (+36 more)
 
 ### Community 189 - "scatter_record"
-Cohesion: 0.13
-Nodes (21): diffuse_light, tex, color, hit_record, point3, ray, shared_ptr, texture (+13 more)
+Cohesion: 0.11
+Nodes (23): dielectric, refraction_index, diffuse_light, tex, color, hit_record, point3, ray (+15 more)
 
 ### Community 190 - "trade_blocker_snapshot.py"
 Cohesion: 0.42
@@ -2370,17 +2393,17 @@ Nodes (36): add(), camera_basis(), camera_span(), check_vector(), cross(), dot()
 Cohesion: 0.52
 Nodes (6): find_match(), load_event(), main(), print_context(), Path, safe_path()
 
-### Community 202 - "Manipulate_files"
-Cohesion: 0.07
-Nodes (34): bytes_to_str(), Converts an integer to its PetaByte, GigaByte, Megabyte,KiloByte, Bytes…, exec_batch_on_files(), exec_on_files(), is_binary_file(), main(), Manipulate_files, Timed (+26 more)
+### Community 202 - "TkFileTool.py"
+Cohesion: 0.06
+Nodes (36): bytes_to_str(), Converts an integer to its PetaByte, GigaByte, Megabyte,KiloByte, Bytes…, exec_batch_on_files(), exec_on_files(), grep_text_file(), is_binary_file(), main(), Manipulate_files (+28 more)
 
 ### Community 203 - "sn"
 Cohesion: 0.04
-Nodes (8): an, Ea(), fa, Ga, ln, ls(), sn, ta
+Nodes (5): fa, Ga, ls(), sn, ta
 
 ### Community 204 - "Ray"
-Cohesion: 0.05
-Nodes (29): Ray, Color, write_color(), HittableList, HitRecord, Hittable, Ray, HitRecord (+21 more)
+Cohesion: 0.04
+Nodes (33): Ray, Color, write_color(), HittableList, HitRecord, Hittable, Ray, HitRecord (+25 more)
 
 ### Community 205 - "test_texture_distance_runs.js"
 Cohesion: 0.05
@@ -2395,20 +2418,20 @@ Cohesion: 0.12
 Nodes (15): 1.1 Core Technologies, 1. Project Overview, 2.1 Workspace Structure, 2.2 Bot Data Flow Architecture, 2. Directory Layout & Architecture, 3.1 Activating the Environment (PowerShell), 3.2 Running the Bot & Dashboard, 3.3 Backtesting Strategies (+7 more)
 
 ### Community 210 - "mathutil.h"
-Cohesion: 0.12
-Nodes (28): clipToType(), forcePrecision(), T, T1, T2, IsFinite(), IsInRange(), max3() (+20 more)
+Cohesion: 0.10
+Nodes (33): clipToType(), forcePrecision(), T, T1, T2, IsFinite(), IsInRange(), max3() (+25 more)
 
 ### Community 211 - "Adversarial Systems Audit Log"
 Cohesion: 0.01
-Nodes (146): 2026-10-10 08:37 PT - Kraken Full-Reconcile Marker Write Failure: Duplicate Submission Still Reproduced, 2026-10-14 00:42 PT - Kraken Full-Reconcile Marker Write Failure: Exact Safety Gap Remains, 2026-10-14 02:34 PT - Kraken Full-Reconcile Marker Write Failure: Same-Executor Duplicate Submission Remains, 2026-10-14 08:37 PT - Kraken Full-Reconcile Marker Write Failure: Reproduced Again; Approval Gate Remains, 2026-10-14 14:34 PT - Kraken Full-Reconcile Marker Write Failure: Duplicate Close Reconfirmed; Approval Gate Remains, 2026-10-14 20:35 PT - Audit Handoff: Duplicate-Close Safety Gap Still Requires Approval, 2026-10-14 20:35 PT - Kraken Full-Reconcile Marker-Write Failure: Same-Executor Duplicate Close Still Reproduces, 2026-10-15 02:34 PT - Kraken Full-Reconcile Marker-Write Failure: Exact Duplicate-Close Reproduction Remains (+138 more)
+Nodes (149): 2026-10-10 08:37 PT - Kraken Full-Reconcile Marker Write Failure: Duplicate Submission Still Reproduced, 2026-10-14 00:42 PT - Kraken Full-Reconcile Marker Write Failure: Exact Safety Gap Remains, 2026-10-14 02:34 PT - Kraken Full-Reconcile Marker Write Failure: Same-Executor Duplicate Submission Remains, 2026-10-14 08:37 PT - Kraken Full-Reconcile Marker Write Failure: Reproduced Again; Approval Gate Remains, 2026-10-14 14:34 PT - Kraken Full-Reconcile Marker Write Failure: Duplicate Close Reconfirmed; Approval Gate Remains, 2026-10-14 20:35 PT - Audit Handoff: Duplicate-Close Safety Gap Still Requires Approval, 2026-10-14 20:35 PT - Kraken Full-Reconcile Marker-Write Failure: Same-Executor Duplicate Close Still Reproduces, 2026-10-15 02:34 PT - Kraken Full-Reconcile Marker-Write Failure: Exact Duplicate-Close Reproduction Remains (+141 more)
 
 ### Community 212 - "Astral Drift map data folder"
 Cohesion: 0.40
 Nodes (4): Astral Drift map data folder, Gullet Maze 1 (shareable hard copy), Move other maps to localhost, Optional bootstrap files
 
-### Community 213 - "pdf"
-Cohesion: 0.11
-Nodes (14): cosine_pdf, uvw, hittable, point3, shared_ptr, vec3, hittable_pdf, origin (+6 more)
+### Community 213 - "TheRestOfYourLife/hittable.h"
+Cohesion: 0.08
+Nodes (19): main(), print_help(), vec3, onb, axis, cosine_pdf, uvw, hittable (+11 more)
 
 ### Community 216 - "CS101 - Week 3 Master Reference: Decisions and Loops in Python"
 Cohesion: 0.04
@@ -2419,8 +2442,8 @@ Cohesion: 0.83
 Nodes (3): classify_signal(), continuation_probability(), determine_direction()
 
 ### Community 218 - "TraceTask"
-Cohesion: 0.05
-Nodes (67): Run, SendProgress, Run, DBL, ViewData, RadiosityTask::RadiosityTask(), Run, ViewData (+59 more)
+Cohesion: 0.06
+Nodes (61): Run, SendProgress, DBL, ViewData, RadiosityTask::RadiosityTask(), Run, ViewData, ViewId (+53 more)
 
 ### Community 221 - "EATStrategyIndicator"
 Cohesion: 0.23
@@ -2430,17 +2453,17 @@ Nodes (9): bool, DateTime, double, string, EATStrategyIndicator, SessionCandidat
 Cohesion: 0.09
 Nodes (22): CancelJob, every(), idle_seconds(), Exception, time, Python job scheduling for humans. github.com/dbader/schedule An in-process…, Specify a particular time that the job should be run at. :param time_str: A…, Base schedule exception (+14 more)
 
-### Community 229 - ".ev"
-Cohesion: 0.10
-Nodes (30): _box_pts(), Chunk, _cyl_pts(), _entry_name(), facets(), _find_lib(), _fix_winding(), Interp (+22 more)
+### Community 229 - "turtle3d.py"
+Cohesion: 0.07
+Nodes (35): commit(), CommitResult, _entry_name(), facets(), _find_lib(), interpret(), Logo, main() (+27 more)
 
 ### Community 230 - "src/local_functions.py"
 Cohesion: 0.06
 Nodes (37): bubble_sort(), bytes_to_str(), can_to_float(), can_to_int(), chkstr_isnum(), clean_ansi(), colorize(), date_check() (+29 more)
 
-### Community 232 - "stbi__jpeg"
-Cohesion: 0.37
-Nodes (16): stbi__huffman, stbi_inline, stbi__int16, stbi__jpeg, stbi__build_fast_ac(), stbi__build_huffman(), stbi__extend_receive(), stbi__grow_buffer_unsafe() (+8 more)
+### Community 232 - "stbi__err"
+Cohesion: 0.19
+Nodes (29): stbi__huffman, stbi__int16, stbi__jpeg, load_jpeg_image(), stbi__build_fast_ac(), stbi__build_huffman(), stbi__cleanup_jpeg(), stbi__cpuid3() (+21 more)
 
 ### Community 233 - "Code/remove_trade.py"
 Cohesion: 0.27
@@ -2454,9 +2477,9 @@ Nodes (14): Architecture, Backtesting, Codex Reviewer (intelligence/claude_revie
 Cohesion: 0.40
 Nodes (4): Environment & Running, graphify, Key Modules (see AGENTS.md for full details), Quick Reference — Pending Work
 
-### Community 244 - "tkray_tracer.py"
-Cohesion: 0.05
-Nodes (27): Standalone: makes its own root and runs the loop. From another Tk app: pass…, run_magnifyer(), _CheckboxVarWrapper, lerp(), lerp_point(), make_scene1(), point_text(), Tkinter front end for the unified C++ ray-tracing renderer. PROGRAM MAP… (+19 more)
+### Community 244 - "make_scene1"
+Cohesion: 0.29
+Nodes (8): lerp(), lerp_point(), make_scene1(), point_text(), Return a value t of the way from a to b., Interpolate an (x, y, z) point., Turn (x, y, z) into the C++ command format: x,y,z., Create the scene1 list that your existing render button already uses.…
 
 ### Community 246 - "TheRestOfYourLife/external/stb_image_write.h"
 Cohesion: 0.15
@@ -2474,17 +2497,17 @@ Nodes (7): clearOnly, context, fs, html, oneBrightPixel, visibleTunnel, vm
 Cohesion: 0.10
 Nodes (18): checker_texture, even, inv_scale, odd, color, perlin, point3, rtw_image (+10 more)
 
-### Community 316 - "stbi__jpeg"
-Cohesion: 0.35
-Nodes (17): stbi__huffman, stbi_inline, stbi__int16, stbi__jpeg, stbi__build_fast_ac(), stbi__build_huffman(), stbi__extend_receive(), stbi__grow_buffer_unsafe() (+9 more)
+### Community 316 - "stbi__err"
+Cohesion: 0.19
+Nodes (29): stbi__huffman, stbi__int16, stbi__jpeg, load_jpeg_image(), stbi__build_fast_ac(), stbi__build_huffman(), stbi__cleanup_jpeg(), stbi__cpuid3() (+21 more)
 
 ### Community 317 - "TheNextWeek/texture.h"
-Cohesion: 0.10
-Nodes (18): checker_texture, even, inv_scale, odd, color, perlin, point3, rtw_image (+10 more)
+Cohesion: 0.11
+Nodes (17): checker_texture, even, inv_scale, odd, color, point3, rtw_image, shared_ptr (+9 more)
 
-### Community 318 - "._build_ui"
-Cohesion: 0.12
-Nodes (7): call(), Call a library transform. Sphere3d has no _points(), so its center moves., Boxes = where the 3D view is (or the selected director camera key)., World-space forward (view dir), level forward, and right vectors., Two-finger trackpad scroll (Tk 9): vertical swipe zooms., Move the camera toward/away from the target (lens stays the same, no…, Redraw for camera moves. A full redraw of a big scene takes over a second;…
+### Community 318 - "viewer3d_before_sky.py"
+Cohesion: 0.07
+Nodes (45): build(), call(), chunks3(), load_scene(), main(), make_cube(), make_square(), _n12() (+37 more)
 
 ### Community 319 - "test_webgl_cap_depth_path.js"
 Cohesion: 0.20
@@ -2492,19 +2515,19 @@ Nodes (8): context, fs, html, mesh, texCoords, uploads, vertices, vm
 
 ### Community 320 - "Task"
 Cohesion: 0.06
-Nodes (49): CALLABLE_T, Finish, Finish, Finish, Finish, Finish, Finish, Finish (+41 more)
+Nodes (50): CALLABLE_T, Finish, Finish, Finish, Finish, Finish, Finish, Finish (+42 more)
 
 ### Community 321 - "App"
 Cohesion: 0.04
-Nodes (21): App, main(), fn() as a one-step job (runs after the jobs already queued)., Camera director's keys, aims and lights as tree rows (while the director is…, Cut / overlap tools draw as dashed wire only (the viewer can't carve faces)., base_2, base_3... (any _N already on the end is dropped first); claims it in…, Boxes = where the 3D view is (or the selected director camera key)., Every position in a camera_path shot x f (about the origin, so either axis… (+13 more)
+Nodes (22): App, main(), fn() as a one-step job (runs after the jobs already queued)., Camera director's keys, aims and lights as tree rows (while the director is…, One Properties window; it follows the tree selection while open., base_2, base_3... (any _N already on the end is dropped first); claims it in…, Stand at Eye looking at Look at with that FOV., Selected director camera key = Eye / Look at / FOV boxes. (+14 more)
 
-### Community 322 - "SphericalCap3d"
-Cohesion: 0.05
-Nodes (19): Regular N-sided frustum: a pyramid with its point cut off flat. The top is the…, True when the top has shrunk to a single apex point., Side length of the top polygon., Height of one side face, measured up its middle., Widest distance across the wider end., [bottom cap, top cap, side0 .. sideN-1]; when pointed: [bottom cap, triangle0…, Cone with its point cut off flat (a frustum). Cylinder base plus a stored…, Part of a sphere cut off by a flat plane (a dome), flat side included.… (+11 more)
+### Community 322 - ".get_radius"
+Cohesion: 0.06
+Nodes (17): Regular N-sided frustum: a pyramid with its point cut off flat. The top is the…, True when the top has shrunk to a single apex point., Side length of the top polygon., Height of one side face, measured up its middle., Widest distance across the wider end., [bottom cap, top cap, side0 .. sideN-1]; when pointed: [bottom cap, triangle0…, Cone with its point cut off flat (a frustum). Cylinder base plus a stored…, Center of the whole sphere the cap is cut from. (+9 more)
 
-### Community 323 - ".redraw"
-Cohesion: 0.08
-Nodes (23): fmt(), gsegs(), Recreate e.obj from its CSV row, then replay its transforms instantly., Rebuild tree + combobox choices + grid size, then redraw., Rebuild the ObjGroup3d lists from the entries' group tags (objects get re-made…, Which of e's groups 'whole group' works on: the one named in the Group box,…, e plus its group mates (e first) when group mode is on, else just e., Selected entries in pick order, each grown to its whole group (group mode), no… (+15 more)
+### Community 323 - ".refresh"
+Cohesion: 0.06
+Nodes (29): fmt(), gsegs(), Recreate e.obj from its CSV row, then replay its transforms instantly., Rebuild tree + combobox choices + grid size, then redraw., The selected director tree item (iid), or None., Bends that continue off the end of e: move them rigidly so they stay attached…, Rebuild the ObjGroup3d lists from the entries' group tags (objects get re-made…, Which of e's groups 'whole group' works on: the one named in the Group box,… (+21 more)
 
 ### Community 324 - "SceneData"
 Cohesion: 0.02
@@ -2515,16 +2538,16 @@ Cohesion: 0.25
 Nodes (6): context, fs, html, seg, sweepRenderer, vm
 
 ### Community 326 - "fmt"
-Cohesion: 0.07
-Nodes (22): fmt(), gsegs(), Rebuild the ObjGroup3d lists from the entries' group tags (objects get re-made…, Which of e's groups 'whole group' works on: the one named in the Group box,…, e plus its group mates (e first) when group mode is on, else just e., Selected entries in pick order, each grown to its whole group (group mode), no…, Remember the order objects were clicked: Align moves the later ones to the…, Middle of the box around the members' centers (one object: its own center). (+14 more)
+Cohesion: 0.06
+Nodes (26): entry_center(), fmt(), gsegs(), Rebuild the ObjGroup3d lists from the entries' group tags (objects get re-made…, Which of e's groups 'whole group' works on: the one named in the Group box,…, e plus its group mates (e first) when group mode is on, else just e., Selected entries in pick order, each grown to its whole group (group mode), no…, Remember the order objects were clicked: Align moves the later ones to the… (+18 more)
 
 ### Community 327 - "🛠️ UI Components & Features"
 Cohesion: 0.12
 Nodes (15): 1. `FormPanel` (Input Builder), 2. CustomTkinter (CTk) Modern Controls (*NEW*), 3. Hierarchical Menus & Shortcuts (`MenuBarBuilder` & `MenuNode`), 4. Modal Dialogs & Popped Windows (`core/dialogs.py`), 5. Outputs & Displays (`core/outputs.py`), 6. Window Topologies & Lifecycle (`QuickApp`), Declarative Tree Style, Fluent Chained Style (+7 more)
 
-### Community 328 - "random_double"
-Cohesion: 0.09
-Nodes (24): vec3, f(), main(), pdf(), vec3, f(), main(), pdf() (+16 more)
+### Community 328 - "TheRestOfYourLife/rtweekend.h"
+Cohesion: 0.10
+Nodes (21): f(), main(), pdf(), vec3, f(), main(), pdf(), compare_by_x() (+13 more)
 
 ### Community 329 - "TheNextWeek/material.h"
 Cohesion: 0.16
@@ -2568,35 +2591,35 @@ Nodes (7): IntervalError, Job, A periodic job as used by :class:`Scheduler`. :pa
 
 ### Community 348 - "Tower"
 Cohesion: 0.06
-Nodes (14): Projectile, Tower, Tower_Industrial_Money, Tower_Industrial_Person_1, Tower_Industrial_Person_2, Tower_Industrial_Person_3, Tower_Industrial_Super_Base, Tower_Medieval_Person_2 (+6 more)
+Nodes (15): Projectile, Tower, Tower_Industrial_Person_1, Tower_Industrial_Person_2, Tower_Industrial_Person_3, Tower_Industrial_Special, Tower_Industrial_Super, Tower_Industrial_Super_Base (+7 more)
 
 ### Community 351 - "RenderBackend"
-Cohesion: 0.08
-Nodes (66): Exception, POVMSAddress, POVMSContext, POVMSType, POVMSUCS2String, SceneId, ViewId, POVMSContext (+58 more)
+Cohesion: 0.06
+Nodes (79): Exception, POVMSAddress, POVMSContext, POVMSType, POVMSUCS2String, SceneId, ViewId, POVMSContext (+71 more)
 
 ### Community 352 - "spline.cpp"
 Cohesion: 0.08
-Nodes (48): Acquire_Spline_Reference(), catmull_rom_interpolate(), CatmullRomSpline, CatmullRomSpline::CatmullRomSpline(), Get, Copy_Spline(), DBL, EXPRESS (+40 more)
+Nodes (49): Acquire_Spline_Reference(), catmull_rom_interpolate(), CatmullRomSpline, CatmullRomSpline::CatmullRomSpline(), Get, Copy_Spline(), DBL, EXPRESS (+41 more)
 
 ### Community 353 - "Prism3d"
 Cohesion: 0.04
-Nodes (22): DecagonalPrism3d, DodecagonalPrism3d, EnneadecagonalPrism3d, HendecagonalPrism3d, HeptadecagonalPrism3d, HexadecagonalPrism3d, HexagonalPrism3d, IcosagonalPrism3d (+14 more)
+Nodes (23): DecagonalPrism3d, DodecagonalPrism3d, EnneadecagonalPrism3d, HendecagonalPrism3d, HeptadecagonalPrism3d, HexadecagonalPrism3d, HexagonalPrism3d, IcosagonalPrism3d (+15 more)
 
-### Community 354 - "T"
-Cohesion: 0.12
-Nodes (5): BIAS, QUANTIZE_TO_NEAREST, GenericRGBColour, mColour, T
+### Community 354 - "GenericRGBColour"
+Cohesion: 0.11
+Nodes (5): BIAS, QUANTIZE_TO_NEAREST, GenericRGBColour, mColour, min3()
 
-### Community 355 - "viewer3d_before_panel.py"
-Cohesion: 0.06
-Nodes (67): _box_basis(), build(), center_of(), chunks3(), color_of(), cube_faces(), entry_center(), entry_from_obj() (+59 more)
+### Community 355 - ".collect"
+Cohesion: 0.09
+Nodes (38): center_of(), color_of(), cube_faces(), entry_from_obj(), _frame(), hollow_inner(), is_lib_plane(), is_round() (+30 more)
 
 ### Community 356 - "OpOverloaded"
 Cohesion: 0.07
 Nodes (15): OpOverloaded, gt(self, other) is equivalent to self > other, ge(self, other) is equivalent to self >= other, is_none(self) is equivalent to self is None, is_not_none(self) is equivalent to self is not None, Universal operator overloaded base class., Extract the underlying payload value from `obj` if it wraps one, supporting any…, neg(self) is equivalent to -self (+7 more)
 
-### Community 364 - "viewer3d_before_rescale.py"
-Cohesion: 0.08
-Nodes (50): _box_basis(), center_of(), color_of(), cube_faces(), entry_center(), entry_from_obj(), _frame(), hollow_inner() (+42 more)
+### Community 364 - ".collect"
+Cohesion: 0.10
+Nodes (37): center_of(), color_of(), entry_from_obj(), _frame(), hollow_inner(), is_lib_plane(), is_round(), lib_plane_normal() (+29 more)
 
 ### Community 365 - "insertion_sort"
 Cohesion: 0.67
@@ -2604,27 +2627,27 @@ Nodes (3): insertion_sort(), main(), Takes a list and sorts a copy of it susing 
 
 ### Community 366 - "fnintern.cpp"
 Cohesion: 0.07
-Nodes (85): DBL, Noise(), DBL, FPUContext, f_algbr_cyl1(), f_algbr_cyl2(), f_algbr_cyl3(), f_algbr_cyl4() (+77 more)
+Nodes (86): DBL, Noise(), DBL, FPUContext, f_algbr_cyl1(), f_algbr_cyl2(), f_algbr_cyl3(), f_algbr_cyl4() (+78 more)
 
 ### Community 367 - "MInvTransPoint"
-Cohesion: 0.06
-Nodes (96): Blob_Interval_Struct, TRANSFORM, Transform_Textures(), BasicRay, TRANSFORM, Vector3d, MInvTransDirection(), MInvTransNormal() (+88 more)
+Cohesion: 0.04
+Nodes (137): Blob_Interval_Struct, LATHE_SPLINE, TRANSFORM, Transform_Textures(), BasicRay, TRANSFORM, Vector3d, MInvTransDirection() (+129 more)
 
 ### Community 368 - "rtw_image"
-Cohesion: 0.15
+Cohesion: 0.14
 Nodes (9): stbi_loadf(), string, rtw_image, bdata, bytes_per_pixel, bytes_per_scanline, fdata, image_height (+1 more)
 
 ### Community 369 - "PILDriver"
 Cohesion: 0.12
-Nodes (9): PILDriver, object, usage: swap Swap the top-of-stack item with the next one down., usage: blend <image:pic1> <image:pic2> <float:alpha> Replace two images and an…, usage: copy <image:pic1> Make and push a true copy of the top image., usage: show <image:pic1> Display and pop the top image., usage: size <image:pic1> Push the image size on the stack as (y, x)., usage: verbose <int:num> Set verbosity flag from top of stack. (+1 more)
+Nodes (9): PILDriver, object, usage: swap Swap the top-of-stack item with the next one down., usage: copy <image:pic1> Make and push a true copy of the top image., usage: extrema Push minimum and maximum pixel values of the top image., usage: save <string:filename> <image:pic1> Save image with default options., usage: show <image:pic1> Display and pop the top image., usage: size <image:pic1> Push the image size on the stack as (y, x). (+1 more)
 
 ### Community 370 - ".refresh"
-Cohesion: 0.07
+Cohesion: 0.06
 Nodes (26): fmt(), gsegs(), Recreate e.obj from its CSV row, then replay its transforms instantly., Rebuild tree + combobox choices + grid size, then redraw., The selected director tree item (iid), or None., Rebuild the ObjGroup3d lists from the entries' group tags (objects get re-made…, Which of e's groups 'whole group' works on: the one named in the Group box,…, e plus its group mates (e first) when group mode is on, else just e. (+18 more)
 
 ### Community 371 - "photons.cpp"
-Cohesion: 0.04
-Nodes (96): PhotonBlock, PhotonColour, PhotonVector3d, ChooseRay(), BasicRay, COLC, ColourChannel, CooperateFunctor (+88 more)
+Cohesion: 0.02
+Nodes (143): PhotonBlock, PhotonColour, PhotonVector3d, Check_Photon_Light_Group(), ConstObjectPtr, ChooseRay(), BasicRay, COLC (+135 more)
 
 ### Community 372 - "colourspace.cpp"
 Cohesion: 0.04
@@ -2636,11 +2659,11 @@ Nodes (21): box(), aabb, hit_record, hittable, hittable_list, interval, material
 
 ### Community 374 - "LiveRayTraceViewer"
 Cohesion: 0.02
-Nodes (96): LiveRayTraceViewer, Path, results = self.prompt_form( title="Configure Sources & File Pickers",…, Open the floating palette of image and scene actions. The palette offers save,…, Reset the bar and configure progress for one image or a frame strip., Update whole-job progress from the current frame's rendered rows., Record a completed frame without allowing the bar to exceed 100%., Close the debug window and clear its console and checkbox state. (+88 more)
+Nodes (112): Standalone: makes its own root and runs the loop. From another Tk app: pass…, run_magnifyer(), _CheckboxVarWrapper, LiveRayTraceViewer, Path, results = self.prompt_form( title="Configure Sources & File Pickers",…, Open the floating palette of image and scene actions. The palette offers save,…, Reset the bar and configure progress for one image or a frame strip. (+104 more)
 
 ### Community 375 - ".collect"
-Cohesion: 0.10
-Nodes (37): _box_basis(), center_of(), color_of(), cube_faces(), entry_from_obj(), _frame(), hollow_inner(), is_lib_plane() (+29 more)
+Cohesion: 0.07
+Nodes (43): _box_basis(), center_of(), color_of(), cube_faces(), entry_from_obj(), _frame(), hollow_inner(), is_lib_plane() (+35 more)
 
 ### Community 376 - "camera_options"
 Cohesion: 0.11
@@ -2655,16 +2678,16 @@ Cohesion: 0.12
 Nodes (20): box(), aabb, hit_record, hittable, hittable_list, interval, material, point3 (+12 more)
 
 ### Community 379 - "viewer3d_before_tipick.py"
-Cohesion: 0.06
-Nodes (45): build(), call(), chunks3(), entry_center(), load_scene(), make_cube(), make_square(), _n12() (+37 more)
+Cohesion: 0.07
+Nodes (44): build(), call(), chunks3(), entry_center(), load_scene(), make_cube(), make_square(), _n12() (+36 more)
 
 ### Community 380 - "pov_export_before_clouds.py"
 Cohesion: 0.07
 Nodes (52): add_light_photons(), bend_pov(), block(), camera_pov(), combine(), default_light_specs(), default_lights(), fog_pov() (+44 more)
 
-### Community 381 - "LightSource"
-Cohesion: 0.05
-Nodes (39): DBL, MathColour, LightSource, Adaptive_Level, All_Intersections, Area_Light, Area_Size1, Area_Size2 (+31 more)
+### Community 381 - "NonlinearGrayAImage"
+Cohesion: 0.04
+Nodes (7): Allocator, GrayAImage, pixels, NonlinearGrayAImage, gamma, gammaLUT, pixels
 
 ### Community 382 - "RtwImage"
 Cohesion: 0.15
@@ -2672,27 +2695,27 @@ Nodes (12): _open_rgb(), Load an image as 8-bit RGB bytes. Returns (bytearray, w
 
 ### Community 383 - "stbi__jpeg"
 Cohesion: 0.16
-Nodes (31): stbi__huffman, stbi_inline, stbi__int16, stbi__jpeg, load_jpeg_image(), stbi__bitreverse16(), stbi__build_fast_ac(), stbi__build_huffman() (+23 more)
+Nodes (30): stbi__huffman, stbi_inline, stbi__int16, stbi__jpeg, load_jpeg_image(), stbi__bitreverse16(), stbi__build_fast_ac(), stbi__build_huffman() (+22 more)
 
-### Community 384 - ".redraw"
-Cohesion: 0.08
-Nodes (23): fmt(), gsegs(), Recreate e.obj from its CSV row, then replay its transforms instantly., Rebuild tree + combobox choices + grid size, then redraw., Rebuild the ObjGroup3d lists from the entries' group tags (objects get re-made…, Which of e's groups 'whole group' works on: the one named in the Group box,…, e plus its group mates (e first) when group mode is on, else just e., Selected entries in pick order, each grown to its whole group (group mode), no… (+15 more)
+### Community 384 - ".refresh"
+Cohesion: 0.06
+Nodes (29): fmt(), gsegs(), Recreate e.obj from its CSV row, then replay its transforms instantly., Rebuild tree + combobox choices + grid size, then redraw., Camera director's keys, aims and lights as tree rows (while the director is…, The selected director tree item (iid), or None., Cut / overlap tools draw as dashed wire only (the viewer can't carve faces)., Rebuild the ObjGroup3d lists from the entries' group tags (objects get re-made… (+21 more)
 
 ### Community 385 - "sweep_tube_webgl.js"
 Cohesion: 0.24
 Nodes (20): buildSweepPathSamples(), buildSweepTubeGpuMesh(), collectCorridorSweepChunks(), collectDistanceSweepChunks(), collectSweepChainFrom(), emitSweepFillet(), emitSweepStraight(), planSweepFillet() (+12 more)
 
-### Community 386 - "povmain.cpp"
-Cohesion: 0.06
-Nodes (22): Console, Initialise, lineoutput, Output, TextStreamBuffer, Path, SceneData, SceneData (+14 more)
+### Community 386 - "configbase.h"
+Cohesion: 0.03
+Nodes (66): queue, thread, View, Timer, condition, BackendSceneData, Exception, list (+58 more)
 
 ### Community 387 - "sphere"
 Cohesion: 0.17
 Nodes (14): aabb, hit_record, hittable, interval, material, point3, ray, shared_ptr (+6 more)
 
 ### Community 388 - "._xyz"
-Cohesion: 0.04
-Nodes (15): Circle3d, Cone3d, cross(), Cylinder3d, Bottom ring = 0..N-1, top ring = N..2N-1 (top i sits above bottom i). When…, Circle stored as real Point3d objects so inherited move/rot/scale work. _cent,…, Circle base plus a stored _top point (center + normal * height)., Circle base plus a stored _top apex point (center + normal * height). (+7 more)
+Cohesion: 0.05
+Nodes (13): cross(), Cylinder3d, Bottom ring = 0..N-1, top ring = N..2N-1 (top i sits above bottom i). When…, Circle base plus a stored _top point (center + normal * height)., Outward unit normal of the slanted side, angle radians round from the edge…, Part of a sphere cut off by a flat plane (a dome), flat side included.…, Unit direction from the flat cut toward the pole., Middle of the flat cut. (+5 more)
 
 ### Community 389 - "Hashable"
 Cohesion: 0.15
@@ -2703,16 +2726,16 @@ Cohesion: 0.06
 Nodes (34): Converts a size string such as "4PB", "1.5MB", "2KiB", "100Bs" or "2048" to a…, str_to_bytes(), exec_batch_on_files(), exec_on_files(), is_binary_file(), main(), Manipulate_files, Timed (+26 more)
 
 ### Community 391 - "TheNextWeek/main.cc"
-Cohesion: 0.17
-Nodes (25): apply_options(), bouncing_spheres(), camera_options, debug, format, is_resize, is_scaled, outfile (+17 more)
+Cohesion: 0.15
+Nodes (27): apply_options(), bouncing_spheres(), camera_options, debug, format, is_resize, is_scaled, outfile (+19 more)
 
-### Community 392 - ".redraw"
-Cohesion: 0.07
-Nodes (15): fn() as a one-step job (runs after the jobs already queued)., Every layer in use, Default always first., Rebuild the Layer combobox and the show/hide checkboxes after the scene changed., Put the selected objects on the layer named in the Layer box (blank = Default)., A show/hide checkbox was clicked., Show/hide a layer by name (from the preview menu); keeps the Tk checkbox in…, A director handle (camera key / aim / arc control / light) was dragged in the…, F1 / ? : help on whatever is selected, or a named topic. The window is reused… (+7 more)
+### Community 392 - "NonlinearGrayImage"
+Cohesion: 0.03
+Nodes (6): BitMapImage, pixels, NonlinearGrayImage, gamma, gammaLUT, pixels
 
 ### Community 393 - "stbi_uc"
-Cohesion: 0.10
-Nodes (42): stbi__png, stbi__pngchunk, stbi_uc, stbi__uint32, resample_row_1(), stbi__at_eof(), stbi__compute_transparency(), stbi__compute_y() (+34 more)
+Cohesion: 0.11
+Nodes (31): stbi__png, stbi__pngchunk, stbi_uc, stbi__uint32, resample_row_1(), stbi__compute_transparency(), stbi__compute_y(), stbi__convert_format() (+23 more)
 
 ### Community 394 - "interval"
 Cohesion: 0.14
@@ -2742,29 +2765,29 @@ Nodes (42): 1.1 Fundamental Definitions & Language Primitives, 1.2 Side-by-Side 
 Cohesion: 0.32
 Nodes (17): stbi__zbuf, stbi__zhuffman, stbi__bit_reverse(), stbi__compute_huffman_codes(), stbi__err(), stbi__fill_bits(), stbi__init_zdefaults(), stbi__parse_huffman_block() (+9 more)
 
-### Community 401 - "stbi__err"
-Cohesion: 0.29
-Nodes (18): stbi__zbuf, stbi__zhuffman, stbi__bit_reverse(), stbi__bitreverse16(), stbi__compute_huffman_codes(), stbi__err(), stbi__fill_bits(), stbi__init_zdefaults() (+10 more)
+### Community 401 - "stbi__zbuf"
+Cohesion: 0.27
+Nodes (18): stbi_inline, stbi__zbuf, stbi__zhuffman, stbi__bit_reverse(), stbi__bitreverse16(), stbi__compute_huffman_codes(), stbi__fill_bits(), stbi__init_zdefaults() (+10 more)
 
-### Community 402 - "stbi__err"
-Cohesion: 0.29
-Nodes (18): stbi__zbuf, stbi__zhuffman, stbi__bit_reverse(), stbi__bitreverse16(), stbi__compute_huffman_codes(), stbi__err(), stbi__fill_bits(), stbi__init_zdefaults() (+10 more)
+### Community 402 - "stbi__zbuf"
+Cohesion: 0.27
+Nodes (18): stbi_inline, stbi__zbuf, stbi__zhuffman, stbi__bit_reverse(), stbi__bitreverse16(), stbi__compute_huffman_codes(), stbi__fill_bits(), stbi__init_zdefaults() (+10 more)
 
 ### Community 403 - "mac_before_sync_20261102/viewer3d.py"
-Cohesion: 0.04
-Nodes (90): bbox(), _bend_samples(), bool_need(), bool_scene(), _box_basis(), build(), center_of(), chunks3() (+82 more)
+Cohesion: 0.05
+Nodes (88): _bend_samples(), bool_need(), bool_scene(), _box_basis(), build(), center_of(), chunks3(), color_of() (+80 more)
 
-### Community 404 - ".poly2d"
-Cohesion: 0.16
-Nodes (7): Draw the real scene on another canvas through a director camera. view: {"eye",…, Distance in front of the camera (same math as project())., Clip a 3D polygon to the part in front of the camera., (depth, flat screen coords) of a 3D polygon cut at the near plane, or None if…, True when a shape lies wholly past one canvas edge (no point making a Tk item)., (depth, x0, y0, x1, y1) of a 3D segment cut at the near plane, or None., Clip a 2D polygon to the canvas (+margin) so huge coords never reach Tk.
+### Community 404 - "turtle_geom.py"
+Cohesion: 0.06
+Nodes (55): bake_shells(), box_pts(), clean_polygon(), cone_shell(), cyl_pts(), cylinder_shell(), fix_winding(), flat() (+47 more)
 
 ### Community 405 - "constant_medium"
-Cohesion: 0.13
+Cohesion: 0.14
 Nodes (13): constant_medium, boundary, neg_inv_density, phase_function, aabb, color, hit_record, hittable (+5 more)
 
 ### Community 406 - ".push"
 Cohesion: 0.12
-Nodes (8): usage: filter <string:filtername> <image:pic1> Process the top image with the…, usage: resize <int:xsize> <int:ysize> <image:pic1> Resize the top image., usage: invert <image:pic1> Invert the top image., usage: multiply <image:pic1> <image:pic2> Pop the two top images, push the…, usage: add <image:pic1> <image:pic2> <int:offset> <float:scale> Pop the two top…, usage: sharpness <image:pic1> Enhance sharpness in the top image., Push an argument onto the evaluation stack., usage: dup Duplicate the top-of-stack item.
+Nodes (8): usage: blend <image:pic1> <image:pic2> <float:alpha> Replace two images and an…, usage: filter <string:filtername> <image:pic1> Process the top image with the…, usage: resize <int:xsize> <int:ysize> <image:pic1> Resize the top image., usage: invert <image:pic1> Invert the top image., usage: multiply <image:pic1> <image:pic2> Pop the two top images, push the…, usage: sharpness <image:pic1> Enhance sharpness in the top image., Push an argument onto the evaluation stack., usage: dup Duplicate the top-of-stack item.
 
 ### Community 407 - ".collect"
 Cohesion: 0.12
@@ -2774,9 +2797,9 @@ Nodes (27): center_of(), color_of(), entry_from_obj(), is_lib_plane(), is_round(
 Cohesion: 0.14
 Nodes (12): constant_medium, boundary, neg_inv_density, phase_function, aabb, color, hit_record, hittable (+4 more)
 
-### Community 409 - "_real_stock_authority"
-Cohesion: 0.10
-Nodes (29): _all_weekdays_in_range(), _et_epoch(), _extended_hours_utc_grid_bars_for_date(), _FakeCalendarApi, _FakeCalEntry, _hourly_bars_for_session(), 300 hourly bars (~43 trading sessions x 7 bars/session, ~60 calendar days) must…, A real StockCalendarAuthority refreshed for one specific session — used instead… (+21 more)
+### Community 409 - "test_kraken_full_exit.py"
+Cohesion: 0.09
+Nodes (26): FailingMarkerDB, BrokerStub, executor_for_result(), FakeExchange, full_trade(), FullExitDB, FullKrakenStub, live_executor() (+18 more)
 
 ### Community 410 - "aabb"
 Cohesion: 0.20
@@ -2791,7 +2814,7 @@ Cohesion: 0.29
 Nodes (11): _open_rgb(), Load an image as 8-bit RGB bytes. Returns (bytearray, width, height,…, Load an image as linear-ish float RGB in [0, 1]. Returns (list[float], width,…, stbi_load(), stbi_loadf(), _mode_for_comp(), stbi_write_bmp(), stbi_write_jpg() (+3 more)
 
 ### Community 413 - "rtw_image"
-Cohesion: 0.15
+Cohesion: 0.14
 Nodes (9): stbi_loadf(), string, rtw_image, bdata, bytes_per_pixel, bytes_per_scanline, fdata, image_height (+1 more)
 
 ### Community 414 - "hittable_list"
@@ -2799,8 +2822,8 @@ Cohesion: 0.23
 Nodes (9): aabb, hit_record, hittable, interval, ray, shared_ptr, hittable_list, bbox (+1 more)
 
 ### Community 415 - "perlin"
-Cohesion: 0.19
-Nodes (9): point3, vec3, perlin, perm_x, perm_y, perm_z, point_count, randvec (+1 more)
+Cohesion: 0.21
+Nodes (8): point3, vec3, perlin, perm_x, perm_y, perm_z, point_count, randvec
 
 ### Community 416 - "SolarSystem"
 Cohesion: 0.29
@@ -2812,11 +2835,11 @@ Nodes (6): dt(), $e(), mn, Qe(), tn, ut()
 
 ### Community 418 - "Point3d"
 Cohesion: 0.03
-Nodes (33): _Geometry3d, Line3d, Point3d, Store and manipulate a 3d line segment methods: get_start, get_end return start…, Store and manipulate a 3d vector methods: get_direction returns direction of…, normal: optional facing direction (3 numbers); None picks one perpendicular to…, :param center_point: Point3d representing the center of the torus hole :param…, Generates a chained list of pre-initialized Cylinder3d objects approximating… (+25 more)
+Nodes (29): _Geometry3d, Line3d, Point3d, Store and manipulate a 3d line segment methods: get_start, get_end return start…, :param center_point: Point3d representing the center of the torus hole :param…, Generates a chained list of pre-initialized Cylinder3d objects approximating…, Extrude a closed rectangular face with four ordered boundary edges., Store and manipulate a 3d X,Y,Z coordinate methods: get_x, get_y, get_z return… (+21 more)
 
 ### Community 419 - ".refresh"
-Cohesion: 0.08
-Nodes (20): fmt(), gsegs(), Recreate e.obj from its CSV row, then replay its transforms instantly., Rebuild tree + combobox choices + grid size, then redraw., Camera director's keys, aims and lights as tree rows (while the director is…, Rebuild the ObjGroup3d lists from the entries' group tags (objects get re-made…, Which of e's groups 'whole group' works on: the one named in the Group box,…, e plus its group mates (e first) when group mode is on, else just e. (+12 more)
+Cohesion: 0.09
+Nodes (19): fmt(), gsegs(), load_scene(), Recreate e.obj from its CSV row, then replay its transforms instantly., Rebuild tree + combobox choices + grid size, then redraw., Bends that continue off the end of e: move them rigidly so they stay attached…, Rebuild the ObjGroup3d lists from the entries' group tags (objects get re-made…, Which of e's groups 'whole group' works on: the one named in the Group box,… (+11 more)
 
 ### Community 421 - ".changed"
 Cohesion: 0.16
@@ -2824,7 +2847,7 @@ Nodes (5): After any edit: re-sample, redraw both views, remember the shot., Wri
 
 ### Community 422 - ".do_pop"
 Cohesion: 0.12
-Nodes (8): usage: crop <int:left> <int:upper> <int:right> <int:lower> <image:pic1> Crop…, usage: extrema Push minimum and maximum pixel values of the top image., usage: save <string:filename> <image:pic1> Save image with default options., usage: save2 <string:filename> <string:options> <image:pic1> Save image with…, usage: difference <image:pic1> <image:pic2> Pop the two top images, push the…, usage: contrast <image:pic1> Enhance contrast in the top image., usage: brightness <image:pic1> Enhance brightness in the top image., usage: pop Discard the top element on the stack.
+Nodes (8): usage: crop <int:left> <int:upper> <int:right> <int:lower> <image:pic1> Crop…, usage: save2 <string:filename> <string:options> <image:pic1> Save image with…, usage: difference <image:pic1> <image:pic2> Pop the two top images, push the…, usage: add <image:pic1> <image:pic2> <int:offset> <float:scale> Pop the two top…, usage: contrast <image:pic1> Enhance contrast in the top image., usage: brightness <image:pic1> Enhance brightness in the top image., usage: verbose <int:num> Set verbosity flag from top of stack., usage: pop Discard the top element on the stack.
 
 ### Community 423 - "PY104 - Week 1 Master Reference: Object-Oriented Programming Fundamentals"
 Cohesion: 0.05
@@ -2835,16 +2858,16 @@ Cohesion: 0.10
 Nodes (33): CONE_INT, Cone, All_Intersections, apex, apex_radius, base, base_radius, Cone::CalcUV() (+25 more)
 
 ### Community 425 - "ray"
-Cohesion: 0.31
+Cohesion: 0.27
 Nodes (6): point3, vec3, ray, dir, orig, tm
 
 ### Community 426 - "test_candle_manager_session_hourly_resample.py"
-Cohesion: 0.08
-Nodes (32): _latest_closed_bar_open_in_session(), ============================================================= STOCK CALENDAR…, Enumerate the open-time epoch of every intraday bar in a session [open_epoch,…, Open-time epoch of the latest bar in the session whose close time is at or…, Aggregate 30-minute bars already filtered to the regular session [open_epoch,…, resample_30m_to_session_hourly(), _session_bar_opens(), _et_epoch() (+24 more)
+Cohesion: 0.11
+Nodes (25): Aggregate 30-minute bars already filtered to the regular session [open_epoch,…, resample_30m_to_session_hourly(), _et_epoch(), _FakeCalendarApi, _FakeCalEntry, _get_manager(), main(), _mock_alerts() (+17 more)
 
-### Community 427 - "math.inc"
-Cohesion: 0.04
-Nodes (35): vec3, material, Camera, linear_to_gamma(), write_color(), f(), main(), pdf() (+27 more)
+### Community 427 - "Vec3"
+Cohesion: 0.03
+Nodes (56): pow(self, other) is equivalent to self ** other,, __pow__(self, other) is equivalent to self ** other,, color, Camera, f(), main(), pdf(), f() (+48 more)
 
 ### Community 428 - "update-trading-bot-map.sh"
 Cohesion: 0.90
@@ -2860,27 +2883,27 @@ Nodes (21): Run an AI-handled chat session., run_chat(), parse_args(), Parse com
 
 ### Community 431 - "pattern.cpp"
 Cohesion: 0.08
-Nodes (101): EntryConstPtr, Sqr(), EvaluateRaw, EvaluateRaw, Evaluate, BlendMap<DATA_T>::Search(), EvaluateRaw, Evaluate (+93 more)
+Nodes (105): EntryConstPtr, EvaluateRaw, EvaluateRaw, Evaluate, BlendMap<DATA_T>::Search(), EvaluateRaw, Evaluate, EvaluateRaw (+97 more)
 
 ### Community 432 - "CurvedCylinder3d"
-Cohesion: 0.04
+Cohesion: 0.05
 Nodes (9): CurvedCylinder3d, CurvedTorus3d, A tube bent around a circular arc (a slice of a torus) - the "banana". Stored…, Unit vector from the bend center toward the spine at fraction t (0..1)., Unit direction the tube is heading at fraction t (0..1)., Point3d on the tube's center line at fraction t (0..1)., Point3d on the tube surface: t along the bend (0..1), phi around the tube…, New CurvedCylinder3d that continues smoothly from this one's end. angle how far… (+1 more)
 
 ### Community 433 - "ImageConverterTool"
 Cohesion: 0.24
 Nodes (5): create_demo_image(), ImageConverterTool, Called when a new input file is picked., Automatically updates the output filename extension when format dropdown…, Creates a sample test image if the user doesn't have one ready.
 
-### Community 435 - "TechnicalAnalysis"
-Cohesion: 0.05
-Nodes (27): get_inverse(), get_leverage_factor(), get_leveraged(), is_leveraged_etf(), map_signal(), ============================================================= INVERSE ETF…, Map a stock signal to its inverse/leveraged ETF equivalent. Returns:…, Get the inverse ETF for a symbol, or None if not mapped. (+19 more)
+### Community 435 - "scanners/market_scanner.py"
+Cohesion: 0.07
+Nodes (19): get_inverse(), get_leverage_factor(), get_leveraged(), is_leveraged_etf(), map_signal(), ============================================================= INVERSE ETF…, Map a stock signal to its inverse/leveraged ETF equivalent. Returns:…, Get the inverse ETF for a symbol, or None if not mapped. (+11 more)
 
 ### Community 436 - "Fractal"
 Cohesion: 0.08
-Nodes (39): FractalRulesPtr, Complex, x, y, DBL, Intersection, IStack, Ray (+31 more)
+Nodes (36): FractalRulesPtr, Complex, x, y, DBL, Intersection, TraceThreadData, TRANSFORM (+28 more)
 
 ### Community 437 - ".refresh"
-Cohesion: 0.09
-Nodes (19): fmt(), gsegs(), load_scene(), Recreate e.obj from its CSV row, then replay its transforms instantly., Rebuild tree + combobox choices + grid size, then redraw., Bends that continue off the end of e: move them rigidly so they stay attached…, Rebuild the ObjGroup3d lists from the entries' group tags (objects get re-made…, Which of e's groups 'whole group' works on: the one named in the Group box,… (+11 more)
+Cohesion: 0.07
+Nodes (24): fmt(), gsegs(), Rebuild tree + combobox choices + grid size, then redraw., The selected director tree item (iid), or None., Rebuild the ObjGroup3d lists from the entries' group tags (objects get re-made…, Which of e's groups 'whole group' works on: the one named in the Group box,…, e plus its group mates (e first) when group mode is on, else just e., Selected entries in pick order, each grown to its whole group (group mode), no… (+16 more)
 
 ### Community 438 - "trading_bot_v2 — Project State Summary"
 Cohesion: 0.05
@@ -2920,11 +2943,11 @@ Nodes (10): bubbleIndex, context, fs, html, incomingTube, junctionBox, rectGuard
 
 ### Community 448 - "TraceThreadData"
 Cohesion: 0.03
-Nodes (64): CrackleCache, PQDelMax(), Blob_Interval_Struct, BCYL_INT, DBL, GenericFunctionContextPtr, IStackPool, LightSource (+56 more)
+Nodes (62): CrackleCache, Blob_Interval_Struct, BCYL_INT, DBL, GenericFunctionContextPtr, IStackPool, LightSource, MathColour (+54 more)
 
-### Community 449 - "viewer3d_before_solids.py"
-Cohesion: 0.09
-Nodes (43): _box_basis(), build(), center_of(), chunks3(), color_of(), cube_faces(), entry_from_obj(), is_lib_plane() (+35 more)
+### Community 449 - ".collect"
+Cohesion: 0.12
+Nodes (27): _box_basis(), center_of(), color_of(), entry_from_obj(), is_lib_plane(), is_round(), lib_plane_normal(), points_of() (+19 more)
 
 ### Community 450 - "CurvedCylinder3d"
 Cohesion: 0.04
@@ -2932,7 +2955,7 @@ Nodes (9): CurvedCylinder3d, CurvedTorus3d, A tube bent around a circular arc (a
 
 ### Community 451 - "NonlinearRGBAImage"
 Cohesion: 0.05
-Nodes (7): Allocator, NonlinearRGBAImage, gamma, gammaLUT, pixels, RGBAImage, pixels
+Nodes (6): NonlinearRGBAImage, gamma, gammaLUT, pixels, RGBAImage, pixels
 
 ### Community 452 - "🎮 How to Run and Interact with the Demos"
 Cohesion: 0.25
@@ -2940,7 +2963,7 @@ Nodes (7): 1. Interactive Demo Launcher (Try all tools from one menu), 2. Master
 
 ### Community 453 - ".collect"
 Cohesion: 0.13
-Nodes (21): color_of(), entry_from_obj(), is_lib_plane(), is_round(), lib_plane_normal(), points_of(), Actual Point3d objects (unique) that make up obj., (center, unit normal, radius, height or None) of a Circle3d-family object, read… (+13 more)
+Nodes (24): center_of(), color_of(), entry_from_obj(), is_lib_plane(), is_round(), lib_plane_normal(), points_of(), prop_spec() (+16 more)
 
 ### Community 455 - ".execute"
 Cohesion: 0.33
@@ -2952,19 +2975,19 @@ Nodes (75): AnimationProcessing, FILE_MH, IMAGE_MH, PARSER_MH, RENDER_MH, Scene2
 
 ### Community 459 - "UCS2toASCIIString"
 Cohesion: 0.03
-Nodes (96): BackendSceneData, backendAddress, CreateFile, FindFile, frontendAddress, ReadFile, sceneId, IStream (+88 more)
+Nodes (85): IMemStream, CheckIfFileExists(), IStream, OStream, Path, POV_OFF_T, UCS2String, GetFileExtension() (+77 more)
 
 ### Community 460 - "Manipulate_files"
 Cohesion: 0.08
 Nodes (21): exec_on_files(), main(), Manipulate_files, Timed, Search for files by name, size, date, and extension from the command line.…, Build a wide argparse help formatter. Args: prog (str): The program name shown…, Parse command-line arguments and set the matching attributes. Raises:…, Load the first .gitignore found, or the explicitly supplied one. Populates… (+13 more)
 
 ### Community 461 - "heightfield.cpp"
-Cohesion: 0.15
-Nodes (33): BasicRay, DBL, HF_VAL, ImageData, Intersection, IStack, Ray, TraceThreadData (+25 more)
+Cohesion: 0.07
+Nodes (56): HF_Normals, BasicRay, DBL, HF_VAL, ImageData, Intersection, IStack, Ray (+48 more)
 
 ### Community 462 - "TradeExecutor"
-Cohesion: 0.04
-Nodes (50): derive_kraken_userref(), Kraken's userref field is a 32-bit integer, not a string, so it cannot reuse…, Startup/replay reconciliation for requirement #10: for every…, Fail closed when a filled broker order cannot claim its DB identity., Persist both the symbol-keyed and order-ID-keyed unresolved markers. The…, Fail-closed handling for a Kraken order whose final fill state KrakenExecutor…, Restore only an exactly known residual after a failed full close., Fail closed unless Kraken confirms an exact, priced full fill. (+42 more)
+Cohesion: 0.03
+Nodes (47): derive_kraken_userref(), Kraken's userref field is a 32-bit integer, not a string, so it cannot reuse…, AlpacaExecutor, KrakenSpotExecutor, Startup/replay reconciliation for requirement #10: for every…, Submit a stock order to Alpaca. Short tickers (1-2 chars) use plain market…, Fail closed when a filled broker order cannot claim its DB identity., Persist both the symbol-keyed and order-ID-keyed unresolved markers. The… (+39 more)
 
 ### Community 465 - "watchdog_ibkr.py"
 Cohesion: 0.22
@@ -2980,7 +3003,7 @@ Nodes (6): containmentSource, context, fs, html, seg, vm
 
 ### Community 492 - "viewer3d_before_lathe.py"
 Cohesion: 0.09
-Nodes (32): _box_basis(), build(), call(), chunks3(), load_scene(), main(), make_cube(), make_square() (+24 more)
+Nodes (30): _box_basis(), build(), call(), chunks3(), load_scene(), main(), make_cube(), make_square() (+22 more)
 
 ### Community 493 - "pov_export_before_sky.py"
 Cohesion: 0.07
@@ -2995,20 +3018,20 @@ Cohesion: 0.25
 Nodes (6): context, fs, guards, html, leader, vm
 
 ### Community 496 - ".refresh"
-Cohesion: 0.07
-Nodes (25): fmt(), gsegs(), Rebuild tree + combobox choices + grid size, then redraw., The selected director tree item (iid), or None., Rebuild the ObjGroup3d lists from the entries' group tags (objects get re-made…, Which of e's groups 'whole group' works on: the one named in the Group box,…, e plus its group mates (e first) when group mode is on, else just e., Selected entries in pick order, each grown to its whole group (group mode), no… (+17 more)
+Cohesion: 0.08
+Nodes (22): fmt(), gsegs(), Recreate e.obj from its CSV row, then replay its transforms instantly., Rebuild tree + combobox choices + grid size, then redraw., Camera director's keys, aims and lights as tree rows (while the director is…, Bends that continue off the end of e: move them rigidly so they stay attached…, Cut / overlap tools draw as dashed wire only (the viewer can't carve faces)., Rebuild the ObjGroup3d lists from the entries' group tags (objects get re-made… (+14 more)
 
 ### Community 497 - "BicubicPatch"
-Cohesion: 0.10
-Nodes (59): BEZIER_CHILDREN, BEZIER_VERTICES, BEZIER_WEIGHTS, midpoint(), BicubicPatch, accuracy, All_Intersections, bezier_bounding_sphere (+51 more)
+Cohesion: 0.09
+Nodes (61): BEZIER_CHILDREN, BEZIER_VERTICES, BEZIER_WEIGHTS, Matrix3x3, MInvers3(), midpoint(), BicubicPatch, accuracy (+53 more)
 
 ### Community 498 - "Destroy_Transform"
 Cohesion: 0.04
-Nodes (74): Copy_Transform(), Destroy_Transform(), Copy, ObjectPtr, Copy, ObjectPtr, Copy, ObjectPtr (+66 more)
+Nodes (76): Copy_Transform(), Destroy_Transform(), Copy, ObjectPtr, Copy, ObjectPtr, Copy, ObjectPtr (+68 more)
 
 ### Community 499 - "ProcessOptions"
-Cohesion: 0.08
-Nodes (70): const_iterator, UCS2String, UTF8String, DecodeUTF8Character(), DecodeUTF8CharacterRaw(), pov_stricmp(), pov_tsprintf(), UTF8toUCS2String() (+62 more)
+Cohesion: 0.11
+Nodes (58): pov_stricmp(), POV_LONG, ITextStream, eof, getchar, lineno, name, ReadRaw (+50 more)
 
 ### Community 500 - "Cube3d"
 Cohesion: 0.12
@@ -3019,36 +3042,36 @@ Cohesion: 0.05
 Nodes (71): PRISM_SPLINE, PRISM_SPLINE_ENTRY, buildsturm(), DBL, difficult_coeffs(), modp(), numchanges(), polyeval() (+63 more)
 
 ### Community 502 - "SphereSweep"
-Cohesion: 0.06
-Nodes (53): BasicRay, DBL, Intersection, IStack, Ray, SPHSWEEP_SEG, SPHSWEEP_SPH, TraceThreadData (+45 more)
+Cohesion: 0.07
+Nodes (50): BasicRay, DBL, Intersection, SPHSWEEP_SEG, SPHSWEEP_SPH, TraceThreadData, TRANSFORM, Vector3d (+42 more)
 
 ### Community 503 - "UnixOptionsProcessor"
 Cohesion: 0.08
 Nodes (53): Conf_Option, FileIO, istream, list, Option_Info, string, UnixPath, list (+45 more)
 
-### Community 504 - "ToMathColour"
-Cohesion: 0.33
-Nodes (8): MathColour, RGBColour, RGBFTColour, TransColour, ToMathColour(), ToRGBColour(), ToRGBFTColour(), ToTransColour()
+### Community 504 - "Cube3d"
+Cohesion: 0.05
+Nodes (6): Cone3d, Cube3d, ObjGroup3d, OpOverloaded, Circle base plus a stored _top apex point (center + normal * height)., Six rectangular boundary faces of a cube or rectangular box.
 
 ### Community 505 - "textstream.cpp"
-Cohesion: 0.05
-Nodes (54): FilePos, IStream, OStream, POV_LONG, UCS2, IStream, OStream, POV_ULONG (+46 more)
+Cohesion: 0.06
+Nodes (50): FilePos, IStream, OStream, POV_LONG, UCS2, IStream, OStream, POV_ULONG (+42 more)
 
 ### Community 506 - "Read"
 Cohesion: 0.14
 Nodes (19): Pixel, ConvertColor(), DitherStrategy, GammaCurvePtr, Image, IStream, OStream, ReadOptions (+11 more)
 
 ### Community 507 - "UnixDisplay"
-Cohesion: 0.06
-Nodes (42): ReturnValue, GetRenderWindow(), vfeDisplay, TakeOver, RGBA8, Option_Info, UnixTextDisplay, Close (+34 more)
+Cohesion: 0.05
+Nodes (43): ReturnValue, GetRenderWindow(), vfeDisplay, Register, TakeOver, RGBA8, Option_Info, UnixTextDisplay (+35 more)
 
 ### Community 508 - "triangle.cpp"
 Cohesion: 0.07
-Nodes (51): BasicRay, BBoxDirection, BBoxScalar, BBoxVector3d, DBL, Intersection, IStack, ObjectPtr (+43 more)
+Nodes (52): BasicRay, BBoxDirection, BBoxScalar, BBoxVector3d, DBL, Intersection, IStack, ObjectPtr (+44 more)
 
 ### Community 509 - "Image"
 Cohesion: 0.04
-Nodes (78): ColourMapType, ImageChannelDataType, ImageChannelLayout, ImageFileType, MapEntry, Image, ImageDataType, IStream (+70 more)
+Nodes (77): ColourMapType, ImageChannelDataType, ImageChannelLayout, ImageFileType, MapEntry, Image, ImageDataType, IStream (+69 more)
 
 ### Community 510 - "vfesession.cpp"
 Cohesion: 0.07
@@ -3064,15 +3087,15 @@ Nodes (13): apiBase(), apiCall(), InjectSymbolsPanel(), ManagePositionsPanel(), 
 
 ### Community 513 - "Parametric"
 Cohesion: 0.07
-Nodes (49): DBL, GenericScalarFunctionInstance, Intersection, IStack, PRECOMP_PAR_DATA, Ray, TraceThreadData, TRANSFORM (+41 more)
+Nodes (48): DBL, GenericScalarFunctionInstance, Intersection, IStack, PRECOMP_PAR_DATA, Ray, TraceThreadData, TRANSFORM (+40 more)
 
 ### Community 514 - "test_prune_disconnected_segments.js"
 Cohesion: 0.25
 Nodes (5): confirmed, context, fs, html, vm
 
-### Community 515 - ".collect"
-Cohesion: 0.12
-Nodes (14): color_of(), (line/border color, fill color) as stored on the object., Where the camera sits (director camera when one is being drawn)., Draw the real scene on another canvas through a director camera. view: {"eye",…, Shaded tube surface for a CurvedCylinder3d or every bend of a CurvedTorus3d.…, Shaded quads of a Lathe3d. A profile can be open, so the far side shows through…, Shaded front faces of a solids3d shape; hard edges where a flat face shows,…, Imported STL/OBJ mesh: shade the triangles facing the camera, outline the… (+6 more)
+### Community 515 - "CurvedTorus3d"
+Cohesion: 0.05
+Nodes (22): CurvedTorus3d, Torus built from `segments` CurvedCylinder3d bends chained end to end (smooth…, Link the object to a named list. Args: name (str): The name of the list., Return the name of the list the object belongs to. Returns: str | None: The…, Return whether the object is linked to a list. Returns: bool: True if linked., Unlink the object from its list and clear the list name., Set whether the object is linked to a list. Args: state (bool): Whether the…, Return whether the object is linked to a list. Returns: bool: True if linked. (+14 more)
 
 ### Community 516 - "vfeUnixSession"
 Cohesion: 0.08
@@ -3086,17 +3109,17 @@ Nodes (32): RayType, SpectralBand, bandwidth, wavelength, Interior, Ray, RayInte
 Cohesion: 0.08
 Nodes (14): catmull_rom(), Lathe3d, _perp(), pov_shape(), _Geometry3d, lathe3d.py - spin a 2D profile around an axis into a 3D surface (viewer-side).…, On the axis, halfway up the profile., Profile points actually swept: the spline through the control points, or the… (+6 more)
 
-### Community 519 - "DBL"
-Cohesion: 0.16
-Nodes (23): COMPLEX_FUNCTION_METHOD, Complex, BasicRay, DBL, Fractal, Vector3d, HReciprocal(), HypercomplexBaseFractalRules (+15 more)
+### Community 519 - "hypercomplex.cpp"
+Cohesion: 0.11
+Nodes (42): Complex, COMPLEX_FUNCTION_METHOD, Complex, Complex_ACos(), Complex_ACosh(), Complex_ASin(), Complex_ASinh(), Complex_ATan() (+34 more)
 
 ### Community 520 - "Animation"
 Cohesion: 0.08
-Nodes (35): Animation, AppendFrame, blurMatrix, blurMatrixRadius, ClearWarnings, codec, ComputeBlurMask, currentFrame (+27 more)
+Nodes (22): Animation, blurMatrix, blurMatrixRadius, codec, currentFrame, fileType, frameDuration, height (+14 more)
 
 ### Community 521 - "vfeRenderOptions"
-Cohesion: 0.07
-Nodes (21): Display, Path, ShelloutProcessing, string, UCS2String, IOPath, m_Path, m_Recursive (+13 more)
+Cohesion: 0.08
+Nodes (16): Path, ShelloutProcessing, string, UCS2String, IOPath, m_Path, m_Recursive, vfeRenderOptions (+8 more)
 
 ### Community 522 - "PY103 - Week 4 Master Reference: Object-Oriented Programming Principles & Architecture"
 Cohesion: 0.05
@@ -3108,19 +3131,19 @@ Nodes (44): j_common_ptr, j_compress_ptr, j_decompress_ptr, jmp_buf, jpeg_destin
 
 ### Community 524 - "Sphere"
 Cohesion: 0.11
-Nodes (29): BasicRay, BBoxDirection, BBoxScalar, BBoxVector3d, DBL, Intersection, IStack, Ray (+21 more)
+Nodes (30): BasicRay, BBoxDirection, BBoxScalar, BBoxVector3d, DBL, Intersection, IStack, Ray (+22 more)
 
 ### Community 525 - "cross"
 Cohesion: 0.09
 Nodes (20): Assign_Vector_4D(), Create_Vector_4D(), cross(), Destroy_Vector_4D(), GenericVector2d, vect, GenericVector3d, vect (+12 more)
 
-### Community 526 - "GenericRGBFTColour"
-Cohesion: 0.12
-Nodes (4): GenericRGBFTColour, mColour, mFilter, mTransm
+### Community 526 - "T"
+Cohesion: 0.15
+Nodes (5): GenericRGBFTColour, mColour, mFilter, mTransm, T
 
 ### Community 527 - "GenericColour"
 Cohesion: 0.09
-Nodes (4): GenericColour, channels, mColour, mkDefaultWavelengths
+Nodes (5): ColourChannelIsValid(), GenericColour, channels, mColour, mkDefaultWavelengths
 
 ### Community 529 - "trace.h"
 Cohesion: 0.05
@@ -3131,12 +3154,12 @@ Cohesion: 0.11
 Nodes (13): BlackjackCanvasTool, The main QuickTk tool: manages canvas embedding, action buttons, gameplay flow,…, Constructs modern styled action controls., Enables/disables buttons in accordance with current casino turn rules., Passes on insurance and checks dealer hole card., Initializes player turn sequence starting at the first active station., Advances action to the next sub-hand or station, or triggers dealer turn., Stands on current sub-hand and advances. (+5 more)
 
 ### Community 531 - "Entry"
-Cohesion: 0.07
-Nodes (19): add_nums(), Entry, num(), _pivot_fields(), Number -> short CSV text., One click: drop a dispersive glass prism + a bright narrow white spotlight…, One Properties window; it follows the tree selection while open., (Re)build the fields from the selected object's current geometry. (+11 more)
+Cohesion: 0.09
+Nodes (14): add_nums(), Entry, One click: drop a dispersive glass prism + a bright narrow white spotlight…, One Properties window; it follows the tree selection while open., (Re)build the fields from the selected object's current geometry., Lathe tool: edits the selected lathe, or makes a new one., Select the tree row of the object under the cursor (Shift/Ctrl adds to the…, Read an STL/OBJ off disk, copy it into the meshes/ folder, and return a new… (+6 more)
 
 ### Community 532 - "MovieMakerStudio"
-Cohesion: 0.05
-Nodes (34): AudioTrack, MovieMakerStudio, _natural_sort_key(), _pick_h264_encoder(), Frame, Image, ImageFont, Tk (+26 more)
+Cohesion: 0.19
+Nodes (4): MovieMakerStudio, Opens export dialog and handles multi-threaded MP4 encoding., Full-featured Non-Linear Video Editor Window for tkray_tracer., Splits the active clip at the current playhead into two clips.
 
 ### Community 533 - "Media"
 Cohesion: 0.04
@@ -3171,12 +3194,12 @@ Cohesion: 0.05
 Nodes (9): CurvedCylinder3d, CurvedTorus3d, A tube bent around a circular arc (a slice of a torus) - the "banana". Stored…, Unit vector from the bend center toward the spine at fraction t (0..1)., Unit direction the tube is heading at fraction t (0..1)., Point3d on the tube's center line at fraction t (0..1)., Point3d on the tube surface: t along the bend (0..1), phi around the tube…, New CurvedCylinder3d that continues smoothly from this one's end. angle how far… (+1 more)
 
 ### Community 541 - "ShelloutProcessing"
-Cohesion: 0.04
-Nodes (52): Action, shelloutEvent, string, shelloutEvent, string, ShelloutAction, command, ExpandParameters (+44 more)
+Cohesion: 0.05
+Nodes (31): ShelloutProcessing, cancelCommand, cancelFormat, cancelOutput, cancelParameters, cancelPhase, cancelReason, cancelRender (+23 more)
 
 ### Community 542 - "UnixSDLDisplay"
-Cohesion: 0.10
-Nodes (38): RGBA8, Option_Info, UnixSDLDisplay, Clear, Close, DrawFilledRectangle, DrawPixel, DrawPixelBlock (+30 more)
+Cohesion: 0.11
+Nodes (37): RGBA8, Option_Info, UnixSDLDisplay, Clear, Close, DrawFilledRectangle, DrawPixel, DrawPixelBlock (+29 more)
 
 ### Community 543 - "Vector3D"
 Cohesion: 0.09
@@ -3200,7 +3223,7 @@ Nodes (38): 1. Abstract Foundations & Core Theory, 2. Real-World Mental Models &
 
 ### Community 548 - "povmscpp.h"
 Cohesion: 0.08
-Nodes (26): FunctionHandlerPtr, MemberHandlerPtr, HandlerNode, HandlerOO, InputStream, OutputStream, POVMSContext, POVMSObjectPtr (+18 more)
+Nodes (29): FunctionHandlerPtr, MemberHandlerPtr, HandlerOO, HandlerNode, HandlerOO, InputStream, OutputStream, POVMSContext (+21 more)
 
 ### Community 549 - "BlackjackCanvas"
 Cohesion: 0.08
@@ -3214,17 +3237,17 @@ Nodes (50): Node, BSPInsideCondFunctor::BSPInsideCondFunctor(), operator(), BSPI
 Cohesion: 0.16
 Nodes (4): Return a new origin-anchored unit Vector3d; reject a zero direction., unit_vector(), box(), GeometryTests
 
-### Community 552 - "Lathe"
-Cohesion: 0.08
-Nodes (45): LATHE_SPLINE, BCYL, BCYL_ENTRY, BCYL_INT, DBL, Vector3d, Create_BCyl(), Destroy_BCyl() (+37 more)
+### Community 552 - ".do_POST"
+Cohesion: 0.06
+Nodes (41): _auth_check(), chat_with_bot(), clear_injected_symbols(), _db_path(), _dec_hash(), _delete_user_db(), _enc_hash(), _ensure_admin_seeded() (+33 more)
 
 ### Community 553 - "test_kraken_scanner_partial.py"
-Cohesion: 0.12
+Cohesion: 0.11
 Nodes (20): PartialCloseOutcome, Confirmed result returned to the scanner partial-close coordinator., FakeBrokerManager, FakeExchange, FakeRiskManager, make_database(), make_kraken(), make_trade_executor() (+12 more)
 
 ### Community 554 - "coretypes.h"
-Cohesion: 0.05
-Nodes (39): BasicPattern, Finish_Struct, Fractal, GenericFunctionContext, GenericFunctionContextFactory, CreateFunctionContext, mRefCounter, ConstObjectPtr (+31 more)
+Cohesion: 0.04
+Nodes (45): BasicPattern, Finish_Struct, Fractal, GenericFunctionContext, GenericFunctionContextFactory, CreateFunctionContext, mRefCounter, ConstObjectPtr (+37 more)
 
 ### Community 555 - "Finish_Struct"
 Cohesion: 0.06
@@ -3235,12 +3258,12 @@ Cohesion: 0.05
 Nodes (38): 1. Abstract Foundations & Core Theory, 2. Real-World Mental Models & Conceptual Mapping, 3.1 Array Mutation & Reshaping Mechanics, 3.2 Multi-Dimensional Grid Operations, 3.3 Accumulator Pattern: Filtering vs. Transforming, 3. Idiomatic Python Implementation & State Tracing, 4. Defensive Programming & Common Traps, 5. Python Memory Mechanics, References & Scope (+30 more)
 
 ### Community 557 - "noise.cpp"
-Cohesion: 0.10
-Nodes (34): DNoiseFunction, GenericTurbulenceWarp, NoiseFunction, AVXFMA4DNoise(), AVXFMA4Noise(), DBL, Vector3d, DBL (+26 more)
+Cohesion: 0.06
+Nodes (45): DNoiseFunction, GenericTurbulenceWarp, __m256d, NoiseFunction, AVX2FMA3DNoise(), AVX2FMA3Noise(), DBL, Vector3d (+37 more)
 
 ### Community 558 - "3dViewerApp/local_functions.py"
-Cohesion: 0.04
-Nodes (48): bubble_sort(), bytes_to_str(), can_to_float(), can_to_int(), chkstr_isnum(), clean_ansi(), colorize(), date_check() (+40 more)
+Cohesion: 0.06
+Nodes (37): bubble_sort(), bytes_to_str(), can_to_float(), can_to_int(), chkstr_isnum(), clean_ansi(), colorize(), date_check() (+29 more)
 
 ### Community 559 - ".IsNeutral"
 Cohesion: 0.07
@@ -3252,31 +3275,31 @@ Nodes (13): Alert, GapSetup, GapWatchlist, Any, datetime, scanners/gap_watchlist
 
 ### Community 561 - "taichi_preview_before_sky.py"
 Cohesion: 0.08
-Nodes (32): angles(), axis_param(), Buf, _del_edge(), handle_label(), handle_role(), handle_short(), load() (+24 more)
+Nodes (34): angles(), axis_param(), Buf, clip_tris(), _del_edge(), handle_label(), handle_role(), handle_short() (+26 more)
 
 ### Community 562 - "Vector3d"
 Cohesion: 0.05
 Nodes (17): cross(), dot(), Line3d, Store and manipulate a 3d line segment methods: get_start, get_end return start…, Store and manipulate a 3d vector methods: get_direction returns direction of…, normal: optional facing direction (3 numbers); None picks one perpendicular to…, :param center_point: Point3d representing the center of the torus hole :param…, Extrude a closed rectangular face with four ordered boundary edges. (+9 more)
 
-### Community 563 - "viewer3d_before_hollow.py"
-Cohesion: 0.08
-Nodes (42): _box_basis(), build(), chunks3(), entry_from_obj(), is_round(), lib_plane_normal(), load_scene(), make_cube() (+34 more)
+### Community 563 - ".collect"
+Cohesion: 0.11
+Nodes (33): center_of(), color_of(), entry_from_obj(), is_lib_plane(), is_round(), lib_plane_normal(), own_axis(), points_of() (+25 more)
 
 ### Community 564 - "BACKTEST TEST MATRIX"
 Cohesion: 0.07
 Nodes (27): A. Single-Symbol Sanity Tests, All crypto — 365 days, All crypto — 730 days, All stocks — 365 days, All stocks — 730 days, B. Broad All-Symbol Runs, BACKTEST TEST MATRIX, C. AdaptiveRegime Mode & Side Matrix (+19 more)
 
 ### Community 565 - "pigment.cpp"
-Cohesion: 0.10
-Nodes (46): Search, ColourBlendMap, ColourBlendMap::ColourBlendMap(), Compute, ComputeAverage, ComputeUVMapped, Post, Compute_Pigment() (+38 more)
+Cohesion: 0.08
+Nodes (50): Search, ColourBlendMap, ColourBlendMap::ColourBlendMap(), Compute, ComputeAverage, ComputeUVMapped, Post, Compute_Pigment() (+42 more)
 
-### Community 566 - "Mesh_Data_Struct"
-Cohesion: 0.07
-Nodes (28): BBox_Tree_Struct, BBOX_TREE, HASH_TABLE, MESH_TRIANGLE, MeshUVVector, MeshVector, Vector3d, Hash_Table_Struct (+20 more)
+### Community 566 - "Mesh_Triangle_Struct"
+Cohesion: 0.04
+Nodes (49): BBox_Tree_Struct, BBOX_TREE, HASH_TABLE, MESH_TRIANGLE, MeshUVVector, MeshVector, SNGL, Vector3d (+41 more)
 
 ### Community 567 - ".refresh"
-Cohesion: 0.07
-Nodes (23): fmt(), gsegs(), Rebuild tree + combobox choices + grid size, then redraw., The selected director tree item (iid), or None., Rebuild the ObjGroup3d lists from the entries' group tags (objects get re-made…, Which of e's groups 'whole group' works on: the one named in the Group box,…, e plus its group mates (e first) when group mode is on, else just e., Selected entries in pick order, each grown to its whole group (group mode), no… (+15 more)
+Cohesion: 0.06
+Nodes (21): fmt(), Rebuild tree + combobox choices + grid size, then redraw., The selected director tree item (iid), or None., Rebuild the ObjGroup3d lists from the entries' group tags (objects get re-made…, Which of e's groups 'whole group' works on: the one named in the Group box,…, e plus its group mates (e first) when group mode is on, else just e., Selected entries in pick order, each grown to its whole group (group mode), no…, Remember the order objects were clicked: Align moves the later ones to the… (+13 more)
 
 ### Community 568 - "superellipsoid.cpp"
 Cohesion: 0.18
@@ -3294,9 +3317,9 @@ Nodes (44): Camera, Angle, Aperture, Blur_Samples, Blur_Samples_Min, Bokeh, Came
 Cohesion: 0.02
 Nodes (108): BoostGenerator, FactoryTable, GeneratorPtr, HaltonDoubleGenerator, IndexedDoubleGeneratorPtr, ParameterStruct, RadiosityFunction::SampleDirectionGenerator::Reset(), BYTE_XYZ (+100 more)
 
-### Community 572 - "._build_menubar"
-Cohesion: 0.12
-Nodes (5): Native menu bar - every toolbar/panel action, grouped. It is the reliable way…, Widest side of the box around every object except infinite planes., Run path as __main__, capture prints, record transforms, harvest objects., F1 / ? : help on whatever is selected, or a named topic. The window is reused…, Canvas size in pixels. In Taichi mode the viewport isn't shown, so winfo_* is 1…
+### Community 572 - "Screen"
+Cohesion: 0.06
+Nodes (7): default_studio(), Headless: run every pending ontimer callback (shortest delay first)., The shared studio behind `Turtle()` / `Screen()` when none is given (like 2D…, TurtleScreen/_Screen names over a Studio. Window-only ones are harmless no-ops…, Define a shape from the recorded polygon (or given 3D points / triangles): its…, Register `fn` for…, Screen
 
 ### Community 573 - "CS101 / PY104 - Week 1 Master Reference: Professional Software Engineering Foundations"
 Cohesion: 0.05
@@ -3323,12 +3346,12 @@ Cohesion: 0.16
 Nodes (5): Cut / overlap tools draw as dashed wire only (the viewer can't carve faces)., Draw the real scene on another canvas through a director camera. view: {"eye",…, Distance in front of the camera (same math as project())., True when a shape lies wholly past one canvas edge (no point making a Tk item)., (depth, x0, y0, x1, y1) of a 3D segment cut at the near plane, or None.
 
 ### Community 579 - "MyFileUtilityTool"
-Cohesion: 0.05
-Nodes (5): MyFileUtilityTool, Yield (set row, [file rows]) for every set., Mark everything for deletion except the one file kept in each set., Size filter from the GUI: a number box plus a unit dropdown for min and for max., Comma list of .gitignore-style patterns to leave out, e.g. "node_modules/,…
+Cohesion: 0.03
+Nodes (22): A bulletproof timing decorator that works on functions and class methods. How…, Wrap a callable so its run time is recorded. Args: func (Callable): The…, Call the wrapped function and store its elapsed time. Args: *args: Positional…, Bind the timer to an instance when accessed as a method. Args: instance (object…, Timed, main(), Manipulate_files, Timed (+14 more)
 
 ### Community 580 - "Lemon"
 Cohesion: 0.10
-Nodes (34): LEMON_INT, FilePos, GenericMessenger, Intersection, IStack, Ray, TraceThreadData, TRANSFORM (+26 more)
+Nodes (31): LEMON_INT, FilePos, GenericMessenger, Intersection, TraceThreadData, TRANSFORM, Vector2d, Vector3d (+23 more)
 
 ### Community 581 - "PooledSimpleVector"
 Cohesion: 0.15
@@ -3336,7 +3359,7 @@ Nodes (8): Interior, VECTOR_T, PooledSimpleVector, mpVector, VectorPool, mPool, 
 
 ### Community 582 - "TracePixel"
 Cohesion: 0.04
-Nodes (65): FocalBlurData, GenericScalarFunctionInstancePtr, Camera, Inside_BBox(), PointObjectCondition, DBL, Jitter2d(), SeedableDoubleGeneratorPtr (+57 more)
+Nodes (70): FocalBlurData, GenericScalarFunctionInstancePtr, Inside_BBox(), MathColour, MathColour, RGBColour, SpectralBand::GetHueIntegral(), ToMathColour() (+62 more)
 
 ### Community 583 - "octree.cpp"
 Cohesion: 0.15
@@ -3348,11 +3371,11 @@ Nodes (23): OPENEXR_INT64, pixel_type, BlockCommitted(), POV_OFF_T, size_type, U
 
 ### Community 585 - "Point3d"
 Cohesion: 0.08
-Nodes (11): Point3d, normal: optional facing direction (3 numbers); None picks one perpendicular to…, :param center_point: Point3d representing the center of the torus hole :param…, Generates a chained list of pre-initialized Cylinder3d objects approximating…, Store and manipulate a 3d X,Y,Z coordinate methods: get_x, get_y, get_z return…, Return a new origin-anchored unit Vector3d; reject a zero direction., Defines a generic regular N-sided 3D Prism. :param center_point: Point3d…, Squared radius (center to edge vertex). (+3 more)
+Nodes (9): Point3d, normal: optional facing direction (3 numbers); None picks one perpendicular to…, :param center_point: Point3d representing the center of the torus hole :param…, Generates a chained list of pre-initialized Cylinder3d objects approximating…, Store and manipulate a 3d X,Y,Z coordinate methods: get_x, get_y, get_z return…, Defines a generic regular N-sided 3D Prism. :param center_point: Point3d…, Squared radius (center to edge vertex)., ray_color() (+1 more)
 
-### Community 586 - "RadiosityFunction"
-Cohesion: 0.03
-Nodes (107): ot_block_struct, OT_DEPTH, ot_node_struct, OT_PASS, OT_TILE, PoolUnit, RecursionParameters, BlockPool (+99 more)
+### Community 586 - "radiosity.cpp"
+Cohesion: 0.09
+Nodes (29): CooperateFunctor, DBL, MathColour, shared_ptr, TraceThreadData, TraceTicket, Vector3d, FindReusableBlock (+21 more)
 
 ### Community 587 - "TrueType"
 Cohesion: 0.14
@@ -3360,7 +3383,7 @@ Nodes (28): BasicRay, CSG, DBL, Intersection, IStack, Ray, TraceThreadData, TRAN
 
 ### Community 588 - ".toJSON"
 Cohesion: 0.03
-Nodes (12): ac, Al, el, fl, go, parseGeometries(), parseShapes(), pl (+4 more)
+Nodes (15): ac, Al, dl, el, fl, go, Ll, oi() (+7 more)
 
 ### Community 589 - "Intersection"
 Cohesion: 0.09
@@ -3370,9 +3393,9 @@ Nodes (23): BasicRay, Direction, Origin, DBL, ObjectPtr, Vector2d, Vector3d, Int
 Cohesion: 0.05
 Nodes (36): 1.1 Core Terminology & Formal Definitions, 1.2 Side-by-Side Concept & Specification Matrix, 1. Abstract Foundations & Core Theory, 2. Real-World Mental Models & Conceptual Mapping, 3.1 Console Output & Statement Mechanics, 3.2 Variable Declarations & Mutability Tracing, 3.3 Primitive Data Types & Inspection, 3.4 Conditional Logic & Strict Comparison (+28 more)
 
-### Community 591 - "Disc"
-Cohesion: 0.12
-Nodes (27): BasicRay, DBL, Intersection, IStack, Ray, TraceThreadData, TRANSFORM, Vector3d (+19 more)
+### Community 591 - ".collect"
+Cohesion: 0.13
+Nodes (26): center_of(), color_of(), entry_from_obj(), is_lib_plane(), is_round(), lib_plane_normal(), points_of(), prop_spec() (+18 more)
 
 ### Community 592 - "TrueTypeInfo"
 Cohesion: 0.06
@@ -3388,23 +3411,23 @@ Nodes (24): configure script, ac_fn_c_check_func(), ac_fn_c_check_header_compile
 
 ### Community 595 - "Vector3d"
 Cohesion: 0.05
-Nodes (14): cross(), dot(), Hit_Record, hit_sphere(), Line3d, Store and manipulate a 3d line segment methods: get_start, get_end return start…, Store and manipulate a 3d vector methods: get_direction returns direction of…, Extrude a closed rectangular face with four ordered boundary edges. (+6 more)
+Nodes (16): cross(), dot(), Hit_Record, hit_sphere(), Line3d, Store and manipulate a 3d line segment methods: get_start, get_end return start…, Store and manipulate a 3d vector methods: get_direction returns direction of…, Extrude a closed rectangular face with four ordered boundary edges. (+8 more)
 
-### Community 596 - "Path"
-Cohesion: 0.18
-Nodes (25): Path, string, UCS2, UCS2String, UCS2String, Path, AppendFolder, Clear (+17 more)
+### Community 596 - "ASCIItoUCS2String"
+Cohesion: 0.12
+Nodes (34): Path, string, UCS2, UCS2String, UCS2String, Path, AppendFolder, Clear (+26 more)
 
 ### Community 597 - "Entry"
-Cohesion: 0.08
-Nodes (15): add_nums(), Entry, load_scene(), Open a specific scene .csv and work in it from now on (autosave + undo follow…, One click: drop a dispersive glass prism + a bright narrow white spotlight…, One Properties window; it follows the tree selection while open., (Re)build the fields from the selected object's current geometry., Lathe tool: edits the selected lathe, or makes a new one. (+7 more)
+Cohesion: 0.07
+Nodes (21): add_nums(), Entry, load_scene(), num(), _pivot_fields(), Number -> short CSV text., Open a specific scene .csv and work in it from now on (autosave + undo follow…, One click: drop a dispersive glass prism + a bright narrow white spotlight… (+13 more)
 
 ### Community 598 - "OpOverloaded"
-Cohesion: 0.15
-Nodes (9): OpOverloaded, truediv(self, other) is equivalent to self / other,, __truediv__(self, other) is equivalent to self / other,, comcat(self, other) is equivalent to str(self) + str(other),, __concat__(self, other) is equivalent to str(self) + str(other),, Mirror Python's operators as named methods and dunder overloads., is_(self, other) is equivalent to self is other,, or_(self, other) is equivalent to self or other, (+1 more)
+Cohesion: 0.07
+Nodes (19): OpOverloaded, sub(self, other) is equivalent to self - other,, __sub__(self, other) is equivalent to self - other,, comcat(self, other) is equivalent to str(self) + str(other),, __concat__(self, other) is equivalent to str(self) + str(other),, iadd(self, other) is equivalent to self += other,, __iadd__(self, other) is equivalent to self += other,, iand(self, other) is equivalent to self &= other, (+11 more)
 
-### Community 599 - "vfe.h"
-Cohesion: 0.06
-Nodes (37): list, Path, POVMSType, SceneData, FileMessageHandler, CreatedFile, FindFile, FindFilePath (+29 more)
+### Community 599 - "vfeDisplay"
+Cohesion: 0.09
+Nodes (20): RGBA8, vfeDisplay, Clear, Close, DrawFilledRectangle, DrawPixel, DrawPixelBlock, DrawRectangleFrame (+12 more)
 
 ### Community 600 - "BCyl_Struct"
 Cohesion: 0.11
@@ -3420,7 +3443,7 @@ Nodes (23): Exception, POV_LONG, POV_OFF_T, string, UCS2, va_list, WarningLevel,
 
 ### Community 603 - "ToolView"
 Cohesion: 0.02
-Nodes (110): Frame, Widget, QuickApp, Main QuickApp and BaseTool class definitions for QuickTk. Handles application…, Helper to create an ImagePanel for displaying scaled image previews., Creates a flexible styled container frame., Creates an autoscrollable modern CTk container with native smooth scrolling., Creates a resizable PanedWindow split (left/right or top/bottom). (+102 more)
+Nodes (122): card_game_logic.py - the shared engine behind the TK solitaire games.…, Open a window running one game: run_game(Klondike)., run_game(), Frame, Widget, QuickApp, Main QuickApp and BaseTool class definitions for QuickTk. Handles application…, Helper to create an ImagePanel for displaying scaled image previews. (+114 more)
 
 ### Community 604 - "GenericCustomFunction"
 Cohesion: 0.12
@@ -3447,32 +3470,32 @@ Cohesion: 0.06
 Nodes (33): PatternPtr, Pattern_Struct, Flags, pattern, Type, GenericNormalBlendMapPtr, SNGL, Tnormal_Struct (+25 more)
 
 ### Community 611 - "arcade_compat.py"
-Cohesion: 0.07
-Nodes (10): create_text(), draw_text(), LegacyText, Game-local adapters for the Arcade APIs used by this older game., render_text(), Sprite, main(), Node (+2 more)
+Cohesion: 0.13
+Nodes (6): create_text(), draw_text(), LegacyText, Game-local adapters for the Arcade APIs used by this older game., render_text(), Sprite
 
 ### Community 612 - "viewer3d_before_taichi.py"
-Cohesion: 0.05
-Nodes (69): bbox(), _box_basis(), build(), center_of(), chunks3(), entry_center(), entry_from_obj(), _frame() (+61 more)
+Cohesion: 0.07
+Nodes (58): _box_basis(), build(), center_of(), chunks3(), color_of(), cube_faces(), entry_center(), entry_from_obj() (+50 more)
 
 ### Community 613 - "png.cpp"
 Cohesion: 0.19
 Nodes (18): png_bytep, png_bytepp, png_const_charp, png_infop, png_size_t, png_structp, string, Messages (+10 more)
 
 ### Community 614 - "vec3"
-Cohesion: 0.12
-Nodes (19): color, hit_record, ray, metal, albedo, fuzz, degrees_to_radians(), random_double() (+11 more)
+Cohesion: 0.14
+Nodes (17): color, hit_record, ray, metal, albedo, fuzz, cross(), dot() (+9 more)
 
 ### Community 615 - "truetype.cpp"
-Cohesion: 0.25
-Nodes (22): Sphere::Sphere(), compare_tag4(), ConvertOutlineToGlyph(), GlyphPtr, TrueTypeFont, ExtractGlyphInfo(), ExtractGlyphOutline(), ProcessCharacter() (+14 more)
+Cohesion: 0.26
+Nodes (21): compare_tag4(), ConvertOutlineToGlyph(), GlyphPtr, TrueTypeFont, ExtractGlyphInfo(), ExtractGlyphOutline(), ProcessCharacter(), ProcessCharMap() (+13 more)
 
 ### Community 616 - "ImageData"
 Cohesion: 0.09
 Nodes (22): COLC, SNGL, Vector2d, Vector3d, ImageData, AllFilter, AllTransmit, AllTransmitLegacyMode (+14 more)
 
 ### Community 617 - "Vector3d"
-Cohesion: 0.05
-Nodes (14): cross(), Line3d, Store and manipulate a 3d line segment methods: get_start, get_end return start…, Store and manipulate a 3d vector methods: get_direction returns direction of…, normal: optional facing direction (3 numbers); None picks one perpendicular to…, :param center_point: Point3d representing the center of the torus hole :param…, Extrude a closed rectangular face with four ordered boundary edges., Read a point's coordinates or a line/vector's end-minus-start direction. (+6 more)
+Cohesion: 0.06
+Nodes (16): cross(), dot(), hit_sphere(), Store and manipulate a 3d vector methods: get_direction returns direction of…, Extrude a closed rectangular face with four ordered boundary edges., Point in the ellipsoid's own frame, divided by the radii (unit-sphere space)., True if point is inside or on the surface., Outward unit surface normal at (or nearest the direction of) point, as a… (+8 more)
 
 ### Community 618 - "FunctionEntry"
 Cohesion: 0.09
@@ -3482,13 +3505,13 @@ Nodes (19): FPUContext, FunctionEntry, FNCode_Delete, POVFPU_Exception, POVFPU_O
 Cohesion: 0.13
 Nodes (4): Any, pow(self, other, modulo=None) is equivalent to self ** other, invert(self) is equivalent to ~self, index(self, other) is equivalent to self[other] or self.index(other)
 
-### Community 620 - "ot_block_struct"
-Cohesion: 0.05
-Nodes (40): DBL, MathColour, OT_BLOCK, OT_ID, OT_NODE, SNGL, Vector3d, IStream (+32 more)
+### Community 620 - "octree.h"
+Cohesion: 0.08
+Nodes (22): DBL, MathColour, OT_BLOCK, OT_ID, OT_NODE, IStream, OStream, ot_id_struct (+14 more)
 
 ### Community 621 - "Mesh"
-Cohesion: 0.10
-Nodes (54): MESH_DATA, BasicRay, DBL, Intersection, IStack, MESH_TRIANGLE, MeshUVVector, Ray (+46 more)
+Cohesion: 0.07
+Nodes (70): MESH_DATA, Check_And_Enqueue(), Mesh_Index, BasicRay, DBL, HASH_TABLE, Intersection, IStack (+62 more)
 
 ### Community 622 - "ray_tracer9_spatial.py"
 Cohesion: 0.16
@@ -3496,7 +3519,7 @@ Nodes (15): hit_ring(), hit_sphere(), main(), MeteorSpawner, pseudo_random_stars
 
 ### Community 623 - "App"
 Cohesion: 0.07
-Nodes (8): App, main(), Cut / overlap tools draw as dashed wire only (the viewer can't carve faces)., Run path as __main__, capture prints, record transforms, harvest objects., Select the tree row of the object under the cursor (Shift/Ctrl adds to the…, World-space forward (view dir), level forward, and right vectors., The viewer's own camera, so the render frames what you see., Redraw for camera moves. A full redraw of a big scene takes over a second;…
+Nodes (8): App, cube_faces(), Cut / overlap tools draw as dashed wire only (the viewer can't carve faces)., Run path as __main__, capture prints, record transforms, harvest objects., Hide objects that are building blocks (same instance) of another harvested…, World-space forward (view dir), level forward, and right vectors., The viewer's own camera, so the render frames what you see., Redraw for camera moves. A full redraw of a big scene takes over a second;…
 
 ### Community 624 - "_Geometry3d"
 Cohesion: 0.04
@@ -3511,8 +3534,8 @@ Cohesion: 0.11
 Nodes (12): _Geometry3d, Rotate in place about X through pivot (default: world origin). pivot accepts…, Rotate in place about Y through pivot; see xrot for pivot options., Rotate in place about Z through pivot; see xrot for pivot options., Common in-place transforms for shapes made from Point3d objects., Return the current midpoint or geometric center., Rotate about world X through pivot; radians, in place, returns self. pivot=None…, Rotate about world Y through pivot; see xrot for pivot options. (+4 more)
 
 ### Community 627 - "Point3d"
-Cohesion: 0.07
-Nodes (9): Hit_Record, hit_sphere(), Point3d, Generates a chained list of pre-initialized Cylinder3d objects approximating…, Store and manipulate a 3d X,Y,Z coordinate methods: get_x, get_y, get_z return…, Helper method to extract the base radius, single side length, and base area., Calculates and generates the vertex array and index mapping for rendering., ray_color() (+1 more)
+Cohesion: 0.08
+Nodes (8): Hit_Record, hit_sphere(), Point3d, Generates a chained list of pre-initialized Cylinder3d objects approximating…, Store and manipulate a 3d X,Y,Z coordinate methods: get_x, get_y, get_z return…, Helper method to extract the base radius, single side length, and base area., ray_color(), write_color()
 
 ### Community 628 - "._schedule_next_run"
 Cohesion: 0.18
@@ -3531,8 +3554,8 @@ Cohesion: 0.10
 Nodes (11): string, Exception, lookup_code, xcode, xcodevalid, xfile, xfrontendnotified, xfunction (+3 more)
 
 ### Community 632 - "Entry"
-Cohesion: 0.09
-Nodes (10): Entry, num(), _pivot_fields(), Number -> short CSV text., One Properties window; it follows the tree selection while open., (Re)build the fields from the selected object's current geometry., Lathe tool: edits the selected lathe, or makes a new one., Select the tree row of the object under the cursor (Shift/Ctrl adds to the… (+2 more)
+Cohesion: 0.10
+Nodes (9): Entry, num(), _pivot_fields(), Number -> short CSV text., One Properties window; it follows the tree selection while open., (Re)build the fields from the selected object's current geometry., Lathe tool: edits the selected lathe, or makes a new one., Select the tree row of the object under the cursor (Shift/Ctrl adds to the… (+1 more)
 
 ### Community 633 - "TradeMaintenanceEngine"
 Cohesion: 0.05
@@ -3540,15 +3563,15 @@ Nodes (43): setup_filter.py =============== Low-float + news catalyst + relative
 
 ### Community 634 - "config.py"
 Cohesion: 0.02
-Nodes (81): BreakoutSignalPayload, control(), ControlPayload, get_open_positions(), health(), BaseModel, field_validator, get (+73 more)
+Nodes (97): BreakoutSignalPayload, control(), ControlPayload, get_open_positions(), health(), BaseModel, field_validator, get (+89 more)
 
-### Community 635 - "GenericRGBTColour"
-Cohesion: 0.20
-Nodes (12): ColourDistance(), ColourDistanceRGBT(), Cos(), Exp(), GenericRGBTColour, mColour, mTransm, EXPRESS (+4 more)
+### Community 635 - "colour.h"
+Cohesion: 0.29
+Nodes (8): ColourDistance(), ColourDistanceRGBT(), Cos(), Exp(), EXPRESS, operator*(), Pow(), Sqrt()
 
-### Community 636 - "PortableNoise"
-Cohesion: 0.13
-Nodes (14): __m256d, AVX2FMA3DNoise(), AVX2FMA3Noise(), DBL, Vector3d, AVXDNoise(), AVXNoise(), DBL (+6 more)
+### Community 636 - "Circle3d"
+Cohesion: 0.06
+Nodes (6): Circle3d, Store and manipulate a 3d vector methods: get_direction returns direction of…, Circle stored as real Point3d objects so inherited move/rot/scale work. _cent,…, normal: optional facing direction (3 numbers); None picks one perpendicular to…, Defines a generic regular N-sided 3D Prism. :param center_point: Point3d…, Vector3d
 
 ### Community 637 - "Read"
 Cohesion: 0.32
@@ -3566,21 +3589,21 @@ Nodes (68): _arrow(), _box(), _cube(), _d_add(), _d_align(), _d_colors(), _d_csg
 Cohesion: 0.18
 Nodes (4): Refresh the gap watchlist pane. Primary source: scanner.gap_watchlist…, GUI update loop — runs on main tkinter thread every 30s. All network calls are…, ScannerGUI, Treeview
 
-### Community 641 - "run_tf"
-Cohesion: 0.20
-Nodes (8): call(), pivot_point(), Call a library transform. Sphere3d has no _points(), so its center moves., Apply frac of a transform through the library's own methods., World position of the pivot a transform turns around., Generator: apply tf in small steps via the library, one frame per step., run_tf(), scale_obj()
+### Community 641 - "viewer3d_before_panel.py"
+Cohesion: 0.07
+Nodes (43): _box_basis(), build(), call(), chunks3(), load_scene(), main(), make_cube(), make_square() (+35 more)
 
 ### Community 642 - "App"
 Cohesion: 0.04
-Nodes (18): App, main(), Camera director's keys, aims and lights as tree rows (while the director is…, Cut / overlap tools draw as dashed wire only (the viewer can't carve faces)., base_2, base_3... (any _N already on the end is dropped first); claims it in…, Every position in a camera_path shot x f (about the origin, so either axis…, Run path as __main__, capture prints, record transforms, harvest objects., Lathe tool: edits the selected lathe, or makes a new one. (+10 more)
+Nodes (20): App, main(), Camera director's keys, aims and lights as tree rows (while the director is…, One Properties window; it follows the tree selection while open., Cut / overlap tools draw as dashed wire only (the viewer can't carve faces)., base_2, base_3... (any _N already on the end is dropped first); claims it in…, Every position in a camera_path shot x f (about the origin, so either axis…, Run path as __main__, capture prints, record transforms, harvest objects. (+12 more)
 
 ### Community 643 - "GenericTransColour"
 Cohesion: 0.14
 Nodes (6): GenericTransColour, mColour, mFilter, mTransm, ColourChannel, T2
 
-### Community 645 - "RunLedger"
-Cohesion: 0.07
-Nodes (35): ============================================================= STRATEGY REGISTRY…, LedgerEvent, Append-only per-run/per-trade event ledger — backtester parity patch step 3…, Append-only event log for one backtest run. One RunLedger belongs to one run,…, RunLedger, main(), _make_synthetic_df(), Event-ledger shadow-parity tests — backtester parity patch step 3… (+27 more)
+### Community 645 - "test_backtester_p1a_behavior.py"
+Cohesion: 0.13
+Nodes (18): ============================================================= STRATEGY REGISTRY…, _AlwaysSignalStrategy, _bare_backtester(), _FakeTA, _frame(), _OneShotStrategy, Focused behavior-delta tests for the independently implementable P1-A fixes., _simulate() (+10 more)
 
 ### Community 646 - "test_tunnel_arcade.js"
 Cohesion: 0.22
@@ -3602,17 +3625,17 @@ Nodes (21): OpOverloaded, comcat(self, other) is equivalent to str(self) + str(o
 Cohesion: 0.13
 Nodes (15): Alpaca Setup, 🔑 API Keys, Autonomous Day Trading Bot v2, 🤖 Chat Interface, 📧 Daily Reports, 💻 Dashboard, ⚠️ Disclaimer, 📖 Documentation (+7 more)
 
-### Community 651 - "string"
-Cohesion: 0.21
-Nodes (13): Scene, View, thread, View, condition, BackendSceneData, Exception, list (+5 more)
+### Community 651 - "viewer3d_before_mac.py"
+Cohesion: 0.09
+Nodes (31): _box_basis(), build(), call(), chunks3(), cube_faces(), load_scene(), main(), make_cube() (+23 more)
 
 ### Community 652 - ".get"
-Cohesion: 0.07
-Nodes (30): BreakoutSignal, classify_signal(), _coingecko_price(), favorable_move_pct(), _is_dead_or_fading(), _load_csv(), log_signal_to_csv(), MarketScanner (+22 more)
+Cohesion: 0.06
+Nodes (31): AlertSystem, BreakoutSignal, classify_signal(), _coingecko_price(), favorable_move_pct(), _is_dead_or_fading(), _load_csv(), log_signal_to_csv() (+23 more)
 
 ### Community 653 - "Circle3d"
-Cohesion: 0.06
-Nodes (6): Circle3d, Cylinder3d, Circle stored as real Point3d objects so inherited move/rot/scale work. _cent,…, Circle base plus a stored _top point (center + normal * height)., Outward unit normals: [bottom, top, side0 .. sideN-1] (side i spans vertex i ->…, Vertex list built fresh from the stored points: bottom ring = indices 0..N-1,…
+Cohesion: 0.05
+Nodes (9): Circle3d, Cylinder3d, Circle stored as real Point3d objects so inherited move/rot/scale work. _cent,…, Circle base plus a stored _top point (center + normal * height)., Resize the base so each side is new_len long (keeps center, direction and…, Unit extrusion normal (bottom center -> top center) as a numpy array., Outward unit normals: [bottom, top, side0 .. sideN-1] (side i spans vertex i ->…, Middle of the solid (halfway between the two base centers). (+1 more)
 
 ### Community 654 - "astral_wormhole.py"
 Cohesion: 0.18
@@ -3622,17 +3645,17 @@ Nodes (12): fractal_noise_3d(), get_path(), HyperspaceAudioEngine, main(), f32, 
 Cohesion: 0.07
 Nodes (24): fmt(), gsegs(), Rebuild tree + combobox choices + grid size, then redraw., The selected director tree item (iid), or None., Rebuild the ObjGroup3d lists from the entries' group tags (objects get re-made…, Which of e's groups 'whole group' works on: the one named in the Group box,…, e plus its group mates (e first) when group mode is on, else just e., Selected entries in pick order, each grown to its whole group (group mode), no… (+16 more)
 
-### Community 656 - "ColourBlendMapConstPtr"
-Cohesion: 0.05
-Nodes (36): GetDefaultBlendMap, BrickPattern, brickSize, GetDefaultBlendMap, mortar, NumDiscreteBlendMapEntries, CheckerPattern, GetDefaultBlendMap (+28 more)
+### Community 656 - "BasicPattern"
+Cohesion: 0.04
+Nodes (47): AveragePattern, CanMap, HasSpecialTurbulenceHandling, NumDiscreteBlendMapEntries, BasicPattern, CanMap, Clone, Evaluate (+39 more)
 
 ### Community 657 - "CandleManager"
 Cohesion: 0.06
 Nodes (32): _alpaca_tf(), _bars_to_days(), CandleManager, _normalise_tf(), DataFrame, ============================================================= CANDLE MANAGER…, Convert a bar limit to approximate number of days needed., Normalise timeframe to CCXT/yfinance format (e.g. '5Min' → '5m'). (+24 more)
 
 ### Community 658 - "Director"
-Cohesion: 0.09
-Nodes (11): Director, Main-view mouse move: ring + hand cursor over anything draggable., Put a rendered frame in the preview pane (scaled to fit)., The director camera for one frame, in the form App.draw_through wants., Put the main 3D view's orbit camera where the director camera is., (iid, label, kind) rows for the main viewer's object tree., Tree picked a director item: show that key pose in the preview and the Moves…, Main 3D view = that camera key (aims: the key they belong to). (+3 more)
+Cohesion: 0.10
+Nodes (9): Director, Main-view mouse move: ring + hand cursor over anything draggable., Put a rendered frame in the preview pane (scaled to fit)., Put the main 3D view's orbit camera where the director camera is., (iid, label, kind) rows for the main viewer's object tree., Tree picked a director item: show that key pose in the preview and the Moves…, Main 3D view = that camera key (aims: the key they belong to)., Frame index of every key pose: start of move 1, then the end of each move. (+1 more)
 
 ### Community 659 - "Hashable"
 Cohesion: 0.15
@@ -3644,15 +3667,15 @@ Nodes (15): archProfile, assert, b1, b2, DEFENDER, expectedAssets, filesToTest, 
 
 ### Community 661 - "App"
 Cohesion: 0.01
-Nodes (346): add_nums(), App, bbox(), _bend_samples(), bool_need(), bool_scene(), _box_basis(), call() (+338 more)
+Nodes (358): add_nums(), App, bbox(), _bend_samples(), bool_need(), bool_scene(), _box_basis(), build() (+350 more)
 
-### Community 662 - "Manipulate_files"
-Cohesion: 0.09
-Nodes (16): A bulletproof timing decorator that works on functions and class methods. How…, Call the wrapped function and store its elapsed time. Args: *args: Positional…, Bind the timer to an instance when accessed as a method. Args: instance (object…, Timed, main(), Manipulate_files, Timed, _summary_ mainengine behind an all around file finding class methods:… (+8 more)
+### Community 662 - "STBIDEF"
+Cohesion: 0.11
+Nodes (33): FILE, stbi_io_callbacks, STBIDEF, stbi_convert_iphone_png_to_rgb(), stbi__do_zlib(), stbi_failure_reason(), stbi__fopen(), stbi_hdr_to_ldr_gamma() (+25 more)
 
 ### Community 663 - ".render_all"
 Cohesion: 0.07
-Nodes (23): BlackjackCanvas, Event, Widget, Renders the casino dealer chip tray in the top center with Color Up support., Renders the 6-deck acrylic shoe and discard tray., Renders the dealer's cards, hole card, and score badge., Renders the 4 player stations. Handles both standard single hands and split…, Renders the player's chip rack across the bottom rail with right-click change… (+15 more)
+Nodes (24): BlackjackCanvas, Event, Renders the casino dealer chip tray in the top center with Color Up support., Renders the 6-deck acrylic shoe and discard tray., Renders the dealer's cards, hole card, and score badge., Renders the 4 player stations. Handles both standard single hands and split…, Renders the player's chip rack across the bottom rail with right-click change…, Renders an isometric 3D stacked column of chips. (+16 more)
 
 ### Community 664 - "PY104 - Week 2 Master Reference: Dictionaries, Data Retrieval, and Loop Integration"
 Cohesion: 0.06
@@ -3670,9 +3693,9 @@ Nodes (14): string, UCS2String, GetPT(), ProcessOptions::INI_Parser_Table, Proce
 Cohesion: 0.06
 Nodes (35): 1. Abstract Foundations & Core Theory, 2. Real-World Mental Models & Conceptual Mapping, 3. Idiomatic Python Implementation & State Tracing, 4. Defensive Programming & Common Traps, 5. Python Memory Mechanics, References & Scope, 6. Practical Integration / Mini Case Study, 7. Step-by-Step Code Tracing Challenges & Diagnostics, Analogy 1: The Labeled Drawer Array vs. Unmarked Storage Cubbies (+27 more)
 
-### Community 668 - "._paint"
+### Community 668 - ".poly2d"
 Cohesion: 0.18
-Nodes (5): Draw the real scene on another canvas through a director camera. view: {"eye",…, Distance in front of the camera (same math as project())., Clip a 3D polygon to the part in front of the camera., True when a shape lies wholly past one canvas edge (no point making a Tk item)., (depth, x0, y0, x1, y1) of a 3D segment cut at the near plane, or None.
+Nodes (6): Draw the real scene on another canvas through a director camera. view: {"eye",…, Distance in front of the camera (same math as project())., Clip a 3D polygon to the part in front of the camera., (depth, flat screen coords) of a 3D polygon cut at the near plane, or None if…, True when a shape lies wholly past one canvas edge (no point making a Tk item)., (depth, x0, y0, x1, y1) of a 3D segment cut at the near plane, or None.
 
 ### Community 669 - "Current Queue"
 Cohesion: 0.09
@@ -3687,24 +3710,24 @@ Cohesion: 0.28
 Nodes (9): MEMNODE, add_node(), mem_check_tag(), mem_node, mem_release_all(), pov_free(), pov_malloc(), pov_realloc() (+1 more)
 
 ### Community 672 - ".sel_entry"
-Cohesion: 0.11
-Nodes (10): entry_center(), The selected director tree item (iid), or None., Rebuild the ObjGroup3d lists from the entries' group tags (objects get re-made…, e plus its group mates (e first) when group mode is on, else just e., Middle of the box around the members' centers (one object: its own center)., Animate tf on entry e (and its group), then store it under each object and save., After a panel edit of a director item: refresh Center-to and report., Look at it: swing the 3D view to center on the selection (any object or… (+2 more)
+Cohesion: 0.12
+Nodes (8): The selected director tree item (iid), or None., Rebuild the ObjGroup3d lists from the entries' group tags (objects get re-made…, e plus its group mates (e first) when group mode is on, else just e., Middle of the box around the members' centers (one object: its own center)., Animate tf on entry e (and its group), then store it under each object and save., After a panel edit of a director item: refresh Center-to and report., Look at it: swing the 3D view to center on the selection (any object or…, Rotate a director item's points (same right-hand rule as the library's…
 
 ### Community 673 - "kde_install.sh"
 Cohesion: 0.24
 Nodes (10): abort_install(), add_readwrite_conf(), error_message(), kde_install(), kde_install_user(), log_install(), prepare_bin_install(), read_input() (+2 more)
 
 ### Community 674 - ".Quantize"
-Cohesion: 0.28
+Cohesion: 0.23
 Nodes (4): GenericRGBEColour, mData, DATA, RGBColour
 
 ### Community 675 - "App"
-Cohesion: 0.07
-Nodes (10): App, Recreate e.obj from its CSV row, then replay its transforms instantly., Rebuild tree + combobox choices + grid size, then redraw., Camera director's keys, aims and lights as tree rows (while the director is…, Bends that continue off the end of e: move them rigidly so they stay attached…, Rebuild the ObjGroup3d lists from the entries' group tags (objects get re-made…, Run path as __main__, capture prints, record transforms, harvest objects., World-space forward (view dir), level forward, and right vectors. (+2 more)
+Cohesion: 0.08
+Nodes (9): App, Recreate e.obj from its CSV row, then replay its transforms instantly., Rebuild tree + combobox choices + grid size, then redraw., Camera director's keys, aims and lights as tree rows (while the director is…, Bends that continue off the end of e: move them rigidly so they stay attached…, Rebuild the ObjGroup3d lists from the entries' group tags (objects get re-made…, Run path as __main__, capture prints, record transforms, harvest objects., World-space forward (view dir), level forward, and right vectors. (+1 more)
 
 ### Community 676 - "AnimationProcessing"
 Cohesion: 0.09
-Nodes (32): AnimationProcessing, AnimationProcessing::AnimationProcessing(), clockDelta, clockValue, ComputeNextFrame, fieldRenderFlag, finalClock, finalFrame (+24 more)
+Nodes (31): AnimationProcessing, AnimationProcessing::AnimationProcessing(), clockDelta, clockValue, ComputeNextFrame, fieldRenderFlag, finalClock, finalFrame (+23 more)
 
 ### Community 677 - "Ovus"
 Cohesion: 0.11
@@ -3715,8 +3738,8 @@ Cohesion: 0.17
 Nodes (19): futures_product_root(), Shared, explicit futures-fee calculation for the EAT and EMT mirrors., Return the configured root for a Tradovate contract or root symbol. Examples:…, Return the published all-in entry plus exit fee for filled contracts., tradovate_round_trip_fee(), Row, apply_plan(), backup_path() (+11 more)
 
 ### Community 679 - "App"
-Cohesion: 0.03
-Nodes (92): App, _box_basis(), build(), call(), center_of(), chunks3(), color_of(), cube_faces() (+84 more)
+Cohesion: 0.07
+Nodes (10): App, Recreate e.obj from its CSV row, then replay its transforms instantly., Rebuild tree + combobox choices + grid size, then redraw., Camera director's keys, aims and lights as tree rows (while the director is…, One Properties window; it follows the tree selection while open., (Re)build the fields from the selected object's current geometry., Bends that continue off the end of e: move them rigidly so they stay attached…, Rebuild the ObjGroup3d lists from the entries' group tags (objects get re-made… (+2 more)
 
 ### Community 680 - "PY103 - Week 3 Master Reference: Object-Oriented Programming (State, Relationships, Encapsulation & Invariants)"
 Cohesion: 0.06
@@ -3727,8 +3750,8 @@ Cohesion: 0.07
 Nodes (16): CList, MutableSequence, Provide list-backed sequence classes (point and CList) with deque-style helpers., Wrap a list as a mutable sequence with deque-style helpers. Attributes: ctype…, Initialize the sequence. Args: arg_list (Iterable | None): Initial items.…, Return the container type name and its items. Returns: str: A readable…, Return an unambiguous representation. Returns: str: A string that shows the…, Return the stored list. Returns: list: The underlying list, not a copy. (+8 more)
 
 ### Community 682 - "viewer3d_before_replicate.py"
-Cohesion: 0.07
-Nodes (48): _box_basis(), build(), chunks3(), cube_faces(), entry_from_obj(), _frame(), hollow_inner(), is_round() (+40 more)
+Cohesion: 0.08
+Nodes (52): _box_basis(), build(), center_of(), chunks3(), color_of(), entry_from_obj(), _frame(), hollow_inner() (+44 more)
 
 ### Community 683 - "mr_04_fvg_strategy.py"
 Cohesion: 0.20
@@ -3739,28 +3762,24 @@ Cohesion: 0.04
 Nodes (57): bbox(), _bend_tris(), collect(), _facet_normal(), _fan(), _frustum(), load_base(), Mesh3d (+49 more)
 
 ### Community 685 - "cpuid.cpp"
-Cohesion: 0.06
-Nodes (37): CPUVendorId, string, CPUIDInfo, avx, avx2, fma3, fma4, osxsave (+29 more)
+Cohesion: 0.17
+Nodes (17): string, CPUInfo, CPUInfo::GetDetails(), GetFeatures, gpData, IsAMD, IsIntel, IsVM (+9 more)
 
 ### Community 686 - "src/external/stb_image.h"
-Cohesion: 0.10
-Nodes (47): FILE, stbi_io_callbacks, STBIDEF, stbi__clamp(), stbi_convert_iphone_png_to_rgb(), stbi__do_zlib(), stbi_failure_reason(), stbi__float_postprocess() (+39 more)
+Cohesion: 0.09
+Nodes (49): FILE, stbi_io_callbacks, STBIDEF, stbi__bitcount(), stbi__clamp(), stbi_convert_iphone_png_to_rgb(), stbi__do_zlib(), stbi_failure_reason() (+41 more)
 
 ### Community 687 - "Rainbow_Struct"
 Cohesion: 0.06
 Nodes (37): Fog_Struct, Alt, colour, Distance, Next, Offset, Turb, Turb_Depth (+29 more)
 
 ### Community 688 - "director3d_before_taichi.py"
-Cohesion: 0.17
-Nodes (9): basis(), default_shot(), director3d.py - the RayTrace Camera Director, inside viewer3d. Camera moves…, right, up, fwd for a Z-up world (matches camera_path.camera_basis after the…, An arc sweeping round the front of whatever the viewer is looking at., Cheap re-sample while dragging (no autosave), redraw both views at most ~30x a…, swap(), swap_shot() (+1 more)
+Cohesion: 0.09
+Nodes (15): app_bg(), app_pov_dir(), basis(), default_shot(), director3d.py - the RayTrace Camera Director, inside viewer3d. Camera moves…, One .pov for the whole shot: frame_number picks the camera out of arrays., The director camera for one frame, in the form App.draw_through wants., right, up, fwd for a Z-up world (matches camera_path.camera_basis after the… (+7 more)
 
 ### Community 690 - "Usage"
 Cohesion: 0.07
 Nodes (26): Apache Avro, Apache Parquet, Code Objects, CSV, Customize Pickle, Digital Signature, Django REST Framework, Executable Code (+18 more)
-
-### Community 691 - "Director"
-Cohesion: 0.14
-Nodes (4): Director, Put a rendered frame in the preview pane (scaled to fit)., The director camera for one frame, in the form App.draw_through wants., (iid, label, kind) rows for the main viewer's object tree.
 
 ### Community 692 - "OpOverloaded"
 Cohesion: 0.08
@@ -3775,16 +3794,16 @@ Cohesion: 0.16
 Nodes (13): DiffusionDither, maaErrorBuffer, mImageWidth, DitherStrategy, GetOffset, Filter, Image, NoDither (+5 more)
 
 ### Community 695 - "App"
-Cohesion: 0.04
-Nodes (20): App, call(), main(), Camera director's keys, aims and lights as tree rows (while the director is…, Call a library transform. Sphere3d has no _points(), so its center moves., Cut / overlap tools draw as dashed wire only (the viewer can't carve faces)., base_2, base_3... (any _N already on the end is dropped first); claims it in…, Boxes = where the 3D view is (or the selected director camera key). (+12 more)
+Cohesion: 0.05
+Nodes (18): App, call(), main(), Camera director's keys, aims and lights as tree rows (while the director is…, Call a library transform. Sphere3d has no _points(), so its center moves., Cut / overlap tools draw as dashed wire only (the viewer can't carve faces)., base_2, base_3... (any _N already on the end is dropped first); claims it in…, Boxes = where the 3D view is (or the selected director camera key). (+10 more)
 
-### Community 696 - "boundingbox.cpp"
-Cohesion: 0.13
-Nodes (27): ConstBBoxTreePtr, Qelem, BBoxPriorityQueue, Clear, Insert, IsEmpty, mQueue, RemoveMin (+19 more)
+### Community 696 - ".do_GET"
+Cohesion: 0.09
+Nodes (22): BaseHTTPRequestHandler, _api_keys_page(), _calc_fib_levels(), get_candles(), get_chart_symbols(), get_injected_symbols(), get_manual_trade_config(), get_quick_status() (+14 more)
 
-### Community 697 - "Aabb"
-Cohesion: 0.04
-Nodes (26): interval, bvh_node, bbox, left, right, aabb, hit_record, hittable (+18 more)
+### Community 697 - "vec3"
+Cohesion: 0.05
+Nodes (29): interval, vec3, bvh_node, bbox, left, right, aabb, hit_record (+21 more)
 
 ### Community 698 - "combat.py"
 Cohesion: 0.10
@@ -3807,20 +3826,20 @@ Cohesion: 0.04
 Nodes (6): Cube3d, CurvedTorus3d, ObjGroup3d, OpOverloaded, Torus built from `segments` CurvedCylinder3d bends chained end to end (smooth…, Six rectangular boundary faces of a cube or rectangular box.
 
 ### Community 703 - "ecb_strategy.py"
-Cohesion: 0.06
-Nodes (42): Mean Reversion 5-Strategy Viability Audit…, backtest(), ECBParams, ECBStrategy, fetch_ohlcv_ccxt(), generate_signals(), print_stats(), DataFrame (+34 more)
+Cohesion: 0.05
+Nodes (46): Mean Reversion 5-Strategy Viability Audit…, CBAEShortTF, make_fels_short(), Short-Timeframe Mean Reversion Audit -- FELS & CBAE…, Override: drop the contradictory macro-trend direction filter. Original logic…, CBAE with short-TF parameters and no macro-trend direction filter., CBAEParams, CBAEStrategy (+38 more)
 
-### Community 704 - "configbase.h"
-Cohesion: 0.11
-Nodes (8): T, pov_isinf(), pov_isnan(), IMemStream, IStream, POV_File_Extensions, ext, Image
+### Community 704 - "CardGame"
+Cohesion: 0.10
+Nodes (13): CardGame, A short riffle-and-cut animation over the deck (or table centre)., Base class for one solitaire. Subclass it and fill in the GAME HOOKS. The rest…, Create every pile with self.add_pile(...). Runs once., Put cards from the freshly shuffled deck onto the piles. Whatever is still in…, Default: every card is on a "foundation" pile., Add game-specific buttons with self.add_button(text, command)., Create a pile and put it on the table (see Pile for the options). (+5 more)
 
 ### Community 705 - "OpOverloaded"
 Cohesion: 0.15
 Nodes (9): OpOverloaded, truediv(self, other) is equivalent to self / other,, __truediv__(self, other) is equivalent to self / other,, comcat(self, other) is equivalent to str(self) + str(other),, __concat__(self, other) is equivalent to str(self) + str(other),, Mirror Python's operators as named methods and dunder overloads., lt(a, b) is equivalent to a < b,, __lt__(self, other) is equivalent to self < other, (+1 more)
 
-### Community 706 - ".set_data"
-Cohesion: 0.09
-Nodes (12): Any, Widget, Sets the column headers and enables click-to-sort., Populates the table with rows (list of lists or list of dicts)., Rerenders rows inside treeview with zebra striping., Sorts data by the selected column header., Filters table data according to search string., Sets a callback triggered when a row is selected. (+4 more)
+### Community 706 - "RunLedger"
+Cohesion: 0.13
+Nodes (19): LedgerEvent, Append-only per-run/per-trade event ledger — backtester parity patch step 3…, Append-only event log for one backtest run. One RunLedger belongs to one run,…, RunLedger, main(), _make_synthetic_df(), Event-ledger shadow-parity tests — backtester parity patch step 3…, Each trade_id with an exit event must have exactly one earlier fill event… (+11 more)
 
 ### Community 707 - "FunctionCode"
 Cohesion: 0.08
@@ -3843,8 +3862,8 @@ Cohesion: 0.22
 Nodes (9): FWord, KernData_struct, left, right, value, longHorMertric, advanceWidth, lsb (+1 more)
 
 ### Community 713 - ".run_script"
-Cohesion: 0.29
-Nodes (3): cube_faces(), Run path as __main__, capture prints, record transforms, harvest objects., Hide objects that are building blocks (same instance) of another harvested…
+Cohesion: 0.11
+Nodes (7): cube_faces(), pivot_point(), Run path as __main__, capture prints, record transforms, harvest objects., Hide objects that are building blocks (same instance) of another harvested…, Generator: apply tf in small steps via the library, one frame per step., World position of the pivot a transform turns around., tf_text()
 
 ### Community 714 - ".get_name"
 Cohesion: 0.14
@@ -3855,7 +3874,7 @@ Cohesion: 0.13
 Nodes (5): Recreate e.obj from its CSV row, then replay its transforms instantly., Rebuild tree + combobox choices + grid size, then redraw., Rebuild the ObjGroup3d lists from the entries' group tags (objects get re-made…, e plus its group mates (e first) when group mode is on, else just e., Animate tf on entry e (and its group), then store it under each object and save.
 
 ### Community 716 - "Director"
-Cohesion: 0.12
+Cohesion: 0.11
 Nodes (10): Director, Put the main 3D view's orbit camera where the director camera is., (iid, label, kind) rows for the main viewer's object tree., Tree picked a director item: show that key pose in the preview and the Moves…, Main 3D view = that camera key (aims: the key they belong to)., Frame index of every key pose: start of move 1, then the end of each move., (move index, camera key, aim key, fov key) that key pose j is stored in., Jump the preview to the key pose nearest the current frame and return its ref. (+2 more)
 
 ### Community 717 - "live_ticker_reference"
@@ -3874,25 +3893,25 @@ Nodes (55): ISO_ThreadData, IsosurfaceMaxTrace, DBL, GenericMessenger, GenericSc
 Cohesion: 0.11
 Nodes (7): matmul(self, other) is equivalent to self @ other, lshift(self, other) is equivalent to self << other, Return either the raw computed value or wrapped in the caller's class., rshift(self, other) is equivalent to self >> other, and_(self, other) is equivalent to self & other, xor(self, other) is equivalent to self ^ other, or_(self, other) is equivalent to self | other
 
-### Community 721 - "Cube3d"
-Cohesion: 0.05
-Nodes (18): Cube3d, _Geometry3d, ObjGroup3d, OpOverloaded, Six rectangular boundary faces of a cube or rectangular box., Rotate in place about X through pivot (default: world origin). pivot accepts…, Rotate in place about Y through pivot; see xrot for pivot options., Rotate in place about Z through pivot; see xrot for pivot options. (+10 more)
+### Community 721 - "_Geometry3d"
+Cohesion: 0.06
+Nodes (16): _Geometry3d, ObjGroup3d, OpOverloaded, Rotate in place about X through pivot (default: world origin). pivot accepts…, Rotate in place about Y through pivot; see xrot for pivot options., Rotate in place about Z through pivot; see xrot for pivot options., Common in-place transforms for shapes made from Point3d objects., Return the Point3d instances that make up this geometry. (+8 more)
 
 ### Community 722 - ".refresh"
-Cohesion: 0.14
-Nodes (7): load_scene(), parse_row(), _pivot_from(), Recreate e.obj from its CSV row, then replay its transforms instantly., Rebuild tree + combobox choices + grid size, then redraw., Bends that continue off the end of e: move them rigidly so they stay attached…, Rebuild the ObjGroup3d lists from the entries' group tags (objects get re-made…
+Cohesion: 0.17
+Nodes (4): Recreate e.obj from its CSV row, then replay its transforms instantly., Rebuild tree + combobox choices + grid size, then redraw., Bends that continue off the end of e: move them rigidly so they stay attached…, Rebuild the ObjGroup3d lists from the entries' group tags (objects get re-made…
 
 ### Community 723 - "test_missile_homing_visuals_and_damage.js"
 Cohesion: 0.23
 Nodes (8): assert, f1, f2, fs, normalize(), runTestSuite(), scaleVec(), subVec()
 
 ### Community 724 - "._ask"
-Cohesion: 0.10
-Nodes (10): Native menu bar - every toolbar/panel action, grouped. It is the reliable way…, <scene>.views.json beside the active scene - its saved camera snapshots., Snapshot the current 3D camera under a name; it is kept with the scene., Taichi menu: snapshot the PREVIEW's camera (its eye/look came just before this…, Fly the 3D camera back to a saved view., Pick a saved view from a list (used by the Taichi menu)., F1 / ? : help on whatever is selected, or a named topic. The window is reused…, Pick scope / format / scale, then save an STL or OBJ for 3D printing. (+2 more)
+Cohesion: 0.09
+Nodes (11): Native menu bar - every toolbar/panel action, grouped. It is the reliable way…, fn() as a one-step job (runs after the jobs already queued)., <scene>.views.json beside the active scene - its saved camera snapshots., Snapshot the current 3D camera under a name; it is kept with the scene., Taichi menu: snapshot the PREVIEW's camera (its eye/look came just before this…, Fly the 3D camera back to a saved view., Pick a saved view from a list (used by the Taichi menu)., F1 / ? : help on whatever is selected, or a named topic. The window is reused… (+3 more)
 
 ### Community 726 - "Polygon"
-Cohesion: 0.14
-Nodes (28): POLYGON_DATA, BasicRay, DBL, Intersection, IStack, ObjectPtr, Ray, TraceThreadData (+20 more)
+Cohesion: 0.15
+Nodes (26): POLYGON_DATA, BasicRay, DBL, Intersection, IStack, Ray, TraceThreadData, TRANSFORM (+18 more)
 
 ### Community 727 - "PY101 - Master Reference: Python Programming Foundations & Advanced Concepts"
 Cohesion: 0.06
@@ -3902,9 +3921,9 @@ Nodes (32): 1. Abstract Foundations & Core Theory, 2. Real-World Mental Models &
 Cohesion: 0.06
 Nodes (30): 1. Abstract Foundations & Core Theory, 2. Real-World Mental Models & Conceptual Mapping, 3. Idiomatic Python Implementation & State Tracing, 4. Defensive Programming & Common Traps, 5. Python Memory Mechanics, References & Scope, 6. Practical Integration / Mini Case Study, 7. Step-by-Step Code Tracing Challenges & Diagnostics, Analogy 1: The Phone Book Search (Linear vs. Binary Search) (+22 more)
 
-### Community 729 - ".dir_item"
-Cohesion: 0.13
-Nodes (7): The selected director tree item (iid), or None., Animate tf on entry e (and its group), then store it under each object and…, After a panel edit of a director item: refresh Center-to and report., Boxes = where the 3D view is (or the selected director camera key)., Selected director camera key = Eye / Look at / FOV boxes., Rotate a director item's points (same right-hand rule as the library's…, The Rotate panel's turn (type, pivot, axis) by deg; raises ValueError /…
+### Community 729 - "._queue_tf"
+Cohesion: 0.15
+Nodes (7): bbox(), Animate tf on entry e (and its group), then store it under each object and…, Move the 2nd, 3rd... picked objects (or groups) onto the first one picked., Rotate a director item's points (same right-hand rule as the library's…, Widest side of the box around every object except infinite planes., The Rotate panel's turn (type, pivot, axis) by deg; raises ValueError /…, (low corner, high corner) around the entries' objects and twins.
 
 ### Community 730 - "PY102 - Week 4 Master Reference: Searching and Sorting Algorithms in Python"
 Cohesion: 0.06
@@ -3918,9 +3937,9 @@ Nodes (11): gt(self, other) is equivalent to self > other, ge(self, other) is eq
 Cohesion: 0.67
 Nodes (5): depcomp script, aix_post_process_depfile(), make_dummy_depfile(), set_base_from(), set_dir_from()
 
-### Community 734 - "syspovconfig.h"
-Cohesion: 0.08
-Nodes (9): TOKEN, Reserved_Word_Struct, sinceVersion, Token_Name, Token_Number, T, pov_isinf(), pov_isnan() (+1 more)
+### Community 734 - "RadiosityFunction"
+Cohesion: 0.07
+Nodes (28): RecursionParameters, DBL, PhotonGatherer, RadiosityFunctor, TraceThreadData, Vector3d, RadiosityFunction, cacheBlockPool (+20 more)
 
 ### Community 735 - "KernStruct"
 Cohesion: 0.40
@@ -3938,9 +3957,9 @@ Nodes (3): floordiv(self, other) is equivalent to self // other, mod(self, other
 Cohesion: 0.40
 Nodes (9): hit_ring(), hit_sphere(), pseudo_random_stars(), f32, func, kernel, render(), sample_ring_density() (+1 more)
 
-### Community 739 - ".frame"
+### Community 739 - "lathe3d.py"
 Cohesion: 0.03
-Nodes (42): catmull_rom(), _f(), pov_shape(), Return the unit axis direction as a tuple., Return the axis length (the scale of the profile)., Return a copy of the profile as (radius, height) pairs., Return how many steps the sweep is divided into., Return the sweep angle in degrees. (+34 more)
+Nodes (51): catmull_rom(), _f(), _perp(), pov_shape(), lathe3d.py - spin a 2D profile around an axis into a 3D surface (viewer-side).…, Return the unit axis direction as a tuple., Return the axis length (the scale of the profile)., Return a copy of the profile as (radius, height) pairs. (+43 more)
 
 ### Community 740 - "Using and maintaining your Trade Analyzer"
 Cohesion: 0.22
@@ -3951,8 +3970,8 @@ Cohesion: 0.04
 Nodes (16): Polyhedron3d, Accept six faces, one square, or one rectangular face plus height. Cube3d(base)…, Shared base for solids with flat faces (octahedron, dodecahedron, ...). Every…, Find every face plane of the convex solid; corners listed counter-clockwise…, Copies of the corner points (get_faces() indexes into this list)., Each face as a tuple of corner indexes, counter-clockwise seen from outside., Each edge once, as a (corner index, corner index) pair., Resize about the center so every edge is new_len long. (+8 more)
 
 ### Community 742 - "viewer3d_before_undo.py"
-Cohesion: 0.06
-Nodes (63): bbox(), _box_basis(), build(), center_of(), chunks3(), cube_faces(), entry_center(), entry_from_obj() (+55 more)
+Cohesion: 0.08
+Nodes (55): _box_basis(), build(), center_of(), chunks3(), color_of(), cube_faces(), entry_center(), entry_from_obj() (+47 more)
 
 ### Community 743 - "ar-lib"
 Cohesion: 0.70
@@ -3963,8 +3982,8 @@ Cohesion: 0.22
 Nodes (7): bundle, context, fs, html, result, store, vm
 
 ### Community 745 - "Torus3d"
-Cohesion: 0.03
-Nodes (7): Cube3d, ObjGroup3d, OpOverloaded, Store and manipulate a 3d Square methods: get_area returns area of square…, Six rectangular boundary faces of a cube or rectangular box., Square3d, Torus3d
+Cohesion: 0.05
+Nodes (3): Store and manipulate a 3d Square methods: get_area returns area of square…, Square3d, Torus3d
 
 ### Community 747 - ".eq"
 Cohesion: 0.22
@@ -3983,8 +4002,8 @@ Cohesion: 0.83
 Nodes (3): missing script, give_advice(), program_details()
 
 ### Community 754 - ".get_name"
-Cohesion: 0.15
-Nodes (5): (rx, ry, rz): distance from the center to each axis tip., Surface area. Exact for a sphere; otherwise Knud Thomsen's formula (within…, Helper method to extract the base area and perimeter., Calculates the 3D volume of the prism. Works universally for 3-sided up to…, Calculates the total surface area (Top Base + Bottom Base + Lateral Sides).
+Cohesion: 0.17
+Nodes (4): (rx, ry, rz): distance from the center to each axis tip., Surface area. Exact for a sphere; otherwise Knud Thomsen's formula (within…, Inradius: base center to the middle of a side., Across the base from a side: side to opposite side (even N), corner to opposite…
 
 ### Community 755 - "mcp3d_server.py"
 Cohesion: 0.15
@@ -4006,13 +4025,13 @@ Nodes (14): Check Status, Current State, Environment File, Hostinger Ubuntu 24.0
 Cohesion: 0.05
 Nodes (3): Store and manipulate a 3d Square methods: get_area returns area of square…, Square3d, Torus3d
 
-### Community 872 - "fmt"
-Cohesion: 0.17
-Nodes (7): fmt(), Draw the real scene on another canvas through a director camera. view: {"eye",…, Distance in front of the camera (same math as project())., Clip a 3D polygon to the part in front of the camera., (depth, flat screen coords) of a 3D polygon cut at the near plane, or None if…, (depth, x0, y0, x1, y1) of a 3D segment cut at the near plane, or None., Clip a 2D polygon to the canvas (+margin) so huge coords never reach Tk.
+### Community 872 - "._paint"
+Cohesion: 0.18
+Nodes (6): Draw the real scene on another canvas through a director camera. view: {"eye",…, Distance in front of the camera (same math as project())., Clip a 3D polygon to the part in front of the camera., (depth, flat screen coords) of a 3D polygon cut at the near plane, or None if…, (depth, x0, y0, x1, y1) of a 3D segment cut at the near plane, or None., Clip a 2D polygon to the canvas (+margin) so huge coords never reach Tk.
 
-### Community 873 - "AlpacaExecutor"
-Cohesion: 0.04
-Nodes (37): IBKRExecutor, ============================================================= IBKR EXECUTOR…, Check connection and reconnect if dropped. Uses backoff to avoid hammering TWS.…, Quick connectivity check — no connect/disconnect. Just checks if the persistent…, Reconciliation lookup by orderRef (our deterministic client-order identity).…, Submit a bracket order to IBKR. Uses persistent connection — no…, Cancel all open orders for a specific symbol. Filters by symbol so only orders…, Close an open IBKR position via market order. Always cancels all open orders… (+29 more)
+### Community 873 - "IBKRExecutor"
+Cohesion: 0.12
+Nodes (14): IBKRExecutor, ============================================================= IBKR EXECUTOR…, Check connection and reconnect if dropped. Uses backoff to avoid hammering TWS.…, Quick connectivity check — no connect/disconnect. Just checks if the persistent…, Reconciliation lookup by orderRef (our deterministic client-order identity).…, Submit a bracket order to IBKR. Uses persistent connection — no…, Cancel all open orders for a specific symbol. Filters by symbol so only orders…, Close an open IBKR position via market order. Always cancels all open orders… (+6 more)
 
 ### Community 874 - "Adding a New Strategy — Complete Integration Checklist"
 Cohesion: 0.15
@@ -4051,24 +4070,24 @@ Cohesion: 0.13
 Nodes (5): Director, Put a rendered frame in the preview pane (scaled to fit)., Write this shot to <scene>.director.json (POV / Y-up, like a project file) so…, The director camera for one frame, in the form App.draw_through wants., (iid, label, kind) rows for the main viewer's object tree.
 
 ### Community 883 - "web_dashboard.py"
-Cohesion: 0.02
-Nodes (176): BaseHTTPRequestHandler, test_config_advertises_both_versioned_profiles(), _api_keys_page(), _auth_check(), _backtest_result_payload(), build_snapshot(), _calc_fib_levels(), _chart_bars_alpaca() (+168 more)
+Cohesion: 0.10
+Nodes (44): build_snapshot(), _clean_header_token(), db_add_row(), _db_blank_value_for(), db_browse(), _db_conn(), _db_datetime_expr(), db_delete_rows() (+36 more)
 
 ### Community 884 - "Point3d"
-Cohesion: 0.09
-Nodes (8): Point3d, Generates a chained list of pre-initialized Cylinder3d objects approximating…, Store and manipulate a 3d X,Y,Z coordinate methods: get_x, get_y, get_z return…, Squared radius (center to edge vertex)., Circumradius: base center to a vertex., Middle of the solid (halfway between the two base centers)., ray_color(), write_color()
+Cohesion: 0.06
+Nodes (11): Line3d, Point3d, Store and manipulate a 3d line segment methods: get_start, get_end return start…, normal: optional facing direction (3 numbers); None picks one perpendicular to…, :param center_point: Point3d representing the center of the torus hole :param…, Generates a chained list of pre-initialized Cylinder3d objects approximating…, Store and manipulate a 3d X,Y,Z coordinate methods: get_x, get_y, get_z return…, Defines a generic regular N-sided 3D Prism. :param center_point: Point3d… (+3 more)
 
 ### Community 886 - "test_sentry_swept_collision_and_hit_feedback.js"
 Cohesion: 0.36
 Nodes (7): assert, distanceSq(), f1, f2, fs, runTestSuite(), testLaserSentryHitQuality()
 
 ### Community 887 - "App"
-Cohesion: 0.08
-Nodes (7): App, Rebuild the ObjGroup3d lists from the entries' group tags (objects get re-made…, e plus its group mates (e first) when group mode is on, else just e., Middle of the box around the members' centers (one object: its own center)., Animate tf on entry e (and its group), then store it under each object and save., World-space forward (view dir), level forward, and right vectors., Two-finger trackpad scroll (Tk 9): vertical swipe zooms.
+Cohesion: 0.10
+Nodes (10): App, fmt(), Recreate e.obj from its CSV row, then replay its transforms instantly., Rebuild tree + combobox choices + grid size, then redraw., Bends that continue off the end of e: move them rigidly so they stay attached…, Rebuild the ObjGroup3d lists from the entries' group tags (objects get re-made…, e plus its group mates (e first) when group mode is on, else just e., Middle of the box around the members' centers (one object: its own center). (+2 more)
 
-### Community 890 - ".run_script"
-Cohesion: 0.08
-Nodes (12): pivot_point(), fn() as a one-step job (runs after the jobs already queued)., Run path as __main__, capture prints, record transforms, harvest objects., World position of the pivot a transform turns around., Generator: apply tf in small steps via the library, one frame per step., Send the scene again if the preview window is open (after an edit)., Job after a preview drag's move: tell the preview it's done (it stops drawing…, Do what was done in the preview window: PICK <iid> set|add selects it in the… (+4 more)
+### Community 890 - "._preview_picks"
+Cohesion: 0.10
+Nodes (10): fn() as a one-step job (runs after the jobs already queued)., Send the scene again if the preview window is open (after an edit)., A Python that has Taichi (checked once)., Open the Taichi GPU window: at the viewer's current camera, or (play) running…, Job after a preview drag's move: tell the preview it's done (it stops drawing…, Do what was done in the preview window: PICK <iid> set|add selects it in the…, Taichi 1.7's ImGui aborts the window ("Mismatching io.KeyCtrl ... vs…, A button in the preview's menu. Things that need typing open a Tk box in front. (+2 more)
 
 ### Community 891 - "STBIDEF"
 Cohesion: 0.11
@@ -4099,8 +4118,8 @@ Cohesion: 0.40
 Nodes (4): Exception, Base schedule exception, Specifies the job_func that should be called every time the job runs. Any…, ScheduleError
 
 ### Community 899 - "moov.cpp"
-Cohesion: 0.19
-Nodes (26): POV_INT16, POV_INT32, POV_INT64, POV_INT8, CodecType, IStream, OStream, POV_OFF_T (+18 more)
+Cohesion: 0.24
+Nodes (19): POV_INT16, POV_INT32, POV_INT64, POV_INT8, OStream, string, Type, WriteOptions (+11 more)
 
 ### Community 900 - "Player"
 Cohesion: 0.13
@@ -4110,25 +4129,25 @@ Nodes (10): Player, Close the headless browser., Play the first track, or one of
 Cohesion: 0.20
 Nodes (8): num(), _pivot_fields(), Number -> short CSV text., One Properties window; it follows the tree selection while open., (Re)build the fields from the selected object's current geometry., Lathe tool: edits the selected lathe, or makes a new one., save_scene(), tf_to_row()
 
-### Community 902 - "viewer3d_before_tidrag.py"
-Cohesion: 0.06
-Nodes (48): _box_basis(), build(), call(), chunks3(), entry_center(), load_scene(), make_cube(), make_square() (+40 more)
+### Community 902 - "_net_steps"
+Cohesion: 0.10
+Nodes (19): call(), load_scene(), _n12(), _net_steps(), parse_row(), _pivot_from(), Call a library transform. Sphere3d has no _points(), so its center moves., Apply frac of a transform through the library's own methods. (+11 more)
 
 ### Community 905 - "SceneRadiositySettings"
-Cohesion: 0.04
-Nodes (45): QualityFlags, ambientOnly, areaLights, media, normals, photons, quickColour, radiosity (+37 more)
+Cohesion: 0.07
+Nodes (26): SceneRadiositySettings, adcBailout, alwaysSample, brightness, brilliance, count, defaultImportance, directionPoolSize (+18 more)
 
 ### Community 907 - "FE101 - Week 2 Master Reference: Modern Data Structures, Iteration Mechanics, Destructuring, Memory References, and First-Class Functions"
 Cohesion: 0.07
 Nodes (28): 1. Abstract Foundations & Core Theory, 1. Associative Mappings & Dynamic Property Resolution, 2. Iteration Protocols & Positional vs Value Control, 2. Real-World Mental Models & Conceptual Mapping, 3. Idiomatic Python Implementation & State Tracing, 3. Structural Pattern Destructuring & Unpacking, 4. Defensive Programming & Common Traps, 4. First-Class Functions & Callback Execution (+20 more)
 
 ### Community 909 - "PhotonShootingTask"
-Cohesion: 0.06
-Nodes (37): LightTargetCombo, DBL, LightSource, PhotonMap, Ray, CooperateFunction, DBL, LightSource (+29 more)
+Cohesion: 0.08
+Nodes (27): LightTargetCombo, DBL, LightSource, PhotonMap, Ray, CooperateFunction, DBL, LightSource (+19 more)
 
 ### Community 911 - "renderfrontend.cpp"
 Cohesion: 0.04
-Nodes (120): BackendAddressSet, IMemStream, Internal_Font_File(), Id, Console, Path, POVMSAddress, POVMSContext (+112 more)
+Nodes (121): BackendAddressSet, Id, Console, Path, POVMSAddress, POVMSContext, POVMSInt, POVMSObjectPtr (+113 more)
 
 ### Community 912 - "test_sightlines_targets_and_multiangle_ships.js"
 Cohesion: 0.67
@@ -4163,8 +4182,8 @@ Cohesion: 0.12
 Nodes (19): angles(), Buf, load(), main(), pick(), plane_hit(), taichi_preview.py - fast GPU fly-through of the viewer3d scene (Taichi GGUI).…, Where the ray o + t*d meets the plane through p0 with normal n (None if it… (+11 more)
 
 ### Community 920 - "vec3"
-Cohesion: 0.14
-Nodes (14): dielectric, refraction_index, cross(), dot(), operator+(), random_cosine_direction(), random_in_unit_disk(), random_on_hemisphere() (+6 more)
+Cohesion: 0.17
+Nodes (13): random_double(), cross(), dot(), operator+(), random_cosine_direction(), random_in_unit_disk(), random_on_hemisphere(), random_unit_vector() (+5 more)
 
 ### Community 921 - ".changed"
 Cohesion: 0.16
@@ -4180,7 +4199,7 @@ Nodes (5): fmt(), e plus its group mates (e first) when group mode is on, else j
 
 ### Community 929 - "viewer3d_before_tisync.py"
 Cohesion: 0.06
-Nodes (49): _box_basis(), build(), call(), chunks3(), entry_center(), _frame(), load_scene(), main() (+41 more)
+Nodes (64): _box_basis(), build(), center_of(), chunks3(), cube_faces(), entry_center(), entry_from_obj(), _frame() (+56 more)
 
 ### Community 930 - ".fill_move"
 Cohesion: 0.20
@@ -4191,8 +4210,8 @@ Cohesion: 0.10
 Nodes (11): bbox(), The selected director tree item (iid), or None., Animate tf on entry e (and its group), then store it under each object and save., After a panel edit of a director item: refresh Center-to and report., Move the 2nd, 3rd... picked objects (or groups) onto the first one picked., Boxes = where the 3D view is (or the selected director camera key)., Jump the 3D view to the selection, framed, same viewing angle., Selected director camera key = Eye / Look at / FOV boxes. (+3 more)
 
 ### Community 933 - "run_tf"
-Cohesion: 0.14
-Nodes (9): call(), pivot_point(), Call a library transform. Sphere3d has no _points(), so its center moves., Apply frac of a transform through the library's own methods., World position of the pivot a transform turns around., Generator: apply tf in small steps via the library, one frame per step., Two-finger trackpad scroll (Tk 9): vertical swipe zooms., run_tf() (+1 more)
+Cohesion: 0.13
+Nodes (15): _n12(), parse_row(), _pivot_from(), pivot_point(), Apply frac of a transform through the library's own methods., World position of the pivot a transform turns around., Generator: apply tf in small steps via the library, one frame per step., Rotation matrix -> vecrot row about an axis through the origin (or None). (+7 more)
 
 ### Community 936 - "CurvedCylinder3d"
 Cohesion: 0.08
@@ -4203,8 +4222,8 @@ Cohesion: 0.07
 Nodes (55): _box_basis(), build(), center_of(), chunks3(), color_of(), cube_faces(), entry_from_obj(), _frame() (+47 more)
 
 ### Community 938 - ".dir_item"
-Cohesion: 0.12
-Nodes (8): The selected director tree item (iid), or None., Animate tf on entry e (and its group), then store it under each object and save., After a panel edit of a director item: refresh Center-to and report., Selected director camera key = Eye / Look at / FOV boxes., Rotate a director item's points (same right-hand rule as the library's…, Send the scene again if the preview window is open (after an edit)., Job after a preview drag's move: tell the preview it's done (it stops drawing…, Do what was done in the preview window: PICK <iid> set|add selects it in the…
+Cohesion: 0.10
+Nodes (10): The selected director tree item (iid), or None., Middle of the box around the members' centers (one object: its own center)., Animate tf on entry e (and its group), then store it under each object and save., After a panel edit of a director item: refresh Center-to and report., Stand at Eye looking at Look at with that FOV., Selected director camera key = Eye / Look at / FOV boxes., Rotate a director item's points (same right-hand rule as the library's…, Send the scene again if the preview window is open (after an edit). (+2 more)
 
 ### Community 939 - "MyApplication"
 Cohesion: 0.14
@@ -4212,15 +4231,15 @@ Nodes (6): Arrow, Enemy, Fireball, main(), MyApplication, # Images Artwork from 
 
 ### Community 940 - "Ellipsoid3d"
 Cohesion: 0.07
-Nodes (12): dot(), Ellipsoid3d, Hit_Record, hit_sphere(), Accept six faces, one square, or one rectangular face plus height. Cube3d(base)…, Sphere stretched to three radii (an oval ball). rx, ry, rz are the half-widths…, Point in the ellipsoid's own frame, divided by the radii (unit-sphere space)., True if point is inside or on the surface. (+4 more)
+Nodes (4): Ellipsoid3d, Accept six faces, one square, or one rectangular face plus height. Cube3d(base)…, Sphere stretched to three radii (an oval ball). rx, ry, rz are the half-widths…, Same as deepcopy, like Point3d.copy: a shared point would make the copy drag…
 
 ### Community 941 - "taichi_preview_before_selpanel.py"
 Cohesion: 0.12
 Nodes (19): angles(), Buf, load(), main(), pick(), plane_hit(), taichi_preview.py - fast GPU fly-through of the viewer3d scene (Taichi GGUI).…, Where the ray o + t*d meets the plane through p0 with normal n (None if it… (+11 more)
 
 ### Community 943 - "bbox"
-Cohesion: 0.25
-Nodes (6): bbox(), measure_text(), Move the 2nd, 3rd... picked objects (or groups) onto the first one picked., Write entries to a printable mesh file. Pure (no GUI) so a headless / MCP…, (low corner, high corner) around the entries' objects and twins., Plain-text measurements: one set of entries = its box size; two = how far apart…
+Cohesion: 0.10
+Nodes (17): bbox(), bool_need(), bool_scene(), measure_text(), obj_facets(), Chop entry e at the plane through c with normal nd: the half the normal points…, Closed solid of entry e (twin unioned, hollow subtracted) in world coordinates., Make entry e the plain mesh3d of manifold man (position, name, colors, group… (+9 more)
 
 ### Community 944 - "App"
 Cohesion: 0.06
@@ -4228,11 +4247,11 @@ Nodes (14): App, Entry, main(), Recreate e.obj from its CSV row, then replay its
 
 ### Community 945 - "App"
 Cohesion: 0.09
-Nodes (6): App, main(), One Properties window; it follows the tree selection while open., Lathe tool: edits the selected lathe, or makes a new one., World-space forward (view dir), level forward, and right vectors., The viewer's own camera, so the render frames what you see.
+Nodes (6): App, One Properties window; it follows the tree selection while open., Lathe tool: edits the selected lathe, or makes a new one., World-space forward (view dir), level forward, and right vectors., Two-finger trackpad scroll (Tk 9): vertical swipe zooms., The viewer's own camera, so the render frames what you see.
 
 ### Community 946 - "App"
 Cohesion: 0.07
-Nodes (8): App, main(), Cut / overlap tools draw as dashed wire only (the viewer can't carve faces)., World-space forward (view dir), level forward, and right vectors., Two-finger trackpad scroll (Tk 9): vertical swipe zooms., The viewer's own camera, so the render frames what you see., Redraw for camera moves. A full redraw of a big scene takes over a second;…, tf_text()
+Nodes (7): App, Cut / overlap tools draw as dashed wire only (the viewer can't carve faces)., Select the tree row of the object under the cursor (Shift/Ctrl adds to the…, World-space forward (view dir), level forward, and right vectors., Two-finger trackpad scroll (Tk 9): vertical swipe zooms., The viewer's own camera, so the render frames what you see., Redraw for camera moves. A full redraw of a big scene takes over a second;…
 
 ### Community 949 - "Any"
 Cohesion: 0.12
@@ -4242,9 +4261,9 @@ Nodes (5): Any, add(self, other) is equivalent to self + other, invert(self) is 
 Cohesion: 0.07
 Nodes (26): 1. Abstract Foundations & Core Theory, 2. Real-World Mental Models & Conceptual Mapping, 3. Idiomatic Implementation & State Tracing, 4. Practical Integration / Mini Case Study, Analogy 1: The Gasoline-Soaked Standoff & The Escalation Ladder, Analogy 2: The Acoustic Radar & The Surveillance Feedback Loop, Analogy 3: The Triple-Helix Engine of Procurement, Analogy 4: The Consumer Treadmill & Planned Expiration (+18 more)
 
-### Community 951 - "HFData"
-Cohesion: 0.09
-Nodes (23): HF_Normals, HFBlock, xmax, xmin, ymax, ymin, zmax, zmin (+15 more)
+### Community 951 - ".deepcopy"
+Cohesion: 0.07
+Nodes (14): Return a shallow clone that uses the given points. Args: points…, Independent prism: moving the copy never moves the original., Same as deepcopy, like Point3d.copy: a shared point would make the copy drag…, Initialize the square with copies of its four edges. Args: line1 (Line3d): The…, Return an independent copy. Returns: TruncatedCone3d: The copy., Accept six faces, one square, or one rectangular face plus height. Cube3d(base)…, Initialize the sphere with a copy of its center. Args: center (Point3d): The…, Return an independent copy. Returns: Ellipsoid3d: The copy. (+6 more)
 
 ### Community 952 - "Director"
 Cohesion: 0.14
@@ -4259,8 +4278,8 @@ Cohesion: 0.19
 Nodes (4): MovieMakerStudio, Opens export dialog and handles multi-threaded MP4 encoding., Full-featured Non-Linear Video Editor Window for tkray_tracer., Splits the active clip at the current playhead into two clips.
 
 ### Community 955 - "TruncatedPrism3d"
-Cohesion: 0.08
-Nodes (12): Regular N-sided frustum: a pyramid with its point cut off flat. The top is the…, True when the top has shrunk to a single apex point., Side length of the top polygon., Height of one side face, measured up its middle., Widest distance across the wider end., [bottom cap, top cap, side0 .. sideN-1]; when pointed: [bottom cap, triangle0…, Cone with its point cut off flat (a frustum). Cylinder base plus a stored…, Outward unit normal of the slanted side, angle radians round from the edge… (+4 more)
+Cohesion: 0.10
+Nodes (10): Regular N-sided frustum: a pyramid with its point cut off flat. The top is the…, True when the top has shrunk to a single apex point., Side length of the top polygon., Height of one side face, measured up its middle., Widest distance across the wider end., [bottom cap, top cap, side0 .. sideN-1]; when pointed: [bottom cap, triangle0…, Cone with its point cut off flat (a frustum). Cylinder base plus a stored…, Outward unit normal of the slanted side, angle radians round from the edge… (+2 more)
 
 ### Community 956 - "animals.py"
 Cohesion: 0.17
@@ -4272,55 +4291,55 @@ Nodes (25): 1. Abstract Foundations & Core Theory, 2. Real-World Mental Models &
 
 ### Community 958 - "povdebug.h"
 Cohesion: 0.02
-Nodes (126): Octree, PhotonShootingUnit, PROJECT, PROJECT_TREE_NODE, BoundingTask, AppendObject, BoundingTask::BoundingTask(), boundingThreshold (+118 more)
+Nodes (107): Octree, Param_Block, PhotonShootingUnit, PROJECT, PROJECT_TREE_NODE, BoundingTask, AppendObject, BoundingTask::BoundingTask() (+99 more)
 
-### Community 959 - "commands3d.py"
-Cohesion: 0.09
-Nodes (16): _box_nums(), _center_xyz(), CmdReport, CmdResult, _cube_nums(), _isnum(), main(), commands3d.py - headless command layer for the 3D viewer (Project 2 seed). A… (+8 more)
-
-### Community 960 - "Mesh_Triangle_Struct"
-Cohesion: 0.10
-Nodes (21): SNGL, Mesh_Triangle_Struct, Distance, Dominant_Axis, N1, N2, N3, Normal_Ind (+13 more)
-
-### Community 961 - ".run_script"
-Cohesion: 0.14
-Nodes (7): pivot_point(), Apply frac of a transform through the library's own methods., World position of the pivot a transform turns around., Run path as __main__, capture prints, record transforms, harvest objects., Generator: apply tf in small steps via the library, one frame per step., run_tf(), scale_obj()
-
-### Community 962 - "Entry"
+### Community 959 - "turtle_core.py"
 Cohesion: 0.12
-Nodes (12): Entry, num(), _pivot_fields(), Number -> short CSV text., One Properties window; it follows the tree selection while open., (Re)build the fields from the selected object's current geometry., Bends that continue off the end of e: move them rigidly so they stay attached…, A button in the preview's menu. Things that need typing open a Tk box in front. (+4 more)
+Nodes (9): orient_matrix(), orient_of(), turtle_core.py - the 3D turtle STUDIO: a "screen" holding turtles, a drawing…, Throw the shared default studio away., Frame (columns forward, left, up) for heading h, pitch p, roll r (radians)., (heading, pitch, roll) in radians of a frame matrix (roll = 0 in the straight-…, Rotate frame columns i -> j by deg (the old turn maths: col_i' = c*i + s*j)., reset_default() (+1 more)
+
+### Community 960 - ".dir_item"
+Cohesion: 0.11
+Nodes (10): entry_center(), The selected director tree item (iid), or None., Middle of the box around the members' centers (one object: its own center)., Animate tf on entry e (and its group), then store it under each object and…, After a panel edit of a director item: refresh Center-to and report., Look at it: swing the 3D view to center on the selection (any object or…, Stand at Eye looking at Look at with that FOV., Selected director camera key = Eye / Look at / FOV boxes. (+2 more)
+
+### Community 961 - "run_tf"
+Cohesion: 0.08
+Nodes (13): call(), pivot_point(), Call a library transform. Sphere3d has no _points(), so its center moves., Boxes = where the 3D view is (or the selected director camera key)., Apply frac of a transform through the library's own methods., World position of the pivot a transform turns around., Generator: apply tf in small steps via the library, one frame per step., World-space forward (view dir), level forward, and right vectors. (+5 more)
+
+### Community 962 - ".ok"
+Cohesion: 0.13
+Nodes (9): Entry, num(), _pivot_fields(), Number -> short CSV text., (Re)build the fields from the selected object's current geometry., A button in the preview's menu. Things that need typing open a Tk box in front., Over the preview window (it has the focus, so just asking Windows isn't enough)., Small box to type values in (for the preview's menu): OK puts them in the… (+1 more)
 
 ### Community 963 - ".collect"
 Cohesion: 0.13
 Nodes (26): center_of(), color_of(), entry_from_obj(), is_lib_plane(), is_round(), lib_plane_normal(), points_of(), prop_spec() (+18 more)
 
-### Community 964 - "hypercomplex.cpp"
-Cohesion: 0.29
-Nodes (19): Complex, Complex_ACos(), Complex_ACosh(), Complex_ASin(), Complex_ASinh(), Complex_ATan(), Complex_ATanh(), Complex_Cos() (+11 more)
+### Community 964 - "_net_steps"
+Cohesion: 0.09
+Nodes (21): call(), _n12(), _net_steps(), parse_row(), _pivot_from(), pivot_point(), Call a library transform. Sphere3d has no _points(), so its center moves., Apply frac of a transform through the library's own methods. (+13 more)
 
 ### Community 965 - "._paint"
 Cohesion: 0.18
 Nodes (6): Draw the real scene on another canvas through a director camera. view: {"eye",…, Distance in front of the camera (same math as project())., Clip a 3D polygon to the part in front of the camera., (depth, flat screen coords) of a 3D polygon cut at the near plane, or None if…, (depth, x0, y0, x1, y1) of a 3D segment cut at the near plane, or None., Clip a 2D polygon to the canvas (+margin) so huge coords never reach Tk.
 
 ### Community 966 - "parse"
-Cohesion: 0.09
-Nodes (13): bindSkeletons(), ic, load(), oc, ol, parse(), parseAnimations(), parseImages() (+5 more)
+Cohesion: 0.10
+Nodes (11): ic, load(), oc, ol, parse(), parseAnimations(), parseImages(), parseMaterials() (+3 more)
 
-### Community 967 - "Interior"
-Cohesion: 0.11
-Nodes (18): MathColour, shared_ptr, SNGL, Interior, Caustics, Disp_NElems, Dispersion, Fade_Colour (+10 more)
+### Community 967 - ".rebuild"
+Cohesion: 0.10
+Nodes (20): call(), _n12(), _net_steps(), parse_row(), _pivot_from(), Recreate e.obj from its CSV row, then replay its transforms instantly., One Properties window; it follows the tree selection while open., (Re)build the fields from the selected object's current geometry. (+12 more)
 
 ### Community 968 - "._paint"
 Cohesion: 0.18
 Nodes (6): Draw the real scene on another canvas through a director camera. view: {"eye",…, Distance in front of the camera (same math as project())., Clip a 3D polygon to the part in front of the camera., (depth, flat screen coords) of a 3D polygon cut at the near plane, or None if…, (depth, x0, y0, x1, y1) of a 3D segment cut at the near plane, or None., Clip a 2D polygon to the canvas (+margin) so huge coords never reach Tk.
 
-### Community 969 - "run_tf"
-Cohesion: 0.11
-Nodes (19): load_scene(), _n12(), _net_steps(), parse_row(), _pivot_from(), pivot_point(), Apply frac of a transform through the library's own methods., World position of the pivot a transform turns around. (+11 more)
+### Community 969 - "viewer3d_before_typedtf.py"
+Cohesion: 0.07
+Nodes (43): _box_basis(), build(), call(), chunks3(), entry_center(), _frame(), main(), make_cube() (+35 more)
 
 ### Community 971 - "App"
 Cohesion: 0.06
-Nodes (10): App, main(), Camera director's keys, aims and lights as tree rows (while the director is…, base_2, base_3... (any _N already on the end is dropped first); claims it in…, Run path as __main__, capture prints, record transforms, harvest objects., Hide objects that are building blocks (same instance) of another harvested…, Select the tree row of the object under the cursor (Shift/Ctrl adds to the…, World-space forward (view dir), level forward, and right vectors. (+2 more)
+Nodes (11): App, Camera director's keys, aims and lights as tree rows (while the director is…, One Properties window; it follows the tree selection while open., base_2, base_3... (any _N already on the end is dropped first); claims it in…, Run path as __main__, capture prints, record transforms, harvest objects., Lathe tool: edits the selected lathe, or makes a new one., Select the tree row of the object under the cursor (Shift/Ctrl adds to the…, World-space forward (view dir), level forward, and right vectors. (+3 more)
 
 ### Community 972 - ".collect"
 Cohesion: 0.11
@@ -4339,16 +4358,16 @@ Cohesion: 0.06
 Nodes (16): dot(), Ellipsoid3d, Hit_Record, hit_sphere(), Hittable, Hittable_ObjList, Sphere stretched to three radii (an oval ball). rx, ry, rz are the half-widths…, (rx, ry, rz): distance from the center to each axis tip. (+8 more)
 
 ### Community 976 - "viewer3d_before_csg.py"
-Cohesion: 0.08
-Nodes (32): _box_basis(), build(), call(), chunks3(), cube_faces(), load_scene(), main(), make_cube() (+24 more)
+Cohesion: 0.09
+Nodes (31): _box_basis(), build(), call(), chunks3(), cube_faces(), load_scene(), main(), make_cube() (+23 more)
 
 ### Community 977 - "Rope"
 Cohesion: 0.14
 Nodes (8): Push the swing. direction is -1 (left), +1 (right). Only used while held., Returns (gap, hold_distance): how far (x, y) is from the rope line, and how far…, Build ropes from two optional object layers in the Tiled map: "Ropes" -> Rope:…, A rope that swings like a pendulum. In Tiled, add an Object Layer named "Ropes"…, Health bar and current weapon, drawn in screen space., World position of the point `distance` pixels down the rope from the pivot., Advance the pendulum one frame., Rope
 
-### Community 978 - ".dir_item"
+### Community 978 - "CardTableCanvas"
 Cohesion: 0.15
-Nodes (6): The selected director tree item (iid), or None., Animate tf on entry e (and its group), then store it under each object and…, After a panel edit of a director item: refresh Center-to and report., Selected director camera key = Eye / Look at / FOV boxes., Rotate a director item's points (same right-hand rule as the library's…, The Rotate panel's turn (type, pivot, axis) by deg; raises ValueError /…
+Nodes (7): CardTableCanvas, play_sound_fx(), Draws a CardGame's piles and turns mouse actions into game calls., Cached PhotoImage for a card name ("Ace of Hearts") or a back name., A drawn card for any image file that is missing., Full redraw: felt, piles, the card being dragged, win status., Play a short non-blocking Windows beep pattern, if sound is available.
 
 ### Community 979 - "pov_export_before_hollow.py"
 Cohesion: 0.11
@@ -4382,13 +4401,13 @@ Nodes (72): add_light_photons(), bend_pov(), block(), camera_pov(), cloud_layer_
 Cohesion: 0.09
 Nodes (22): 1. Abstract Foundations & Core Theory, 1. Dynamic Position Sizing & Invalidation Floor Engine, 1. Scope Segregation: Global Engine vs Local Trade Scope, 1. The One-Way Ratchet Elevator (Dynamic Trailing Drawdown), 1. The Revenge Re-Entry Trap (Post-Loss Impulse), 2. Automated Bracket & OCO Order State Manager, 2. Real-World Mental Models & Conceptual Mapping, 2. The Emergency Bush Plane Payload (Invalidation Position Sizing) (+14 more)
 
-### Community 988 - ".collect"
-Cohesion: 0.13
-Nodes (15): center_of(), color_of(), is_lib_plane(), (line/border color, fill color) as stored on the object., Where the camera sits (director camera when one is being drawn)., Draw the real scene on another canvas through a director camera. view: {"eye",…, Shaded tube surface for a CurvedCylinder3d or every bend of a CurvedTorus3d.…, Shaded quads of a Lathe3d. A profile can be open, so the far side shows through… (+7 more)
+### Community 988 - ".poly2d"
+Cohesion: 0.16
+Nodes (7): Draw the real scene on another canvas through a director camera. view: {"eye",…, Distance in front of the camera (same math as project())., Clip a 3D polygon to the part in front of the camera., (depth, flat screen coords) of a 3D polygon cut at the near plane, or None if…, True when a shape lies wholly past one canvas edge (no point making a Tk item)., (depth, x0, y0, x1, y1) of a 3D segment cut at the near plane, or None., Clip a 2D polygon to the canvas (+margin) so huge coords never reach Tk.
 
-### Community 989 - "Entry"
+### Community 989 - "._apply_props"
 Cohesion: 0.19
-Nodes (8): Entry, num(), _pivot_fields(), Number -> short CSV text., (Re)build the fields from the selected object's current geometry., Bends that continue off the end of e: move them rigidly so they stay attached…, save_scene(), tf_to_row()
+Nodes (8): num(), _pivot_fields(), Number -> short CSV text., One Properties window; it follows the tree selection while open., (Re)build the fields from the selected object's current geometry., Bends that continue off the end of e: move them rigidly so they stay attached…, save_scene(), tf_to_row()
 
 ### Community 990 - ".eye"
 Cohesion: 0.15
@@ -4451,7 +4470,7 @@ Cohesion: 0.20
 Nodes (3): floordiv(self, other) is equivalent to self // other, mod(self, other) is equivalent to self % other, divmod(self, other) is equivalent to (self // other, self % other)
 
 ### Community 1005 - "metadata.cpp"
-Cohesion: 0.25
+Cohesion: 0.23
 Nodes (16): ptime, string, Metadata, getComment1, getComment2, getComment3, getComment4, getDateTime (+8 more)
 
 ### Community 1006 - "Circle3d"
@@ -4475,7 +4494,7 @@ Cohesion: 0.06
 Nodes (4): ColoredPixel, setter, Store and manipulate a 3d colored pixel adds color to a Point3d object it…, Ray3d
 
 ### Community 1013 - "Reference Documents Index"
-Cohesion: 0.18
+Cohesion: 0.20
 Nodes (10): 🏦 Brokers & Data (`core/`, `data/`), 🃏 Card table (`Ron/Code/`, not live trading), 📖 Docs folder (Read First), 🤖 Intelligence & AI, ⬇️ Reading Order for New Installers, Reference Documents Index, 🛡️ Risk & Position Management, 📊 Strategies (`strategies/`) (+2 more)
 
 ### Community 1014 - "water_wave.py"
@@ -4486,29 +4505,29 @@ Nodes (10): create_wave(), gradient(), laplacian(), main(), f32, func, kernel, r
 Cohesion: 0.18
 Nodes (10): EAT Strategy — Draft Spec, Entry trigger, Instruments, Not yet done, Open questions (unresolved as of last session), Risk filters, Setup — "the box", Stop loss (+2 more)
 
-### Community 1016 - "._preview_picks"
-Cohesion: 0.14
-Nodes (7): fn() as a one-step job (runs after the jobs already queued)., Job after a preview drag's move: tell the preview it's done (it stops drawing…, Do what was done in the preview window: PICK <iid> set|add selects it in the…, Taichi 1.7's ImGui aborts the window ("Mismatching io.KeyCtrl ... vs…, A button in the preview's menu. Things that need typing open a Tk box in front., Over the preview window (it has the focus, so just asking Windows isn't enough)., Small box to type values in (for the preview's menu): OK puts them in the…
+### Community 1016 - "close_position"
+Cohesion: 0.11
+Nodes (24): close_position(), _enrich_futures_strategy_positions(), _find_open_trade(), _futures_strategy_identity(), get_current_price(), get_emt_status(), get_manual_trade_preview(), get_open_positions() (+16 more)
 
 ### Community 1017 - "render"
-Cohesion: 0.30
-Nodes (11): hit_ring(), hit_sphere(), pseudo_random_stars(), f32, func, kernel, Calculates if a ray cuts through the flat horizontal ring plane., Generates procedural dusty ring bands and tracks transparency. (+3 more)
+Cohesion: 0.17
+Nodes (18): hit_sphere(), pseudo_random_stars(), f32, func, kernel, render(), sample_texture(), hit_ring() (+10 more)
 
 ### Community 1018 - "ProcessRenderOptions"
-Cohesion: 0.11
-Nodes (39): Parameter_Code_Table, ProcessOptions, Cmd_Parser_Table, INI_Parser_Table, POVMSObjectPtr, POVMSType, ProcessOptions::Cmd_Parser_Table, ProcessOptions::INI_Parser_Table (+31 more)
+Cohesion: 0.12
+Nodes (30): Parameter_Code_Table, ProcessOptions, POVMSType, ProcessOptions::Cmd_Parser_Table, ProcessOptions::INI_Parser_Table, ProcessRenderOptions, GetDitherMethodText, GetGammaTypeText (+22 more)
 
 ### Community 1019 - ".run_script"
-Cohesion: 0.13
-Nodes (6): bbox(), Move the 2nd, 3rd... picked objects (or groups) onto the first one picked., Widest side of the box around every object except infinite planes., Run path as __main__, capture prints, record transforms, harvest objects., Hide objects that are building blocks (same instance) of another harvested…, (low corner, high corner) around the entries' objects and twins.
+Cohesion: 0.11
+Nodes (7): bbox(), Cut / overlap tools draw as dashed wire only (the viewer can't carve faces)., Move the 2nd, 3rd... picked objects (or groups) onto the first one picked., Widest side of the box around every object except infinite planes., Run path as __main__, capture prints, record transforms, harvest objects., Hide objects that are building blocks (same instance) of another harvested…, (low corner, high corner) around the entries' objects and twins.
 
 ### Community 1020 - "PyMag"
 Cohesion: 0.16
 Nodes (6): PyMag, A bulletproof timing decorator that works on functions and class methods. How…, Wrap a callable so its run time is recorded. Args: func (Callable): The…, Call the wrapped function and store its elapsed time. Args: *args: Positional…, Bind the timer to an instance when accessed as a method. Args: instance (object…, Timed
 
 ### Community 1022 - "GameMenu"
-Cohesion: 0.14
-Nodes (10): ExternalGame, game_python(), GameMenu, NamedTuple, Scroll just far enough to keep the selected row visible., Poll until the game exits, keeping Tk's event loop responsive., Return the interpreter for a game: its own .venv if it needs one., Start an external game. Returns (process, log_path). (+2 more)
+Cohesion: 0.08
+Nodes (14): is_run(), True if every card is exactly one rank below the card it sits on, for example K…, ExternalGame, game_python(), GameMenu, NamedTuple, Scroll just far enough to keep the selected row visible., Poll until the game exits, keeping Tk's event loop responsive. (+6 more)
 
 ### Community 1023 - "._snap_key"
 Cohesion: 0.12
@@ -4520,7 +4539,7 @@ Nodes (10): call(), pivot_point(), Call a library transform. Sphere3d has no _po
 
 ### Community 1025 - "BreakoutScanner.py"
 Cohesion: 0.07
-Nodes (27): AlertType, AssetType, ConfigManager, CryptoDataFetcher, _db_fallback(), _decrypt_cfg(), _encrypt_cfg(), EscalationTracker (+19 more)
+Nodes (29): AlertType, AssetType, ConfigManager, CryptoDataFetcher, _db_fallback(), _decrypt_cfg(), _encrypt_cfg(), EscalationTracker (+21 more)
 
 ### Community 1026 - "PY102 - Week 1 Master Reference: Foundations of Data Structures & Array Mechanics"
 Cohesion: 0.09
@@ -4531,16 +4550,16 @@ Cohesion: 0.26
 Nodes (11): _open_rgb(), Load an image as 8-bit RGB bytes. Returns (bytearray, width, height,…, Load an image as linear-ish float RGB in [0, 1]. Returns (list[float], width,…, stbi_load(), stbi_loadf(), _mode_for_comp(), stbi_write_bmp(), stbi_write_jpg() (+3 more)
 
 ### Community 1028 - "._switch_scene"
-Cohesion: 0.10
-Nodes (9): Note the active scene path so the next launch reopens this same file., Make `path` the active file: autosave, undo and the tree header all follow it…, <scene>.director.json beside the active scene file - where its camera work…, On scene save, keep the Camera Director's shot beside the scene so saving a…, If this scene has camera work saved beside it and the Director is open, load it., Save to a .csv of your choosing AND switch to working in it (autosave + undo…, A camera key straight from the Taichi view (sent as CMD cam just before this).…, The Camera Director, opening it if needed (its edits refresh the Taichi… (+1 more)
+Cohesion: 0.11
+Nodes (8): Note the active scene path so the next launch reopens this same file., Make `path` the active file: autosave, undo and the tree header all follow it…, <scene>.director.json beside the active scene file - where its camera work…, On scene save, keep the Camera Director's shot beside the scene so saving a…, If this scene has camera work saved beside it and the Director is open, load it., Save to a .csv of your choosing AND switch to working in it (autosave + undo…, The Camera Director, opening it if needed (its edits refresh the Taichi…, A Camera Director control driven from the Taichi menu - run it on the Director,…
 
 ### Community 1029 - ".poly2d"
-Cohesion: 0.18
-Nodes (6): Draw the real scene on another canvas through a director camera. view: {"eye",…, Distance in front of the camera (same math as project())., Clip a 3D polygon to the part in front of the camera., (depth, flat screen coords) of a 3D polygon cut at the near plane, or None if…, True when a shape lies wholly past one canvas edge (no point making a Tk item)., (depth, x0, y0, x1, y1) of a 3D segment cut at the near plane, or None.
+Cohesion: 0.13
+Nodes (8): Cut / overlap tools draw as dashed wire only (the viewer can't carve faces)., Draw the real scene on another canvas through a director camera. view: {"eye",…, Distance in front of the camera (same math as project())., Clip a 3D polygon to the part in front of the camera., (depth, flat screen coords) of a 3D polygon cut at the near plane, or None if…, True when a shape lies wholly past one canvas edge (no point making a Tk item)., (depth, x0, y0, x1, y1) of a 3D segment cut at the near plane, or None., Clip a 2D polygon to the canvas (+margin) so huge coords never reach Tk.
 
 ### Community 1031 - "SlopePattern"
-Cohesion: 0.07
-Nodes (27): CrackleCacheEntry, aCellNuclei, lastUsed, CracklePattern, crackleForm, crackleIsSolid, crackleMetric, crackleOffset (+19 more)
+Cohesion: 0.05
+Nodes (35): CrackleCacheEntry, aCellNuclei, lastUsed, CracklePattern, crackleForm, crackleIsSolid, crackleMetric, crackleOffset (+27 more)
 
 ### Community 1032 - "TrackListElement"
 Cohesion: 0.27
@@ -4550,21 +4569,17 @@ Nodes (9): Track, WebComponent, WebPage, Model the track list on Bandcamp's Disc
 Cohesion: 0.09
 Nodes (22): 1. Abstract Foundations & Core Theory, 2. Real-World Mental Models & Conceptual Mapping, 3.1 Array Mutation & Reshaping Mechanics, 3.2 Multi-Dimensional Grid Operations, 3.3 Accumulator Pattern: Filtering vs. Transforming, 3. Idiomatic Python Implementation & State Tracing, 4. Defensive Programming & Common Traps, 5. Python Memory Mechanics, References & Scope (+14 more)
 
-### Community 1034 - "Sphere3d"
-Cohesion: 0.08
-Nodes (5): Hittable, Hittable_ObjList, Sphere3d represents a shpere in 3 dementions as arguments it takes a Point3d…, Sphere3d, World3d
-
 ### Community 1035 - "compile"
 Cohesion: 0.31
 Nodes (8): compile script, func_cl_dashL(), func_cl_wrapper(), func_file_conv(), load_helper(), main(), Offline regression checks for the broker/DB capital-comparison domain., Load only the pure helper, avoiding BotEngine's startup dependencies.
 
-### Community 1036 - "Entry"
-Cohesion: 0.13
-Nodes (10): Entry, num(), _pivot_fields(), Number -> short CSV text., One Properties window; it follows the tree selection while open., (Re)build the fields from the selected object's current geometry., Lathe tool: edits the selected lathe, or makes a new one., Select the tree row of the object under the cursor (Shift/Ctrl adds to the… (+2 more)
+### Community 1036 - "viewer3d_before_hollow.py"
+Cohesion: 0.09
+Nodes (31): _box_basis(), build(), call(), chunks3(), entry_center(), load_scene(), main(), make_cube() (+23 more)
 
-### Community 1037 - ".dir_item"
-Cohesion: 0.11
-Nodes (10): entry_center(), The selected director tree item (iid), or None., Middle of the box around the members' centers (one object: its own center)., Animate tf on entry e (and its group), then store it under each object and…, After a panel edit of a director item: refresh Center-to and report., Look at it: swing the 3D view to center on the selection (any object or…, Stand at Eye looking at Look at with that FOV., Selected director camera key = Eye / Look at / FOV boxes. (+2 more)
+### Community 1037 - ".group_entries"
+Cohesion: 0.07
+Nodes (20): bbox(), gsegs(), The selected director tree item (iid), or None., Cut / overlap tools draw as dashed wire only (the viewer can't carve faces)., Rebuild the ObjGroup3d lists from the entries' group tags (objects get re-made…, Which of e's groups 'whole group' works on: the one named in the Group box,…, e plus its group mates (e first) when group mode is on, else just e., Selected entries in pick order, each grown to its whole group (group mode), no… (+12 more)
 
 ### Community 1039 - "ISO_ThreadData"
 Cohesion: 0.12
@@ -4591,16 +4606,16 @@ Cohesion: 0.20
 Nodes (10): 5. File-by-File Reference, bot_engine.py, core/ibkr_executor.py, core/kraken_executor.py, core/position_monitor.py, core/trade_executor.py, reporting/alerts.py, scanners/market_scanner.py (+2 more)
 
 ### Community 1052 - "Sphere3d"
-Cohesion: 0.08
-Nodes (6): Hittable, Hittable_ObjList, Accept six faces, one square, or one rectangular face plus height. Cube3d(base)…, Sphere3d represents a shpere in 3 dementions as arguments it takes a Point3d…, Sphere3d, World3d
+Cohesion: 0.09
+Nodes (5): Hittable, Hittable_ObjList, Sphere3d represents a shpere in 3 dementions as arguments it takes a Point3d…, Sphere3d, World3d
 
-### Community 1054 - ".changed"
-Cohesion: 0.16
-Nodes (5): After any edit: re-sample, redraw both views, remember the shot., Write one point and keep neighbouring moves joined (start of i == end of i-1)., New position = fn(old) for every point of the item; one Undo step., Put that camera key (eye + aim) where the main 3D view is looking from / at., Move the grabbed point with the mouse in the 3D view's screen plane (Shift:…
+### Community 1054 - "Director"
+Cohesion: 0.07
+Nodes (15): Director, After any edit: re-sample, redraw both views, remember the shot., Write one point and keep neighbouring moves joined (start of i == end of i-1)., Put the main 3D view's orbit camera where the director camera is., Point slots an item covers: (move index, key) or ("light", index)., A camera key's center is its eye (so it turns in place); the whole shot uses…, New position = fn(old) for every point of the item; one Undo step., Tree picked a director item: show that key pose in the preview and the Moves… (+7 more)
 
 ### Community 1056 - "TradeSignal"
 Cohesion: 0.01
-Nodes (195): Grid Bot Iter4 quick audit — BTC only, 90 days Run: python…, make(), Hammer Reversal audit — baseline + filter relaxation sweep Run: python…, CBAEShortTF, make_fels_short(), Short-Timeframe Mean Reversion Audit -- FELS & CBAE…, Override: drop the contradictory macro-trend direction filter. Original logic…, CBAE with short-TF parameters and no macro-trend direction filter. (+187 more)
+Nodes (193): Grid Bot Iter4 quick audit — BTC only, 90 days Run: python…, make(), Hammer Reversal audit — baseline + filter relaxation sweep Run: python…, adaptive_regime.py — Strategy 12: Adaptive Regime (Trend-Long Stock Edition)…, BaseStrategy, _injected_symbols(), _normalise_whitelist(), ABC (+185 more)
 
 ### Community 1057 - "aabb"
 Cohesion: 0.22
@@ -4611,20 +4626,20 @@ Cohesion: 0.19
 Nodes (3): app_pov_dir(), Write this shot to <scene>.director.json (POV / Y-up, like a project file) so…, safe_name()
 
 ### Community 1059 - "Entry"
-Cohesion: 0.17
-Nodes (9): Entry, num(), _pivot_fields(), Number -> short CSV text., One Properties window; it follows the tree selection while open., (Re)build the fields from the selected object's current geometry., Bends that continue off the end of e: move them rigidly so they stay attached…, save_scene() (+1 more)
+Cohesion: 0.15
+Nodes (10): Entry, load_scene(), num(), _pivot_fields(), Number -> short CSV text., One Properties window; it follows the tree selection while open., (Re)build the fields from the selected object's current geometry., Bends that continue off the end of e: move them rigidly so they stay attached… (+2 more)
 
 ### Community 1060 - "PY102 - Week 4 Master Reference: Searching and Sorting Algorithms in Python"
 Cohesion: 0.10
-Nodes (20): 1. Abstract Foundations & Core Theory, 2. Real-World Mental Models & Conceptual Mapping, 4. Defensive Programming & Common Traps, 5. Python Memory Mechanics, References & Scope, 6. Practical Integration / Mini Case Study, Analogy 1: The Phone Book Search (Linear vs. Binary Search), Analogy 2: Playing Card Arrangement (Insertion Sort), Analogy 3: Bubble Sort Neighbor Exchange (+12 more)
+Nodes (21): 1. Abstract Foundations & Core Theory, 2. Real-World Mental Models & Conceptual Mapping, 3. Idiomatic Python Implementation & State Tracing, 5. Python Memory Mechanics, References & Scope, 6. Practical Integration / Mini Case Study, Analogy 1: The Phone Book Search (Linear vs. Binary Search), Analogy 2: Playing Card Arrangement (Insertion Sort), Analogy 3: Bubble Sort Neighbor Exchange (+13 more)
 
 ### Community 1061 - "tui.py"
 Cohesion: 0.21
 Nodes (12): display_tracks(), interact(), pause(), play(), Play a track and show info about the track., Pause the current track., Display information about the currently playable tracks., Truncate track information. (+4 more)
 
-### Community 1062 - "._snap_key"
-Cohesion: 0.12
-Nodes (7): Put the main 3D view's orbit camera where the director camera is., Tree picked a director item: show that key pose in the preview and the Moves…, Main 3D view = that camera key (aims: the key they belong to)., Frame index of every key pose: start of move 1, then the end of each move., (move index, camera key, aim key, fov key) that key pose j is stored in., Jump the preview to the key pose nearest the current frame and return its ref., Main-view mouse move: ring + hand cursor over anything draggable.
+### Community 1062 - "Pile"
+Cohesion: 0.13
+Nodes (11): Pile, list, One stack of cards on the table: a list of Card objects, bottom first, so…, Canvas centre of the card at `index`., True if the point is on the empty slot or on any drawn card., Index of the topmost drawn card under the point, or None., May `cards` (lifted from `source`) be placed on `target`?, Points added (or, when negative, taken away) for a move. (+3 more)
 
 ### Community 1063 - "PY102 - Week 2 Master Reference: Linear Data Structures (Stacks & Queues)"
 Cohesion: 0.10
@@ -4659,32 +4674,32 @@ Cohesion: 0.10
 Nodes (21): 1. Abstract Foundations & Core Theory, 2. Real-World Mental Models & Conceptual Mapping, 3. Idiomatic Python Implementation & State Tracing, 5. Python Memory Mechanics, References & Scope, 6. Practical Integration / Mini Case Study, Analogy 1: The Phone Book Search (Linear vs. Binary Search), Analogy 2: Playing Card Arrangement (Insertion Sort), Analogy 3: Bubble Sort Neighbor Exchange (+13 more)
 
 ### Community 1071 - "Director"
-Cohesion: 0.07
-Nodes (18): app_pov_dir(), basis(), default_shot(), Director, director3d.py - the RayTrace Camera Director, inside viewer3d. Camera moves…, Put a rendered frame in the preview pane (scaled to fit)., After any edit: re-sample, redraw both views, remember the shot., Write one point and keep neighbouring moves joined (start of i == end of i-1). (+10 more)
+Cohesion: 0.14
+Nodes (5): Director, Put a rendered frame in the preview pane (scaled to fit)., The director camera for one frame, in the form App.draw_through wants., Put the main 3D view's orbit camera where the director camera is., Main-view mouse move: ring + hand cursor over anything draggable.
 
 ### Community 1072 - "TimelineEngine"
 Cohesion: 0.16
 Nodes (9): Image, ImageFont, Manages clips, transitions, overlays, and renders the composite playhead frame., Loads a suitable TrueType system font or falls back cleanly., Composite the video, transitions, and text overlays at a given timeline frame., Blends two frames according to the transition style and progress (0.0 to 1.0)., Applies title cards, lower-thirds, or Star Wars crawls onto the image., Get source frame given relative frame index within this clip (lazy streaming). (+1 more)
 
-### Community 1073 - "._paint"
-Cohesion: 0.18
-Nodes (5): Draw the real scene on another canvas through a director camera. view: {"eye",…, Distance in front of the camera (same math as project())., Clip a 3D polygon to the part in front of the camera., True when a shape lies wholly past one canvas edge (no point making a Tk item)., (depth, x0, y0, x1, y1) of a 3D segment cut at the near plane, or None.
+### Community 1073 - "lightsource.cpp"
+Cohesion: 0.15
+Nodes (22): Attenuate_Light(), DBL, Intersection, IStack, LightSource, ObjectPtr, Ray, TraceThreadData (+14 more)
 
 ### Community 1074 - "PY102 - Week 2 Master Reference: Linear Data Structures (Stacks & Queues)"
 Cohesion: 0.10
 Nodes (21): 1. Abstract Foundations & Core Theory, 1. The Stack Analogy: Heavy Buffet Plate Dispenser & Book Pile, 1. Variables as Object References (Binding vs Assignment), 2. Passing Data Structures to Functions, 2. Real-World Mental Models & Conceptual Mapping, 2. The Queue Analogy: Coffee Shop & Ice-Cream Truck Line, 3. The Hybrid Analogy: Adventurers in Line with Item Backpacks, 4. Defensive Programming & Common Traps (+13 more)
 
-### Community 1075 - ".draw_preview"
-Cohesion: 0.11
-Nodes (8): pose_at(), The director camera for one frame, in the form App.draw_through wants., {track name: the point it turns / scales about, at rest} - the object's own…, Scene objects with their keyed motion applied for time t; rest pose restored on…, Interpolated {move, rot, scale} at time t; holds the first / last key outside…, A pose as scene transform rows (the same CSV rows an entry's own transforms…, Objects move: write one complete scene per frame (director/<name>/f<N>.pov,…, track_rows()
+### Community 1075 - ".posed"
+Cohesion: 0.17
+Nodes (7): pose_at(), {track name: the point it turns / scales about, at rest} - the object's own…, Scene objects with their keyed motion applied for time t; rest pose restored on…, Interpolated {move, rot, scale} at time t; holds the first / last key outside…, A pose as scene transform rows (the same CSV rows an entry's own transforms…, Objects move: write one complete scene per frame (director/<name>/f<N>.pov,…, track_rows()
 
 ### Community 1077 - "taichi_preview_before_typedtf.py"
 Cohesion: 0.12
 Nodes (19): angles(), Buf, load(), main(), pick(), plane_hit(), taichi_preview.py - fast GPU fly-through of the viewer3d scene (Taichi GGUI).…, Where the ray o + t*d meets the plane through p0 with normal n (None if it… (+11 more)
 
-### Community 1078 - ".run_script"
-Cohesion: 0.13
-Nodes (6): bbox(), Move the 2nd, 3rd... picked objects (or groups) onto the first one picked., Widest side of the box around every object except infinite planes., Run path as __main__, capture prints, record transforms, harvest objects., Hide objects that are building blocks (same instance) of another harvested…, (low corner, high corner) around the entries' objects and twins.
+### Community 1078 - "ot_block_struct"
+Cohesion: 0.10
+Nodes (22): OT_DEPTH, OT_PASS, OT_TILE, AddBlock, SNGL, Vector3d, ot_block_struct, Bounce_Depth (+14 more)
 
 ### Community 1080 - "MainView"
 Cohesion: 0.11
@@ -4699,20 +4714,20 @@ Cohesion: 0.10
 Nodes (21): 1. Abstract Foundations & Core Theory, 2. Real-World Mental Models & Conceptual Mapping, 4. Defensive Programming & Common Traps, 5. Python Memory Mechanics, References & Scope, 6. Practical Integration / Mini Case Study, Analogy 1: The Assembly Line Conveyor Belt (Function Pipelines), Analogy 2: The Project Manager and Specialized Craftsmen (Orchestration vs Delegation), Analogy 3: The VIP Security Bouncer (Guard Clauses) (+13 more)
 
 ### Community 1085 - ".refresh"
-Cohesion: 0.13
-Nodes (6): fmt(), Recreate e.obj from its CSV row, then replay its transforms instantly., Rebuild tree + combobox choices + grid size, then redraw., Camera director's keys, aims and lights as tree rows (while the director is…, Bends that continue off the end of e: move them rigidly so they stay attached…, Move every object except planes by the Move-by numbers (lift the scene off the…
+Cohesion: 0.12
+Nodes (7): fmt(), Recreate e.obj from its CSV row, then replay its transforms instantly., Rebuild tree + combobox choices + grid size, then redraw., Camera director's keys, aims and lights as tree rows (while the director is…, Bends that continue off the end of e: move them rigidly so they stay attached…, Rebuild the ObjGroup3d lists from the entries' group tags (objects get re-made…, Move every object except planes by the Move-by numbers (lift the scene off the…
 
 ### Community 1086 - "Claude implementation handoff — 2026-07-17"
 Cohesion: 0.22
 Nodes (8): Already deployed — preserve exactly, Claude implementation handoff — 2026-07-17, Deterministic tests required, Environment and authority, Queue after this patch, Required behavior, Stop condition, Your task: receiver durable event identity, atomic claim, and reconciliation
 
-### Community 1087 - ".rebuild"
-Cohesion: 0.12
-Nodes (14): build(), chunks3(), load_scene(), make_cube(), make_square(), parse_row(), _pivot_from(), plane_corners() (+6 more)
+### Community 1087 - "viewer3d_before_rescale.py"
+Cohesion: 0.07
+Nodes (37): _box_basis(), build(), call(), chunks3(), Entry, entry_center(), gsegs(), load_scene() (+29 more)
 
-### Community 1088 - "._paint"
+### Community 1088 - ".poly2d"
 Cohesion: 0.14
-Nodes (6): Cut / overlap tools draw as dashed wire only (the viewer can't carve faces)., Draw the real scene on another canvas through a director camera. view: {"eye",…, Distance in front of the camera (same math as project())., Clip a 3D polygon to the part in front of the camera., True when a shape lies wholly past one canvas edge (no point making a Tk item)., (depth, x0, y0, x1, y1) of a 3D segment cut at the near plane, or None.
+Nodes (7): Cut / overlap tools draw as dashed wire only (the viewer can't carve faces)., Draw the real scene on another canvas through a director camera. view: {"eye",…, Distance in front of the camera (same math as project())., Clip a 3D polygon to the part in front of the camera., (depth, flat screen coords) of a 3D polygon cut at the near plane, or None if…, True when a shape lies wholly past one canvas edge (no point making a Tk item)., (depth, x0, y0, x1, y1) of a 3D segment cut at the near plane, or None.
 
 ### Community 1089 - "sort_inc.py"
 Cohesion: 0.29
@@ -4726,21 +4741,21 @@ Nodes (7): play_sound_fx(), Animates 3D horizontal flip transform upon landing.,
 Cohesion: 0.15
 Nodes (7): The selected director tree item (iid), or None., e plus its group mates (e first) when group mode is on, else just e., Middle of the box around the members' centers (one object: its own center)., Animate tf on entry e (and its group), then store it under each object and save., After a panel edit of a director item: refresh Center-to and report., Look at it: swing the 3D view to center on the selection (any object or…, Rotate a director item's points (same right-hand rule as the library's…
 
-### Community 1095 - "PhotonSortingTask"
-Cohesion: 0.17
-Nodes (15): CooperateFunction, Timer, PhotonMap, PhotonShootingStrategy, PhotonSortingTask, cooperate, load, mediaMaps (+7 more)
+### Community 1095 - ".dir_item"
+Cohesion: 0.13
+Nodes (7): The selected director tree item (iid), or None., Animate tf on entry e (and its group), then store it under each object and…, After a panel edit of a director item: refresh Center-to and report., Stand at Eye looking at Look at with that FOV., Selected director camera key = Eye / Look at / FOV boxes., Rotate a director item's points (same right-hand rule as the library's…, The Rotate panel's turn (type, pivot, axis) by deg; raises ValueError /…
 
-### Community 1096 - "._build_ui"
-Cohesion: 0.14
-Nodes (6): call(), Call a library transform. Sphere3d has no _points(), so its center moves., World-space forward (view dir), level forward, and right vectors., Two-finger trackpad scroll (Tk 9): vertical swipe zooms., Move the camera toward/away from the target (lens stays the same, no…, Redraw for camera moves. A full redraw of a big scene takes over a second;…
+### Community 1096 - "run_tf"
+Cohesion: 0.20
+Nodes (8): call(), pivot_point(), Call a library transform. Sphere3d has no _points(), so its center moves., Apply frac of a transform through the library's own methods., World position of the pivot a transform turns around., Generator: apply tf in small steps via the library, one frame per step., run_tf(), scale_obj()
 
-### Community 1098 - ".fill_light"
-Cohesion: 0.15
-Nodes (3): default_shot(), Load a scene's camera work back in. Called by the viewer when a scene opens., An arc sweeping round the front of whatever the viewer is looking at.
+### Community 1098 - ".changed"
+Cohesion: 0.12
+Nodes (4): default_shot(), Load a scene's camera work back in. Called by the viewer when a scene opens., After any edit: re-sample, redraw both views, remember the shot., An arc sweeping round the front of whatever the viewer is looking at.
 
 ### Community 1099 - "taichi_preview.py"
 Cohesion: 0.06
-Nodes (47): i32, angles(), axis_param(), Buf, _del_edge(), _fbm(), find_ground(), handle_label() (+39 more)
+Nodes (49): i32, angles(), axis_param(), Buf, clip_tris(), _del_edge(), _fbm(), find_ground() (+41 more)
 
 ### Community 1100 - "taichi_preview_before_tisync.py"
 Cohesion: 0.14
@@ -4758,9 +4773,9 @@ Nodes (21): 1. Abstract Foundations & Core Theory, 2. Real-World Mental Models &
 Cohesion: 0.16
 Nodes (7): Draw the real scene on another canvas through a director camera. view: {"eye",…, Distance in front of the camera (same math as project())., Clip a 3D polygon to the part in front of the camera., (depth, flat screen coords) of a 3D polygon cut at the near plane, or None if…, True when a shape lies wholly past one canvas edge (no point making a Tk item)., (depth, x0, y0, x1, y1) of a 3D segment cut at the near plane, or None., Clip a 2D polygon to the canvas (+margin) so huge coords never reach Tk.
 
-### Community 1105 - "TheRestOfYourLife/hittable.h"
-Cohesion: 0.22
-Nodes (5): main(), print_help(), vec3, onb, axis
+### Community 1105 - "t_turtle_core.py"
+Cohesion: 0.26
+Nodes (19): bbox(), check(), default_chunks(), FakeSession, logo(), main(), near(), q() (+11 more)
 
 ### Community 1106 - "BreakoutSenderSafetyTests"
 Cohesion: 0.23
@@ -4775,36 +4790,36 @@ Cohesion: 0.23
 Nodes (13): NetpbmDataFormat, POV_UINT16, POV_UINT32, Image, IStream, OStream, ReadOptions, WriteOptions (+5 more)
 
 ### Community 1109 - ".collect"
-Cohesion: 0.08
-Nodes (37): center_of(), color_of(), entry_from_obj(), hollow_inner(), is_lib_plane(), is_round(), lib_plane_normal(), points_of() (+29 more)
-
-### Community 1110 - ".collect"
 Cohesion: 0.12
 Nodes (15): color_of(), is_lib_plane(), points_of(), Actual Point3d objects (unique) that make up obj., (line/border color, fill color) as stored on the object., Draw the real scene on another canvas through a director camera. view: {"eye",…, Shaded tube surface for a CurvedCylinder3d or every bend of a CurvedTorus3d.…, Shaded quads of a Lathe3d. A profile can be open, so the far side shows through… (+7 more)
+
+### Community 1110 - ".poly2d"
+Cohesion: 0.16
+Nodes (7): Draw the real scene on another canvas through a director camera. view: {"eye",…, Distance in front of the camera (same math as project())., Clip a 3D polygon to the part in front of the camera., (depth, flat screen coords) of a 3D polygon cut at the near plane, or None if…, True when a shape lies wholly past one canvas edge (no point making a Tk item)., (depth, x0, y0, x1, y1) of a 3D segment cut at the near plane, or None., Clip a 2D polygon to the canvas (+margin) so huge coords never reach Tk.
 
 ### Community 1111 - "taichi_preview_before_tirotscale.py"
 Cohesion: 0.16
 Nodes (15): Buf, load(), main(), pick(), plane_hit(), taichi_preview.py - fast GPU fly-through of the viewer3d scene (Taichi GGUI).…, Where the ray o + t*d meets the plane through p0 with normal n (None if it…, Fixed-size GPU fields that grow (doubling) when the scene gets bigger. (+7 more)
 
-### Community 1112 - "._paint"
-Cohesion: 0.25
-Nodes (3): Cut / overlap tools draw as dashed wire only (the viewer can't carve faces)., Draw the real scene on another canvas through a director camera. view: {"eye",…, Distance in front of the camera (same math as project()).
+### Community 1112 - ".poly2d"
+Cohesion: 0.16
+Nodes (7): Draw the real scene on another canvas through a director camera. view: {"eye",…, Distance in front of the camera (same math as project())., Clip a 3D polygon to the part in front of the camera., (depth, flat screen coords) of a 3D polygon cut at the near plane, or None if…, True when a shape lies wholly past one canvas edge (no point making a Tk item)., (depth, x0, y0, x1, y1) of a 3D segment cut at the near plane, or None., Clip a 2D polygon to the canvas (+margin) so huge coords never reach Tk.
 
-### Community 1113 - ".collect"
-Cohesion: 0.13
-Nodes (15): center_of(), color_of(), is_lib_plane(), (line/border color, fill color) as stored on the object., Where the camera sits (director camera when one is being drawn)., Draw the real scene on another canvas through a director camera. view: {"eye",…, Shaded tube surface for a CurvedCylinder3d or every bend of a CurvedTorus3d.…, Shaded quads of a Lathe3d. A profile can be open, so the far side shows through… (+7 more)
+### Community 1113 - ".poly2d"
+Cohesion: 0.18
+Nodes (6): Draw the real scene on another canvas through a director camera. view: {"eye",…, Distance in front of the camera (same math as project())., Clip a 3D polygon to the part in front of the camera., (depth, flat screen coords) of a 3D polygon cut at the near plane, or None if…, True when a shape lies wholly past one canvas edge (no point making a Tk item)., (depth, x0, y0, x1, y1) of a 3D segment cut at the near plane, or None.
 
 ### Community 1114 - "warp.cpp"
-Cohesion: 0.04
-Nodes (77): BlackHoleWarp, Center, Inverse_Radius, Inverted, Power, Radius, Radius_Squared, Repeat (+69 more)
+Cohesion: 0.03
+Nodes (93): BasicPattern, DTurbulence(), BasicPattern::BasicPattern(), BlackHoleWarp, Center, Inverse_Radius, Inverted, Power (+85 more)
 
-### Community 1115 - "._load_views"
-Cohesion: 0.20
-Nodes (5): <scene>.views.json beside the active scene - its saved camera snapshots., Snapshot the current 3D camera under a name; it is kept with the scene., Taichi menu: snapshot the PREVIEW's camera (its eye/look came just before this…, Fly the 3D camera back to a saved view., Pick a saved view from a list (used by the Taichi menu).
+### Community 1115 - "._ask"
+Cohesion: 0.08
+Nodes (13): Native menu bar - every toolbar/panel action, grouped. It is the reliable way…, fn() as a one-step job (runs after the jobs already queued)., <scene>.views.json beside the active scene - its saved camera snapshots., Snapshot the current 3D camera under a name; it is kept with the scene., Taichi menu: snapshot the PREVIEW's camera (its eye/look came just before this…, Fly the 3D camera back to a saved view., Pick a saved view from a list (used by the Taichi menu)., F1 / ? : help on whatever is selected, or a named topic. The window is reused… (+5 more)
 
 ### Community 1116 - ".rebuild"
-Cohesion: 0.15
-Nodes (6): fmt(), Recreate e.obj from its CSV row, then replay its transforms instantly., Rebuild tree + combobox choices + grid size, then redraw., Camera director's keys, aims and lights as tree rows (while the director is…, Bends that continue off the end of e: move them rigidly so they stay attached…, Move every object except planes by the Move-by numbers (lift the scene off the…
+Cohesion: 0.12
+Nodes (7): Recreate e.obj from its CSV row, then replay its transforms instantly., Rebuild tree + combobox choices + grid size, then redraw., Camera director's keys, aims and lights as tree rows (while the director is…, One Properties window; it follows the tree selection while open., (Re)build the fields from the selected object's current geometry., Bends that continue off the end of e: move them rigidly so they stay attached…, Lathe tool: edits the selected lathe, or makes a new one.
 
 ### Community 1117 - ".render_all"
 Cohesion: 0.10
@@ -4815,8 +4830,8 @@ Cohesion: 0.14
 Nodes (17): Buf, load(), main(), pick(), plane_hit(), taichi_preview.py - fast GPU fly-through of the viewer3d scene (Taichi GGUI).…, Where the ray o + t*d meets the plane through p0 with normal n (None if it…, 3x3 rotation about a world axis, right-hand rule (same as the library's… (+9 more)
 
 ### Community 1120 - "director3d_before_tracks.py"
-Cohesion: 0.16
-Nodes (10): basis(), default_shot(), director3d.py - the RayTrace Camera Director, inside viewer3d. Camera moves…, Keep the last non-trivial autosave in .bak before overwriting the live file, so…, right, up, fwd for a Z-up world (matches camera_path.camera_basis after the…, An arc sweeping round the front of whatever the viewer is looking at., Cheap re-sample while dragging (no autosave), redraw both views at most ~30x a…, swap() (+2 more)
+Cohesion: 0.14
+Nodes (11): basis(), default_shot(), director3d.py - the RayTrace Camera Director, inside viewer3d. Camera moves…, Keep the last non-trivial autosave in .bak before overwriting the live file, so…, The director camera for one frame, in the form App.draw_through wants., right, up, fwd for a Z-up world (matches camera_path.camera_basis after the…, An arc sweeping round the front of whatever the viewer is looking at., Cheap re-sample while dragging (no autosave), redraw both views at most ~30x a… (+3 more)
 
 ### Community 1121 - "Shape"
 Cohesion: 0.19
@@ -4830,13 +4845,13 @@ Nodes (9): basis(), default_shot(), director3d.py - the RayTrace Camera Director
 Cohesion: 0.10
 Nodes (12): BlackjackGameEngine, Initiates the deal sequence across all active stations., Dealer peeks at hole card: if Blackjack, resolves insurance immediately;…, Encapsulates all casino Blackjack rules, scoring, and state machine transitions., Builds an authentic starter chip rack from the player bankroll., Deducts specific chips from player inventory., Re-synthesizes chip stacks to match total current bankroll., Returns the dynamic hover preview text for the on-table exchange area. (+4 more)
 
-### Community 1124 - ".collect"
-Cohesion: 0.10
-Nodes (35): center_of(), color_of(), cube_faces(), entry_from_obj(), _frame(), hollow_inner(), is_lib_plane(), is_round() (+27 more)
+### Community 1124 - "viewer3d_before_tidrag.py"
+Cohesion: 0.08
+Nodes (55): _box_basis(), build(), center_of(), chunks3(), color_of(), cube_faces(), entry_center(), entry_from_obj() (+47 more)
 
 ### Community 1125 - ".animation_text"
-Cohesion: 0.31
-Nodes (3): app_bg(), Director shot-light dict -> pov_export light spec (spot / fade / shadowless)., One .pov for the whole shot: frame_number picks the camera out of arrays.
+Cohesion: 0.13
+Nodes (7): app_bg(), Director shot-light dict -> pov_export light spec (spot / fade / shadowless)., One .pov for the whole shot: frame_number picks the camera out of arrays., Point slots an item covers: (move index, key) or ("light", index)., A camera key's center is its eye (so it turns in place); the whole shot uses…, (move index, camera key, aim key, fov key) that key pose j is stored in., Called by App._paint: path, handles, lights and the current camera frustum.
 
 ### Community 1126 - "TimelineClip"
 Cohesion: 0.16
@@ -4850,33 +4865,37 @@ Nodes (3): Car, Motorcycle, Vehicle
 Cohesion: 0.18
 Nodes (13): Buf, load(), main(), pick(), taichi_preview.py - fast GPU fly-through of the viewer3d scene (Taichi GGUI).…, Pick a grid of window points (triangles only) and check hit / no-hit against…, Fixed-size GPU fields that grow (doubling) when the scene gets bigger., Distance along the ray o + t*d to each triangle of V (T, 3, 3); inf where it… (+5 more)
 
-### Community 1129 - ".collect"
-Cohesion: 0.12
-Nodes (13): color_of(), (line/border color, fill color) as stored on the object., Where the camera sits (director camera when one is being drawn)., Draw the real scene on another canvas through a director camera. view: {"eye",…, Shaded tube surface for a CurvedCylinder3d or every bend of a CurvedTorus3d.…, Shaded quads of a Lathe3d. A profile can be open, so the far side shows through…, Shaded front faces of a solids3d shape; hard edges where a flat face shows,…, Distance in front of the camera (same math as project()). (+5 more)
+### Community 1129 - "._paint"
+Cohesion: 0.29
+Nodes (3): Draw the real scene on another canvas through a director camera. view: {"eye",…, Distance in front of the camera (same math as project())., Clip a 3D polygon to the part in front of the camera.
 
 ### Community 1130 - "PY102 - Week 3 Master Reference: Algorithmic Complexity, Data Structures & Optimization"
 Cohesion: 0.10
-Nodes (20): 1. Abstract Foundations & Core Theory, 2. Real-World Mental Models & Conceptual Mapping, 5. Python Memory Mechanics, References & Scope, 6. Practical Integration / Mini Case Study, 7. Step-by-Step Code Tracing Challenges & Diagnostics, Analogy 1: The Cafeteria Tray Stack vs. The Ticket Booth Line, Analogy 2: The Street Address Index vs. The Phone Book Hash, Analogy 3: Assembly Line Blueprint vs. Redundant Inspection (Invariant Extraction) (+12 more)
+Nodes (20): 1. Abstract Foundations & Core Theory, 2. Real-World Mental Models & Conceptual Mapping, 3.1 Step Counting and Big O Complexity Classes, 3.2 List vs. Dictionary Search Refactoring, 3.3 Sequential Collections: Stacks (list) vs. Queues (collections.deque), 3.4 Invariant Extraction & Single-Pass Refactoring Patterns, 3. Idiomatic Python Implementation & State Tracing, 5. Python Memory Mechanics, References & Scope (+12 more)
 
 ### Community 1131 - "Vehicle"
 Cohesion: 0.19
 Nodes (3): Car, Motorcycle, Vehicle
 
-### Community 1132 - "map_strategy.py"
-Cohesion: 0.25
-Nodes (11): _adx(), _atr(), generate_signals(), MAPParams, MAPStrategy, DataFrame, Series, MAP — Multi-Period Alignment ============================== Classification :… (+3 more)
+### Community 1132 - ".render_pov"
+Cohesion: 0.10
+Nodes (6): Boxes = where the 3D view is (or the selected director camera key)., World-space forward (view dir), level forward, and right vectors., Two-finger trackpad scroll (Tk 9): vertical swipe zooms., Move the camera toward/away from the target (lens stays the same, no…, The viewer's own camera, so the render frames what you see., Redraw for camera moves. A full redraw of a big scene takes over a second;…
 
 ### Community 1133 - "imagemessagehandler.cpp"
-Cohesion: 0.38
-Nodes (12): Encoding, GetDitherOffset(), POVMSType, SceneData, ViewData, ImageMessageHandler, DrawFilledRectangleSet, DrawPixelBlockSet (+4 more)
+Cohesion: 0.31
+Nodes (13): Encoding, GetDitherOffset(), DitherStrategy, POVMSType, SceneData, ViewData, ImageMessageHandler, DrawFilledRectangleSet (+5 more)
 
 ### Community 1134 - ".eq"
 Cohesion: 0.17
 Nodes (7): eq(a, b) is equivalent to a == b,, __eq__(self, other) is equivalent to self == other,, not_(self, other) is equivalent to not self == other,, __not__(self, other) is equivalent to not self == other,, is_not(self, other) is equivalent to self is not other,, is_none(self) is equivalent to self is None,, is_not_none(self) is equivalent to self is not None,
 
-### Community 1135 - "BasicPattern"
-Cohesion: 0.06
-Nodes (28): AveragePattern, CanMap, HasSpecialTurbulenceHandling, NumDiscreteBlendMapEntries, BasicPattern, CanMap, Clone, Evaluate (+20 more)
+### Community 1135 - "ColourPattern"
+Cohesion: 0.13
+Nodes (13): ColourFunctionPattern, ColourFunctionPattern::ColourFunctionPattern(), HasTransparency, pFn, ColourPattern, CanMap, ColourPattern::ColourPattern(), HasTransparency (+5 more)
+
+### Community 1136 - "TurtleError"
+Cohesion: 0.17
+Nodes (8): Parser, True if the next token begins an expression on line `ln` (for optional…, One command argument of the given kind letter., Exception, Raised for any turtle problem: bad arguments, unknown names, nothing to fill ..., Run one turtle command by name (any alias); returns its value if it has one., do() on the named turtle (the current one is restored afterwards)., TurtleError
 
 ### Community 1137 - ".poly2d"
 Cohesion: 0.21
@@ -4894,25 +4913,25 @@ Nodes (8): 20. Known Issues & Gotchas, Alpaca Rate Limiting, Gateway Read-Only R
 Cohesion: 0.15
 Nodes (10): app_bg(), basis(), default_shot(), director3d.py - the RayTrace Camera Director, inside viewer3d. Camera moves…, Director shot-light dict -> pov_export light spec (spot / fade / shadowless)., One .pov for the whole shot: frame_number picks the camera out of arrays., right, up, fwd for a Z-up world (matches camera_path.camera_basis after the…, An arc sweeping round the front of whatever the viewer is looking at. (+2 more)
 
-### Community 1141 - "GlyphStruct"
-Cohesion: 0.14
-Nodes (13): Contour, GlyphHeader, numContours, xMax, xMin, yMax, yMin, GlyphStruct (+5 more)
+### Community 1141 - "GlyphOutline"
+Cohesion: 0.09
+Nodes (21): BYTE, Contour, GlyphHeader, numContours, xMax, xMin, yMax, yMin (+13 more)
 
 ### Community 1142 - "Code/ray_tracer2.py"
 Cohesion: 0.36
 Nodes (7): get_sphere_texture_color(), hit_sphere(), func, kernel, Calculates ray-sphere intersection. Returns distance t (-1.0 if miss)., Computes UV coordinates from the surface normal and returns a texture color., render()
 
 ### Community 1143 - "BlackjackGameEngine"
-Cohesion: 0.13
-Nodes (10): BlackjackGameEngine, Initiates the deal sequence across all active stations., Encapsulates all casino Blackjack rules, scoring, and state machine transitions., Builds an authentic starter chip rack from the player bankroll., Deducts specific chips from player inventory., Re-synthesizes chip stacks to match total current bankroll., Clears any settled winning/pushing visual chips from previous round so they are…, Places chips onto a specific station's primary betting spot. (+2 more)
+Cohesion: 0.11
+Nodes (11): BlackjackGameEngine, Initiates the deal sequence across all active stations., Encapsulates all casino Blackjack rules, scoring, and state machine transitions., Builds an authentic starter chip rack from the player bankroll., Deducts specific chips from player inventory., Re-synthesizes chip stacks to match total current bankroll., Returns the dynamic hover preview text for the on-table exchange area., Clears any settled winning/pushing visual chips from previous round so they are… (+3 more)
 
 ### Community 1144 - "ray_tracer4.py"
 Cohesion: 0.36
 Nodes (7): hit_sphere(), func, kernel, Calculates ray-sphere intersection. Returns distance t (-1.0 if miss)., Maps sphere surface normals into 2D UV pixels from loaded PNG image., render(), sample_texture()
 
-### Community 1145 - "JuliaPattern"
-Cohesion: 0.11
-Nodes (17): FractalPattern, Clone, EvaluateRaw, exteriorFactor, exteriorType, interiorFactor, interiorType, maxIterations (+9 more)
+### Community 1145 - "is_us_equity_regular_session_now"
+Cohesion: 0.16
+Nodes (19): _is_market_open(), _easter_date(), is_us_equity_market_holiday(), is_us_equity_regular_session_now(), _last_weekday(), _nth_weekday(), _observed(), date (+11 more)
 
 ### Community 1146 - "Gemma Working Prompts"
 Cohesion: 0.25
@@ -4931,8 +4950,8 @@ Cohesion: 0.19
 Nodes (3): app_pov_dir(), Write this shot to <scene>.director.json (POV / Y-up, like a project file) so…, safe_name()
 
 ### Community 1150 - "RuntimeError"
-Cohesion: 0.08
-Nodes (29): RuntimeError, build_prompt(), compact_digest(), installed_ollama_models(), load_digest(), main(), Path, run_ollama() (+21 more)
+Cohesion: 0.12
+Nodes (20): Read a binary PPM pipe, returning dimensions and an iterator of RGB rows., _read_pov_ppm(), RuntimeError, build_prompt(), compact_digest(), installed_ollama_models(), load_digest(), main() (+12 more)
 
 ### Community 1151 - "night_watch_rollup.py"
 Cohesion: 0.50
@@ -4955,12 +4974,12 @@ Cohesion: 0.08
 Nodes (9): DealerHand, PlayerStation, QuickTk Showcase Example 11: Professional Multi-Hand Blackjack on Canvas…, Represents an individual playable hand at a player station. If a station…, Returns (score, is_soft)., Represents one of the 4 physical stations on the table. Can contain 1 hand…, Resets this station back to a single clean hand., Represents the dealer's hand. (+1 more)
 
 ### Community 1156 - ".anim_transform"
-Cohesion: 0.14
-Nodes (10): call(), pivot_point(), Call a library transform. Sphere3d has no _points(), so its center moves., Generator: apply tf in small steps via the library, one frame per step., Apply frac of a transform through the library's own methods., Two-finger trackpad scroll (Tk 9): vertical swipe zooms., World position of the pivot a transform turns around., run_tf() (+2 more)
+Cohesion: 0.29
+Nodes (4): pivot_point(), Generator: apply tf in small steps via the library, one frame per step., World position of the pivot a transform turns around., tf_text()
 
-### Community 1157 - ".anim_transform"
-Cohesion: 0.20
-Nodes (8): call(), pivot_point(), Call a library transform. Sphere3d has no _points(), so its center moves., Generator: apply tf in small steps via the library, one frame per step., Apply frac of a transform through the library's own methods., World position of the pivot a transform turns around., run_tf(), scale_obj()
+### Community 1157 - "fmt"
+Cohesion: 0.21
+Nodes (6): fmt(), pivot_point(), Move every object except planes by the Move-by numbers (lift the scene off the…, Generator: apply tf in small steps via the library, one frame per step., World position of the pivot a transform turns around., tf_text()
 
 ### Community 1158 - "CrackleCellCoord"
 Cohesion: 0.18
@@ -4982,37 +5001,37 @@ Nodes (9): _generate_tone(), init_audio(), play_alert(), _play_pattern(), alert_
 Cohesion: 0.17
 Nodes (7): eq(a, b) is equivalent to a == b,, __eq__(self, other) is equivalent to self == other,, not_(self, other) is equivalent to not self == other,, __not__(self, other) is equivalent to not self == other,, is_not(self, other) is equivalent to self is not other,, is_none(self) is equivalent to self is None,, is_not_none(self) is equivalent to self is not None,
 
-### Community 1163 - "GenericTurbulenceWarp"
-Cohesion: 0.14
-Nodes (11): ClassicTurbulence, handledByPattern, GenericTurbulenceWarp, Clone, Lambda, Octaves, Omega, Turbulence (+3 more)
+### Community 1163 - ".dir_item"
+Cohesion: 0.15
+Nodes (7): The selected director tree item (iid), or None., e plus its group mates (e first) when group mode is on, else just e., Middle of the box around the members' centers (one object: its own center)., Animate tf on entry e (and its group), then store it under each object and save., After a panel edit of a director item: refresh Center-to and report., Look at it: swing the 3D view to center on the selection (any object or…, Rotate a director item's points (same right-hand rule as the library's…
 
 ### Community 1164 - "Manipulate_files"
 Cohesion: 0.24
 Nodes (5): main(), Manipulate_files, Recursively search for files with the specified filename in the given…, List the contents of the specified directory. Returns: list: A list of the…, Write the output to the specified file or stdout. Args: inp_str (str): The…
 
 ### Community 1165 - "Session"
-Cohesion: 0.15
-Nodes (11): CmdError, _pivot(), Exception, An in-memory scene the commands build. Pure data + viewer3d's builders., build + replay transforms (the GUI App.rebuild without the GUI / twins)., A command that could not be carried out (reported per line, not fatal to a…, A rotate/scale pivot token -> 'center' | 'origin' | (x,y,z)., Session (+3 more)
+Cohesion: 0.08
+Nodes (25): _box_nums(), _center_xyz(), CmdError, CmdReport, CmdResult, _cube_nums(), _isnum(), main() (+17 more)
 
-### Community 1166 - "TradeReportTable"
-Cohesion: 0.22
-Nodes (5): Only this main-thread callback creates windows or changes widgets., Use exclusive creation: even a filename collision cannot overwrite. rows may be…, Keep this window's data in its own widgets and callback closures., Match the legacy report's exclusions, precision and sign colors., TradeReportTable
+### Community 1166 - ".render_pov"
+Cohesion: 0.11
+Nodes (7): call(), Call a library transform. Sphere3d has no _points(), so its center moves., World-space forward (view dir), level forward, and right vectors., Two-finger trackpad scroll (Tk 9): vertical swipe zooms., Move the camera toward/away from the target (lens stays the same, no…, The viewer's own camera, so the render frames what you see., Redraw for camera moves. A full redraw of a big scene takes over a second;…
 
 ### Community 1167 - ".eq"
 Cohesion: 0.17
 Nodes (7): eq(a, b) is equivalent to a == b,, __eq__(self, other) is equivalent to self == other,, not_(self, other) is equivalent to not self == other,, __not__(self, other) is equivalent to not self == other,, is_not(self, other) is equivalent to self is not other,, is_none(self) is equivalent to self is None,, is_not_none(self) is equivalent to self is not None,
 
 ### Community 1168 - "MLSignalScorer"
-Cohesion: 0.13
-Nodes (11): MLSignalScorer, ndarray, Build training dataset from closed trade history., Train (or retrain) the Random Forest on all closed trade history. Called by the…, Return an enhanced signal score blending rule-based and ML scores. Early stage…, Return ML system status for dashboard display., Convert value to float, substituting default for None or unconvertible values.…, Random Forest model trained on your actual trade outcomes. Features: RSI, MACD… (+3 more)
+Cohesion: 0.14
+Nodes (10): MLSignalScorer, ndarray, Build training dataset from closed trade history., Train (or retrain) the Random Forest on all closed trade history. Called by the…, Return ML system status for dashboard display., Convert value to float, substituting default for None or unconvertible values.…, Random Forest model trained on your actual trade outcomes. Features: RSI, MACD…, Load previously trained model if it exists. (+2 more)
 
 ### Community 1169 - "CS101 - Week 3 Master Reference: Decisions and Loops in Python"
 Cohesion: 0.11
-Nodes (17): 2. Real-World Mental Models & Conceptual Mapping, 5. Python Memory Mechanics, References & Scope, 6. Practical Integration / Mini Case Study, Analogy 1: The Railroad Switch Track (Decision Chains & "First True Wins"), Analogy 2: The Cashier Scanning Belt (Counters vs. Accumulators), Analogy 3: Physical Tickets vs. Seat Numbers (Value == vs. Identity is), ASCII Memory Architecture Diagram, Comprehensive Multi-Step Script: Automated E-Commerce Order Processor (+9 more)
+Nodes (19): 2. Real-World Mental Models & Conceptual Mapping, 4. Defensive Programming & Common Traps, 5. Python Memory Mechanics, References & Scope, 6. Practical Integration / Mini Case Study, Analogy 1: The Railroad Switch Track (Decision Chains & "First True Wins"), Analogy 2: The Cashier Scanning Belt (Counters vs. Accumulators), Analogy 3: Physical Tickets vs. Seat Numbers (Value == vs. Identity is), ASCII Memory Architecture Diagram (+11 more)
 
-### Community 1171 - "scalp_master.py"
+### Community 1171 - "BacktestRunContext"
 Cohesion: 0.16
-Nodes (16): _calc_adx(), _calc_vwap(), get_symbol_params(), _load_params_file(), log_trade_result(), DataFrame, scalp_master.py — Strategy 5: Scalp Master Trading Bot v2 High-frequency…, Return current SL/TP params for a symbol. Priority: learned params on disk →… (+8 more)
+Nodes (16): BacktestRunContext, clear_cancel(), Isolated cancel state for one backtest run. Two contexts never share an…, Signal the running backtest to stop at the next cancel checkpoint. Cancels the…, Reset the default context's cancel flag — call at the start of every new…, request_cancel(), main(), _make_synthetic_df() (+8 more)
 
 ### Community 1173 - "._snap_key"
 Cohesion: 0.12
@@ -5023,24 +5042,24 @@ Cohesion: 0.26
 Nodes (7): deserialize(), main(), serialize(), User, deserialize(), main(), serialize()
 
 ### Community 1175 - "boolmesh.py"
-Cohesion: 0.10
-Nodes (23): _array(), available(), BoolError, Exception, boolmesh.py - real mesh booleans (combine / cut / overlap / hollow / twin) for…, Raised when a boolean (CSG) operation cannot be done., Return True if the manifold3d library loaded, so booleans can run., (T, 3, 3) from [(a, b, c, n), ...] or an array already in that shape. (+15 more)
+Cohesion: 0.07
+Nodes (27): _array(), available(), BoolError, Exception, boolmesh.py - real mesh booleans (combine / cut / overlap / hollow / twin) for…, Raised when a boolean (CSG) operation cannot be done., Return True if the manifold3d library loaded, so booleans can run., (T, 3, 3) from [(a, b, c, n), ...] or an array already in that shape. (+19 more)
 
 ### Community 1176 - "num"
-Cohesion: 0.17
-Nodes (7): num(), _pivot_fields(), Number -> short CSV text., (Re)build the fields from the selected object's current geometry., The viewer's own camera, so the render frames what you see., save_scene(), tf_to_row()
+Cohesion: 0.20
+Nodes (6): num(), _pivot_fields(), Number -> short CSV text., The viewer's own camera, so the render frames what you see., save_scene(), tf_to_row()
 
 ### Community 1177 - "center_of"
 Cohesion: 0.24
 Nodes (6): center_of(), pivot_point(), Middle of the box around the members' centers (one object: its own center)., Generator: apply tf in small steps via the library, one frame per step., World position of the pivot a transform turns around., tf_text()
 
 ### Community 1178 - "3dViewerApp/director3d.py"
-Cohesion: 0.21
-Nodes (8): basis(), blank_key(), director3d.py - the RayTrace Camera Director, inside viewer3d. Camera moves…, Cheap re-sample while dragging (no autosave), redraw both views at most ~30x a…, right, up, fwd for a Z-up world (matches camera_path.camera_basis after the…, swap(), swap_shot(), unit()
+Cohesion: 0.17
+Nodes (9): basis(), blank_key(), director3d.py - the RayTrace Camera Director, inside viewer3d. Camera moves…, The director camera for one frame, in the form App.draw_through wants., Cheap re-sample while dragging (no autosave), redraw both views at most ~30x a…, right, up, fwd for a Z-up world (matches camera_path.camera_basis after the…, swap(), swap_shot() (+1 more)
 
-### Community 1179 - "viewer3d_before_sky.py"
-Cohesion: 0.04
-Nodes (95): _bend_samples(), bool_need(), bool_scene(), _box_basis(), build(), center_of(), chunks3(), color_of() (+87 more)
+### Community 1179 - ".collect"
+Cohesion: 0.07
+Nodes (49): _bend_samples(), _box_basis(), center_of(), color_of(), cube_faces(), entry_from_obj(), _frame(), hollow_inner() (+41 more)
 
 ### Community 1180 - "SolitaireDragTests"
 Cohesion: 0.14
@@ -5050,9 +5069,9 @@ Nodes (3): card(), ResetDeck, SolitaireDragTests
 Cohesion: 0.32
 Nodes (5): Buf, load(), main(), taichi_preview.py - fast GPU fly-through of the viewer3d scene (Taichi GGUI).…, Fixed-size GPU fields that grow (doubling) when the scene gets bigger.
 
-### Community 1182 - "num"
-Cohesion: 0.18
-Nodes (8): num(), _pivot_fields(), Number -> short CSV text., One Properties window; it follows the tree selection while open., (Re)build the fields from the selected object's current geometry., Lathe tool: edits the selected lathe, or makes a new one., save_scene(), tf_to_row()
+### Community 1182 - "Entry"
+Cohesion: 0.10
+Nodes (13): Entry, load_scene(), num(), parse_row(), _pivot_fields(), _pivot_from(), Number -> short CSV text., One Properties window; it follows the tree selection while open. (+5 more)
 
 ### Community 1183 - "Breakout scanner pipeline"
 Cohesion: 0.18
@@ -5100,23 +5119,23 @@ Nodes (6): convert(), main(), def2lambda.py - show the lambda version of simple 
 
 ### Community 1196 - "CS101 - Week 3 Master Reference: Decisions and Loops in Python"
 Cohesion: 0.11
-Nodes (19): 2. Real-World Mental Models & Conceptual Mapping, 4. Defensive Programming & Common Traps, 5. Python Memory Mechanics, References & Scope, 6. Practical Integration / Mini Case Study, Analogy 1: The Railroad Switch Track (Decision Chains & "First True Wins"), Analogy 2: The Cashier Scanning Belt (Counters vs. Accumulators), Analogy 3: Physical Tickets vs. Seat Numbers (Value == vs. Identity is), ASCII Memory Architecture Diagram (+11 more)
+Nodes (17): 2. Real-World Mental Models & Conceptual Mapping, 5. Python Memory Mechanics, References & Scope, 6. Practical Integration / Mini Case Study, Analogy 1: The Railroad Switch Track (Decision Chains & "First True Wins"), Analogy 2: The Cashier Scanning Belt (Counters vs. Accumulators), Analogy 3: Physical Tickets vs. Seat Numbers (Value == vs. Identity is), ASCII Memory Architecture Diagram, Comprehensive Multi-Step Script: Automated E-Commerce Order Processor (+9 more)
 
 ### Community 1197 - "CS101 - Week 4 Master Reference: Foundations of Software Engineering & The Full Development Pipeline"
-Cohesion: 0.13
-Nodes (15): 3. Idiomatic Python Implementation & State Tracing, 4. Defensive Programming & Common Traps, 5. Python Memory Mechanics, References & Scope, 6. Practical Integration / Mini Case Study, CS101 - Week 4 Master Reference: Foundations of Software Engineering & The Full Development Pipeline, Dynamic Typing, Variable Binding, and Namespace Mapping, Memory Visualization Diagram, Table of Contents (+7 more)
+Cohesion: 0.11
+Nodes (18): 1. Abstract Foundations & Core Theory, 1. Specification & The Four Pillars ("Thinking Before Typing"), 2. Acceptance Criteria & Definition of "Done", 3. Idiomatic Python Implementation & State Tracing, 3. Pseudocode: The Plain-Language Recipe, 4. Incremental Implementation & Micro-Verification Loops, 5. Pipeline Integration & Helper Function Orchestration, 5. Python Memory Mechanics, References & Scope (+10 more)
 
-### Community 1198 - "num"
-Cohesion: 0.21
-Nodes (5): num(), _pivot_fields(), Number -> short CSV text., The viewer's own camera, so the render frames what you see., save_scene()
+### Community 1198 - "QualityFlags"
+Cohesion: 0.10
+Nodes (19): QualityFlags, ambientOnly, areaLights, media, normals, photons, quickColour, radiosity (+11 more)
 
 ### Community 1199 - "Contrarian backtest: October 19, 2026 crypto breakout trades"
 Cohesion: 0.22
 Nodes (8): Actual outcome, October 19, 2026 (crypto breakout_scanner), Contrarian backtest: October 19, 2026 crypto breakout trades, Data note, Inverted replay (same trades, directions flipped), Live trading is unchanged, Reading the result honestly, What changed in the repository (main branch), What was tested
 
-### Community 1200 - "vfedisplay.cpp"
-Cohesion: 0.19
-Nodes (7): DrawPixel, RGBA8, vfeDisplay::DrawFilledRectangle(), vfeDisplay::DrawPixel(), vfeDisplay::DrawPixelBlock(), vfeDisplay::DrawRectangleFrame(), vfeDisplay::vfeDisplay()
+### Community 1200 - "vdmr_strategy.py"
+Cohesion: 0.18
+Nodes (16): backtest(), fetch_ohlcv_ccxt(), generate_signals(), print_stats(), DataFrame, Series, VDMR — Velocity-Deceleration Mean Reversion…, Minimal event-driven backtest. Returns (trades, equity_curve). commission_pct… (+8 more)
 
 ### Community 1201 - "num"
 Cohesion: 0.47
@@ -5146,9 +5165,9 @@ Nodes (3): Circle, PositiveNumber, Square
 Cohesion: 0.20
 Nodes (3): list, Stack, StackInheritance
 
-### Community 1208 - "._paint"
+### Community 1208 - ".poly2d"
 Cohesion: 0.18
-Nodes (5): Draw the real scene on another canvas through a director camera. view: {"eye",…, Distance in front of the camera (same math as project())., Clip a 3D polygon to the part in front of the camera., True when a shape lies wholly past one canvas edge (no point making a Tk item)., (depth, x0, y0, x1, y1) of a 3D segment cut at the near plane, or None.
+Nodes (6): Draw the real scene on another canvas through a director camera. view: {"eye",…, Distance in front of the camera (same math as project())., Clip a 3D polygon to the part in front of the camera., (depth, flat screen coords) of a 3D polygon cut at the near plane, or None if…, True when a shape lies wholly past one canvas edge (no point making a Tk item)., (depth, x0, y0, x1, y1) of a 3D segment cut at the near plane, or None.
 
 ### Community 1210 - "bubble_sort.py"
 Cohesion: 0.70
@@ -5163,8 +5182,8 @@ Cohesion: 0.17
 Nodes (5): Write this shot to <scene>.director.json (POV / Y-up, like a project file) so…, safe_name(), Registers a custom handler when the user clicks the OS window close (X) button.…, main(), Quick standalone test — connects to Tradovate demo WS and shows raw server…
 
 ### Community 1214 - ".run_script"
-Cohesion: 0.09
-Nodes (7): fn() as a one-step job (runs after the jobs already queued)., Cut / overlap tools draw as dashed wire only (the viewer can't carve faces)., Run path as __main__, capture prints, record transforms, harvest objects., Hide objects that are building blocks (same instance) of another harvested…, Job after a preview drag's move: tell the preview it's done (it stops drawing…, Do what was done in the preview window: PICK <iid> set|add selects it in the…, tf_text()
+Cohesion: 0.14
+Nodes (6): pivot_point(), Run path as __main__, capture prints, record transforms, harvest objects., Hide objects that are building blocks (same instance) of another harvested…, World position of the pivot a transform turns around., Generator: apply tf in small steps via the library, one frame per step., tf_text()
 
 ### Community 1215 - "C"
 Cohesion: 0.23
@@ -5178,13 +5197,13 @@ Nodes (5): Keep the last non-trivial autosave in .bak before overwriting the liv
 Cohesion: 0.16
 Nodes (13): ConditionReport, MarketCondition, MarketConditionDetector, DataFrame, Enum, Series, ============================================================= MARKET CONDITION…, Bollinger Band width as fraction of mid band. (+5 more)
 
-### Community 1218 - "PyMag"
-Cohesion: 0.29
-Nodes (3): PyMag, pyrun(), Standalone: makes its own root and runs the loop. From another Tk app: pass…
+### Community 1218 - ".position"
+Cohesion: 0.09
+Nodes (10): PyMag, Standalone: makes its own root and runs the loop. From another Tk app: pass…, run_magnifyer(), Toggle the magnifier window., PyMag, pyrun(), Standalone: makes its own root and runs the loop. From another Tk app: pass…, PyMag (+2 more)
 
-### Community 1219 - "PyMag"
-Cohesion: 0.29
-Nodes (3): PyMag, pyrun(), Standalone: makes its own root and runs the loop. From another Tk app: pass…
+### Community 1219 - "get_chart_data"
+Cohesion: 0.13
+Nodes (20): _chart_bars_alpaca(), _chart_bars_coinbase(), _chart_bars_ibkr(), _chart_bars_kraken(), _chart_bars_tradovate(), _chart_bars_yfinance(), _chart_open_positions_for_symbol(), _contract_root() (+12 more)
 
 ### Community 1220 - "Director"
 Cohesion: 0.14
@@ -5203,8 +5222,8 @@ Cohesion: 0.29
 Nodes (7): deserialize(), main(), serialize(), Language, NamedTuple, StrEnum, User
 
 ### Community 1225 - "Skeleton"
-Cohesion: 0.19
-Nodes (3): Hyperskeleton, Lich, Skeleton
+Cohesion: 0.16
+Nodes (4): Hyperskeleton, Lich, Raptor, Skeleton
 
 ### Community 1226 - "Entry"
 Cohesion: 0.21
@@ -5234,6 +5253,10 @@ Nodes (10): basis(), blank_key(), default_shot(), director3d.py - the RayTrace C
 Cohesion: 0.47
 Nodes (5): complex_sqr(), main(), paint(), func, kernel
 
+### Community 1233 - ".poly2d"
+Cohesion: 0.16
+Nodes (7): Draw the real scene on another canvas through a director camera. view: {"eye",…, Distance in front of the camera (same math as project())., Clip a 3D polygon to the part in front of the camera., (depth, flat screen coords) of a 3D polygon cut at the near plane, or None if…, True when a shape lies wholly past one canvas edge (no point making a Tk item)., (depth, x0, y0, x1, y1) of a 3D segment cut at the near plane, or None., Clip a 2D polygon to the canvas (+margin) so huge coords never reach Tk.
+
 ### Community 1234 - ".draw_in_viewer"
 Cohesion: 0.25
 Nodes (3): Point slots an item covers: (move index, key) or ("light", index)., A camera key's center is its eye (so it turns in place); the whole shot uses…, Called by App._paint: path, handles, lights and the current camera frustum.
@@ -5259,16 +5282,16 @@ Cohesion: 0.12
 Nodes (17): 7. Step-by-Step Code Tracing Challenges & Diagnostics, Challenge A: Stack Undo-Redo & Double-Pop Trace, Challenge B: Dual-Ended List Queue Manipulation, Challenge C: High-Performance collections.deque Trace, Challenge D: Function Scope & Mutable Reference Side-Effect Trace, Code Snippet, Code Snippet, Code Snippet (+9 more)
 
 ### Community 1241 - "run_tf"
-Cohesion: 0.17
-Nodes (9): call(), pivot_point(), Call a library transform. Sphere3d has no _points(), so its center moves., Apply frac of a transform through the library's own methods., World position of the pivot a transform turns around., Generator: apply tf in small steps via the library, one frame per step., Two-finger trackpad scroll (Tk 9): vertical swipe zooms., run_tf() (+1 more)
+Cohesion: 0.09
+Nodes (20): call(), load_scene(), _n12(), _net_steps(), parse_row(), _pivot_from(), Call a library transform. Sphere3d has no _points(), so its center moves., Apply frac of a transform through the library's own methods. (+12 more)
 
 ### Community 1243 - "test"
 Cohesion: 0.11
-Nodes (25): test(), main(), main(), _make_oscillating_df(), _make_volatile_btc_df(), BMR-357 no-live-state test — backtester parity patch step 4…, Run one backtest with core.candle_manager.candle_manager.get() monkeypatched to…, Report §5 item 2's exact test: backtest a non-BTC symbol twice with different… (+17 more)
+Nodes (26): test(), main(), main(), _make_oscillating_df(), _make_volatile_btc_df(), BMR-357 no-live-state test — backtester parity patch step 4…, Run one backtest with core.candle_manager.candle_manager.get() monkeypatched to…, Report §5 item 2's exact test: backtest a non-BTC symbol twice with different… (+18 more)
 
 ### Community 1244 - ".dir_item"
-Cohesion: 0.11
-Nodes (8): The selected director tree item (iid), or None., Animate tf on entry e (and its group), then store it under each object and…, After a panel edit of a director item: refresh Center-to and report., Boxes = where the 3D view is (or the selected director camera key)., Stand at Eye looking at Look at with that FOV., Selected director camera key = Eye / Look at / FOV boxes., A camera key straight from the Taichi view (sent as CMD cam just before this).…, Rotate a director item's points (same right-hand rule as the library's…
+Cohesion: 0.13
+Nodes (8): bbox(), The selected director tree item (iid), or None., Animate tf on entry e (and its group), then store it under each object and…, After a panel edit of a director item: refresh Center-to and report., Move the 2nd, 3rd... picked objects (or groups) onto the first one picked., Selected director camera key = Eye / Look at / FOV boxes., Rotate a director item's points (same right-hand rule as the library's…, (low corner, high corner) around the entries' objects and twins.
 
 ### Community 1245 - ".truth"
 Cohesion: 0.25
@@ -5278,9 +5301,9 @@ Nodes (5): truth(self) is equivalent to self == self,, inv(self) is equivalent t
 Cohesion: 0.29
 Nodes (7): T, T1, T2, T3, SafeSignedProduct(), SafeUnsignedProduct(), T4
 
-### Community 1247 - "stbi__load_main"
-Cohesion: 0.16
-Nodes (26): stbi__png, stbi__uint32, stbi__bitcount(), stbi__bmp_load(), stbi__compute_transparency(), stbi__convert_format(), stbi__create_png_image(), stbi__create_png_image_raw() (+18 more)
+### Community 1247 - "stbi__malloc"
+Cohesion: 0.23
+Nodes (16): stbi__png, stbi__pngchunk, stbi__uint32, stbi__compute_transparency(), stbi__convert_format(), stbi__create_png_image(), stbi__create_png_image_raw(), stbi__de_iphone() (+8 more)
 
 ### Community 1248 - "7. Step-by-Step Code Tracing Challenges & Diagnostics"
 Cohesion: 0.12
@@ -5323,8 +5346,8 @@ Cohesion: 0.40
 Nodes (3): Frame, Tk, Constructs clip, transition, and overlay inspector controls.
 
 ### Community 1260 - "AssetManager"
-Cohesion: 0.22
-Nodes (7): AssetManager, Image, PhotoImage, Manages loading, pre-scaling, rotating, and caching of playing cards and poker…, Loads and pre-renders all graphical assets., Calculates a 3D horizontal card flip transform (0.0 to 1.0)., Creates a modern 3D casino poker chip with edge notches, ring inlays, and…
+Cohesion: 0.16
+Nodes (9): AssetManager, Image, PhotoImage, Widget, Manages loading, pre-scaling, rotating, and caching of playing cards and poker…, Loads and pre-renders all graphical assets., Calculates a 3D horizontal card flip transform (0.0 to 1.0)., Creates a modern 3D casino poker chip with edge notches, ring inlays, and… (+1 more)
 
 ### Community 1261 - "7. Step-by-Step Code Tracing Challenges & Diagnostics"
 Cohesion: 0.12
@@ -5358,13 +5381,13 @@ Nodes (4): bbox(), Move the 2nd, 3rd... picked objects (or groups) onto the firs
 Cohesion: 0.31
 Nodes (10): flip_direction(), main(), money(), print_summary(), Actual vs inverted summary for aggregate groups. Flipping a group swaps its…, Mirror the receiver's flip: long -> short, short -> long., Actual vs inverted summary for a list of per-trade rows., summarize_groups() (+2 more)
 
-### Community 1269 - ".draw_in_viewer"
-Cohesion: 0.25
-Nodes (3): Point slots an item covers: (move index, key) or ("light", index)., A camera key's center is its eye (so it turns in place); the whole shot uses…, Called by App._paint: path, handles, lights and the current camera frustum.
+### Community 1269 - "RadiosityCache"
+Cohesion: 0.13
+Nodes (19): BlockPool, Path, BlockPool, MathColour, OStream, RadiosityCache, AcquireBlockPool, blockPools (+11 more)
 
-### Community 1271 - ".sel_entry"
-Cohesion: 0.11
-Nodes (10): entry_center(), The selected director tree item (iid), or None., Rebuild the ObjGroup3d lists from the entries' group tags (objects get re-made…, e plus its group mates (e first) when group mode is on, else just e., Middle of the box around the members' centers (one object: its own center)., Animate tf on entry e (and its group), then store it under each object and save., After a panel edit of a director item: refresh Center-to and report., Look at it: swing the 3D view to center on the selection (any object or… (+2 more)
+### Community 1271 - ".dir_item"
+Cohesion: 0.12
+Nodes (9): entry_center(), The selected director tree item (iid), or None., e plus its group mates (e first) when group mode is on, else just e., Middle of the box around the members' centers (one object: its own center)., Animate tf on entry e (and its group), then store it under each object and save., After a panel edit of a director item: refresh Center-to and report., Look at it: swing the 3D view to center on the selection (any object or…, Rotate a director item's points (same right-hand rule as the library's… (+1 more)
 
 ### Community 1272 - "._snap_key"
 Cohesion: 0.12
@@ -5430,9 +5453,9 @@ Nodes (6): AudioTrack, Movie Maker Suite for tkray_tracer. A full-featured non-l
 Cohesion: 0.54
 Nodes (6): deserialize(), main(), serialize(), safe_dump(), safe_load(), sign()
 
-### Community 1290 - ".refresh"
-Cohesion: 0.14
-Nodes (6): Recreate e.obj from its CSV row, then replay its transforms instantly., Rebuild tree + combobox choices + grid size, then redraw., One Properties window; it follows the tree selection while open., (Re)build the fields from the selected object's current geometry., Bends that continue off the end of e: move them rigidly so they stay attached…, Move every object except planes by the Move-by numbers (lift the scene off the…
+### Community 1290 - "Entry"
+Cohesion: 0.13
+Nodes (4): Entry, One Properties window; it follows the tree selection while open., (Re)build the fields from the selected object's current geometry., World-space forward (view dir), level forward, and right vectors.
 
 ### Community 1291 - "fastapi-rest-api/main.py"
 Cohesion: 0.36
@@ -5450,9 +5473,9 @@ Nodes (16): 1. Abstract Foundations & Core Theory, 1. The Spreadsheet Table vs. 
 Cohesion: 0.12
 Nodes (16): 1. Abstract Foundations & Core Theory, 1. The Spreadsheet Table vs. The Labeled Storage Bins, 2. Real-World Mental Models & Conceptual Mapping, 2. The Linear Grid Search vs. The Phonebook Index, 3. The Conveyor Belt Assembly Line (Functional Pipelines & Helpers), 5. Python Memory Mechanics, References & Scope, 6. Practical Integration / Mini Case Study, Composite Structures as Reference Containers (+8 more)
 
-### Community 1334 - ".fit_view"
-Cohesion: 0.18
-Nodes (5): bbox(), Move the 2nd, 3rd... picked objects (or groups) onto the first one picked., Widest side of the box around every object except infinite planes., Canvas size in pixels. In Taichi mode the viewport isn't shown, so winfo_* is 1…, (low corner, high corner) around the entries' objects and twins.
+### Community 1334 - ".apply_material_to_element"
+Cohesion: 0.14
+Nodes (7): Finds the index of the parsed scene element enclosing the text cursor position., When text cursor moves, automatically select enclosing element in tree and…, Draws top-down (X-Z plane) positions of cameras, lights, and objects., Debounces preview rendering so rapid typing/nudges don't spam or queue up stale…, Finds keywords (like 'texture', 'pigment', 'finish', 'interior') and cleanly…, Applies a texture/material block directly into the selected scene element., SceneElement
 
 ### Community 1336 - "PlayerWeapons"
 Cohesion: 0.20
@@ -5477,6 +5500,10 @@ Nodes (6): hit_sphere(), f32, func, kernel, render(), sample_texture()
 ### Community 1346 - ".index"
 Cohesion: 0.33
 Nodes (4): indexOf(self, other) is equivalent to self.index(other),, __indexOf__(self, other) is equivalent to self.index(other),, index(self, other) is equivalent to self[other],, __index__(self, other) is equivalent to self[other],
+
+### Community 1347 - "test_metrics.py"
+Cohesion: 0.16
+Nodes (15): main(), main(), main(), _mock_gate_alert(), Deterministic tests for core/metrics.py (Patch A telemetry). Covers: counter…, Defensive backstop: even if gate_failure() unexpectedly raises (a coding error,…, The corrected retry semantics, the crux of this fix: a FAILED delivery…, test_alert_gate_failure_always_counts_and_logs_even_when_delivery_fails() (+7 more)
 
 ### Community 1349 - "Read"
 Cohesion: 0.16
@@ -5542,9 +5569,9 @@ Nodes (3): ge(a, b) is equivalent to a >= b,, __ge__(self, other) is equivalent 
 Cohesion: 0.40
 Nodes (3): route, User, view_users()
 
-### Community 1377 - "num"
+### Community 1377 - "._switch_scene"
 Cohesion: 0.10
-Nodes (12): num(), _pivot_fields(), Number -> short CSV text., Note the active scene path so the next launch reopens this same file., Make `path` the active file: autosave, undo and the tree header all follow it…, <scene>.director.json beside the active scene file - where its camera work…, On scene save, keep the Camera Director's shot beside the scene so saving a…, If this scene has camera work saved beside it and the Director is open, load it. (+4 more)
+Nodes (9): Note the active scene path so the next launch reopens this same file., Make `path` the active file: autosave, undo and the tree header all follow it…, <scene>.director.json beside the active scene file - where its camera work…, On scene save, keep the Camera Director's shot beside the scene so saving a…, If this scene has camera work saved beside it and the Director is open, load it., Save to a .csv of your choosing AND switch to working in it (autosave + undo…, A camera key straight from the Taichi view (sent as CMD cam just before this).…, The Camera Director, opening it if needed (its edits refresh the Taichi… (+1 more)
 
 ### Community 1379 - "dependencies"
 Cohesion: 0.50
@@ -5562,9 +5589,9 @@ Nodes (3): deserialize(), main(), serialize()
 Cohesion: 0.83
 Nodes (3): deserialize_custom(), main(), serialize_custom()
 
-### Community 1398 - "gpu_particle_burst.py"
-Cohesion: 0.25
-Nodes (4): Burst, MyWindow, Example showing how to create particle explosions via the GPU., Track for each burst.
+### Community 1398 - "._on_mouse_double_click"
+Cohesion: 0.12
+Nodes (9): (pile, index) of the card drawn on top at the point, or None., Every pile under the point, topmost first., Start dragging the clicked card (and anything on top of it)., Drop on the first pile under the pointer that accepts the cards., Double-click the deck to deal, or a card to send it somewhere legal., Right-click the deck to deal., May the player pick up pile[index:]? The default follows pile.grab and needs…, The deck was clicked: deal from it. Call self.save_undo() first. (+1 more)
 
 ### Community 1399 - "cloudshadow.py"
 Cohesion: 0.33
@@ -5574,29 +5601,33 @@ Nodes (8): _fbm(), ground_shadow(), _hash(), layer_cover(), Cloud-layer ground s
 Cohesion: 0.67
 Nodes (3): 2026-06-24 - Alpaca Cash Split-Brain, 2026-06-24 - Stock Scan Overlap, Case Studies Already Found
 
-### Community 1403 - ".attrgetter"
-Cohesion: 0.27
-Nodes (4): attrgetter(self, attr) is equivalent to getattr(self, attr),, __attrgetter__(self, attr) is equivalent to getattr(self, attr),, matmul(self, other) is equivalent to self @ other,, __matmul__(self, other) is equivalent to self @ other,
+### Community 1404 - "stbi__malloc"
+Cohesion: 0.23
+Nodes (16): stbi__png, stbi__pngchunk, stbi__uint32, stbi__compute_transparency(), stbi__convert_format(), stbi__create_png_image(), stbi__create_png_image_raw(), stbi__de_iphone() (+8 more)
 
-### Community 1404 - "stbi__load_main"
+### Community 1407 - ".changed"
 Cohesion: 0.14
-Nodes (28): stbi__png, stbi__uint32, stbi__bitcount(), stbi__bmp_load(), stbi__bmp_test(), stbi__bmp_test_raw(), stbi__compute_transparency(), stbi__convert_format() (+20 more)
+Nodes (6): After any edit: re-sample, redraw both views, remember the shot., Write one point and keep neighbouring moves joined (start of i == end of i-1)., Frame index of every key pose: start of move 1, then the end of each move., (move index, camera key, aim key, fov key) that key pose j is stored in., Jump the preview to the key pose nearest the current frame and return its ref., Move the grabbed point with the mouse in the 3D view's screen plane (Shift:…
 
-### Community 1407 - "._snap_key"
-Cohesion: 0.18
-Nodes (4): Frame index of every key pose: start of move 1, then the end of each move., (move index, camera key, aim key, fov key) that key pose j is stored in., Jump the preview to the key pose nearest the current frame and return its ref., Main-view mouse move: ring + hand cursor over anything draggable.
+### Community 1408 - "radiosity.h"
+Cohesion: 0.11
+Nodes (17): ot_block_struct, ot_id_struct, ot_node_struct, Path, RadiosityRecursionSettings, errorBoundFactor, maxErrorBound, maxReuseFactor (+9 more)
 
-### Community 1409 - "fmt"
-Cohesion: 0.17
-Nodes (5): fmt(), e plus its group mates (e first) when group mode is on, else just e., Middle of the box around the members' centers (one object: its own center)., Animate tf on entry e (and its group), then store it under each object and save., Move every object except planes by the Move-by numbers (lift the scene off the…
+### Community 1409 - ".sel_entry"
+Cohesion: 0.14
+Nodes (7): fmt(), (Re)build the fields from the selected object's current geometry., e plus its group mates (e first) when group mode is on, else just e., Middle of the box around the members' centers (one object: its own center)., Animate tf on entry e (and its group), then store it under each object and save., Move every object except planes by the Move-by numbers (lift the scene off the…, tf_text()
 
-### Community 1413 - ".dir_item"
-Cohesion: 0.09
-Nodes (11): The selected director tree item (iid), or None., Middle of the box around the members' centers (one object: its own center)., Animate tf on entry e (and its group), then store it under each object and…, After a panel edit of a director item: refresh Center-to and report., Move the 2nd, 3rd... picked objects (or groups) onto the first one picked., Stand at Eye looking at Look at with that FOV., Selected director camera key = Eye / Look at / FOV boxes., Rotate a director item's points (same right-hand rule as the library's… (+3 more)
+### Community 1411 - ".render_all"
+Cohesion: 0.14
+Nodes (9): Event, The game is won when every foundation holds all 13 cards., Undo the latest card movement without undoing any stock deals., Return the playable face-up card selection under a canvas point., Start dragging the clicked face-up card or tableau sequence., Move the full card or tableau-sequence preview with the pointer., Move a selected card to its first legal destination or deal the stock., Full redraw of the casino felt table. (+1 more)
 
-### Community 1417 - "director3d_before_steer.py"
-Cohesion: 0.22
-Nodes (8): app_bg(), basis(), default_shot(), director3d.py - the RayTrace Camera Director, inside viewer3d. Camera moves…, right, up, fwd for a Z-up world (matches camera_path.camera_basis after the…, One .pov for the whole shot: frame_number picks the camera out of arrays., An arc sweeping round the front of whatever the viewer is looking at., unit()
+### Community 1413 - ".run_script"
+Cohesion: 0.11
+Nodes (7): bbox(), Cut / overlap tools draw as dashed wire only (the viewer can't carve faces)., Move the 2nd, 3rd... picked objects (or groups) onto the first one picked., Widest side of the box around every object except infinite planes., Run path as __main__, capture prints, record transforms, harvest objects., Hide objects that are building blocks (same instance) of another harvested…, (low corner, high corner) around the entries' objects and twins.
+
+### Community 1417 - "Cube3d"
+Cohesion: 0.12
+Nodes (3): Cube3d, Six rectangular boundary faces of a cube or rectangular box., Accept six faces, one square, or one rectangular face plus height. Cube3d(base)…
 
 ### Community 1419 - "SimpleVector"
 Cohesion: 0.15
@@ -5606,9 +5637,9 @@ Nodes (7): allocator_type, ContainerType, SimpleVector, alloc, m_End, m_First, m
 Cohesion: 0.15
 Nodes (6): MyGame, Show how to use lights. .. note:: This uses features from the upcoming version…, User resizes the screen., Called whenever a key is pressed., Called when the user releases a key., Movement and game logic
 
-### Community 1423 - "Timer"
-Cohesion: 0.25
-Nodes (6): POV_LONG, POV_LONG, Timer, ElapsedRealTime, mRealTimeStart, xtime
+### Community 1423 - ".render_pov"
+Cohesion: 0.14
+Nodes (4): World-space forward (view dir), level forward, and right vectors., Two-finger trackpad scroll (Tk 9): vertical swipe zooms., The viewer's own camera, so the render frames what you see., Redraw for camera moves. A full redraw of a big scene takes over a second;…
 
 ### Community 1427 - "Tk card table (Blackjack + Solitaire)"
 Cohesion: 0.20
@@ -5617,6 +5648,10 @@ Nodes (10): Architecture, Blackjack rules (as coded), How to run, Intent, Pitfal
 ### Community 1428 - "CS101 - Week 2 Master Reference: Python Fundamentals: Division Modes, Functions, Scope, and Data Types"
 Cohesion: 0.15
 Nodes (13): 2. Real-World Mental Models & Conceptual Mapping, 4. Defensive Programming & Common Traps, Analogy 1: The Cookie Factory (Floor Division and Modulo as a Team), Analogy 2: The Factory Conveyor vs. The Public Billboard (return vs print), Analogy 3: The Private Workspace vs. The Corporate Bulletin Board (Scope & Shadowing), CS101 - Week 2 Master Reference: Python Fundamentals: Division Modes, Functions, Scope, and Data Types, PART II: WEEK 2 - CORE FOUNDATIONS, ARITHMETIC & DIAGNOSTICS, Table of Contents (+5 more)
+
+### Community 1433 - "TimelineEngine"
+Cohesion: 0.16
+Nodes (9): Image, ImageFont, Get source frame given relative frame index within this clip (lazy streaming)., Manages clips, transitions, overlays, and renders the composite playhead frame., Loads a suitable TrueType system font or falls back cleanly., Composite the video, transitions, and text overlays at a given timeline frame., Blends two frames according to the transition style and progress (0.0 to 1.0)., Applies title cards, lower-thirds, or Star Wars crawls onto the image. (+1 more)
 
 ### Community 1476 - "7. Step-by-Step Code Tracing Challenges & Diagnostics"
 Cohesion: 0.15
@@ -5646,9 +5681,9 @@ Nodes (8): Example MCP Server, Features, Installation, Interactive Chat Mode, Li
 Cohesion: 0.14
 Nodes (14): Bezier_Child_Struct, Children, Bezier_Node_Struct, Center, Count, Data_Ptr, Node_Type, Radius_Squared (+6 more)
 
-### Community 1528 - "AlertSystem"
-Cohesion: 0.22
-Nodes (3): AlertSystem, Derive a market proxy from BTC/USDT price history in the detector., Send an immediate email for serious errors (exchange down, etc.).
+### Community 1528 - ".__init__"
+Cohesion: 0.17
+Nodes (5): Path, Tk, Reverts the last text edit action in the code editor., Discards unsaved edits and reloads the current scene from disk., Resets the editor to a guaranteed working POV-Ray scene and immediately renders…
 
 ### Community 1548 - ".frame_text"
 Cohesion: 0.29
@@ -5658,9 +5693,9 @@ Nodes (3): app_bg(), Director shot-light dict -> pov_export light spec (spot / f
 Cohesion: 0.22
 Nodes (4): Point slots an item covers: (move index, key) or ("light", index)., A camera key's center is its eye (so it turns in place); the whole shot uses…, New position = fn(old) for every point of the item; one Undo step., Called by App._paint: path, handles, lights and the current camera frustum.
 
-### Community 1550 - "BasicPattern::BasicPattern"
-Cohesion: 0.50
-Nodes (5): BasicPattern, BasicPattern::BasicPattern(), Copy_Warps(), WarpList, Destroy_Warps()
+### Community 1550 - ".say"
+Cohesion: 0.22
+Nodes (3): app_pov_dir(), default_shot(), An arc sweeping round the front of whatever the viewer is looking at.
 
 ### Community 1574 - "decorators.py"
 Cohesion: 0.08
@@ -5682,41 +5717,41 @@ Nodes (7): connect(), get_closed_trades(), get_open_trades(), main(), query_trad
 Cohesion: 0.09
 Nodes (13): CanvasSelector, Attach a rectangle or point-by-point freehand selector to a canvas.…, Initialize class varaibles Args: canvas (_type_): _description_ callback…, Overlay a canvas on the preview for choosing a zoom region. Args: image…, Overlay a canvas on the preview for outlining a bokeh region. Args: image…, Convert event coordinates to canvas coordinates. Args: event (tk.Event): The…, Overlay a canvas on the preview for choosing a crop region. Args: image…, _summary_ Triggered on mouse clicks in canvas Happpends anytime mouse clicked… (+5 more)
 
-### Community 1584 - "GlyphOutline"
-Cohesion: 0.22
-Nodes (8): BYTE, GlyphOutline, endPoints, flags, header, myMetrics, x, y
+### Community 1584 - "num"
+Cohesion: 0.17
+Nodes (7): num(), _pivot_fields(), Number -> short CSV text., (Re)build the fields from the selected object's current geometry., The viewer's own camera, so the render frames what you see., save_scene(), tf_to_row()
 
-### Community 1586 - ".run_script"
-Cohesion: 0.22
-Nodes (3): cube_faces(), Run path as __main__, capture prints, record transforms, harvest objects., Hide objects that are building blocks (same instance) of another harvested…
+### Community 1586 - "TimelineClip"
+Cohesion: 0.16
+Nodes (7): _natural_sort_key(), Imports individual image files via multi-select dialog., Imports an animated GIF file into frames., Effective frame count accounting for in/out points and speed., Represents a video/frame sequence segment on the timeline with lazy streaming., Imports a folder of rendered image frames (PPM, PNG, JPG, BMP) using instant…, TimelineClip
 
 ### Community 1587 - ".anim_transform"
 Cohesion: 0.14
 Nodes (10): call(), pivot_point(), Call a library transform. Sphere3d has no _points(), so its center moves., Apply frac of a transform through the library's own methods., Generator: apply tf in small steps via the library, one frame per step., World position of the pivot a transform turns around., Two-finger trackpad scroll (Tk 9): vertical swipe zooms., run_tf() (+2 more)
 
-### Community 1588 - "tiling_penrose1_pentagon1"
-Cohesion: 0.50
-Nodes (9): tiling_penrose1(), tiling_penrose1_boat(), tiling_penrose1_diamond(), tiling_penrose1_pentagon1(), tiling_penrose1_pentagon2(), tiling_penrose1_pentagon3(), tiling_penrose1_pentagon_dist(), tiling_penrose1_pentagon_symmetry() (+1 more)
+### Community 1588 - "param_sweep.py"
+Cohesion: 0.19
+Nodes (14): cmd_list_params(), cmd_sweep(), get_strategy_params(), _param_range(), print_summary(), ================================================================= PARAM SWEEP…, Return (lo, hi, step) for a single numeric default value., Returns list of dicts: {name, default, min, max, step, is_int} Skips… (+6 more)
 
 ### Community 1589 - "Sor"
-Cohesion: 0.07
-Nodes (45): BCyl_Struct, BasicRay, DBL, Intersection, IStack, Ray, TraceThreadData, TRANSFORM (+37 more)
+Cohesion: 0.06
+Nodes (59): BCYL, BCYL_ENTRY, BCYL_INT, DBL, Vector3d, Create_BCyl(), Destroy_BCyl(), insert_hit() (+51 more)
 
-### Community 1590 - "Entry"
-Cohesion: 0.10
-Nodes (10): Entry, num(), _pivot_fields(), Number -> short CSV text., One Properties window; it follows the tree selection while open., (Re)build the fields from the selected object's current geometry., Lathe tool: edits the selected lathe, or makes a new one., Select the tree row of the object under the cursor (Shift/Ctrl adds to the… (+2 more)
+### Community 1590 - "._apply_props"
+Cohesion: 0.16
+Nodes (9): num(), _pivot_fields(), Number -> short CSV text., One Properties window; it follows the tree selection while open., (Re)build the fields from the selected object's current geometry., Bends that continue off the end of e: move them rigidly so they stay attached…, Lathe tool: edits the selected lathe, or makes a new one., save_scene() (+1 more)
 
 ### Community 1591 - "clip"
-Cohesion: 0.12
-Nodes (17): flyweight, key_value, PreciseColourChannel, PrecomputedReducedAlbedo, clip(), MathColour, SpectralBand::GetHueIntegral(), MathColour (+9 more)
+Cohesion: 0.14
+Nodes (15): flyweight, key_value, PreciseColourChannel, PrecomputedReducedAlbedo, clip(), MathColour, PreciseMathColour, DiffuseReflectance() (+7 more)
 
 ### Community 1592 - "lathe.h"
 Cohesion: 0.13
 Nodes (14): LATHE_SPLINE_ENTRY, BCyl_Struct, BCYL, Vector2d, Lathe_Spline_Entry_Struct, A, B, C (+6 more)
 
 ### Community 1593 - ".anim_transform"
-Cohesion: 0.25
-Nodes (4): pivot_point(), Generator: apply tf in small steps via the library, one frame per step., World position of the pivot a transform turns around., tf_text()
+Cohesion: 0.12
+Nodes (7): pivot_point(), Generator: apply tf in small steps via the library, one frame per step., World position of the pivot a transform turns around., Send the scene again if the preview window is open (after an edit)., Job after a preview drag's move: tell the preview it's done (it stops drawing…, Do what was done in the preview window: PICK <iid> set|add selects it in the…, tf_text()
 
 ### Community 1594 - "Open"
 Cohesion: 0.43
@@ -5726,9 +5761,9 @@ Nodes (8): Animation::Animation(), Open, CodecType, FileType, IStream, OStream, 
 Cohesion: 0.31
 Nodes (9): compute_financials(), connect(), fix_trade(), get_closed_trades(), main(), print_table(), fix_trade.py — Correct a closed trade's exit price (e.g. a bad-tick/phantom…, Recompute financials for one trade and adjust all dependent tables/rows. (+1 more)
 
-### Community 1596 - ".anim_transform"
-Cohesion: 0.17
-Nodes (8): call(), Call a library transform. Sphere3d has no _points(), so its center moves., Generator: apply tf in small steps via the library, one frame per step., Two-finger trackpad scroll (Tk 9): vertical swipe zooms., Apply frac of a transform through the library's own methods., run_tf(), scale_obj(), tf_text()
+### Community 1596 - "viewer3d_before_solids.py"
+Cohesion: 0.09
+Nodes (30): build(), call(), chunks3(), load_scene(), main(), make_cube(), make_square(), num() (+22 more)
 
 ### Community 1597 - "FixedSimpleVector"
 Cohesion: 0.23
@@ -5738,13 +5773,13 @@ Nodes (6): MyType, pointer, FixedSimpleVector, m_Data, m_End, m_Last
 Cohesion: 0.15
 Nodes (4): cube_faces(), Run path as __main__, capture prints, record transforms, harvest objects., Hide objects that are building blocks (same instance) of another harvested…, tf_text()
 
-### Community 1603 - "._paint"
-Cohesion: 0.21
-Nodes (4): Draw the real scene on another canvas through a director camera. view: {"eye",…, Distance in front of the camera (same math as project())., True when a shape lies wholly past one canvas edge (no point making a Tk item)., (depth, x0, y0, x1, y1) of a 3D segment cut at the near plane, or None.
+### Community 1603 - "GenericRGBTColour"
+Cohesion: 0.15
+Nodes (4): GenericRGBTColour, mColour, mTransm, Sqr()
 
 ### Community 1604 - "Any"
-Cohesion: 0.19
-Nodes (8): Any, Exception, Toplevel, Opens a separate Tkinter window displaying the full converted image., Builds an entire menu tree declaratively from a nested dictionary., Runs a heavy Python task in the background without freezing the UI., Builds an entire menu tree declaratively from a nested dictionary., Executes a worker in a background thread and posts results to Tk mainloop…
+Cohesion: 0.16
+Nodes (9): Any, Exception, Toplevel, Opens a separate Tkinter window displaying the full converted image., Builds an entire menu tree declaratively from a nested dictionary., Pops up a modal multi-field FormPanel dialog and returns clean dictionary of…, Runs a heavy Python task in the background without freezing the UI., Builds an entire menu tree declaratively from a nested dictionary. (+1 more)
 
 ### Community 1605 - "1. Abstract Foundations & Core Theory"
 Cohesion: 0.22
@@ -5762,6 +5797,10 @@ Nodes (9): 1. Abstract Foundations & Core Theory, Division & Modulo Operator Eco
 Cohesion: 0.22
 Nodes (9): 7.1 Challenge A: Precedence and String Repetition, 7.2 Challenge B: Sequential Variable Reassignment, 7.3 Challenge C: Argument Separation vs. Explicit Concatenation, 7.4 Challenge D: Nested Parenthetical Expressions in Console Output, 7. Step-by-Step Code Tracing Challenges & Diagnostics, Step-by-Step Diagnostic Trace:, Step-by-Step Diagnostic Trace:, Step-by-Step Diagnostic Trace: (+1 more)
 
+### Community 1609 - "randomsequence.h"
+Cohesion: 0.17
+Nodes (11): Generator, shared_ptr, Type, IndexedNumberGenerator, MaxIndex, operator[], NumberSequenceFactory<Type>::NumberSequenceFactory(), SeedableNumberGenerator (+3 more)
+
 ### Community 1610 - "7. Step-by-Step Code Tracing Challenges & Diagnostics"
 Cohesion: 0.22
 Nodes (9): 7. Step-by-Step Code Tracing Challenges & Diagnostics, Challenge A: Mixed Division Modes & Order of Operations, Challenge B: Modulo Cycles, Parity & State Mutations, Challenge C: Function Return vs. Print & Early Return Guard Clauses, Challenge D: Scope, Shadowing & Variable Re-binding, Line-by-Line Execution Trace:, Line-by-Line Execution Trace:, Line-by-Line Execution Trace: (+1 more)
@@ -5770,17 +5809,21 @@ Nodes (9): 7. Step-by-Step Code Tracing Challenges & Diagnostics, Challenge A: M
 Cohesion: 0.22
 Nodes (9): 7. Step-by-Step Code Tracing Challenges & Diagnostics, Challenge A: Complex Logical Short-Circuit & Side Effects, Challenge B: Nested Loops and Range Boundaries, Challenge C: `while` Loop with Modulo, `continue`, and `break` Interaction, Challenge D: Variable Identity and Memory Rebinding State, Line-by-Line Execution Trace:, Line-by-Line Execution Trace:, Line-by-Line Execution Trace: (+1 more)
 
-### Community 1613 - "Mesh_Index"
-Cohesion: 0.39
-Nodes (8): Mesh_Index, HASH_TABLE, MeshVector, TEXTURE, mesh_hash, Mesh_Hash_Normal, Mesh_Hash_Texture, Mesh_Hash_Vertex
+### Community 1612 - "GrepTests"
+Cohesion: 0.25
+Nodes (3): GrepTests, options(), Grep regression checks using temporary files and the actual Tk form.
 
-### Community 1616 - "._on_mouse_up"
-Cohesion: 0.29
-Nodes (4): Finalizes drop into betting spot, center exchange, top bank, or refunds., Right-clicking a chip in the player rack breaks 1 chip down (Shift + Right-…, Breaks down larger chips into smaller denominations (Color Down / Change). For…, Combines smaller chips into higher denominations (Color Up). For example: - 2x…
+### Community 1613 - "CPUIDInfo"
+Cohesion: 0.14
+Nodes (14): CPUVendorId, CPUIDInfo, avx, avx2, fma3, fma4, osxsave, sse2 (+6 more)
 
-### Community 1617 - "Sym_Table_Entry"
-Cohesion: 0.09
-Nodes (18): string, POVRayVersion, data, SYM_ENTRY, TOKEN, Sym_Table_Entry, Data, deprecated (+10 more)
+### Community 1616 - ".open_preview"
+Cohesion: 0.19
+Nodes (6): Taichi is the main window. Launch the GPU preview and minimise this Tk menu; it…, A per-process scratch dir for the Taichi handoff, so two viewers started from…, A Python that has Taichi (checked once)., Open the Taichi GPU window: at the viewer's current camera, or (play) running…, Keep the crashed preview's log (stderr holds the abort / traceback) before the…, A nonzero exit means the Taichi window died unexpectedly. The usual culprit is…
+
+### Community 1617 - "parser.h"
+Cohesion: 0.05
+Nodes (40): BetaFlags, realTimeRaytracing, videoCapture, Blob_Element, ContainedByShape, ExperimentalFlags, backsideIllumination, functionHf (+32 more)
 
 ### Community 1618 - "sorts.py"
 Cohesion: 0.50
@@ -5797,6 +5840,10 @@ Nodes (9): 7. Step-by-Step Code Tracing Challenges & Diagnostics, Challenge A: S
 ### Community 1622 - "7. Step-by-Step Code Tracing Challenges & Diagnostics"
 Cohesion: 0.22
 Nodes (9): 7. Step-by-Step Code Tracing Challenges & Diagnostics, Challenge A: Nested Pipeline with State Mutability & Decimals, Challenge B: Incremental Grouping with Key Initializations, Challenge C: Dictionary Index vs. Nested Loop Comparison Counter, Challenge D: Dual Accumulators in Loop Skeleton with Per-Item Helper, Step-by-Step State Evaluation Table:, Step-by-Step State Evaluation Table:, Step-by-Step State Evaluation Table: (+1 more)
+
+### Community 1623 - "CardDeck"
+Cohesion: 0.11
+Nodes (7): Card, CardDeck, One playing card. Only `face_up` ever changes during a game., Ace = 1, 2-10 = face value, Jack = 11, Queen = 12, King = 13., A deck of Card objects. deal() takes cards off the end of `cards`. The default…, Fresh shuffle: shuffle, cut, shuffle, cut, shuffle., list_sort()
 
 ### Community 1626 - "Circle"
 Cohesion: 0.15
@@ -5842,9 +5889,9 @@ Nodes (9): 7. Step-by-Step Code Tracing Challenges & Diagnostics, Challenge A: N
 Cohesion: 0.22
 Nodes (9): 7. Step-by-Step Code Tracing Challenges & Diagnostics, Challenge A: Boundary Evaluation in Multi-Branch Logic, Challenge B: Dictionary Frequency Counter State Mutation, Challenge C: Conditional Filtering and Accumulation Trace, Challenge D: Nested Helper Dispatch & Summary Aggregation, Source Code:, Source Code:, Source Code: (+1 more)
 
-### Community 1638 - "Formal Definitions of Primary Concepts"
-Cohesion: 0.25
-Nodes (8): 1. Abstract Foundations & Core Theory, 1. Specification & The Four Pillars ("Thinking Before Typing"), 2. Acceptance Criteria & Definition of "Done", 3. Pseudocode: The Plain-Language Recipe, 4. Incremental Implementation & Micro-Verification Loops, 5. Pipeline Integration & Helper Function Orchestration, Formal Definitions of Primary Concepts, Side-by-Side Architectural Comparison Matrix
+### Community 1638 - "TState"
+Cohesion: 0.15
+Nodes (4): One turtle: pose, pen, colours, fill/poly recording, shape and cursor settings., A fresh turtle for a placed part: same pen look, own pose, not registered., Undo every action since `mark` (a whole console line or program). Returns the…, TState
 
 ### Community 1639 - "DiffusionDither::Filter"
 Cohesion: 0.24
@@ -5854,17 +5901,17 @@ Nodes (9): Filter, DiffusionDither::DiffusionDither(), DiffusionDither::Filter, 
 Cohesion: 0.18
 Nodes (4): call(), Call a library transform. Sphere3d has no _points(), so its center moves., World-space forward (view dir), level forward, and right vectors., Two-finger trackpad scroll (Tk 9): vertical swipe zooms.
 
-### Community 1641 - ".view_fill"
-Cohesion: 0.12
-Nodes (7): call(), Call a library transform. Sphere3d has no _points(), so its center moves., Boxes = where the 3D view is (or the selected director camera key)., World-space forward (view dir), level forward, and right vectors., Two-finger trackpad scroll (Tk 9): vertical swipe zooms., Move the camera toward/away from the target (lens stays the same, no…, Redraw for camera moves. A full redraw of a big scene takes over a second;…
+### Community 1641 - ".render_pov"
+Cohesion: 0.10
+Nodes (6): Boxes = where the 3D view is (or the selected director camera key)., World-space forward (view dir), level forward, and right vectors., Two-finger trackpad scroll (Tk 9): vertical swipe zooms., Move the camera toward/away from the target (lens stays the same, no…, The viewer's own camera, so the render frames what you see., Redraw for camera moves. A full redraw of a big scene takes over a second;…
 
 ### Community 1642 - "helpdemo.py"
 Cohesion: 0.18
 Nodes (9): Card, greet(), Demonstrate Python help() for a module, function, class, method, and keyword.…, Return a short greeting for *name*. Args: name: The person or thing to greet.…, Represent a playing card by its rank and suit., Create a card with the given *rank* and *suit*., Return this card's rank-and-suit description., Print help for this module's examples and Python's ``for`` keyword. (+1 more)
 
-### Community 1643 - ".draw_in_viewer"
-Cohesion: 0.29
-Nodes (3): Point slots an item covers: (move index, key) or ("light", index)., A camera key's center is its eye (so it turns in place); the whole shot uses…, Called by App._paint: path, handles, lights and the current camera frustum.
+### Community 1643 - "director3d_before_dirobjs.py"
+Cohesion: 0.19
+Nodes (8): basis(), director3d.py - the RayTrace Camera Director, inside viewer3d. Camera moves…, right, up, fwd for a Z-up world (matches camera_path.camera_basis after the…, Cheap re-sample while dragging (no autosave), redraw both views at most ~30x a…, safe_name(), swap(), swap_shot(), unit()
 
 ### Community 1644 - "DitherStrategy::ColourOffset"
 Cohesion: 0.27
@@ -5894,17 +5941,17 @@ Nodes (14): DitherMethodId, DitherStrategySPtr, initializer_list, ColourChannel,
 Cohesion: 0.22
 Nodes (5): k+1 points around a circle (closed)., What is on screen, as plain shape rows for pov_export (transforms applied)., The CurvedCylinder3d pieces of a bend or curved torus, else None., ring(), tube_bends()
 
-### Community 1652 - ".rebuild"
-Cohesion: 0.24
-Nodes (5): load_scene(), parse_row(), _pivot_from(), Recreate e.obj from its CSV row, then replay its transforms instantly., Bends that continue off the end of e: move them rigidly so they stay attached…
+### Community 1652 - ".open_preview"
+Cohesion: 0.19
+Nodes (6): Taichi is the main window. Launch the GPU preview and minimise this Tk menu; it…, A per-process scratch dir for the Taichi handoff, so two viewers started from…, A Python that has Taichi (checked once)., Open the Taichi GPU window: at the viewer's current camera, or (play) running…, Keep the crashed preview's log (stderr holds the abort / traceback) before the…, A nonzero exit means the Taichi window died unexpectedly. The usual culprit is…
 
 ### Community 1653 - "FloydSteinbergDither"
 Cohesion: 0.33
 Nodes (6): FloydSteinbergDither, GetOffset, imageWidth, maErr, mErrX, SetError
 
-### Community 1654 - ".anim_transform"
-Cohesion: 0.29
-Nodes (4): pivot_point(), Generator: apply tf in small steps via the library, one frame per step., World position of the pivot a transform turns around., tf_text()
+### Community 1654 - "num"
+Cohesion: 0.20
+Nodes (6): num(), _pivot_fields(), Number -> short CSV text., The viewer's own camera, so the render frames what you see., save_scene(), tf_to_row()
 
 ### Community 1655 - "chi2.cpp"
 Cohesion: 0.51
@@ -5934,13 +5981,13 @@ Nodes (7): 7. Step-by-Step Code Tracing Challenges & Diagnostics, Challenge A: M
 Cohesion: 0.29
 Nodes (7): 2. Real-World Mental Models & Conceptual Mapping, ASCII Structural Diagrams, Conceptual Analogy 1: The Subway Sandwich Recipe, Conceptual Analogy 2: Quality Assurance & Customs Border Control, Conceptual Analogy 3: Factory Assembly Line & Helper Relay, Figure 2.1: The Full Development Pipeline Architecture, Figure 2.2: The Micro-Verification Loop (code a bit -> assert a bit)
 
-### Community 1662 - "setup_logging"
-Cohesion: 0.29
-Nodes (6): Logger, Keep INFO/WARNING on stdout; errors go to stderr instead., Decide whether a log record is allowed through. Args: record…, Route debug to the log file, info/warning to stdout, error+ to stderr., setup_logging(), SkipErrors
+### Community 1662 - "animation.cpp"
+Cohesion: 0.24
+Nodes (13): AppendFrame, ClearWarnings, ComputeBlurMask, GetBlurredPixel, GetCurrentFrame, GetLengthInFrames, GetLengthInSeconds, ReadFrame (+5 more)
 
-### Community 1663 - "Decode"
-Cohesion: 0.47
-Nodes (5): Param_Block, Image, IStream, Decode(), get_next_code()
+### Community 1663 - "T"
+Cohesion: 0.23
+Nodes (7): T, Ref, ptr, RefClearContainer, RefClearDefault, RefPool, pool
 
 ### Community 1664 - "setup_logging"
 Cohesion: 0.29
@@ -5962,9 +6009,9 @@ Nodes (3): Deck, A standard 6-deck casino shoe (312 cards) with cut card penetra
 Cohesion: 0.33
 Nodes (3): The speed (vx, vy) a point `distance` pixels down the rope is moving at. This…, Let go of the rope. By default we keep the speed of the point we were holding…, Called whenever a key is pressed.
 
-### Community 1669 - "center_of"
-Cohesion: 0.47
-Nodes (4): center_of(), pivot_point(), Generator: apply tf in small steps via the library, one frame per step., World position of the pivot a transform turns around.
+### Community 1669 - "Frame"
+Cohesion: 0.22
+Nodes (5): Frame, Constructs the code editor area with line numbers and parse refresh., Live Preview Canvas, Error Diagnostics Banner, and 2D Spatial Overview., Constructs Scene Explorer, Interactive Object Inspector, and Insert Palettes., Allows declaring a material as a reusable global #declare at top of file.
 
 ### Community 1670 - "hit_sphere"
 Cohesion: 0.40
@@ -5994,9 +6041,9 @@ Nodes (6): 4. Defensive Programming & Common Traps, Trap 1: Missing Key Direct A
 Cohesion: 0.33
 Nodes (6): 4. Defensive Programming & Common Traps, Trap 1: KeyError from Accessing Uninitialized Dictionary Buckets, Trap 2: KeyError and Shape Mismatch in Dictionary Lookups, Trap 3: Mathematical Multiplier Errors (Percentage vs. Decimal), Trap 4: Variable Shadowing Built-in Functions, Trap 5: Moving Iteration Control into a Per-Item Helper
 
-### Community 1677 - "num"
-Cohesion: 0.47
-Nodes (5): num(), _pivot_fields(), Number -> short CSV text., save_scene(), tf_to_row()
+### Community 1677 - "Solitaire"
+Cohesion: 0.24
+Nodes (4): Swap between draw-1 and draw-3 and start a fresh game., Return to the opening game menu, or close the app if unavailable., Store the inverse of a successful card move for unlimited undo., Solitaire
 
 ### Community 1678 - "4. Defensive Programming & Common Traps"
 Cohesion: 0.33
@@ -6022,9 +6069,9 @@ Nodes (6): 4. Defensive Programming & Common Traps, Trap 1: Missing Key Direct A
 Cohesion: 0.33
 Nodes (6): 4. Defensive Programming & Common Traps, Trap 1: KeyError from Accessing Uninitialized Dictionary Buckets, Trap 2: KeyError and Shape Mismatch in Dictionary Lookups, Trap 3: Mathematical Multiplier Errors (Percentage vs. Decimal), Trap 4: Variable Shadowing Built-in Functions, Trap 5: Moving Iteration Control into a Per-Item Helper
 
-### Community 1684 - "Entry"
-Cohesion: 0.24
-Nodes (7): Entry, num(), _pivot_fields(), Number -> short CSV text., (Re)build the fields from the selected object's current geometry., save_scene(), tf_to_row()
+### Community 1684 - ".run_script"
+Cohesion: 0.15
+Nodes (5): pivot_point(), Run path as __main__, capture prints, record transforms, harvest objects., World position of the pivot a transform turns around., Generator: apply tf in small steps via the library, one frame per step., tf_text()
 
 ### Community 1685 - "3. Idiomatic Python Implementation & State Tracing"
 Cohesion: 0.40
@@ -6066,9 +6113,13 @@ Nodes (5): 6. Practical Integration / Mini Case Study, Comprehensive Program: Ev
 Cohesion: 0.40
 Nodes (5): 4. Defensive Programming & Common Traps, Trap 1: IndexError on Out-of-Bounds Indexing or Empty Sequence Removal, Trap 2: KeyError on Direct Dictionary Key Access, Trap 3: The Hidden $O(n^2)$ Loop Trap (val in list or list.pop(0) inside a loop), Trap 4: Mutability and Unhashable Key Traps (TypeError: unhashable type: 'list')
 
-### Community 1696 - "._paint"
+### Community 1695 - ".run_script"
 Cohesion: 0.29
-Nodes (3): Draw the real scene on another canvas through a director camera. view: {"eye",…, Distance in front of the camera (same math as project())., Clip a 3D polygon to the part in front of the camera.
+Nodes (3): cube_faces(), Run path as __main__, capture prints, record transforms, harvest objects., Hide objects that are building blocks (same instance) of another harvested…
+
+### Community 1696 - "meta-api-experiment.py"
+Cohesion: 0.32
+Nodes (9): build_messages(), main(), print_result(), print_usage(), run_agent(), run_chat(), run_chat_async(), run_organize() (+1 more)
 
 ### Community 1697 - "7. Step-by-Step Code Tracing Challenges & Diagnostics"
 Cohesion: 0.40
@@ -6123,8 +6174,8 @@ Cohesion: 0.40
 Nodes (5): 4. Defensive Programming & Common Traps, Trap 1: IndexError on Out-of-Bounds Indexing or Empty Sequence Removal, Trap 2: KeyError on Direct Dictionary Key Access, Trap 3: The Hidden $O(n^2)$ Loop Trap (val in list or list.pop(0) inside a loop), Trap 4: Mutability and Unhashable Key Traps (TypeError: unhashable type: 'list')
 
 ### Community 1713 - "TradeAnalyzerTool"
-Cohesion: 0.04
-Nodes (45): main(), Use the visible connection fields for both Load and Run, including blanks., Snapshot controls on Tk's thread, then run the report in a worker., Show a report failure in the status bar and an error dialog. Args: detail…, One result bucket per key, not per strategy/symbol group. proc_dict adds rows…, One option list for both startup modes. Parsing never starts a report., Filter trades from a database and open independent report windows. Attributes:…, Run the old reporting steps with the settings already stored on self. The CLI… (+37 more)
+Cohesion: 0.02
+Nodes (128): calculate_net_pnl(), pair_contracts(), Calculates gross profit/loss, exact transaction fees, and final net P&L.…, bubble_sort(), can_to_float(), can_to_int(), chkstr_isnum(), clean_ansi() (+120 more)
 
 ### Community 1715 - "4. Defensive Programming & Common Traps"
 Cohesion: 0.40
@@ -6147,16 +6198,16 @@ Cohesion: 0.22
 Nodes (9): PrivateData, alphachannel, componenttype, frameduration, height, imagesizes, mdatsize, timescale (+1 more)
 
 ### Community 1720 - "configcore.h"
-Cohesion: 0.05
-Nodes (28): DATA_T, BSphere_Tree_Struct, C, Entries, Node, r2, BSPHERE_TREE, DBL (+20 more)
+Cohesion: 0.04
+Nodes (50): DATA_T, RGBFTColour, TransColour, ToRGBFTColour(), ToTransColour(), LightSource, Ray, BlendMapEntry (+42 more)
 
-### Community 1721 - "bbox"
-Cohesion: 0.33
-Nodes (4): bbox(), Move the 2nd, 3rd... picked objects (or groups) onto the first one picked., Widest side of the box around every object except infinite planes., (low corner, high corner) around the entries' objects and twins.
+### Community 1721 - "VwapConfirmedOrb"
+Cohesion: 0.32
+Nodes (4): DataFrame, Series, Normalize index for session calculations. - Stocks: convert tz-aware bars to…, VwapConfirmedOrb
 
-### Community 1722 - "3. Idiomatic Python Implementation & State Tracing"
-Cohesion: 0.33
-Nodes (6): 3. Idiomatic Python Implementation & State Tracing, Topic 1: Sequential Linear Search, Topic 2: Binary Search (Divide and Conquer), Topic 3: Bubble Sort Algorithm, Topic 4: Insertion Sort Algorithm, Topic 5: Python Built-in Sorting Tools (sorted() and .sort())
+### Community 1722 - "._build_object_inspector"
+Cohesion: 0.32
+Nodes (5): DoubleVar, Spinbox, Widget, Constructs live sliders and spinboxes to move and size selected objects., Updates the selected element's coordinates directly in the code text.
 
 ### Community 1723 - "Challenge B: Modulo Cycles, Parity & State Mutations"
 Cohesion: 0.50
@@ -6178,25 +6229,25 @@ Nodes (4): 2.1 The "Labeled Storage Box" Namespace Model, 2.2 The "Text Glue vs.
 Cohesion: 0.50
 Nodes (4): Challenge B: Modulo Cycles, Parity & State Mutations, Line-by-Line Execution Trace:, State Table:, Terminal Output:
 
-### Community 1729 - "clip_tris"
-Cohesion: 0.40
-Nodes (4): clip_tris(), Cut the triangle soup (3T, 3) at the plane through pt with normal nd, keeping…, clip_tris(), Cut the triangle soup (3T, 3) at the plane through pt with normal nd, keeping…
-
 ### Community 1730 - ".anim_transform"
 Cohesion: 0.14
 Nodes (10): call(), pivot_point(), Call a library transform. Sphere3d has no _points(), so its center moves., Generator: apply tf in small steps via the library, one frame per step., Two-finger trackpad scroll (Tk 9): vertical swipe zooms., Apply frac of a transform through the library's own methods., World position of the pivot a transform turns around., run_tf() (+2 more)
 
-### Community 1731 - "num"
-Cohesion: 0.32
-Nodes (6): num(), _pivot_fields(), Number -> short CSV text., (Re)build the fields from the selected object's current geometry., save_scene(), tf_to_row()
+### Community 1731 - "fmt"
+Cohesion: 0.21
+Nodes (6): fmt(), pivot_point(), Move every object except planes by the Move-by numbers (lift the scene off the…, Generator: apply tf in small steps via the library, one frame per step., World position of the pivot a transform turns around., tf_text()
 
-### Community 1732 - "3. Idiomatic Python Implementation & State Tracing"
-Cohesion: 0.40
-Nodes (5): 3.1 Step Counting and Big O Complexity Classes, 3.2 List vs. Dictionary Search Refactoring, 3.3 Sequential Collections: Stacks (list) vs. Queues (collections.deque), 3.4 Invariant Extraction & Single-Pass Refactoring Patterns, 3. Idiomatic Python Implementation & State Tracing
+### Community 1732 - "cli-subprocess-experiment.py"
+Cohesion: 0.30
+Nodes (11): ask_claude(), ask_codex(), cli_available(), main(), main_async(), parse_claude_output(), claude -p --output-format json prints one JSON object; the answer is in…, Return ["cmd", "/c"] on Windows when the program is a .cmd/.bat shim. On… (+3 more)
 
 ### Community 1733 - "iff.cpp"
 Cohesion: 0.39
 Nodes (7): Chunk_Header_Struct, name, size, IStream, read_byte(), read_long(), read_word()
+
+### Community 1735 - "Recorder"
+Cohesion: 0.18
+Nodes (7): Records the moves and rotations a script makes so they can be replayed., Start with no events., Wrap the move, rotate and scale methods so calls are recorded., Restore the original methods., Return a wrapper around method `orig` that records each top-level call., Return a transform dict describing a recorded call., Recorder
 
 ### Community 1736 - "cloneDefaultIndicators"
 Cohesion: 0.38
@@ -6208,23 +6259,27 @@ Nodes (5): 4. Defensive Programming & Common Traps, Trap 1: F-String Quote Reuse
 
 ### Community 1738 - "TheRestOfYourLife/external/stb_image.h"
 Cohesion: 0.09
-Nodes (44): stbi__gif, stbi_uc, stbi__uint16, load_jpeg_image(), resample_row_1(), stbi__clamp(), stbi__cleanup_jpeg(), stbi__compute_y() (+36 more)
+Nodes (42): stbi__gif, stbi_uc, stbi__uint16, resample_row_1(), stbi__bitcount(), stbi__bmp_load(), stbi__clamp(), stbi__compute_y() (+34 more)
 
 ### Community 1739 - ".anim_transform"
 Cohesion: 0.29
 Nodes (4): pivot_point(), Generator: apply tf in small steps via the library, one frame per step., World position of the pivot a transform turns around., tf_text()
 
-### Community 1740 - "cos_cubed.py"
-Cohesion: 0.83
-Nodes (3): f(), main(), pdf()
+### Community 1740 - "BSPProgress"
+Cohesion: 0.21
+Nodes (11): BSPProgress, frontendAddress, lastProgressTime, sceneId, timer, POV_LONG, POVMSAddress, Progress (+3 more)
 
-### Community 1742 - ".pow"
-Cohesion: 0.28
-Nodes (5): pow(self, other) is equivalent to self ** other,, __pow__(self, other) is equivalent to self ** other,, icd(), main(), pdf()
+### Community 1741 - "shelloutprocessing.cpp"
+Cohesion: 0.26
+Nodes (9): string, ExpandParameters, ExecuteCommand, ExtractCommand, GetCancelMessage, GetPhaseName, GetSkipMessage, KillShellouts (+1 more)
 
-### Community 1743 - "Code/local_functions.py"
-Cohesion: 0.04
-Nodes (72): calculate_net_pnl(), pair_contracts(), Calculates gross profit/loss, exact transaction fees, and final net P&L.…, bubble_sort(), can_to_float(), can_to_int(), chkstr_isnum(), clean_ansi() (+64 more)
+### Community 1742 - ".draw_timeline"
+Cohesion: 0.23
+Nodes (3): Adds a Star Wars Crawl or Title overlay across the current timeline span., Draws the multi-track visual timeline on the bottom canvas., Fetches the composited frame and renders it scaled to fit the preview canvas.
+
+### Community 1743 - ".card_entry_photo"
+Cohesion: 0.18
+Nodes (5): Return the card description stored in a stack entry., Return a cached PhotoImage for a face-up or face-down card., Return the cached PhotoImage for a named card or card back., Draw the stock, play pile, foundations, and tableau onto the canvas., Return the PIL image associated with a card name. Args: card: Card name, such…
 
 ### Community 1744 - "Challenge C: Function Return vs. Print & Early Return Guard Clauses"
 Cohesion: 0.50
@@ -6238,29 +6293,49 @@ Nodes (4): Challenge C: Function Return vs. Print & Early Return Guard Clauses, 
 Cohesion: 0.29
 Nodes (3): cube_faces(), Run path as __main__, capture prints, record transforms, harvest objects., Hide objects that are building blocks (same instance) of another harvested…
 
-### Community 1747 - "render"
-Cohesion: 0.43
-Nodes (7): hit_sphere(), pseudo_random_stars(), f32, func, kernel, render(), sample_texture()
+### Community 1747 - "ShelloutAction"
+Cohesion: 0.20
+Nodes (6): Action, ShelloutAction, command, parameters, rawCommand, rawParameters
 
-### Community 1753 - "4. Defensive Programming & Common Traps"
-Cohesion: 0.33
-Nodes (6): 4. Defensive Programming & Common Traps, Trap 1: Accidental Assignment Operator in Conditions, Trap 2: Incorrect Condition Ordering Leading to Unreachable Code, Trap 3: Missing State Update in `while` Loop (Infinite Loop), Trap 4: Misplacing `break` vs. `continue` ("Only Done Printed" Bug), Trap 5: `range()` Boundary Off-By-One Error
+### Community 1749 - "test_backtester_crypto_history_pagination.py"
+Cohesion: 0.36
+Nodes (8): _backtester(), _ccxt(), _Exchange, _hourly_rows(), Deterministic tests for paginated public crypto history fallbacks., test_failed_primary_historical_exchange_falls_back_to_bitfinex(), test_long_hourly_request_uses_paginating_exchange_and_covers_window(), test_short_request_still_prefers_execution_venue_kraken()
 
-### Community 1760 - "InitializePatternGenerators"
-Cohesion: 0.67
-Nodes (3): InitialiseCrackleCubeTable(), InitializeBinomialCoefficients(), InitializePatternGenerators()
+### Community 1753 - "bbox"
+Cohesion: 0.20
+Nodes (7): bbox(), measure_text(), Move the 2nd, 3rd... picked objects (or groups) onto the first one picked., One selected object: its size and corners. Two: distances between the first and…, Write entries to a printable mesh file. Pure (no GUI) so a headless / MCP…, (low corner, high corner) around the entries' objects and twins., Plain-text measurements: one set of entries = its box size; two = how far apart…
+
+### Community 1757 - "POVRayVersion"
+Cohesion: 0.27
+Nodes (3): string, POVRayVersion, data
+
+### Community 1759 - "movie_maker.py"
+Cohesion: 0.20
+Nodes (8): AudioTrack, _pick_h264_encoder(), Movie Maker Suite for tkray_tracer. A full-featured non-linear video editing…, Imports an audio file (MP3, WAV, AAC, OGG)., Represents an audio overlay on the timeline., Represents a text or crawl overlay on the timeline., Return the best H.264-ish video encoder this FFmpeg build actually has.…, TextOverlay
+
+### Community 1760 - "play_sound_fx"
+Cohesion: 0.27
+Nodes (4): play_sound_fx(), Force a win condition for testing the fireworks animation., Renders an authentic visual riffle shuffle and cut sequence., Plays non-blocking sound effects on Windows if available.
 
 ### Community 1761 - ".dir_look"
 Cohesion: 0.33
 Nodes (4): entry_center(), Middle of the box around the members' centers (one object: its own center)., Look at it: swing the 3D view to center on the selection (any object or…, Object center; for a twin pair the middle of the two.
 
-### Community 1763 - "WoodPattern"
-Cohesion: 0.33
-Nodes (5): WoodPattern, GetDefaultBlendMap, HasSpecialTurbulenceHandling, hasTurbulence, Precompute
+### Community 1762 - "_terminal_get"
+Cohesion: 0.27
+Nodes (10): _terminal_close_session(), _terminal_enabled(), _terminal_get(), _terminal_input(), _terminal_poll(), _terminal_prune_locked(), _terminal_read(), _terminal_resize() (+2 more)
 
-### Community 1772 - "PY101: Complete Course Master Reference & Technical Manual"
-Cohesion: 0.40
-Nodes (4): Master Course-Wide Index, PART I: WEEK 1 - FOUNDATIONS, CONSOLE I/O & MEMORY BINDING, PY101: Complete Course Master Reference & Technical Manual, Unified Course Cross-Reference Matrix
+### Community 1763 - "RadiosityCache::BlockPool::PoolUnit"
+Cohesion: 0.25
+Nodes (8): ot_block_struct, ot_node_struct, PoolUnit, RadiosityCache::BlockPool::NewBlock(), RadiosityCache::BlockPool::PoolUnit, blocks, next, InsertBlock
+
+### Community 1768 - "BSphere_Tree_Struct"
+Cohesion: 0.22
+Nodes (8): BSphere_Tree_Struct, C, Entries, Node, r2, BSPHERE_TREE, DBL, Vector3d
+
+### Community 1772 - "stbi__gif_load_next"
+Cohesion: 0.36
+Nodes (9): stbi__gif, stbi__uint16, stbi__fill_gif_background(), stbi__gif_header(), stbi__gif_load(), stbi__gif_load_next(), stbi__gif_parse_colortable(), stbi__out_gif_code() (+1 more)
 
 ### Community 1773 - "6. Practical Integration / Mini Case Study"
 Cohesion: 0.40
@@ -6274,20 +6349,76 @@ Nodes (4): KernTableStruct, nTables, tables, TTKernTable
 Cohesion: 0.50
 Nodes (3): POVMSObjectPtr, POVMSType, POVMSUtil_SetFormatString()
 
+### Community 1782 - "pov_scene_studio.py"
+Cohesion: 0.25
+Nodes (7): PovSceneParser, Image, POV-Ray Scene Studio & Visual Builder for tkray_tracer. Mimics the POV-Ray 3.7…, Extracts cameras, lights, objects, and textures from POV-Ray source code., Renders a fast draft preview frame of the scene using POV-Ray. Returns:…, run_povray_preview(), _windows_to_wsl_path()
+
+### Community 1786 - "HandleProcessEvent"
+Cohesion: 0.25
+Nodes (3): shelloutEvent, HandleProcessEvent, postProcessEvent
+
+### Community 1787 - "setup_logging"
+Cohesion: 0.29
+Nodes (6): Logger, Keep INFO/WARNING on stdout; errors go to stderr instead., Decide whether a log record is allowed through. Args: record…, Route debug to the log file, info/warning to stdout, error+ to stderr., setup_logging(), SkipErrors
+
+### Community 1792 - "CPUInfo::Data"
+Cohesion: 0.29
+Nodes (6): CPUInfo::Data, cpuidInfo, osInfo, OSInfo, xcr0_avx, xcr0_sse
+
+### Community 1793 - "PostReadFrame"
+Cohesion: 0.52
+Nodes (7): CodecType, IStream, POV_OFF_T, ReadOptions, PostReadFrame(), PreReadFrame(), ReadFileHeader()
+
+### Community 1794 - "ObjectDebugHelper"
+Cohesion: 0.29
+Nodes (6): string, ObjectDebugHelper, Index, IsCopy, ObjectIndex, Tag
+
+### Community 1796 - "bbox"
+Cohesion: 0.33
+Nodes (4): bbox(), Move the 2nd, 3rd... picked objects (or groups) onto the first one picked., Widest side of the box around every object except infinite planes., (low corner, high corner) around the entries' objects and twins.
+
+### Community 1798 - ".__init__"
+Cohesion: 0.40
+Nodes (3): Frame, Tk, Constructs clip, transition, and overlay inspector controls.
+
+### Community 1799 - "4. Defensive Programming & Common Traps"
+Cohesion: 0.33
+Nodes (6): 4. Defensive Programming & Common Traps, Trap 1: Accidental Assignment Operator in Conditions, Trap 2: Incorrect Condition Ordering Leading to Unreachable Code, Trap 3: Missing State Update in `while` Loop (Infinite Loop), Trap 4: Misplacing `break` vs. `continue` ("Only Done Printed" Bug), Trap 5: `range()` Boundary Off-By-One Error
+
+### Community 1801 - "PY101: Complete Course Master Reference & Technical Manual"
+Cohesion: 0.40
+Nodes (4): Master Course-Wide Index, PART I: WEEK 1 - FOUNDATIONS, CONSOLE I/O & MEMORY BINDING, PY101: Complete Course Master Reference & Technical Manual, Unified Course Cross-Reference Matrix
+
+### Community 1802 - "4. Defensive Programming & Common Traps"
+Cohesion: 0.40
+Nodes (5): 4. Defensive Programming & Common Traps, Trap 1: Expecting .sort() to Return a New List, Trap 2: Running Binary Search on Unsorted Data, Trap 3: Off-By-One Index Initialization in Binary Search, Trap 4: Mutating a List While Iterating Over It
+
+### Community 1803 - "7. Step-by-Step Code Tracing Challenges & Diagnostics"
+Cohesion: 0.40
+Nodes (5): 7. Step-by-Step Code Tracing Challenges & Diagnostics, Challenge A: Nested Loops with Early Exit (break) and Best-Case vs. Worst-Case Evaluation, Challenge B: Hidden $O(n^2)$ Complexity vs. Linear Refactoring Trace, Challenge C: Stack and Queue Pipeline Interleaved State Trace, Challenge D: Invariant Extraction and Single-Pass Ratio Trace
+
+### Community 1804 - "4. Defensive Programming & Common Traps"
+Cohesion: 0.40
+Nodes (5): 4. Defensive Programming & Common Traps, Trap 1: F-String Quote Reuse Syntax Error, Trap 2: Dictionary Accumulator Reset Bug, Trap 3: Global Parameter Shadowing in Helper Functions, Trap 4: Work Inside the Iteration Loop (Loop Misplacement)
+
+### Community 1806 - "_chronos_predict"
+Cohesion: 0.50
+Nodes (4): _chronos_predict(), _load_chronos_pipeline(), Load amazon/chronos-t5-base once and cache it. Returns the pipeline object or…, POST /api/chronos_predict Receives: { symbol, timeframe, bars:…
+
 ## Knowledge Gaps
-- **6204 isolated node(s):** `start_astral.sh script`, `fs`, `vm`, `html`, `seg` (+6199 more)
+- **6207 isolated node(s):** `start_astral.sh script`, `fs`, `vm`, `html`, `seg` (+6202 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **354 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **350 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `OpOverloaded` connect `OpOverloaded` to `._xyz`, `Point3d`, `Prism3d`, `Sphere3d`, `Circle3d`, `Torus3d`, `.get_name`, `_Geometry3d`, `Sphere3d`, `Torus3d`, `CurvedCylinder3d`, `Sphere3d`, `Point3d`, `CurvedCylinder3d`, `Ellipsoid3d`, `Square3d`, `.get_xyz`, `CurvedCylinder3d`, `Vector3d`, `Square3d`, `._xyz`, `Sphere3d`, `TruncatedPrism3d`, `class3d.py`, `CurvedTorus3d`, `Prism3d`, `SphericalCap3d`, `Plane3d`, `Plane3d`, `CurvedCylinder3d`, `Plane3d`, `Point3d`, `.get_name`, `Ellipsoid3d`, `Cube3d`, `Vector3d`, `Plane3d`, `ColoredPixel`, `ColoredPixel`, `Prism3d`, `ColoredPixel`, `Prism3d`, `Polyhedron3d`, `Torus3d`, `Torus3d`, `Vector3d`, `Torus3d`, `Circle3d`, `_Geometry3d`, `Point3d`, `ColoredPixel`, `Point3d`, `Prism3d`?**
+- **Why does `OpOverloaded` connect `OpOverloaded` to `CurvedTorus3d`, `._xyz`, `Point3d`, `Prism3d`, `Sphere3d`, `Cube3d`, `Circle3d`, `Torus3d`, `.get_name`, `_Geometry3d`, `Sphere3d`, `Torus3d`, `CurvedCylinder3d`, `Sphere3d`, `Point3d`, `CurvedCylinder3d`, `Ellipsoid3d`, `Square3d`, `.get_xyz`, `CurvedCylinder3d`, `Vector3d`, `Square3d`, `._xyz`, `Sphere3d`, `TruncatedPrism3d`, `class3d.py`, `CurvedTorus3d`, `Prism3d`, `.get_radius`, `Plane3d`, `Plane3d`, `CurvedCylinder3d`, `Plane3d`, `Point3d`, `.get_name`, `Ellipsoid3d`, `_Geometry3d`, `Vector3d`, `Plane3d`, `ColoredPixel`, `ColoredPixel`, `Prism3d`, `ColoredPixel`, `Prism3d`, `Polyhedron3d`, `Torus3d`, `Torus3d`, `Vector3d`, `Torus3d`, `Circle3d`, `_Geometry3d`, `Point3d`, `ColoredPixel`, `Point3d`, `Cube3d`, `Circle3d`, `Prism3d`?**
+  _High betweenness centrality (0.039) - this node is a cross-community bridge._
+- **Why does `vfeSession` connect `vfeSession` to `configbase.h`, `vfeUnixSession`, `vfeDisplay`, `vfe.cpp`, `vfesession.cpp`, `vfeRenderOptions`, `vfecontrol.cpp`, `UnixOptionsProcessor`, `ProcessRenderOptions`, `UnixDisplay`, `UnixSDLDisplay`?**
   _High betweenness centrality (0.031) - this node is a cross-community bridge._
-- **Why does `App` connect `App` to `Point3d`, `3dViewerApp/local_functions.py`?**
-  _High betweenness centrality (0.023) - this node is a cross-community bridge._
-- **Why does `LiveRayTraceViewer` connect `LiveRayTraceViewer` to `POVSceneStudio`, `FormPanel`, `CameraPathEditor`, `CanvasSelector`, `MovieMakerStudio`, `tkray_tracer.py`, `ToolView`, `test_camera_path.py`?**
-  _High betweenness centrality (0.020) - this node is a cross-community bridge._
+- **Why does `App` connect `App` to `Point3d`, `.position`?**
+  _High betweenness centrality (0.022) - this node is a cross-community bridge._
 - **Are the 221 inferred relationships involving `OpOverloaded` (e.g. with `Circle3d` and `ColoredPixel`) actually correct?**
   _`OpOverloaded` has 221 INFERRED edges - model-reasoned connections that need verification._
 - **Are the 142 inferred relationships involving `Point3d` (e.g. with `App` and `Entry`) actually correct?**
@@ -6295,4 +6426,4 @@ _Questions this graph is uniquely positioned to answer:_
 - **Are the 9 inferred relationships involving `App` (e.g. with `ColoredPixel` and `Cube3d`) actually correct?**
   _`App` has 9 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `start_astral.sh script`, `fs`, `vm` to the rest of the system?**
-  _6204 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _6207 weakly-connected nodes found - possible documentation gaps or missing edges._
