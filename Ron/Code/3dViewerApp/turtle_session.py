@@ -63,6 +63,7 @@ class TurtleSession:
         self.base_dir = base_dir
         self.fill_thick = fill_thick
         self.max_chunks = max_chunks      # a runaway loop stops here (the Studio default is 60k)
+        self.mesh_dirs = []               # folders of loaded .logo files (loadstl looks in them)
         self.reset()
 
     # ---------------------------------------------------------------- lifecycle
@@ -71,9 +72,11 @@ class TurtleSession:
         studio = Studio(fill_thick=self.fill_thick)
         studio.max_chunks = self.max_chunks
         studio.undo_limit = 10 ** 9      # a console line can be thousands of steps; undo must reach its mark
+        studio.mesh_dirs = self.mesh_dirs
         self.logo = turtle3d.Logo(studio, self.base_dir)
         self.history = []               # [{"text", "mark", "style", "turtle"}]
         self.revision = 0                 # bumps on every change (cheap "did it change?")
+        self.committed = None             # (drawing signature, mesh files) of the last commit
         return "turtle reset"
 
     @property
@@ -163,6 +166,8 @@ class TurtleSession:
             self.reset()
         keep = self.base_dir
         self.base_dir = os.path.dirname(os.path.abspath(path))     # `use file` finds neighbours
+        if self.base_dir not in self.mesh_dirs:
+            self.mesh_dirs.append(self.base_dir)
         try:
             r = self.run(text)
         finally:
@@ -295,9 +300,23 @@ class TurtleSession:
         or the viewer's App adapter (.entries .mesh_dir ._rebuild).  clear=True empties the
         drawing afterwards (the pose and pen stay) so the next design starts clean."""
         res = turtle3d.commit(self.st, session, name_prefix=name_prefix, bake=bake)
-        if clear and res.made:
-            self.clear()
+        if res.made:
+            files = frozenset(e.mesh_src for e in session.entries if e.name in res.names)
+            self.committed = (self._signature(), files)
+            if clear:
+                self.clear()
         return res
+
+    def _signature(self):
+        return tuple((col, hash(np.asarray(tris).tobytes())) for _p, col, tris in merged(self.st.live()))
+
+    def is_committed(self, entries):
+        """True while the drawing is exactly what was last committed AND those objects are still
+        in `entries`, so a preview of it would only sit on top of the real objects."""
+        if not self.committed:
+            return False
+        signature, files = self.committed
+        return files <= {getattr(e, "mesh_src", None) for e in entries} and signature == self._signature()
 
 
 def _soup_mesh(mesh_cls, tris, name, colour):

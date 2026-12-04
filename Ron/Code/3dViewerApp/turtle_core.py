@@ -9,6 +9,7 @@ Frame: a turtle starts at the origin facing +X, left = +Y, up = +Z (the viewer i
 Orientation is a 3x3 matrix A with columns (forward, left, up) - no gimbal lock.
 """
 import math
+import os
 
 import numpy as np
 
@@ -23,6 +24,9 @@ class TurtleError(Exception):
 MAX_STEPS = 2_000_000
 MAX_CHUNKS = 60_000          # drawn pieces per studio (a runaway drawing loop stops here)
 MAX_DEPTH = 400
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+MESH_DIRS = tuple(os.path.join(HERE, *d) for d in (("turtle_lib",), (), ("meshes",), ("mcp_work", "out")))
 
 # ---------------------------------------------------------------- the command table
 # canonical name -> argument kinds, one letter each:
@@ -58,7 +62,7 @@ for _c in (
     ("tracer", "n"), ("update", ""), ("delay", "n"), ("listen", ""),
     ("mainloop", "", "done", "bye", "exitonclick"), ("title", "s"),
     ("cube", "n"), ("box", "nnn"), ("sphere", "n"), ("cylinder", "nn"), ("cone", "nn"),
-    ("push", ""), ("pop", ""),
+    ("push", ""), ("pop", ""), ("loadstl", "s"),
 ):
     _reg(*_c)
 
@@ -148,6 +152,7 @@ class TState:
         self.fill = None                   # list of points while filling
         self.poly = None                   # list of points while recording a polygon
         self.polyfinal = []
+        self.polyframe = np.eye(3)         # how the turtle pointed at begin_poly
         self.stack = []
         self.stamps = {}
         self.joint = None                  # (pos, size, color, detail) of the last joint sphere
@@ -191,6 +196,8 @@ class Studio:
         self._sid = 0
         self.steps = 0
         self.max_chunks = MAX_CHUNKS
+        self.script_dir = None             # folder of the running script (loadstl looks here first)
+        self.mesh_dirs = []                # more folders loadstl looks in
         self.new_turtle("turtle")
 
     # ---- turtles
@@ -575,14 +582,18 @@ class Studio:
                        else t.pencolor, kind="dot")
 
     # ---- stamps and shapes
+    def _shape_unit(self, t):
+        """Built-in shapes are 1 unit big and get enlarged; your own shapes stamp at true size."""
+        return 1.0 if t.shape in self.user_shapes else G.SHAPE_UNIT
+
     def _shape_lin(self, t):
         if t.matrix is not None:
-            return t.matrix * G.SHAPE_UNIT
+            return t.matrix * self._shape_unit(t)
         a = math.radians(t.tilt)
         Rt = np.array([[math.cos(a), -math.sin(a), 0], [math.sin(a), math.cos(a), 0], [0, 0, 1.0]])
         Sh = np.eye(3)
         Sh[0, 1] = t.shear
-        return Rt @ Sh @ np.diag(t.ssize) * G.SHAPE_UNIT
+        return Rt @ Sh @ np.diag(t.ssize) * self._shape_unit(t)
 
     def shape_chunk_shells(self, t=None):
         """(shells, lin) of a turtle's current shape in its local frame - used by stamp and the cursor."""
@@ -622,7 +633,13 @@ class Studio:
     def c_addshape(self, name, shape=None):
         """Define a shape from the recorded polygon (or given 3D points / triangles): its hull."""
         pts = self.t.polyfinal if shape is None else shape
+        if len(pts) == 0:
+            raise TurtleError("addshape: record a polygon first (begin_poly ... end_poly)")
         arr = np.asarray(pts, float)
+        if shape is None:
+            # relative to the turtle at begin_poly (position and facing), so a stamp does not
+            # depend on where or which way it pointed while recording
+            arr = (arr - arr[0]) @ self.t.polyframe
         if arr.ndim == 3 and arr.shape[1:] == (3, 3):
             shells = [arr]
         else:
@@ -795,6 +812,7 @@ class Studio:
         self._act()
         t = self.t
         t.poly = [t.p.copy()]
+        t.polyframe = t.A.copy()
 
     def c_end_poly(self):
         self._act()
@@ -839,6 +857,48 @@ class Studio:
 
     def c_cone(self, r, h):
         self._solid([G.cone_shell(r, h, self.t.detail)])
+
+    # ---- mesh files
+    def find_mesh(self, name):
+        """The full path of an STL/OBJ file named by loadstl (the extension may be left off)."""
+        name = os.path.expanduser(str(name).strip())
+        if not name:
+            raise TurtleError("loadstl needs a file name")
+        dirs = [d for d in (self.script_dir, *self.mesh_dirs, *MESH_DIRS) if d]
+        bases = [name] if os.path.isabs(name) else [os.path.join(d, name) for d in dirs]
+        known = os.path.splitext(name)[1].lower() in (".stl", ".stla", ".obj")
+        for base in bases:
+            for ext in ([""] if known else [".stl", ".obj", ""]):
+                if os.path.isfile(base + ext):
+                    return os.path.abspath(base + ext)
+        where = "" if os.path.isabs(name) else " (looked next to the script, in turtle_lib, the app folder, meshes and mcp_work/out)"
+        raise TurtleError(f"loadstl: no mesh file '{name}'{where}")
+
+    def c_loadstl(self, name, scale=1.0):
+        """Draw an STL/OBJ file at the turtle in the fill colour: the middle of its box sits on
+        the turtle and the file's x, y, z run forward, left, up.  Returns the triangle count."""
+        import mesh_io
+        scale = float(scale)
+        if not (scale > 0 and math.isfinite(scale)):
+            raise TurtleError("loadstl: the scale must be more than 0")
+        path = self.find_mesh(name)
+        label = os.path.basename(path)
+        try:
+            verts, tris = mesh_io.load_base(path)
+        except Exception as exc:                    # noqa: BLE001 - any unreadable file
+            raise TurtleError(f"loadstl: can't read {label}: {exc}")
+        if not len(tris):
+            raise TurtleError(f"loadstl: {label} has no usable triangles")
+        soup = np.asarray(verts, float)[np.asarray(tris, np.intp)]
+        if not np.isfinite(soup).all():
+            raise TurtleError(f"loadstl: {label} has broken (non-finite) coordinates")
+        lo, hi = soup.reshape(-1, 3).min(axis=0), soup.reshape(-1, 3).max(axis=0)
+        self._solid([(soup - (lo + hi) / 2.0) * scale])
+        size = " x ".join(f"{v:.4g}" for v in (hi - lo) * scale)
+        line = f"loaded {label}: {len(soup)} triangles, size {size}"
+        self.log.append(line)
+        self._hook("print", line)
+        return len(soup)
 
     # ---- push / pop
     def c_push(self):
@@ -1504,7 +1564,12 @@ class Turtle:
         return self._s.turtles[self._n].shape
 
     def register_shape(self, name, shape=None):
-        self._s.c_addshape(name, shape if shape is not None else self.get_poly())
+        keep = self._s._cur
+        self._s._cur = self._s.turtles[self._n]      # use this turtle's recorded polygon
+        try:
+            self._s.c_addshape(name, shape)
+        finally:
+            self._s._cur = keep
 
     addshape = register_shape
 
@@ -1544,7 +1609,7 @@ class Turtle:
         t = self._s.turtles[self._n]
         if m:
             self._d("shapetransform", *(np.asarray(m, float).reshape(-1)))
-        return tuple((t.matrix if t.matrix is not None else self._s._shape_lin(t) / G.SHAPE_UNIT).reshape(-1))
+        return tuple((t.matrix if t.matrix is not None else self._s._shape_lin(t) / self._s._shape_unit(t)).reshape(-1))
 
     def showturtle(self):
         self._d("showturtle")
@@ -1603,6 +1668,9 @@ class Turtle:
 
     def cone(self, r, h):
         self._d("cone", r, h)
+
+    def loadstl(self, path, scale=1.0):
+        return self._d("loadstl", path, scale)
 
     def push(self):
         self._d("push")

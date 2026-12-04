@@ -754,6 +754,7 @@ in the turtle_lib folder (mickey.logo, shapes.logo, gen_example.py).
   fd bk rt lt up down roll   move and turn (degrees; starts facing +X, up = +Z)
   pu pd  pensize r  color c  pen up/down, tube radius, colour
   cube box sphere cylinder cone      stamp a solid at the turtle
+  loadstl "part.stl" [scale]         draw an STL / OBJ file at the turtle
   beginfill ... endfill (fillthick t)   fill the path as a flat polygon / slab
   push pop        save / restore the turtle (position, heading, pen, colour)
   repeat n [..]  if e [..] else [..]  for i a b [..]  make x e  to name :a .. end
@@ -783,10 +784,11 @@ Tabs:
   Console   type LOGO ("fd 20", "rt 90", "up 45", "circle 10", "sphere 5"); Up/Down recall
             old lines; every line is one undo step.  A bad line changes nothing.
   Pad       a 3D view of the drawing, step / turn sizes and buttons for move, pitch,
-            roll, pen, fill and stamps.  In the view: drag = rotate, right-drag = pan,
+            roll, pen, fill, stamps and Load STL.  In the view: drag = rotate, right-drag = pan,
             wheel = zoom, click = walk there.  Top / Front / Side / Iso / Fit buttons.
             Arrow keys / PgUp / PgDn / , . / Home / Space steer the turtle.
-  Pen      every property in a form: pen + fill colour (... picks), pensize, detail, fill
+            Make a stamp: Begin poly, draw, End poly, type a Name, Save shape.
+  Penevery property in a form: pen + fill colour (... picks), pensize, detail, fill
             mode (flat / hull / ...), fill thickness, joints, pen, pose x y z heading pitch roll.
             Apply sends only the boxes you changed; "Revert boxes" resets the form.
   Script    shows the whole design as LOGO text.  "Rebuild from this text" replaces the design
@@ -795,10 +797,18 @@ Tabs:
 Bottom row: Undo, Clear drawing, Reset, Open / Add / Save .logo.  The design is autosaved
 (turtle_studio_autosave.logo) and offered back after a crash.
 
+Editing a mesh file: File > Export STL from the viewer (or download one), then here
+press "Load STL..." (or loadstl "part.stl" [scale]).  Draw around it, repeat it, add
+parts, then Commit.  An STL has no colour, so it takes the fill colour as one piece.
+Downloaded files with gaps in their surface may not fuse or cut cleanly.
+
 Commit: type a name prefix, tick "Fuse into solids" for watertight bodies, "Clear drawing
-after" to start fresh.  You get one mesh object per colour (prefix + turtle_<colour>).  Those
-take Move / Rotate / Scale / Group / CSG / Hollow / Replicate / Export STL exactly like a
-box or sphere.  Tip: overlap the parts you want fused - merely touching faces are fragile.
+after" to start fresh.  You get one mesh object per colour (prefix + turtle_<colour>).  Several
+colours are put in one group (named from the prefix, else "turtle") so the whole design moves
+and rotates as one object.  Each takes Move / Rotate / Scale / Group / CSG / Hollow /
+Replicate / Export STL exactly like a box or sphere.  After a commit the ghost is hidden (the
+real objects are there); change the drawing and it comes back.
+Tip: overlap the parts you want fused - merely touching faces are fragile.
 
 LOGO essentials: the turtle starts at the origin facing +X, left = +Y, up = +Z ("up 90"
 points it at +Z).  Stamps (cube box sphere cylinder cone) start AT the turtle and extend
@@ -811,7 +821,43 @@ Hollow note: a hollow mesh opens along WORLD Z, so build the part standing up.
 Headless / AI: the same studio is in the command layer (commands3d.py: tt, ttblock..endtt,
 tundo, tclear, treset, tset, tprops, tsource, tsave, tload, tcommit) and the MCP server
 (mcp3d_server.py: turtle_cmd, turtle_commit, ...).  rocket_holder.cmds designs a printable
-rocket toothbrush holder that way.
+rocket toothbrush holder that way (turtle_lib/rocket_holder.logo is its drawing).
+Every tool and command: MCP_REFERENCE.md in the app folder.
+MCP print / preview tools: export_mesh(fuse=true) = one watertight solid;
+export_color_parts = one STL per colour; render_preview = a PNG of the design;
+save_scene = a CSV the viewer can open.
+To have the AI work in the window you already have open, see "Live control (MCP)".
+""", None)
+
+_topic("live control", "Live control (MCP) - AI in your open window", """
+Lets an AI assistant connected to mcp3d_server.py change the scene in the viewer you
+are looking at, instead of its own hidden scene.
+
+Turn it on:  Tools > Allow live control (MCP).  The tick is remembered the next time you
+start the viewer.  Untick it to stop.  Then ask the assistant to use the live_ tools
+(restart / reconnect its MCP client once so it picks them up).
+
+What it can do:
+  live_status   is the viewer reachable, which scene file is it working in
+  live_list     your objects
+  live_run      the command verbs (add, move, rotate, color, delete, csg, hollow, ...)
+  live_turtle   draw in your Turtle Studio window (then tcommit puts it in the scene)
+  live_undo     undo / redo
+  live_send     copy the assistant's own designed objects into your scene
+  live_pull     copy your scene to the assistant (to check, export or render it)
+
+Safety:
+- Changes are saved to your active scene file, like your own edits.  Each request is one
+  undo step, so Undo takes it back.
+- "new" starts a new timestamped scene and "open" switches files; nothing is erased.
+  Switching files clears the undo history, as it does when you do it.
+- Before the turtle drawing is cleared or replaced, a copy is saved in mcp_work/out.
+- It will not overwrite an existing file outside mcp_work.
+- It only listens on this computer (not the network) and needs a secret key kept in
+  .viewer3d_live.json in your user folder.  Any program running as you could read that
+  key, so leave the tick off when you don't need it.
+- Requests wait while an animation script is running.
+- With two viewer windows open, the one ticked last is the one controlled.
 """, None)
 
 _topic("turtle commands", "Turtle commands & keys", """
@@ -858,6 +904,17 @@ SOLIDS  (made in the fill colour)
   box dx dy dz  cylinder r h  cone r h      start at the turtle, go FORWARD
   dot d         a ball of diameter d in the pen colour (plain "dot" works too)
 
+MESH FILES  (STL or OBJ, e.g. a downloaded part or one you exported)
+  loadstl "part.stl"          draw the file at the turtle, in the fill colour
+  loadstl "part.stl" 0.1      the same, scaled
+      Also: the "Load STL..." button on the Pad tab (set Scale beside it).
+      The middle of the part sits on the turtle; the file's x / y / z run
+      forward / left / up.  Turn or tilt the turtle first to aim it.
+      A name without a folder is looked for next to the .logo, then in
+      turtle_lib, the app folder, meshes and mcp_work/out.
+      A saved .logo stores the file NAME, not the triangles: keep the STL.
+      The turtle cannot cut holes: commit, then use CSG cut in the viewer.
+
 FILLED SHAPES
   beginfill ... endfill    fill the path walked between  (begin_fill, end_fill)
   fillthick t              thickness of the fill (0 = flat sheet)
@@ -866,7 +923,12 @@ FILLED SHAPES
       flat  open sheet (not printable)            hull  solid wrapped around
                                                         all the points
   begin_poly ... end_poly   record a polygon
-  addshape name            save that polygon as a stamp shape (register_shape)
+  addshape name            save that polygon as a stamp shape (register_shape),
+                           true size, relative to where and which way the
+                           turtle was at begin_poly. Then: shape name, stamp
+                           (also under Pen / properties > Cursor shape).
+                           A .logo draws from the turtle's current pose, so
+                           type home first to load it flat
 
 STAMPS AND THE TURTLE SHAPE
   shape name    arrow classic turtle circle sphere square cube triangle cone
@@ -1070,7 +1132,7 @@ separate.  The app reopens whatever scene you last worked in.
 # index: (section label, [topic ids])
 GROUPS = [
     ("Getting started", ["overview", "navigate", "tree", "keys", "files"]),
-    ("Building", ["add", "scripts", "turtle", "turtle studio", "turtle commands"]),
+    ("Building", ["add", "scripts", "turtle", "turtle studio", "turtle commands", "live control"]),
     ("Changing objects", ["transforms", "pivot", "replicate", "ring", "align"]),
     ("Combining", ["groups", "twin", "csg", "hollow"]),
     ("Looks", ["colors", "material", "layers"]),

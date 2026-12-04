@@ -577,9 +577,24 @@ def gsegs(e):
     return [s for s in e.group.split("/") if s] if e.group else []
 
 
+def box_points(obj):
+    """Points whose box is the object's box.  Circles, cylinders and cones use their true rims:
+    the sample points miss part of a tilted one.  Everything else uses its sample points."""
+    if not is_round(obj) or solids3d.is_solid(obj):
+        return sample_points(obj)
+    ctr, n, r, h = round_geom(obj)
+    reach = r * np.sqrt(np.maximum(0.0, 1.0 - n * n))    # how far a rim sticks out along X, Y, Z
+    pts = [ctr - reach, ctr + reach]                     # the base rim
+    if h:
+        top = ctr + n * h
+        cone = Cone3d and isinstance(obj, Cone3d)        # a cone ends in a point, not a rim
+        pts += [top] if cone else [top - reach, top + reach]
+    return pts
+
+
 def bbox(es):
     """(low corner, high corner) around the entries' objects and twins."""
-    pts = [p for e in es for o in (e.obj, e.twin_obj) if o is not None for p in sample_points(o)]
+    pts = [p for e in es for o in (e.obj, e.twin_obj) if o is not None for p in box_points(o)]
     arr = np.array(pts, float) if pts else np.zeros((1, 3))
     return arr.min(axis=0), arr.max(axis=0)
 
@@ -1516,6 +1531,8 @@ class App:
         self._lights_dialog_sync = None  # refresh fn while that dialog is open
         self.reset_camera()
         self.grid_step, self.grid_ext = 1.0, 10.0
+        self._live = None              # live_link.LiveLink while MCP live control is on
+        self.v_live = tk.BooleanVar(master=root, value=False)
         self._build_ui()
         self._build_menubar()
         if self._mac:   # started from Terminal, macOS can leave keyboard input with Terminal
@@ -1528,6 +1545,9 @@ class App:
         self.load_or_bootstrap()
         root.after(100, self.fit_view)
         root.protocol("WM_DELETE_WINDOW", self._confirm_quit)   # this window IS the app - don't quit by reflex
+        if os.path.exists(os.path.join(HERE, ".live_link_on")):  # live control was left ticked last time
+            self.v_live.set(True)
+            root.after(500, self.toggle_live_control)
         if not self.classic:           # Taichi is the main window: launch it, tuck this menu away
             root.after(260, self._start_taichi_mode)
 
@@ -1695,6 +1715,7 @@ class App:
                  ("Camera = current view", self.dir_from_view)]))
 
         menu("Tools",
+             ("Allow live control (MCP)", self.v_live, self.toggle_live_control),
              ("Lathe tool…", self.open_lathe, acc("T", "F7")),
              ("Turtle Studio…", self.open_turtle_studio),
              ("Camera Director…", self.open_director, acc("D", "F8")))
@@ -4956,6 +4977,11 @@ class App:
         self.turtle_studio = turtle_gui.TurtleStudioWindow(self)
         self._to_front(self.turtle_studio.top)
 
+    def toggle_live_control(self):
+        """Tools > Allow live control (MCP): let mcp3d_server.py drive this window (this computer only)."""
+        import live_link
+        live_link.set_enabled(self, self.v_live.get())
+
     def run_turtle_dialog(self):
         """Run a 3D LOGO program (turtle3d) and add its meshes to the scene, grouped."""
         import turtle3d
@@ -7450,6 +7476,8 @@ def main():
         d = getattr(app, "_preview_dir_path", None)   # drop this process's handoff scratch dir
         if d:
             shutil.rmtree(d, ignore_errors=True)
+        if app._live is not None:                     # stop listening, remove the connection file
+            app._live.stop()
 
 
 if __name__ == "__main__":

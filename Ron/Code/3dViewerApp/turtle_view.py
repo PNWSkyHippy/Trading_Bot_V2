@@ -6,13 +6,15 @@ A click lands on the WORK PLANE through the turtle (the grid shows it): the XY f
 turtle's height when you look down on it, or the upright XZ / YZ plane in a front / side view.
 """
 import math
+import struct
 import tkinter as tk
+import zlib
 
 import numpy as np
 
 PRESETS = {"top": (-90.0, 90.0), "front": (-90.0, 0.0), "side": (0.0, 0.0), "iso": (-60.0, 30.0)}
-MAX_STILL = 4000      # triangles drawn when the view is still (Tk painting is the slow part)
-MAX_MOVING = 900      # ... and while dragging, with no outlines, so rotating stays usable
+MAX_STILL = 60000     # triangles drawn when the view is still
+MAX_MOVING = 8000     # ... and while dragging, so rotating stays usable
 DRAG_PX = 4           # the mouse must move this far before a click counts as a drag
 BG = "#1e2127"
 AXIS_COLORS = ("#e06c75", "#98c379", "#61afef")
@@ -97,6 +99,83 @@ def tidy(v):
     """A coordinate as LOGO text (no exponents for the tiny leftovers of the projection)."""
     v = round(float(v), 3) + 0.0
     return f"{v:.7g}"
+
+
+def raster(xy, depth, rgb, W, H):
+    """Z-buffer the triangles into an RGBA picture (H,W,4), clear where nothing is.
+
+    xy (T,3,2) screen points, depth (T,3) bigger = nearer, rgb (T,3).  Every pixel takes the
+    nearest face, so large faces can't paint over each other the way whole-triangle sorting did.
+    """
+    img = np.zeros((W * H, 4), np.uint8)
+    zbuf = np.full(W * H, -np.inf)
+    x, y = xy[..., 0], xy[..., 1]
+    # twice the signed screen area; edge-on triangles cover nothing
+    area = (x[:, 1] - x[:, 0]) * (y[:, 2] - y[:, 0]) - (x[:, 2] - x[:, 0]) * (y[:, 1] - y[:, 0])
+    ok = np.abs(area) > 1e-9
+    x, y, z, rgb, area = x[ok], y[ok], depth[ok], rgb[ok], area[ok]
+    # edge functions A*x + B*y + C = distance in pixels from that edge, positive inside
+    x1, y1 = np.roll(x, -1, axis=1), np.roll(y, -1, axis=1)
+    A, B = y - y1, x1 - x
+    C = x * y1 - x1 * y
+    k = np.sign(area)[:, None] / np.maximum(np.hypot(A, B), 1e-12)
+    A, B, C = A * k, B * k, C * k
+    # depth as a plane over the screen
+    dz1, dz2 = z[:, 1] - z[:, 0], z[:, 2] - z[:, 0]
+    za = (dz1 * (y[:, 2] - y[:, 0]) - dz2 * (y[:, 1] - y[:, 0])) / area
+    zb = (dz2 * (x[:, 1] - x[:, 0]) - dz1 * (x[:, 2] - x[:, 0])) / area
+    zc = z[:, 0] - za * x[:, 0] - zb * y[:, 0]
+    zlo, zhi = z.min(axis=1), z.max(axis=1)
+    # one entry per (triangle, pixel row), cut down to the columns that row really covers: long
+    # thin pen tubes would be very slow if their whole bounding box were tested
+    j0 = np.clip(np.floor(y.min(axis=1) - 0.5), 0, H).astype(int)
+    j1 = np.clip(np.ceil(y.max(axis=1) + 0.5), 0, H).astype(int)
+    rows = np.maximum(j1 - j0, 0)
+    t = np.repeat(np.arange(len(rows)), rows)
+    py = j0[t] + np.arange(len(t)) - np.repeat(np.cumsum(rows) - rows, rows)
+    left, right = np.floor(x.min(axis=1))[t], np.ceil(x.max(axis=1))[t]
+    for e in range(3):                               # 0.4 px slack closes hairline seams
+        a = A[t, e]
+        need = -0.4 - B[t, e] * (py + 0.5) - C[t, e]             # inside where a * x >= need
+        with np.errstate(divide="ignore", invalid="ignore"):
+            at = need / a
+        left = np.where(a > 1e-12, np.maximum(left, at), left)
+        right = np.where(a < -1e-12, np.minimum(right, at), right)
+        right = np.where((np.abs(a) <= 1e-12) & (need > 0), left - 1.0, right)
+    i0 = np.clip(np.ceil(left - 0.5), 0, W).astype(int)          # pixel centres in [left, right]
+    i1 = np.clip(np.floor(right - 0.5) + 1, 0, W).astype(int)
+    keep = i1 > i0
+    t, py, i0, wide = t[keep], py[keep], i0[keep], (i1 - i0)[keep]
+    total = np.cumsum(wide)
+    start = 0
+    while start < len(t):                            # in batches, to bound the memory used
+        done = total[start - 1] if start else 0
+        end = max(start + 1, int(np.searchsorted(total, done + 1_000_000, side="right")))
+        n = wide[start:end]
+        span = np.repeat(np.arange(start, end), n)
+        px = i0[span] + np.arange(len(span)) - np.repeat(np.cumsum(n) - n, n)
+        k, pix = t[span], py[span] * W + px
+        zz = za[k] * (px + 0.5) + zb[k] * (py[span] + 0.5) + zc[k]
+        zz = np.clip(zz, zlo[k], zhi[k]) + k * 1e-7  # ties: drawn last wins
+        np.maximum.at(zbuf, pix, zz)
+        win = zz >= zbuf[pix]
+        img[pix[win], :3] = rgb[k[win]]
+        img[pix[win], 3] = 255
+        start = end
+    return img.reshape(H, W, 4)
+
+
+def to_png(img):
+    """An RGBA array as PNG bytes (Tk reads these directly, transparency included)."""
+    H, W = img.shape[:2]
+    rows = np.zeros((H, 1 + W * 4), np.uint8)        # each row starts with filter type 0
+    rows[:, 1:] = img.reshape(H, W * 4)
+
+    def chunk(tag, data):
+        return struct.pack(">I", len(data)) + tag + data + struct.pack(">I", zlib.crc32(tag + data))
+
+    return (b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", W, H, 8, 6, 0, 0, 0))
+            + chunk(b"IDAT", zlib.compress(rows.tobytes(), 1)) + chunk(b"IEND", b""))
 
 
 class TurtleView:
@@ -292,7 +371,7 @@ class TurtleView:
                                     font=("Segoe UI", 9, "bold"))
 
     def _draw_solids(self, P, idx, closed, names, W, H, moving):
-        """Painter's algorithm with simple shading.  Returns (faces drawn, faces facing us)."""
+        """Depth-tested picture with simple shading.  Returns (faces drawn, faces facing us)."""
         limit = MAX_MOVING if moving else MAX_STILL
         if not len(P):
             return 0, 0
@@ -310,13 +389,9 @@ class TurtleView:
         base = np.array([self._color(n) for n in names])[idx]
         rgb = np.clip(35 + base * shade[:, None] * 0.86, 0, 255).astype(int)
         xy, depth = self.cam.project(P, W, H)
-        order = np.argsort(depth.mean(axis=1))
-        coords = xy.reshape(len(P), 6)[order].tolist()
-        colors = rgb[order].tolist()
-        for pts, (cr, cg, cb) in zip(coords, colors):
-            col = f"#{cr:02x}{cg:02x}{cb:02x}"
-            # the outline closes hairline seams but doubles the paint time, so skip it mid-drag
-            self.canvas.create_polygon(pts, fill=col, outline="" if moving else col)
+        # the canvas keeps no reference to its image, so hold one here
+        self._image = tk.PhotoImage(master=self.canvas, data=to_png(raster(xy, depth, rgb, W, H)), format="png")
+        self.canvas.create_image(0, 0, anchor="nw", image=self._image, tags="solids")
         return len(P), total
 
     def _draw_turtle(self, W, H):

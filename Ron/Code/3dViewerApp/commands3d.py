@@ -26,6 +26,8 @@ Verbs (one per line; '#' starts a comment):
     move <name> [by] <dx,dy,dz>
     rotate <name> <deg> on <x|y|z> [about center|origin|x,y,z]
     scale <name> <factor> [about center|origin|x,y,z]
+    settle <name>           lowest point to Z = 0
+    measure <a> [b]
     color <name> <c1> [c2]
     rename <old> <new>
     delete <name>
@@ -43,7 +45,7 @@ Verbs (one per line; '#' starts a comment):
   Turtle studio (a live 3D turtle that persists between lines; same engine as the viewer's
   Tools > Turtle Studio window, see turtle_session.py):
     tt <LOGO...>            run one line of 3D LOGO on the studio turtle (fd rt up roll goto pensize
-                            color circle sphere cylinder beginfill ... see turtle3d.py)
+                            color circle sphere cylinder beginfill loadstl ... see MCP_REFERENCE.md)
     ttblock ... endtt       the lines between are ONE LOGO program (for to..end, repeat blocks)
     tundo [n]               undo the last n tt/ttblock steps      tclear = erase drawing, keep pose
     treset                  new turtle, empty drawing             tstats / tprops / tsource
@@ -846,7 +848,7 @@ class CmdReport:
         lines = []
         for r in self.results:
             lines.append(f"{'ok ' if r.ok else 'ERR'} | {r.line}")
-            if not r.ok or (r.msg and "\n" in r.msg):
+            if r.msg:
                 lines.append(f"      -> {r.msg}")
         tail = "all ok" if self.ok else f"{self.errors} error(s)"
         return "\n".join(lines + [f"[{tail}]"])

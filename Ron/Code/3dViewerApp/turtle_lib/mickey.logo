@@ -1,6 +1,6 @@
 ; mickey.logo - build an arm once, mirror it; torso -> head -> ears
 ; Parts are built in their own local frame: forward=x, left=y, up=z.
-
+begin_poly
 part arm :len                      ; shoulder at +l side of the torso centre
   color black
   pu goto 0 8 4
@@ -33,3 +33,6 @@ endpart
 group mickey
   place torso
 endgroup
+end_poly
+
+

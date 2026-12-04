@@ -18,11 +18,12 @@ objects - move / rotate / scale / group / CSG / hollow / replicate / STL-OBJ exp
 (and optionally .open_help(topic)); see viewer3d.App.open_turtle_studio.
 """
 import os
+import re
 import tkinter as tk
 from tkinter import ttk, filedialog, messagebox
 
 import turtle3d
-from turtle_core import TurtleError
+from turtle_core import TurtleError, MESH_DIRS
 from turtle_session import TurtleSession, FILL_MODES, SHAPES
 from turtle_view import TurtleView, tidy
 
@@ -52,7 +53,9 @@ class TurtleStudioWindow:
         self.top.bind("<Control-z>", lambda _e: self.undo())
         self.top.bind("<F1>", lambda _e: self.help("turtle commands"))
         self._bind_view_keys()
+        keep, self.autosave = self.autosave, None    # the first paint must not blank the saved design
         self.sync()
+        self.autosave = keep
         self.say("Turtle Studio ready.  Type LOGO below (e.g.  pensize 2  color red  fd 20  rt 90  fd 10)\n"
                  "or use the Pad / Pen tabs (the Pad has a 3D view).  F1 = list of all commands and keys.\n"
                  "Commit sends the drawing to the scene.", "dim")
@@ -118,6 +121,7 @@ class TurtleStudioWindow:
              ("Dot", lambda: self.cmd("dot")), ("Stamp", lambda: self.cmd("stamp"))],
             [("Begin fill", lambda: self.cmd("beginfill")), ("End fill", lambda: self.cmd("endfill")),
              ("Circle (r=Step)", lambda: self.cmd(f"circle {S.get()}")), ("Vert. circle", lambda: self.cmd(f"circlev {S.get()}"))],
+            [("Begin poly", lambda: self.cmd("begin_poly")), ("End poly", lambda: self.cmd("end_poly"))],
             [("Cube (s=Step)", lambda: self.cmd(f"cube {S.get()}")), ("Sphere (r=Step)", lambda: self.cmd(f"sphere {S.get()}")),
              ("Undo (Ctrl+Z)", self.undo), ("Clear drawing", self.clear)],
         ]
@@ -126,6 +130,25 @@ class TurtleStudioWindow:
                 ttk.Button(grid, text=txt, command=fn).grid(row=ri, column=ci, sticky="we", padx=1, pady=1)
         for ci in range(4):
             grid.columnconfigure(ci, weight=1)
+        # beside Begin / End poly: a name box that saves the recorded polygon as a stamp shape
+        poly_row = next(i for i, row in enumerate(pad) if row[0][0] == "Begin poly")
+        box = ttk.Frame(grid)
+        box.grid(row=poly_row, column=2, sticky="we", padx=1)
+        ttk.Label(box, text="Name").pack(side="left", padx=(4, 2))
+        self.v_shape_name = tk.StringVar()
+        name = ttk.Entry(box, textvariable=self.v_shape_name, width=8)
+        name.pack(side="left", fill="x", expand=True)
+        name.bind("<Return>", lambda _e: self.save_shape())
+        ttk.Button(grid, text="Save shape", command=self.save_shape).grid(row=poly_row, column=3, sticky="we",
+                                                                          padx=1, pady=1)
+        # a mesh file, drawn at the turtle with the scale beside it
+        ttk.Button(grid, text="Load STL…", command=self.load_stl).grid(row=len(pad), column=0, sticky="we",
+                                                                       padx=1, pady=1)
+        box = ttk.Frame(grid)
+        box.grid(row=len(pad), column=1, sticky="we", padx=1)
+        ttk.Label(box, text="Scale").pack(side="left", padx=(4, 2))
+        self.v_stl_scale = tk.StringVar(value="1")
+        ttk.Entry(box, textvariable=self.v_stl_scale, width=8).pack(side="left", fill="x", expand=True)
         bar = ttk.Frame(f)
         bar.pack(fill="x", pady=(8, 0))
         ttk.Label(bar, text="3D view").pack(side="left", padx=(0, 8))
@@ -179,7 +202,11 @@ class TurtleStudioWindow:
             elif kind == "num":
                 ttk.Entry(f, textvariable=v, width=10).grid(row=r, column=1, sticky="w")
             else:
-                ttk.Combobox(f, textvariable=v, values=list(kind), width=12, state="readonly").grid(row=r, column=1, sticky="w")
+                box = ttk.Combobox(f, textvariable=v, values=list(kind), width=12, state="readonly")
+                box.grid(row=r, column=1, sticky="w")
+                if key == "shape":              # re-read on every open, so addshape names show up
+                    box.configure(postcommand=lambda b=box: b.configure(values=self.shape_names()))
+                    self.shape_box = box
             r += 1
         for key, label in (("joints", "Round joints between tube segments"), ("pen", "Pen down (drawing)"),
                            ("visible", "Show the turtle cursor")):
@@ -203,6 +230,10 @@ class TurtleStudioWindow:
         ttk.Button(bb, text="Apply", command=self.apply_props).pack(side="left", padx=2)
         ttk.Button(bb, text="Revert boxes", command=self.sync_props).pack(side="left", padx=2)
         self._pen_base = {}
+
+    def shape_names(self):
+        """Built-in cursor/stamp shapes, then the ones made with addshape."""
+        return list(SHAPES) + sorted(set(self.s.st.user_shapes) - set(SHAPES))
 
     def _build_script(self, nb):
         f = ttk.Frame(nb)
@@ -278,6 +309,21 @@ class TurtleStudioWindow:
         if r:
             self.say("  " + str(r), "ok" if not r.printed else "")
         self.sync()
+        return True
+
+    def save_shape(self):
+        """addshape with the name from the Pad's box (ends the polygon first if still recording)."""
+        name = self.v_shape_name.get().strip().lower()
+        if not re.fullmatch(r"\d*[a-z_][a-z0-9_]*", name):
+            self.say("  type a shape name first: letters, digits and _ with no spaces", "err")
+            return False
+        if name in SHAPES or name == "blank":
+            self.say(f"  '{name}' is a built-in shape - pick another name", "err")
+            return False
+        recording = self.s.t.poly is not None
+        if not self.cmd(f"end_poly addshape {name}" if recording else f"addshape {name}"):
+            return False
+        self.say(f"  saved shape '{name}' - to use it: shape {name}, then Stamp", "ok")
         return True
 
     def undo(self):
@@ -463,6 +509,34 @@ class TurtleStudioWindow:
         self.sync()
         return True
 
+    def load_stl(self):
+        """Pick an STL/OBJ file and draw it at the turtle."""
+        path = filedialog.askopenfilename(
+            parent=self.top, title="Load a mesh at the turtle", initialdir=getattr(self, "_mesh_dir", HERE),
+            filetypes=[("Mesh files", "*.stl *.stla *.obj"), ("All files", "*.*")])
+        if not path:
+            return False
+        self._mesh_dir = os.path.dirname(path)
+        return self.add_mesh(path)
+
+    def add_mesh(self, path):
+        """Run `loadstl` for `path`, so the design (and a saved .logo) refers to the file."""
+        try:
+            scale = float(self.v_stl_scale.get().strip() or 1)
+        except ValueError:
+            self.say("  the STL scale must be a number", "err")
+            return False
+        name = os.path.abspath(path)
+        try:                    # short name only for the standard folders: those still work after a restart
+            base, folder = os.path.basename(name), os.path.dirname(name)
+            if (any(os.path.isdir(d) and os.path.samefile(d, folder) for d in MESH_DIRS)
+                    and os.path.samefile(self.s.st.find_mesh(base), name)):
+                name = base
+        except (TurtleError, OSError):
+            pass
+        name = name.replace("\\", "/")
+        return self.cmd(f'loadstl "{name}"' + ("" if scale == 1 else f" {scale:g}"))
+
     def save_file(self):
         """Save the design as a .logo file."""
         path = filedialog.asksaveasfilename(
@@ -507,7 +581,8 @@ class TurtleStudioWindow:
         self.status.configure(
             text=f"pos {p['x']:.4g}, {p['y']:.4g}, {p['z']:.4g}   hdg {p['heading']:.4g}  pitch {p['pitch']:.4g}  "
                  f"roll {p['roll']:.4g}   pen {'DOWN' if p['pen'] else 'up'} {p['pencolor']} r={p['pensize']:.3g}"
-                 f"{'  FILLING' if p['filling'] else ''}\n{self.s.stats()}")
+                 f"{'  FILLING' if p['filling'] else ''}"
+                 f"{'  RECORDING POLY' if self.s.t.poly is not None else ''}\n{self.s.stats()}")
         self.sync_props()
         self.draw_view()
         self._save_auto()
@@ -525,6 +600,8 @@ class TurtleStudioWindow:
             return
         try:
             pv = self.s.preview(cursor=True)
+            if self.s.is_committed(getattr(self.app, "entries", ())):      # the real objects are there now
+                pv = [g for g in pv if g[0].startswith("turtle cursor")]
         except Exception as exc:                                   # noqa: BLE001
             self.say(f"  (preview: {exc})", "dim")
             pv = []
@@ -548,7 +625,14 @@ class TurtleStudioWindow:
         try:
             if self.autosave and os.path.getsize(self.autosave) > 0 and not self.s.history:
                 if messagebox.askyesno("Turtle Studio", "Restore your last unsaved turtle design?", parent=self.top):
-                    self.load_path(self.autosave, replace=True)
+                    with open(self.autosave, "r", encoding="utf-8") as fh:
+                        text = fh.read()
+                    if not self.load_path(self.autosave, replace=True):
+                        # e.g. a loadstl file has moved: the failed load blanks the autosave, so keep a copy
+                        kept = os.path.splitext(self.autosave)[0] + "_kept.logo"
+                        with open(kept, "w", encoding="utf-8") as fh:
+                            fh.write(text)
+                        self.say(f"  your design was not lost - it is saved in {kept}", "err")
         except OSError:
             pass
 
@@ -561,7 +645,8 @@ class TurtleStudioWindow:
                 pass
         mine = self._ghost_ids
         self.app.ghosts = [g for g in self.app.ghosts if id(g[1]) not in mine]
-        self._save_auto()
+        if self.s.history:                          # an untouched window keeps the earlier autosave
+            self._save_auto()
         if getattr(self.app, "turtle_studio", None) is self:
             self.app.turtle_studio = None
         self.top.destroy()

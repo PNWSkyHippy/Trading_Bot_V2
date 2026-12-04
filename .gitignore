@@ -75,6 +75,7 @@ logs/
 __pycache__/
 *__pycache__*
 venv*
+.venv/
 venv311/
 venv312/
 venv314/

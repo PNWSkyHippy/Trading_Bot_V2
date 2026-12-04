@@ -416,7 +416,7 @@ def read_mesh(path):
     ext = os.path.splitext(path)[1].lower()
     if ext == ".obj":
         return read_obj(path)
-    if ext in (".stl", ""):
+    if ext in (".stl", ".stla", ""):
         return read_stl(path)
     raise ValueError(f"unsupported mesh type '{ext}' (use .stl or .obj)")
 

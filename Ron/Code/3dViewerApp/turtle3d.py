@@ -27,6 +27,8 @@ Language (case-insensitive; ';' or '#' starts a comment; free-form whitespace)
             joints on|off | detail n (sides, default 12)    colours: name, #rrggbb or r g b
   Solids    cube s | box dx dy dz | sphere r | cylinder r h | cone r h | dot [d]
             (cube/sphere centred on the turtle; box/cylinder/cone run FORWARD from it)
+  Mesh file loadstl "part.stl" [scale]   (STL or OBJ; its middle on the turtle, x/y/z along
+            forward/left/up, fill colour.  Double or single quotes for names with spaces)
   Shapes    shape name | shapesize s | shapestretch sx sy sz | shear f | tilt a | stamp
             clearstamp id | clearstamps | clearstampn n | showturtle | hideturtle
             shapes: classic arrow turtle circle sphere square cube triangle cone cylinder pyramid
@@ -82,10 +84,25 @@ _HEX_AT = re.compile(r"#[0-9A-Fa-f]{3}(?:[0-9A-Fa-f]{3})?(?![0-9A-Za-z_])")
 _COLOR_PREV = re.compile(r"\b(?:color|pencolor|fillcolor|bgcolor)\s+$", re.I)
 
 
+_NAME_AFTER = ("shape", "addshape", "register_shape", "use")   # a name follows, may start with a digit
+_DIGIT_NAME = re.compile(r"\s*(\d+[A-Za-z_][A-Za-z0-9_]*)")
+# after loadstl: a "double quoted" path, or a bare name that ends in a mesh extension
+_PATH_ARG = re.compile(r'\s*(?:"([^"]*)"|([^\s\[\]\'"]+\.(?:stl|stla|obj))(?=[\s\]]|$))', re.I)
+_PATH_PREV = re.compile(r"\bloadstl\s+$", re.I)
+
+
 def _strip_comment(raw):
-    """Cut a line at its comment: ';' or '#', except inside 'quotes' or a #hex colour after `color`."""
-    q = False
+    """Cut a line at its comment: ';' or '#', except inside 'quotes', a "loadstl path" or a #hex
+    colour after `color`."""
+    q, skip = False, -1
     for i, ch in enumerate(raw):
+        if i <= skip:
+            continue
+        if not q and ch not in " \t":
+            m =_PATH_PREV.search(raw[:i]) and _PATH_ARG.match(raw, i)
+            if m:
+                skip = m.end() - 1
+                continue
         if ch == "'":
             q = not q
         elif not q:
@@ -106,6 +123,17 @@ def tokenize(text):
         while pos < len(line):
             if not line[pos:].strip():
                 break
+            if toks and toks[-1][2] == ln and toks[-1][1] == "loadstl":
+                p = _PATH_ARG.match(line, pos)
+                if p:
+                    toks.append(("str", p.group(1) if p.group(1) is not None else p.group(2), ln, False))
+                    pos = p.end()
+                    continue
+            d = _DIGIT_NAME.match(line, pos)
+            if d and toks and toks[-1][2] == ln and toks[-1][1] in _NAME_AFTER:
+                toks.append(("word", d.group(1).lower(), ln, False))      # e.g. addshape 3drect
+                pos = d.end()
+                continue
             m = _TOK.match(line, pos)
             if not m:
                 raise TurtleError(f"line {ln}: can't read '{line[pos:].strip()[:20]}'")
@@ -373,6 +401,14 @@ class Parser:
         w, ln = tk[1], tk[2]
         if w in QUERIES and (w not in COMMANDS or not self._expr_start(ln)):
             return ("print", [("var", w, ln)], ln)          # a bare query: print it
+        if w == "loadstl":                       # file name, then an optional scale
+            nxt = self.peek()
+            if nxt[2] != ln or nxt[0] not in ("str", "word"):
+                raise TurtleError(f'line {ln}: loadstl needs a file name, e.g. loadstl "part.stl"')
+            args = [self._arg("s", ln)]
+            if self._expr_start(ln):
+                args.append(self.expr())
+            return ("cmd", "loadstl", args, ln)
         if w in COMMANDS:
             canon, kinds = COMMANDS[w]
             opt = OPTIONAL.get(canon, "")
@@ -666,6 +702,7 @@ class Logo:
         self.steps = 0
         self.st.steps = 0
         self.depth = 0
+        self.st.script_dir = base_dir or self.base_dir
         self.run(stmts, [self.genv])
 
 
@@ -739,17 +776,16 @@ def commit(studio, session, name_prefix="", bake=True, default_name="turtle", ch
     stamp = time.strftime("%Y%m%d-%H%M%S")
     taken = {e.name for e in session.entries}
     made, tris_n, names, openg, badg = 0, 0, [], [], []
-    for idx, (path, col, tris, info) in enumerate(rows):
-        fac = _tri_facets(tris)
-        if not fac:
-            continue
-        name = name_prefix + _entry_name(path, col, len(by_path[path]) > 1, taken, default_name)
+    built = [(i, p, c, f, info) for i, (p, c, t, info) in enumerate(rows) for f in [_tri_facets(t)] if f]
+    outer = _outer_group([p for _i, p, _c, _f, _n in built], session.entries, name_prefix, default_name)
+    for idx, path, col, fac, info in built:
+        name =name_prefix + _entry_name(path, col, len(by_path[path]) > 1, taken, default_name)
         taken.add(name)
         fn = f"turtle_{re.sub(r'[^A-Za-z0-9_.-]', '_', name)}_{stamp}_{idx}.stl"
         mesh_io.write_stl(os.path.join(session.mesh_dir, fn), [(name, fac)], binary=True, name=name)
-        e = Entry("mesh3d", name, col, "teal", [])
+        e = Entry("mesh3d", name, col, col, [])          # fill too: the 3D preview draws the fill colour
         e.mesh_src = fn
-        e.group = "/".join(path)
+        e.group = "/".join(outer + tuple(path))
         session._rebuild(e)
         session.entries.append(e)
         made += 1
@@ -764,9 +800,27 @@ def commit(studio, session, name_prefix="", bake=True, default_name="turtle", ch
         msg += f"; open sheets (not watertight) in: {', '.join(openg)}"
     if badg:
         msg += f"; could not fuse: {', '.join(badg)}"
+    if outer:
+        msg += f"; grouped as '{outer[0]}'"
     r = CommitResult(msg)
     r.made, r.tris, r.names, r.open, r.bad = made, tris_n, tuple(names), tuple(openg), tuple(badg)
+    r.group = outer[0] if outer else ""
     return r
+
+
+def _outer_group(paths, entries, name_prefix, default_name):
+    """() or (name,): the group that makes a several-object commit move as ONE object.
+
+    Not needed for a single object, or when everything already sits under one group."""
+    if len(paths) < 2 or (paths[0] and all(p[:1] == paths[0][:1] for p in paths)):
+        return ()
+    taken = {g for e in entries for g in (getattr(e, "group", "") or "").split("/") if g}
+    taken.update(g for p in paths for g in p)
+    base = re.sub(r"[^A-Za-z0-9_.-]+", "_", name_prefix).strip("_-.") or default_name
+    name, n = base, 2
+    while name in taken:
+        name, n = f"{base}_{n}", n + 1
+    return (name,)
 
 
 def run(source, session, base_dir=None, name_prefix="", bake=True):
