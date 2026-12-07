@@ -1,0 +1,11 @@
+body {
+    font-family: system-ui, sans-serif;
+    background: #17212b;
+    color: #f0f4f8;
+    margin: 0;
+    padding: 2rem;
+}
+main { max-width: 42rem; margin: auto; }
+input, button { font: inherit; padding: 0.6rem; margin: 0.4rem 0; }
+a { color: #8bd5ff; }
+[role="alert"] { color: #ffb4b4; }

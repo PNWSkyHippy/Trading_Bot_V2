@@ -67,8 +67,15 @@ class camera {
         std::vector<std::string> scanlines(image_height);
         std::atomic<int> scanlines_completed{0};
 
+        // Hand rows out so the four quarters of the image start together (four visible
+        // scan lines). Every row is still rendered exactly once.
+        const int bands = 4;
+        const int band_height = (image_height + bands - 1) / bands;
+
         #pragma omp parallel for schedule(dynamic, 1)
-        for (int j = 0; j < image_height; j++) {
+        for (int k = 0; k < band_height * bands; k++) {
+            int j = (k % bands) * band_height + k / bands;
+            if (j >= image_height) continue;
             std::string row_str = "";
             for (int i = 0; i < image_width; i++) {
                 color pixel_color(0,0,0);

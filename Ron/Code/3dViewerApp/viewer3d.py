@@ -4749,7 +4749,11 @@ class App:
         owner = {id(e.obj): (e, False) for e in self.entries if e.obj is not None}
         owner.update({id(e.twin_obj): (e, True) for e in self.entries if e.twin_obj is not None})
         ghosts = {id(g) for _n, g in self.ghosts}
-        for name, obj, _sel in self.visible_objects():
+        # the parts themselves, not the preview's cut / merged results: pov_export does the CSG exactly
+        meta = getattr(self, "_meta", {})                # click-picking map stays that of what's drawn
+        parts = self.visible_objects(bool_preview=False)
+        self._meta = meta
+        for name, obj, _sel in parts:
             if id(obj) in ghosts:                        # Lathe tool preview, not in the scene yet
                 continue
             src, twin = owner.get(id(obj), (None, False))
@@ -6752,8 +6756,9 @@ class App:
         self._bool_cache = (sig, out)
         return out
 
-    def visible_objects(self):
-        """Return (name, object, selected) for every object that is shown."""
+    def visible_objects(self, bool_preview=True):
+        """Return (name, object, selected) for every object that is shown.  bool_preview=False
+        lists every part itself instead of the previews' cut / merged results."""
         out = []
         self._meta = meta = {}              # id(obj) -> (tree iid, drawn as cutter wire)
         self._holes = holes = {}            # id(inner copy) -> (inner copy, hollow entry)
@@ -6761,7 +6766,7 @@ class App:
         if self.v_show_scene.get():
             cur = self.selected[1] if self.selected and self.selected[0] == "s" else None
             mates = {id(o) for o in self.group_entries(cur)} if cur is not None else set()
-            bl = self.live_bool()
+            bl = self.live_bool() if bool_preview else {"show": {}, "hide": set()}
             for i, e in enumerate(self.entries):
                 if e.obj is not None and (e.layer or "Default") not in hidden:
                     sel = id(e) in mates

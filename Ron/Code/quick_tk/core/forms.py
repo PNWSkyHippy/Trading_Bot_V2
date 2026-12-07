@@ -1204,8 +1204,9 @@ class FormPanel(ttk.Frame):
         pb.grid(row=1, column=0, sticky="ew", pady=(4, 4))
         container.columnconfigure(0, weight=1)
 
-        getter = lambda: float(pb.get())
-        setter = lambda v: pb.set(self._parse_progress_val(v))
+        raw_get, raw_set = pb.get, pb.set  # keep these: pb.get/pb.set are replaced below
+        getter = lambda: float(raw_get())
+        setter = lambda v: raw_set(self._parse_progress_val(v))
         pb.set = setter
         pb.get = getter
         self._fields[field_name] = ("custom", pb, (getter, setter))

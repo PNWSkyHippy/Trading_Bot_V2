@@ -1,0 +1,108 @@
+home
+begin_poly
+beginfill
+repeat 4 [ fd 50 lt 90 ]
+endfill
+up 90
+fd 10
+down 90
+beginfill
+repeat 4 [ fd 50 lt 90 ]
+endfill
+beginfill
+pu
+forward 50
+pd
+pu
+down 90
+pendown
+fd 10
+down 90
+fd 50
+down 90
+fd 10
+down 90
+fd 50
+endfill
+lt 90
+pendown
+beginfill
+fd 50
+down 90
+fd 10
+down 90
+fd 50
+down 90
+fd 10
+endfill
+pu
+down 90
+fd 50
+lt 90
+pd
+beginfill
+fd 50
+down 90
+fd 10
+down 90
+fd 50
+down 90
+fd 10
+endfill
+pu
+down 90
+fd 50
+lt 90
+pd
+beginfill
+fd 50
+down 90
+fd 10
+down 90
+fd 50
+down 90
+fd 10
+endfill
+up 90
+pu
+fd 50
+bk 50
+down 90
+bk 10
+stamp
+down 90
+fd 50
+up 90
+stamp
+down 90
+lt 90
+fd 10
+lt 90
+lt 90
+rt 90
+fd 10
+up 90
+roll -90
+stamp
+fd 40
+up 90
+fd 10
+down 90
+down 90
+stamp
+fd 40
+down 90
+lt 90
+lt 90
+fd 10
+up 90
+up 90
+down 90
+fd 10
+rt 90
+fd 40
+fd 10
+up 90
+roll 90
+stamp
+end_poly

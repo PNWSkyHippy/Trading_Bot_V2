@@ -48,12 +48,12 @@ try:                         # optional Windows beeps
 except ImportError:
     winsound = None
 
-DEBUG_MODE = True            # shows the "Test Win Game" button
+DEBUG_MODE = False         # shows the "Test Win Game" button
 SOUND_ENABLED = True
 
 CARD_DIR = HERE / "CardDeck"
 CANVAS_WIDTH = 1220
-CANVAS_HEIGHT = 770
+CANVAS_HEIGHT = 1050
 CARD_WIDTH = 74
 CARD_HEIGHT = 104
 FELT_COLOR = "#0d472a"
@@ -68,6 +68,7 @@ RED_SUITS = ("Hearts", "Diamonds")
 SUIT_SYMBOL = {"Hearts": "♥", "Diamonds": "♦", "Clubs": "♣", "Spades": "♠"}
 CARD_BACK_FILES = {"CardBackRed": "Card_back_red.png",
                    "CardBackBlue": "Card_back_blue.png"}
+
 
 
 def play_sound_fx(fx_type: str):
@@ -89,6 +90,9 @@ def play_sound_fx(fx_type: str):
             elif fx_type == "shuffle":
                 for f in (600, 750, 900, 750, 600):
                     winsound.Beep(f, 25)
+            elif fx_type == "lost":
+                winsound.Beep(330, 110)
+                winsound.Beep(260, 160)
             elif fx_type == "firework_launch":
                 for frequency, duration in (
                     (230, 45), (310, 45), (430, 50), (590, 60), (760, 80)
@@ -118,17 +122,23 @@ def play_sound_fx(fx_type: str):
 class Card:
     """One playing card. Only `face_up` ever changes during a game."""
 
-    __slots__ = ("rank", "suit", "face_up")
+    __slots__ = ("rank", "suit", "face_up", "_unblocked")
 
     def __init__(self, rank: str, suit: str, face_up: bool = False):
         self.rank = rank
         self.suit = suit
         self.face_up = face_up
+        self._unblocked: bool = True
 
     @property
     def name(self) -> str:
         return f"{self.rank} of {self.suit}"
 
+    @property
+    def unblocked(self) -> bool:
+        """Ace = 1, 2-10 = face value, Jack = 11, Queen = 12, King = 13."""
+        return self._unblocked
+        
     @property
     def value(self) -> int:
         """Ace = 1, 2-10 = face value, Jack = 11, Queen = 12, King = 13."""
@@ -189,9 +199,10 @@ class CardDeck:
         self.cut()
         self.shuffle()
 
-    def deal_card(self, face_up: bool = False) -> Card:
+    def deal_card(self, face_up: bool = False, unblocked: bool = False) -> Card:
         card = self.cards.pop()
         card.face_up = face_up
+        card._unblocked = unblocked
         return card
 
     def deal(self, count: int, face_up: bool = False):
@@ -744,6 +755,9 @@ class CardGame(ToolView):
     DECK_COPIES = 1
     AUTO_MOVE_ORDER = ("foundation", "tableau")   # where a double-click tries
     WIN_MESSAGE = "Congratulations! You've won the game!"
+    LOSS_MESSAGE = "You have lost..Please try again"
+    MAX_DECKS = 3
+    game_over = False
 
     # ==========================================================================
     # GAME HOOKS: override these in your game
@@ -782,8 +796,24 @@ class CardGame(ToolView):
         """Points added (or, when negative, taken away) for a move."""
         return 0
 
-    def is_won(self) -> bool:
+    def is_lost(self, trigger: bool = False) -> bool:
+        """Default: no cards are on a "tableau" pile."""
+        if trigger:
+            self.lost_game()
+            return True
+        return False
+#        return not any(pile.kind == "tableau" for pile in self.piles)
+
+    def lost_game(self):
+        self.set_status(self.LOSS_MESSAGE)
+        self.game_over = True
+        play_sound_fx("lost")
+
+
+    def is_won(self, trigger: bool = False) -> bool:
         """Default: every card is on a "foundation" pile."""
+        if trigger:
+            return True
         foundations = self.piles_of("foundation")
         return bool(foundations) and sum(map(len, foundations)) == self.deck.size
 
@@ -816,9 +846,9 @@ class CardGame(ToolView):
     def first_pile(self, kind):
         return next((pile for pile in self.piles if pile.kind == kind), None)
 
-    def add_button(self, text, command):
+    def add_button(self, text, command, rownum=0, colnum=0):
         button = ttk.Button(self.control_bar, text=text, command=command)
-        button.grid(row=0, column=self._button_column, padx=4, pady=4)
+        button.grid(row=rownum, column=colnum, padx=4, pady=4)
         self._button_column += 1
         return button
 
@@ -881,7 +911,9 @@ class CardGame(ToolView):
         self.undo_history.clear()
         for pile in self.piles:
             pile.clear()
+        self.decks_used = 0
         self.score = 0
+        self.game_over = False
         self.deck.new_deck()
         self.deck.reset_deck()
         self.canvas.animate_shuffle_and_cut()
@@ -933,6 +965,8 @@ class CardGame(ToolView):
         self.piles = []
         self.score = 0
         self.undo_history = []
+        self.decks_used = 0
+        self.draw_count = 1
         self.layout()
 
     def build_ui(self):
@@ -950,21 +984,22 @@ class CardGame(ToolView):
 
         self.control_bar = ttk.Frame(self.table_frame, style="Surface.TFrame")
         self.control_bar.grid(row=1, column=0, sticky="ew", padx=8, pady=6)
-        self.control_bar.columnconfigure(12, weight=1)
+        self.control_bar.columnconfigure(18, weight=1)
+        self.control_bar.rowconfigure(12, weight=1)
         self._button_column = 0
         if self.first_pile("stock") is not None:
-            self.deal_button = self.add_button(self.deal_button_text(), self.click_stock)
-        self.add_button("Undo", self.undo_move)
-        self.add_button("End Game", self.end_game)
-        self.add_button("Reset Game", self.new_game)
+            self.deal_button = self.add_button(self.deal_button_text(), self.click_stock, rownum=0,colnum=0)
+        self.add_button("Undo", self.undo_move, rownum=0, colnum=1)
+        self.add_button("End Game", self.end_game, rownum=0, colnum=2)
+        self.add_button("Reset Game", self.new_game,rownum=0,colnum=3)
         if DEBUG_MODE:
-            self.add_button("Test Win Game", self.test_win_game)
+            self.add_button("Test Win Game", self.test_win_game,rownum=0, colnum=5)
         self.add_buttons()
 
         self.new_game()
 
 
-def run_game(game_class, title=None, size=(900, 600), theme="Dark Obsidian"):
+def run_game(game_class, title=None, size=(900, 780), theme="Dark Obsidian"):
     """Open a window running one game: run_game(Klondike)."""
     app = QuickApp(title=title or f"TK {game_class.title}", size=size, theme=theme)
     app.set_single_tool(game_class)

@@ -1,0 +1,77 @@
+# rocket_holder.cmds - SpaceX-rocket-shaped toothbrush holder, designed ONLY with turtle commands.
+# Run:   python commands3d.py rocket_holder.cmds        (or paste into the MCP run_commands tool)
+# Units are mm.  The rocket stands on +Z; three toothbrush wells open through the nose.
+# Every part overlaps its neighbour a little so the union is one closed solid.
+treset
+ttblock
+  ; ---- helpers --------------------------------------------------------------------------
+  to stack :r :h          ; a vertical cylinder starting at the turtle, going up
+    push
+    up 90
+    cylinder :r :h
+    pop
+  end
+  to fins :n :out :len :thick :tall   ; :n fins around the axis, boxes pointing outwards
+    repeat :n [
+      push
+      pu fd :out pd
+      box :len :thick :tall
+      pop
+      rt 360 / :n
+    ]
+  end
+
+  ; ---- base plate (dark) ----------------------------------------------------------------
+  color #2b2f36
+  detail 48
+  stack 34 4
+
+  ; ---- first stage body (white), starts a hair inside the plate -------------------------------
+  color white
+  pu up 90 fd 3.5 down 90 pd
+  stack 22 62.5
+
+  ; ---- black interstage band --------------------------------------------------------------
+  color #15171c
+  pu up 90 fd 50 down 90 pd
+  stack 22.6 6
+  pu up 90 bk 50 down 90 pd
+
+  ; ---- upper stage + nose cone (white) ----------------------------------------------------
+  color white
+  pu up 90 fd 61.5 down 90 pd
+  stack 22 10
+  pu up 90 fd 9.5 down 90 pd
+  push
+  up 90
+  cone 22 24
+  pop
+  pu up 90 bk 71 down 90 pd            ; back down to z = 3.5
+
+  ; ---- four landing-leg fins (red) --------------------------------------------------------
+  color #d13b2f
+  pu up 90 fd 6.5 down 90 pd
+  fins 4 20 16 2.2 26
+  pu up 90 bk 6.5 down 90 pd
+
+  ; ---- eight engine pods round the bottom edge (grey) --------------------------------------
+  color #8a8f98
+  pu up 90 fd 3.5 down 90 pd
+  repeat 8 [ push pu fd 25 pd sphere 3.2 pop rt 45 ]
+endtt
+tstats
+
+# ---- the three toothbrush wells: their own colour so they can be CUT out of the rocket ----
+ttblock
+  color #3a7bd5
+  pu home up 90 fd 10 down 90 pd           ; z = 10 leaves a 6 mm floor above the base plate
+  repeat 3 [ push pu fd 9 pd up 90 cylinder 5.4 120 pop rt 120 ]
+endtt
+tcommit prefix rk_
+
+# ---- fuse the coloured parts into one body, cut the wells, check, export -------------------
+group rk_turtle_2b2f36,rk_turtle_white,rk_turtle_15171c,rk_turtle_d13b2f,rk_turtle_8a8f98 rocket
+csg rk_turtle_3a7bd5 cut @rocket
+list
+validate
+export rocket_toothbrush_holder.stl scale 1

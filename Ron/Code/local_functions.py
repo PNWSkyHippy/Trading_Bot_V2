@@ -3,22 +3,23 @@
 import argparse
 import inspect
 import logging
+import math
 import os
 import re
 import sys
-import math
 import time
+import tkinter as tk
 import types
 from datetime import datetime
 from functools import wraps
-import numpy as np
+from pathlib import Path
 from random import randint
 from timeit import repeat
-import tkinter as tk
-from pyautogui import position
-import  pyautogui
-from PIL import Image, ImageTk, ImageGrab
 
+import numpy as np
+import pyautogui
+from PIL import Image, ImageGrab, ImageTk
+from pyautogui import position
 
 """ Instructions for adding magnifyer to an app
 local_functions imports pyautogui package which must be pre installed ie
@@ -148,6 +149,20 @@ def run_magnifyer(parent=None):
     if parent is None:
         app.mainloop()
     return app
+ 
+def list_files(folder):
+    """ This function creates a Path object from folder name and users
+    .iterdir() to itertes through the items in that folder.
+    It then joins the names into a single string with each name
+    on a new line
+    """
+    return "\n".join(path.name for path in Path(folder).iterdir())
+
+def read_file(path):
+    """ This function reads the content of a file and returns it as a string.
+    """
+    return Path(path).read_text()
+
 
 def run_sorting_algorithm(algorithm, array):
     """Time a sorting function on an array and print the fastest run.

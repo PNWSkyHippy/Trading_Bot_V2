@@ -1,0 +1,18 @@
+[
+  {
+    "role": "user",
+    "content": "Who won todays final F1 race?"
+  },
+  {
+    "role": "assistant",
+    "content": "Based on web search results:\n\n**Max Verstappen won today's final F1 race** - the 2026 Abu Dhabi Grand Prix on 6 December 2026.\n\n* The 23rd and final round of the 2026 Formula One World Championship at Yas Marina Circuit\n* Verstappen for Red Bull overtook Oscar Piastri on the next-to-last lap to win\n* It was his 75th Grand Prix victory overall"
+  },
+  {
+    "role": "user",
+    "content": "Who came in second?"
+  },
+  {
+    "role": "assistant",
+    "content": "Based on web search results:\n\n**Oscar Piastri came in 2nd** in today's final F1 race - the Abu Dhabi Grand Prix.\n\nVerstappen passed him on the penultimate lap to take the win, with Piastri crossing the line in second place."
+  }
+]
