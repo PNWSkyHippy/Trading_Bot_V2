@@ -75,7 +75,8 @@ dropdowns (more keys than the live engine instantiates). Do not treat
 | [docs/CHAT_COMMANDS.md](docs/CHAT_COMMANDS.md) | Dashboard chat (`pause trading` / `resume trading`) |
 | [docs/WEB_DASHBOARD_TECHNICAL_REFERENCE.md](docs/WEB_DASHBOARD_TECHNICAL_REFERENCE.md) | Dashboard endpoints and panels |
 | [docs/ADDING_A_STRATEGY.md](docs/ADDING_A_STRATEGY.md) | Adding a strategy without breaking backtest/live exits |
-| [docs/CARD_GAMES.md](docs/CARD_GAMES.md) | Tk blackjack / solitaire under `Ron/Code/` (not the trading engine) |
+| [docs/CARD_GAMES.md](docs/CARD_GAMES.md) | Tk game console, solitaire engine, blackjack, pyramid (`Ron/Code/`) |
+| [docs/VIEWER3D.md](docs/VIEWER3D.md) | 3D viewer, Turtle Studio, MCP live control (`Ron/Code/3dViewerApp`) |
 
 ## Halt / resume
 

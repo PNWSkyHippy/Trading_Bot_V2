@@ -1,5 +1,5 @@
 # Reference Documents Index
-Last updated: 2026-11-30
+Last updated: 2026-12-07
 
 This file lists every reference and guide document in the repo.
 Read these when you need to understand how something works,
@@ -18,7 +18,8 @@ Start at the **repo-root** `README.md` (GitHub landing page), then this folder's
 | `README.md` | Installation guide, first-time setup, requirements |
 | `KRAKEN_RECONCILIATION.md` | Kraken fail-closed full/partial holds and halt recovery |
 | `BREAKOUT_PIPELINE.md` | BreakoutScanner → API :8181 → receiver → executor |
-| `CARD_GAMES.md` | Tk blackjack / solitaire under `Ron/Code/` (not the trading engine) |
+| `CARD_GAMES.md` | Tk game console, shared solitaire engine, blackjack, pyramid |
+| `VIEWER3D.md` | 3D viewer, Turtle Studio, MCP live control (`Ron/Code/3dViewerApp`) |
 | `CHAT_COMMANDS.md` | Every dashboard chat command with examples |
 | `WEB_DASHBOARD_TECHNICAL_REFERENCE.md` | Live HTML dashboard architecture and JSON endpoints |
 | `ADDING_A_STRATEGY.md` | Touchpoint checklist when adding a strategy |
@@ -120,9 +121,25 @@ overriding each class default. Use startup logs or chat `list strategies`.
 
 | File | Purpose |
 |---|---|
-| `docs/CARD_GAMES.md` | How to launch, rules as coded, tests, asset pitfalls |
-| `Ron/Code/TKSolitaire.py` | Felt menu + Klondike solitaire |
+| `docs/CARD_GAMES.md` | Console, engine, rules, tests, asset pitfalls |
+| `Ron/Code/TKGameConsole.py` | Marquee launcher (Blackjack / Solitaire / Klondike + arcade) |
+| `Ron/Code/card_game_logic.py` | Shared `CardGame` engine — copy `TKKlondike.py` to add a table |
+| `Ron/Code/TKKlondike.py` | New Klondike (template) |
+| `Ron/Code/TKPyramid.py` | Pyramid variant set (not on the console) |
+| `Ron/Code/TKSolitaire.py` | Legacy Klondike only (console “Solitaire” row) |
 | `Ron/Code/TKBlackjack.py` | Four-station blackjack engine + canvas |
 | `Ron/Code/test_TKBlackjack_insurance.py` | Insurance peek / push payouts |
 | `Ron/Code/test_TKBlackjack_rebet.py` | Rebet must not reuse credited win chips |
 | `Ron/Code/test_TKSolitaire_drag.py` | Drag, undo, foundation, fireworks |
+| `Ron/Code/test_TKPyramid_*.py` | Pyramid deal / pairing / Giza |
+
+## 🎨 3D viewer (`Ron/Code/3dViewerApp/`, not live trading)
+
+| File | Purpose |
+|---|---|
+| `docs/VIEWER3D.md` | Which copy is live, launch, Turtle Studio, MCP, pitfalls |
+| `Ron/Code/3dViewerApp/viewer3d.py` | Scene editor (`--classic` = Tk viewport) |
+| `Ron/Code/3dViewerApp/turtle_gui.py` | Turtle Studio window |
+| `Ron/Code/3dViewerApp/mcp3d_server.py` | stdio MCP server |
+| `Ron/Code/3dViewerApp/MCP_REFERENCE.md` | Full MCP / verb / LOGO catalog |
+| `Ron/Code/RayStudio/README.md` | Copied viewer + TkRay_Tracer handoff |
