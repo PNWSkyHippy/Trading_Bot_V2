@@ -9,6 +9,7 @@ inside a disposable temporary directory.
 import os
 import sys
 import tempfile
+import threading
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -27,6 +28,8 @@ config.KRAKEN_ENABLED = True
 config.KRAKEN_PAPER_MODE = True
 config.ALPACA_API_KEY = ""
 config.ALPACA_SECRET_KEY = ""
+config.BREAKOUT_PARTIAL_TP_ENABLED = True
+config.UNIVERSAL_TP_RUNNER_ENABLED = False
 
 from core.kraken_executor import KrakenExecutor
 from core.position_monitor import PositionMonitor
@@ -189,6 +192,8 @@ def make_trade_executor(database, kraken):
     executor.kraken = kraken
     executor.alpaca = None
     executor._ibkr = None
+    executor._kraken_reconcile_write_failures = set()
+    executor._kraken_reconcile_write_failures_lock = threading.Lock()
     return executor
 
 
@@ -206,17 +211,14 @@ def test_raw_pair_cancellation():
         }
     )
     kraken = make_kraken(exchange)
-    eth = kraken.cancel_orders_for_partial_close("ETH/USD")
-    assert eth == {
-        "matched": 1,
-        "cancelled": 1,
-        "ambiguous": False,
-        "errors": [],
-    }
+    eth = kraken.cancel_all_orders_for_symbol_result("ETH/USD")
+    assert eth["matched"] == 1
+    assert eth["cancelled"] == 1
+    assert not eth["ambiguous"]
     assert exchange.cancel_calls == ["ETH-STOP"]
 
     exchange.cancel_calls.clear()
-    btc = kraken.cancel_orders_for_partial_close("BTC/USD")
+    btc = kraken.cancel_all_orders_for_symbol_result("BTC/USD")
     assert btc["matched"] == 1 and btc["cancelled"] == 1
     assert not btc["ambiguous"]
     assert exchange.cancel_calls == ["BTC-STOP"]
@@ -224,21 +226,21 @@ def test_raw_pair_cancellation():
 
 def test_cancellation_ambiguity_blocks_market_order():
     exchange = FakeExchange(open_orders_error=RuntimeError("Kraken timeout"))
-    result = make_kraken(exchange).close_partial_position(
+    result = make_kraken(exchange).close_scanner_partial(
         "ETH/USD", 3.5, "buy"
     )
-    assert result["reason"] == "cancellation_ambiguous"
-    assert result["cancellation"]["ambiguous"]
+    assert result["status"] == "cancellation_ambiguous"
+    assert result["cancellation_ambiguous"]
     assert exchange.market_calls == []
 
     exchange = FakeExchange(
         open_orders={"ETH-STOP": {"descr": {"pair": "XETHZUSD"}}},
         cancel_fail_ids={"ETH-STOP"},
     )
-    result = make_kraken(exchange).close_partial_position(
+    result = make_kraken(exchange).close_scanner_partial(
         "ETH/USD", 3.5, "buy"
     )
-    assert result["reason"] == "cancellation_ambiguous"
+    assert result["status"] == "cancellation_ambiguous"
     assert exchange.market_calls == []
 
     database = make_database("cancel-ambiguity")
@@ -247,6 +249,10 @@ def test_cancellation_ambiguity_blocks_market_order():
     outcome = executor.close_partial_trade(trade, 110.0, 0.35)
     assert not outcome and outcome.reconciliation_required
     assert database.get_state("kraken_partial_reconcile_T-CANCEL")["required"]
+    assert (
+        database.get_state("kraken_partial_reconcile_T-CANCEL")["reason"]
+        == "cancellation_ambiguous"
+    )
     assert executor._risk_manager.halts
     assert scalar(
         database,
@@ -315,7 +321,7 @@ def test_terminal_zero_is_retryable_without_accounting():
     ) == 0
     assert trade["quantity"] == 10.0
     assert trade["stop_order_id"] == "STOP-1"
-    assert database.get_state("scanner_partial_retry_after_T-ZERO") > 0
+    assert database.get_state("kraken_stop_unprotected_T-ZERO") == 0
     assert database.get_state("scanner_partial_taken_T-ZERO", default=0) == 0
 
 
@@ -333,24 +339,108 @@ def test_terminal_full_fill_routes_without_partial_accounting():
     )
     executor = make_trade_executor(database, make_kraken(exchange))
     monitor = PositionMonitor(db_ref=database, trade_executor=executor)
-    assert monitor._maybe_take_scanner_partial(trade, 112.0, 12.0)
+    assert not monitor._maybe_take_scanner_partial(trade, 112.0, 12.0)
     assert scalar(
         database,
         "SELECT COUNT(*) FROM trade_partials WHERE trade_id=?",
         ("T-FULL",),
     ) == 0
-    assert scalar(
-        database,
-        "SELECT status FROM trades WHERE trade_id=?",
-        ("T-FULL",),
-    ) == "closed"
-    assert scalar(
-        database,
-        "SELECT exit_price FROM trades WHERE trade_id=?",
-        ("T-FULL",),
-    ) == 112.0
-    assert trade["status"] == "closed"
-    assert database.get_state("kraken_full_reconcile_T-FULL") == 0
+    assert scalar(database, "SELECT status FROM trades WHERE trade_id=?", ("T-FULL",)) == "open"
+    assert scalar(database, "SELECT exit_price FROM trades WHERE trade_id=?", ("T-FULL",)) is None
+    assert trade["status"] == "open"
+    assert database.get_state("kraken_full_reconcile_T-FULL")["filled_qty"] == 10.0
+    assert executor._risk_manager.halts
+    assert exchange.stop_calls == []
+
+
+def test_full_fill_blocks_later_take_profit_close_submission():
+    """A later monitor exit must see the full-reconcile hold before broker I/O."""
+    database = make_database("full-fill-later-tp")
+    trade = seed_trade(database, trade_id="T-FULL-LATER-TP")
+    exchange = FakeExchange(
+        open_orders={"ETH-STOP": {"descr": {"pair": "XETHZUSD"}}},
+        market_response={
+            "id": "CLOSE-FULL-LATER-TP",
+            "status": "closed",
+            "filled": 10.0,
+            "average": 112.0,
+        },
+    )
+    executor = make_trade_executor(database, make_kraken(exchange))
+    monitor = PositionMonitor(db_ref=database, trade_executor=executor)
+
+    assert not monitor._maybe_take_scanner_partial(trade, 112.0, 12.0)
+    assert len(exchange.market_calls) == 1
+    assert not monitor._attempt_close(trade, 120.0, "take_profit")
+    assert len(exchange.market_calls) == 1
+    assert exchange.stop_calls == []
+    assert scalar(database, "SELECT status FROM trades WHERE trade_id=?", (
+        "T-FULL-LATER-TP",
+    )) == "open"
+    assert scalar(database, "SELECT COUNT(*) FROM trade_partials WHERE trade_id=?", (
+        "T-FULL-LATER-TP",
+    )) == 0
+
+
+class FailingFullMarkerDatabase(Database):
+    def __init__(self, path, failed_trade_id):
+        super().__init__(path)
+        self.failed_trade_id = failed_trade_id
+
+    def set_state(self, key, value):
+        if key == f"kraken_full_reconcile_{self.failed_trade_id}":
+            raise OSError("simulated full-reconcile marker write failure")
+        return super().set_state(key, value)
+
+
+def test_full_fill_marker_write_failure_blocks_retry_without_new_stop():
+    trade_id = "T-MARKER-FAIL"
+    database = FailingFullMarkerDatabase(
+        os.path.join(_TEMP_ROOT.name, "marker-fail.db"), trade_id
+    )
+    trade = seed_trade(database, trade_id=trade_id)
+    exchange = FakeExchange(
+        open_orders={"ETH-STOP": {"descr": {"pair": "XETHZUSD"}}},
+        market_response={
+            "id": "CLOSE-MARKER", "status": "closed", "filled": 10.0, "average": 112.0,
+        },
+    )
+    executor = make_trade_executor(database, make_kraken(exchange))
+    monitor = PositionMonitor(db_ref=database, trade_executor=executor)
+
+    assert not monitor._maybe_take_scanner_partial(trade, 112.0, 12.0)
+    assert len(exchange.market_calls) == 1
+    assert exchange.stop_calls == []
+    assert executor._risk_manager.halts
+    assert trade_id in executor._kraken_reconcile_write_failures
+
+    assert not monitor._maybe_take_scanner_partial(trade, 112.0, 12.0)
+    assert len(exchange.market_calls) == 1
+    assert exchange.stop_calls == []
+
+
+class RaisingRiskManager:
+    def manual_halt(self, _reason):
+        raise OSError("simulated halt persistence failure")
+
+
+def test_full_fill_halt_failure_never_places_a_replacement_stop():
+    database = make_database("halt-fail")
+    trade = seed_trade(database, trade_id="T-HALT-FAIL")
+    exchange = FakeExchange(
+        open_orders={"ETH-STOP": {"descr": {"pair": "XETHZUSD"}}},
+        market_response={
+            "id": "CLOSE-HALT", "status": "closed", "filled": 10.0, "average": 112.0,
+        },
+    )
+    executor = make_trade_executor(database, make_kraken(exchange))
+    executor._risk_manager = RaisingRiskManager()
+    monitor = PositionMonitor(db_ref=database, trade_executor=executor)
+
+    assert not monitor._maybe_take_scanner_partial(trade, 112.0, 12.0)
+    assert len(exchange.market_calls) == 1
+    assert exchange.stop_calls == []
+    assert database.get_state("kraken_full_reconcile_T-HALT-FAIL")["filled_qty"] == 10.0
 
 
 def test_unresolved_fill_sets_hold_and_does_not_account():
@@ -453,7 +543,7 @@ def test_falsey_residual_stop_enters_existing_restore_path():
     )
     assert trade["stop_order_id"] == "RESTORED-STOP"
     assert database.state["kraken_stop_unprotected_T-STOP"] == 0
-    assert database.state["scanner_partial_taken_T-STOP"] == 1
+    assert "scanner_partial_taken_T-STOP" not in database.state
 
 
 TESTS = [
@@ -462,6 +552,9 @@ TESTS = [
     test_confirmed_partial_uses_broker_quantity_and_is_idempotent,
     test_terminal_zero_is_retryable_without_accounting,
     test_terminal_full_fill_routes_without_partial_accounting,
+    test_full_fill_blocks_later_take_profit_close_submission,
+    test_full_fill_marker_write_failure_blocks_retry_without_new_stop,
+    test_full_fill_halt_failure_never_places_a_replacement_stop,
     test_unresolved_fill_sets_hold_and_does_not_account,
     test_falsey_residual_stop_enters_existing_restore_path,
 ]

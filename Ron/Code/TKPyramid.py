@@ -23,6 +23,8 @@ from card_game_logic import CARD_HEIGHT, CARD_WIDTH, CardGame, run_game
 
 SPACING = 10
 CANVAS_SIZE = (900, 780)
+CANVAS_HEIGHT = 780
+
 GAME_RULES = (
     "thirteens",
     "cheops",

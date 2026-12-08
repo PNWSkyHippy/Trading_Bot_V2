@@ -384,6 +384,25 @@ class PositionMonitor:
             trade, current_price, fraction, "scanner_partial_tp"
         )
         if not success:
+            if getattr(success, "stop_refresh_required", False):
+                old_stop_id = trade.get("stop_order_id") or ""
+                try:
+                    self._mark_kraken_stop_unprotected(
+                        trade, trade_id, trade["symbol"], old_stop_id,
+                        float(trade.get("stop_loss") or 0),
+                    )
+                    self._maybe_restore_missing_kraken_stop(
+                        trade, trade_id, trade["symbol"], trade["direction"]
+                    )
+                except Exception as exc:
+                    logger.critical(
+                        f"[SCANNER PARTIAL] {trade['symbol']}: failed to restore "
+                        f"protection after zero fill: {exc}"
+                    )
+            return False
+        if success.full_fill:
+            self._get_executor().hold_confirmed_scanner_full_fill(trade, success)
+            # The broker reports no residual position; never place a new stop.
             return False
 
         logger.info(

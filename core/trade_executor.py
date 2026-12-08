@@ -1734,6 +1734,47 @@ class TradeExecutor:
                 f"[KRAKEN FULL RECONCILE] {trade['symbol']}: failed to persist hold: {exc}"
             )
 
+    def hold_confirmed_scanner_full_fill(
+        self, trade: Dict, outcome: PartialCloseOutcome
+    ) -> None:
+        """Quarantine a scanner partial that the broker confirms fully filled.
+
+        A scanner partial is expected to leave a residual position.  This method
+        must not call close_trade() or submit another order: the broker may
+        already have closed every unit.  It records the confirmed evidence and
+        halts for manual reconciliation before the monitor can create a stop.
+        """
+        try:
+            requested_qty = float(trade.get("quantity") or 0)
+        except (TypeError, ValueError, OverflowError):
+            requested_qty = 0.0
+        result = {
+            "status": outcome.reason,
+            "filled_qty": outcome.filled_qty,
+            "filled_avg_price": outcome.fill_price,
+            "broker_order_id": outcome.broker_order_id,
+            "cancellation_ambiguous": False,
+        }
+        reason = "scanner partial confirmed a full fill"
+        self._persist_kraken_full_reconcile(
+            trade, requested_qty, result, reason
+        )
+        logger.critical(
+            "[KRAKEN SCANNER PARTIAL HOLD] %s: %s; local close accounting "
+            "withheld pending manual reconciliation",
+            trade["symbol"], reason,
+        )
+        try:
+            self._risk_manager.manual_halt(
+                f"Kraken scanner partial requires reconciliation for "
+                f"{trade['symbol']}: {reason}."
+            )
+        except Exception as exc:
+            logger.critical(
+                "[KRAKEN SCANNER PARTIAL HOLD] %s: risk halt failed: %s",
+                trade["symbol"], exc,
+            )
+
     def _mark_kraken_full_exit_stop_unprotected(
         self, trade: Dict, reason: str
     ) -> None:
@@ -1985,6 +2026,33 @@ class TradeExecutor:
         broker      = trade.get("broker", "alpaca")
         trade_id    = trade["trade_id"]
 
+        # A scanner partial can receive a broker-confirmed fill for the whole
+        # tracked position. Once quarantined, never submit another partial
+        # close against it. Check the durable hold and the process-local
+        # fallback; the lock is not held across broker I/O.
+        if asset_class == "crypto" and config.KRAKEN_ENABLED:
+            existing_full_hold = self._db.get_state(
+                f"kraken_full_reconcile_{trade_id}", default=0
+            )
+            if existing_full_hold:
+                logger.critical(
+                    "[KRAKEN SCANNER PARTIAL HOLD] %s: existing full-reconcile "
+                    "hold blocks another partial-close submission",
+                    symbol,
+                )
+                return PartialCloseOutcome(
+                    False, "existing_full_reconcile_hold", reconciliation_required=True
+                )
+            with self._kraken_reconcile_write_failures_lock:
+                if trade_id in self._kraken_reconcile_write_failures:
+                    logger.critical(
+                        "[KRAKEN SCANNER PARTIAL HOLD] %s: prior full-reconcile "
+                        "write failed; duplicate partial close blocked", symbol
+                    )
+                    return PartialCloseOutcome(
+                        False, "full_reconcile_write_failed", reconciliation_required=True
+                    )
+
         fraction = max(0.0, min(float(fraction or 0), 0.95))
         close_qty = round(qty * fraction, 8)
         if close_qty <= 0 or qty <= 0 or entry_price <= 0:
@@ -2056,7 +2124,7 @@ class TradeExecutor:
         cancellation = broker_result.get("cancellation")
         if not isinstance(cancellation, dict):
             cancellation = {}
-        result_reason = str(broker_result.get("reason") or "unknown")
+        result_reason = str(broker_result.get("reason") or broker_result.get("status") or "unknown")
         if (
             cancellation.get("ambiguous")
             or broker_result.get("resolution_failed")

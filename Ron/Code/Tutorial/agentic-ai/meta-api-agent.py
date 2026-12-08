@@ -1,4 +1,3 @@
-
 #!/usr/bin/env python3
 """
 meta_api_experiment.py -- call a Muse model from Python with an API key.
@@ -38,11 +37,13 @@ THREE MODES
                 python meta_api_experiment.py --interactive
     agent     The model can call tools in your program, in a loop, until
               the job is done. This is the "AI doing things" pattern.
-              Tools: get_current_time, save_note, list_notes, web_search.
+              Tools: get_current_time, save_note, list_notes, web_search,
+              list_files, read_file.
                 python meta_api_experiment.py --mode agent
                 python meta_api_experiment.py --mode agent --prompt "What time is it, and save a note saying I ran my first AI agent."
                 python meta_api_experiment.py --mode agent --prompt "What happened in the news yesterday? Search the web and summarize the top stories."
                 python meta_api_experiment.py --mode agent --interactive
+                python meta_api_experiment.py --mode agent --prompt "List the files in this folder and read the notes file."
     organize  Hand the model messy text and get back finished, organized
               output. Your program does no sorting or paraphrasing itself.
                 python meta_api_experiment.py --mode organize
@@ -56,6 +57,23 @@ INTERACTIVE MODE
     exits the loop with break, so the program ends cleanly (exit code 0);
     sys.exit(1) would tell the shell the program failed, so it is the
     wrong way to quit on purpose.
+
+LOCAL FILE TOOLS (agent mode)
+    list_files lists a folder and read_file reads a text file, so the
+    model can find and read files in the project instead of only knowing
+    what you paste into the prompt. Both only work inside SAFE_BASE,
+    the folder the script runs from; a path outside it is refused.
+    That matters because a file the model reads can carry instructions
+    just like a prompt can, and because credential files live outside
+    the project. read_file returns at most 20,000 characters, so one
+    big file cannot eat the whole context window; ask for a smaller
+    piece, or a summary, if a file is cut off.
+
+    Ron's @Timed is imported at the top (from local_fubctions, falling
+    back to local_functions) and wrapped around the two sync model-call
+    functions, run_chat and run_agent, so each call prints how long it
+    took. If the import file is not next to the script, the script
+    still runs and the timing lines are simply skipped.
 
 WHY THE MODEL CANNOT KNOW YESTERDAY'S NEWS
     A model only knows two things: what was baked into it when it was
@@ -109,7 +127,7 @@ by default to keep the thinking-token cost down; use --reasoning-effort
 medium or high when the question is hard.
 
 The agent's tools are ordinary Python functions at the bottom of this file:
-get_current_time, save_note, list_notes, web_search. The model only ever
+get_current_time, save_note, list_notes, web_search, list_files, read_file. The model only ever
 returns text; your code runs the tools it asks for. Add your own tool by
 writing a function, describing it in TOOLS, and adding it to TOOL_FUNCTIONS.
 
@@ -144,9 +162,29 @@ except ImportError:
     sys.exit(1)
 
 
+# Ron's own timer, from his local_fubctions.py (also tries local_functions,
+# in case the file was renamed). If it is not next to the script, the script
+# still runs and the timing lines are simply skipped.
+try:
+    from local_functions import Timed
+except ImportError:
+    try:
+        from local_functions import Timed
+    except ImportError:
+        Timed = None
+
+
+def _timed(func):
+    """Wrap a sync function with Ron's @Timed when it is available; otherwise
+    return the function unchanged. Only sync functions are wrapped: timing
+    an async function this way would only measure starting the coroutine,
+    not running it."""
+    return Timed(func) if Timed is not None else func
+
+
 BASE_URL = "https://api.meta.ai/v1"
 MODEL = "muse-spark-1.3"
-KEY_ENV = "OPENAI_API_KEY"
+KEY_ENV = "MODEL_API_KEY"
 KEY_DASHBOARD = "https://dev.meta.ai"
 DEFAULT_PROMPT = "In two sentences, what is a REST API?"
 DEFAULT_AGENT_PROMPT = "What time is it, and save a note saying I ran my first AI agent."
@@ -237,6 +275,13 @@ def print_result(response):
     print_usage(response.usage)
 
 
+def show_elapsed(label, timed_func):
+    elapsed = getattr(timed_func, "elapsed", None)
+    if elapsed:
+        print(f"[TIMED] {label} took {elapsed:.2f} s")
+
+
+@_timed
 def run_chat(client, prompt, model, reasoning_effort, history=None):
     response = client.chat.completions.create(
         **completion_kwargs(
@@ -308,12 +353,6 @@ def tool_list_notes():
         content = f.read().strip()
     return content if content else "No notes saved yet."
 
-def tool_print_notes():
-    if not os.path.exists(NOTES_FILE):
-        return "No notes saved yet."
-    with open(NOTES_FILE, "r", encoding="utf-8") as f:
-        content = f.read().strip()
-    print(f'{ content if content else "No notes saved yet."}')
 
 def tool_web_search(query, count=5):
     """Search the web via DuckDuckGo (no API key) and return titles, URLs,
@@ -385,11 +424,52 @@ def tool_web_search(query, count=5):
     return "\n\n".join(out)
 
 
+# Local file tools only work inside SAFE_BASE: the folder the script runs
+# from. Change it to allow another folder. This keeps the model from
+# reading files outside the project, like credential files, and keeps a
+# file the model reads from steering it at files you did not intend.
+SAFE_BASE = Path.cwd().resolve()
+MAX_READ_CHARS = 20000  # one file cannot eat the whole context window.
+
+
+def _safe_path(path):
+    resolved = (SAFE_BASE / path).resolve()
+    if not resolved.is_relative_to(SAFE_BASE):
+        raise ValueError(f"Path is outside {SAFE_BASE}: {path}")
+    return resolved
+
+
+def tool_list_files(folder=""):
+    target = _safe_path(folder) if folder else SAFE_BASE
+    if not target.is_dir():
+        return f"Not a folder: {folder or '.'}"
+    return "\n".join(path.name for path in target.iterdir())
+
+
+def tool_read_file(path):
+    target = _safe_path(path)
+    try:
+        text = target.read_text(encoding="utf-8")
+    except FileNotFoundError:
+        return f"No such file: {path}"
+    except OSError as exc:
+        return f"Could not read {path}: {exc}"
+    if len(text) > MAX_READ_CHARS:
+        return (
+            text[:MAX_READ_CHARS]
+            + f"\n\n[cut off after {MAX_READ_CHARS} characters; "
+            "ask for a smaller piece or a summary of the rest]"
+        )
+    return text
+
+
 TOOL_FUNCTIONS = {
     "get_current_time": tool_get_current_time,
     "save_note": tool_save_note,
     "list_notes": tool_list_notes,
     "web_search": tool_web_search,
+    "list_files": tool_list_files,
+    "read_file": tool_read_file,
 }
 
 TOOLS = [
@@ -444,9 +524,44 @@ TOOLS = [
             },
         },
     },
+    {
+        "type": "function",
+        "function": {
+            "name": "list_files",
+            "description": "List the files and folders inside a folder in the project. Use it to find a file before reading it.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "folder": {
+                        "type": "string",
+                        "description": "Folder to list, relative to the project folder. Empty means the project folder itself.",
+                    },
+                },
+                "required": [],
+            },
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "read_file",
+            "description": "Read a text file in the project and return its contents (at most 20,000 characters). Only files inside the project folder can be read.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "path": {
+                        "type": "string",
+                        "description": "Path to the file, relative to the project folder.",
+                    },
+                },
+                "required": ["path"],
+            },
+        },
+    },
 ]
 
 
+@_timed
 def run_agent(client, prompt, model, reasoning_effort, history=None):
     messages = [
         {
@@ -508,12 +623,6 @@ def main():
         help="Prompt to send. Defaults depend on the mode.",
     )
     parser.add_argument(
-        "--list",
-        default=None,
-        action="store_true",
-        help="List history.",
-    )
-    parser.add_argument(
         "--input",
         default=None,
         help="Text file to organize (organize mode). Without it, a built-in sample is used.",
@@ -567,10 +676,6 @@ def main():
     )
     args = parser.parse_args()
 
-    if args.list:
-        tool_print_notes()
-        sys.exit(2)
-        
     api_key = os.environ.get(args.key_env)
     if not api_key:
         print(f"No API key found. Set the {args.key_env} environment variable:")
@@ -654,10 +759,12 @@ def main():
                     reply = run_agent(
                         client, prompt, model, args.reasoning_effort, history
                     )
+                    show_elapsed("agent", run_agent)
                 else:
                     reply = run_chat(
                         client, prompt, model, args.reasoning_effort, history
                     )
+                    show_elapsed("chat", run_chat)
                 if reply:
                     history = history + [
                         {"role": "user", "content": prompt},
@@ -673,6 +780,7 @@ def main():
             reply = run_agent(
                 client, prompt, model, args.reasoning_effort, history
             )
+            show_elapsed("agent", run_agent)
         elif args.mode == "organize":
             if args.use_async:
                 import asyncio
@@ -699,6 +807,7 @@ def main():
                 reply = run_chat(
                     client, prompt, model, args.reasoning_effort, history
                 )
+                show_elapsed("chat", run_chat)
     except openai.AuthenticationError:
         print("The API key was rejected. Check the key and that it belongs to")
         print("that provider's API dashboard.")
@@ -721,6 +830,7 @@ def main():
             {"role": "assistant", "content": reply},
         ]
         save_history(args.history, history)
+
 
 if __name__ == "__main__":
     main()

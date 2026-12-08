@@ -17,13 +17,16 @@ from pathlib import Path
 from tkinter import messagebox, ttk
 from typing import NamedTuple, Tuple
 
-from TKSolitaire import CANVAS_HEIGHT, Solitaire  # also puts quick_tk on sys.path
+from Code.TKBlackjack import CANVAS_HEIGHT
+
+from quick_tk import QuickApp, ToolView
 from TKBlackjack import launch_blackjack
 from TKKlondike import Klondike
-from quick_tk import QuickApp, ToolView
+from TKPyramid import Pyramid
 
 CONSOLE_TITLE = "TK Game Console"
-CONSOLE_SIZE = "900x600"
+CONSOLE_SIZE = "900x780"
+
 ARCADE_DIR = Path(__file__).resolve().parent / "arcade" / "Tutorial1"
 LOG_DIR = Path(tempfile.gettempdir()) / "TKGameConsole"
 
@@ -85,7 +88,7 @@ class GameMenu(ToolView):
     """Felt-table launcher for the available games."""
 
     title = "Games"
-    CARD_GAMES = ("Blackjack", "Solitaire", "Klondike")
+    CARD_GAMES = ("Blackjack", "Klondike", "Pyramid")
     GAME_CHOICES = CARD_GAMES + tuple(game.name for game in EXTERNAL_GAMES)
     FELT = "#0d472a"
     RAIL = "#3b2411"
@@ -235,10 +238,10 @@ class GameMenu(ToolView):
 
         if game_name in self.CARD_GAMES:
             app.return_to_game_menu = lambda app=app: launch_game_menu(app)
-            if game_name in ("Solitaire", "Klondike"):
+            if game_name in ("Klondike", "Pyramid"):
                 app.root.title(CONSOLE_TITLE)
                 app.root.geometry(CONSOLE_SIZE)
-                app.set_single_tool(Solitaire if game_name == "Solitaire" else Klondike)
+                app.set_single_tool(Pyramid if game_name == "Pyramid" else Klondike)
             else:
                 launch_blackjack(app)
         else:

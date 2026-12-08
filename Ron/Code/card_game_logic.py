@@ -60,6 +60,17 @@ FELT_COLOR = "#0d472a"
 RAIL_COLOR = "#2b170c"
 
 SUITS = ("Hearts", "Diamonds", "Clubs", "Spades")
+
+
+
+SUITS_LIST = [
+    ("Spades",),
+    ("Spades", "Hearts"),
+    ("Spades", "Hearts", "Clubs"),
+    ("Spades", "Hearts", "Clubs", "Diamonds")
+
+]
+
 RANKS = ("2", "3", "4", "5", "6", "7", "8", "9", "10",
          "Jack", "Queen", "King", "Ace")
 RANK_VALUE = {"Ace": 1, "Jack": 11, "Queen": 12, "King": 13,
@@ -175,13 +186,33 @@ class CardDeck:
     def remaining(self) -> int:
         return len(self.cards)
 
-    def new_deck(self):
-        self.cards = [
-            Card(rank, suit)
-            for _ in range(self.copies)
-            for suit in self.suits
-            for rank in RANKS
-        ]
+    def new_deck(self, num_suits: int = 4):
+
+        if len(self.suits) == 1:
+            self.cards = [
+                Card(rank, suit)
+                for _ in range(self.copies)
+                for i in range(4)
+                for suit in SUITS_LIST[0]
+                for rank in RANKS
+            ]
+
+        if len(self.suits) == 2:    
+            self.cards = [
+                Card(rank, suit)
+                for _ in range(self.copies)
+                for i in range(2)
+                for suit in SUITS_LIST[1]
+                for rank in RANKS
+            ]
+
+        if len(self.suits) == 4:    
+            self.cards = [
+                Card(rank, suit)
+                for _ in range(self.copies)
+                for suit in SUITS_LIST[3]
+                for rank in RANKS
+            ]
 
     def shuffle(self):
         random.shuffle(self.cards)
