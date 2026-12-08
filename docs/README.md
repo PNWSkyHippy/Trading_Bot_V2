@@ -236,7 +236,8 @@ Set `EMAIL_SENDER`, `EMAIL_PASSWORD`, `EMAIL_RECIPIENT` in `.env` to enable.
 | `REFERENCE_DOCS.md` | Index of all reference documents |
 | `KRAKEN_RECONCILIATION.md` | Crypto full/partial close holds and halt recovery |
 | `BREAKOUT_PIPELINE.md` | Scanner → API :8181 → receiver → executor |
-| `CARD_GAMES.md` | Tk blackjack / solitaire (`Ron/Code/`) |
+| `CARD_GAMES.md` | Tk game console, solitaire engine, blackjack, pyramid (`Ron/Code/`) |
+| `VIEWER3D.md` | 3D viewer / Turtle Studio / MCP (`Ron/Code/3dViewerApp`) |
 | `CHAT_COMMANDS.md` | All chat commands with examples |
 | `WEB_DASHBOARD_TECHNICAL_REFERENCE.md` | Live HTML dashboard architecture, API endpoints, panel data flow |
 | `project_summary.md` | Architecture overview (filename is lowercase) |

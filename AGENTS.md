@@ -6,7 +6,9 @@ This file provides guidance to Codex (Codex.ai/code) when working with code in t
 
 Operator docs (verify against source; this file drifts): repo-root `README.md`,
 `docs/KRAKEN_RECONCILIATION.md`, `docs/BREAKOUT_PIPELINE.md`, `docs/README.md`,
-`docs/CARD_GAMES.md` (Tk blackjack/solitaire in `Ron/Code/`, not the engine).
+`docs/CARD_GAMES.md` (Tk console / solitaire / blackjack in `Ron/Code/`, not
+the engine), `docs/VIEWER3D.md` (3D viewer + Turtle Studio in
+`Ron/Code/3dViewerApp`).
 Dashboard is `web_dashboard.py` on **http://localhost:8125**. Resume a live
 process with chat `resume trading` (`RiskManager.manual_resume`).
 `Scripts/UnHaltBot.py` only clears the SQLite session row. Live strategy count
