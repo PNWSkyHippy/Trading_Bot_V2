@@ -17,7 +17,26 @@ Mrs. Mop            ToDo
 """
 from tkinter import StringVar, ttk
 
+from musicpy import C, play
+
+from arcade import load_sound, play_sound
 from card_game_logic import CARD_HEIGHT, CARD_WIDTH, CardGame, run_game
+
+# C('Cmaj', 5) builds a C major chord starting at C5 (one octave above middle C4)
+# % (1, 1) sets duration and interval to 1 bar (whole note in 4/4)
+# * 4 repeats that chord for 4 bars
+blues_12_bar = (
+    (C('C', 5) % (1, 1)) * 4 +          # Bars 1-4: C major (whole notes)
+    (C('F', 5) % (1, 1)) * 2 +          # Bars 5-6: F major
+    (C('C', 5) % (1, 1)) * 2 +          # Bars 7-8: C major
+    (C('G', 5) % (1, 1)) +              # Bar 9: G major
+    (C('F', 5) % (1, 1)) +              # Bar 10: F major
+    (C('C', 5) % (1, 1)) +              # Bar 11: C major
+    (C('G7', 5) % (1/8, 1/8)) * 8       # Bar 12: G7 turnaround (8 eighth notes)
+)
+
+# Load once during game setup
+blues_music = load_sound("blues_track.wav")
 
 SPACING = 10
 CANVAS_SIZE = (900, 780)
@@ -32,18 +51,16 @@ SUITS_LIST = [
 ]
 
 GAME_RULES = (
-    "thirteens",
-    "cheops",
-    "giza",
-    "apophis",
-    "anubis",
-    "triangle",
-    "king_tut",
-    "dark_pyramid",
-    "eleven_triangle",
+    "spider",
+    "spider_1st",
+    "spider_2st",
+    "spiderette",
+    "willo_wisp",
+    "smp_simon",
+    "mrs_mop",
 )
 STD_RULES = (
-    "thirteens", "king_tut", "dark_pyramid", "triangle", "apophis", "anubis", "giza"
+    "spider", "spider_1st", "spider_2st", "spiderette", "willo_wisp", "smp_simon", "mrs_mop"
 )
 
 GAME_VARIANTS = {
@@ -55,9 +72,6 @@ GAME_VARIANTS = {
     }, 
     "spider_2st": {
         "title": "Spider 2 Suits", "size":  "900x780", "decks": 2, "rows": 10, "rules": 2, "dstacks": 8, "passes": 1, "suits": 2
-    },
-    "relaxed": {
-        "title": "Relaxed","size":  "980x820", "decks": 2, "rows": 10, "rules": 3, "dstacks": 8, "passes": 1, "suits": 4
     },
     "spiderette": {
         "title": "Spiderette", "size":  "900x780", "decks": 2, "rows": 7, "rules": 4, "dstacks": 8, "passes": 1, "suits": 4
@@ -83,6 +97,12 @@ class Spider(CardGame):
     tab_rows = 10     # Rows in the tableau
     rules = 0
     dstacks = 1 
+    relaxed_mode = False
+    dstacks = 8
+
+    MAX_DECK_PASS = 1
+    draw_count = 1
+        # layout() only ever add
 # inherited 
 #   draw_count          # How many cads to deal per playstack pile
 #   deck.copies         # How many decks of cards to use
@@ -121,12 +141,13 @@ class Spider(CardGame):
         x_offset = 100
         y_offset = 250
         for row in range(self.tab_rows):
-            for col in range(int(f'{6 if row < 4 else 4}')):
-                x = x_offset + row * (CARD_WIDTH + 10)
-                y = y_offset + col * (CARD_HEIGHT // 4)
-                self.add_pile("tableau", x, y,
-                              fan=(0, 24), grab="run", flip_top=True,
-                              label=f"Stack{row * (row + 1) // 2 + col}")
+#            for col in range(int(f'{6 if row < 4 else 4}')):
+            x = x_offset + row * (CARD_WIDTH + 10)
+            y = y_offset
+            #  + col * (CARD_HEIGHT // 4)
+            self.add_pile("tableau", x, y,
+                            fan=(0, 24), grab="run", flip_top=True,
+                            label=f"Stack{row * (row + 1) // 2}")
             x_offset -= CARD_WIDTH / 9
  
 
@@ -138,27 +159,20 @@ class Spider(CardGame):
         # index of the first card in the bottom row: 21 for 7 rows, 36 for 9
         unlocked_start = self.tab_rows * (self.tab_rows - 1) // 2
         for index, pile in enumerate(self.piles_of("tableau")):
-            f_up = not (GAME_RULES[self.rules] == 8 and index < unlocked_start)
-            if not deck.cards:
-                break
-            pile.append(deck.deal_card(face_up=f_up, unblocked=index >= unlocked_start))
-        """
-        for pile in self.piles_of("waste"):
-            count = min(self.draw_count, len(deck.cards))
-            if GAME_RULES[self.rules] == 8:
-                for card_index in range(count):
-                    pile.append(
-                        deck.deal_card(
-                            face_up=True,
-                            unblocked=card_index == count - 1,
-                        )
-                    )
-            elif count:
-                pile.extend(deck.deal(count, face_up=True))
-            if not deck.cards:
-                break
-        """
-    # --------------------------------------------------------------------------
+            if index < 4:
+                for j in range(6):
+                    f_up = not (j < 5)   
+                    if not deck.cards:
+                        break
+                    pile.append(deck.deal_card(face_up=f_up, unblocked=f_up))
+            else:
+                for j in range (5):
+                    f_up = not (j < 4)
+                    if not deck.cards:
+                        break
+                    pile.append(deck.deal_card(face_up=f_up, unblocked=f_up))
+
+    #----------------------------------------------------------------------------
     # 3. MOVE RULES
     #    Tableau cards may only be picked when no cards overlap them.
     # --------------------------------------------------------------------------
@@ -180,33 +194,33 @@ class Spider(CardGame):
             return (
                 GAME_RULES[self.rules] in STD_RULES
                 and len(cards) == 1
-                and source.kind in ("waste", "tableau")
-                and first.value == 13
-                and (source.kind == "waste" or first.unblocked)
+                and source.kind in ("tableau")
+                and (source.kind == "tableau" or first.unblocked)
             )
-        return target.kind in ("tableau", "waste") and self._pair_is(cards, source, target)
+        return target.kind in ("tableau") and self._pair_is(cards, source, target)
 
     def _match(self, first, second):
         """Return whether two face-up cards pair under the current rule."""
         if not (first.face_up and second.face_up):
             return False
         if GAME_RULES[self.rules] in STD_RULES:
-            return first.value != 13 and first.value + second.value == 13
-        elif GAME_RULES[self.rules] == "eleven_triangle":
-            return (first.value > 10 and second.value > 10 and first.value == second.value) or (first.value + second.value == 11)
-        return abs(first.value - second.value) <= 1  # cheops: same rank or one apart
+            return first.value == second.value - 1
+#        elif GAME_RULES[self.rules] == "eleven_triangle":
+#            return (first.value > 10 and second.value > 10 and first.value == second.value) or (first.value + second.value == 11)
+#        return abs(first.value - second.value) <= 1  # cheops: same rank or one apart
+        return False
 
     def _pair_is(self, cards, source, target):
         """Return whether dropping cards on target's single open card is a legal pair."""
         if (
             len(cards) != 1
-            or source.kind not in ("waste", "tableau")
+            or source.kind not in ("tableau")
             or target is source
             or not target
         ):
             return False
-        if target.kind == "waste":       # PlayStack top with PlayStack top
-            return source.kind == "waste" and self._match(cards[0], target[-1])
+#        if target.kind == "waste":       # PlayStack top with PlayStack top
+#            return source.kind == "waste" and self._match(cards[0], target[-1])
         if target.kind != "tableau" or len(target) != 1:
             return False
         first, second = cards[0], target[-1]
@@ -216,12 +230,12 @@ class Spider(CardGame):
 
     def move(self, source, index, target):
         # a spider card dropped on a PlayStack is the same pair, the other way round
-        if source.kind == "tableau" and target.kind == "waste" and target:
-            return self.move(target, len(target) - 1, source)
+ #       if source.kind == "tableau" and target.kind == "tableau" and target:
+ #           return self.move(target, len(target) - 1, source)
         if (
             not self.game_over
-            and target.kind in ("tableau", "waste")
-            and source.kind in ("waste", "tableau")
+            and target.kind in ("tableau")
+            and source.kind in ("tableau")
             and self.can_grab(source, index)
             and self._pair_is(source[index:], source, target)
         ):
@@ -230,7 +244,7 @@ class Spider(CardGame):
             second = target.pop()
             self.foundation.extend((first, second))
             self.score += 20
-            self._refresh_waste_unblocked(source, target)
+            self._refresh_tableau_unblocked(source, target)
             self._refresh_unblocked()
             self.sound("aces")
             return True
@@ -240,34 +254,34 @@ class Spider(CardGame):
         if not self.can_grab(source, index):
             return False
         card = source[index]
-        if GAME_RULES[self.rules] in STD_RULES and card.value == 13:
+        if GAME_RULES[self.rules] in STD_RULES:
             return self.move(source, index, self.foundation)
-        if source.kind not in ("waste", "tableau"):
+        if source.kind not in ("tableau"):
             return False
         if source.kind == "tableau":
-            for waste in self.piles_of("waste"):
+            for tabl in self.piles_of("tableau"):
                 if (
-                    waste
-                    and self._match(card, waste[-1])
-                    and self.move(waste, len(waste) - 1, source)
+                    tabl
+                    and self._match(card, tabl[-1])
+                    and self.move(tabl, len(tabl) - 1, source)
                 ):
                     return True
         return any(
             target is not source
             and target
-            and (target.kind == "waste" or target[-1].unblocked)
+            and (target.kind == "tableau" or target[-1].unblocked)
             and self._match(card, target[-1])
             and self.move(source, index, target)
             for target in self.piles_of("tableau")
-            + (self.piles_of("waste") if source.kind == "waste" else [])
+            + (self.piles_of("tableau") if source.kind == "tableau" else [])
         )
 
     def _has_moves(self):
         """Can anything still be removed from the open spider and PlayStack cards?"""
         cards = [p[-1] for p in self.piles_of("tableau") if p and p[-1].unblocked]
-        cards += [p[-1] for p in self.piles_of("waste") if p]
-        if GAME_RULES[self.rules] in STD_RULES and any(c.value == 13 for c in cards):
-            return True
+        cards += [p[-1] for p in self.piles_of("tableau") if p]
+#        if GAME_RULES[self.rules] in STD_RULES and any(c.value == 13 for c in cards):
+#            return True
         return any(self._match(a, b) for i, a in enumerate(cards) for b in cards[i + 1:])
 
     def _refresh_unblocked(self):
@@ -287,7 +301,7 @@ class Spider(CardGame):
                 card._unblocked = unblocked
                 if unblocked:
                     card.face_up = True
-                
+                card._unblocked = unblocked
     def _refresh_waste_unblocked(self, *piles):
         for pile in set(piles):
             if pile.kind != "waste":
@@ -295,13 +309,22 @@ class Spider(CardGame):
             for index, card in enumerate(pile):
                 card._unblocked = index == len(pile) - 1
 
+    def _refresh_tableau_unblocked(self, *piles):
+        for pile in set(piles):
+            if pile.kind != "tableau":
+                continue
+            for index, card in enumerate(pile):
+                card._unblocked = index == len(pile) - 1
+
 
     def after_move(self, cards, source, target):
         super().after_move(cards, source, target)
-        if source.kind == "waste":
-            self._refresh_waste_unblocked(source)
-        if source.kind == "tableau" and target.kind == "foundation":
-            self._refresh_unblocked()
+#        if source.kind == "waste":
+#            self._refresh_waste_unblocked(source)
+#        if source.kind == "tableau" and target.kind == "foundation":
+#            self._refresh_unblocked()
+        if source.kind == "tableau" and target.kind == "tableau":
+            self._refresh_tableau_unblocked(source, target)
 
     def init_game_state(self):
         super().init_game_state()
@@ -326,6 +349,9 @@ class Spider(CardGame):
 
     def new_game(self):
         self._unblocked_history = []
+        if self.rules == 0:
+            self.deck.copies = 2
+            self.deck.suits = ("Spades", "Hearts", "Clubs", "Diamonds")
         # layout() only ever adds piles, so throw the old table away first; it is
         # then rebuilt for the current variant's rows and the current draw mode
         self.piles.clear()
@@ -337,7 +363,7 @@ class Spider(CardGame):
     #    and deal again in the same click.
     # --------------------------------------------------------------------------
     def stock_clicked(self):
- #       breakpoint()
+
         if self.game_over:
             return
         if GAME_RULES[self.rules] == 8:    # no deck: only check for a dead end
@@ -345,10 +371,10 @@ class Spider(CardGame):
                 self.is_lost(True)
             return
 
-
         targets = self.piles_of("tableau")
-#        breakpoint()
         for pile in targets:
+            if len(self.stock) <= 0:
+                break
             card = self.stock.pop()
             card.face_up = True
             card._unblocked = True
@@ -367,6 +393,11 @@ class Spider(CardGame):
         cleared = bool(self.foundation) and not any(self.piles_of("tableau"))
         if GAME_RULES[self.rules] == "giza":
             return cleared and not any(self.piles_of("waste"))
+        
+        # Play at 140 BPM; wait=False lets your game loop continue without blocking
+        # Play in place of play_sound_fx (loops seamlessly)
+        play_sound(blues_music, volume=0.5, loop=True)
+#        play(blues_12_bar, bpm=140, instrument=1, wait=False)
         return cleared
 
     def move_score(self, cards, source, target):
@@ -393,8 +424,8 @@ class Spider(CardGame):
         return "Deal Card" if self.draw_count == 1 else f"Deal {self.draw_count} Cards"
 
     def add_buttons(self):
-        self.draw_mode_button = self.add_button(self._draw_mode_text(),
-                                                self.toggle_draw_mode,rownum=0, colnum=4)
+        self.refresh_mode_button = self.add_button(self._refresh_mode_text(),
+                                                self.toggle_refresh_mode,rownum=0, colnum=4)
 
         game_titles = tuple(item["title"] for item in GAME_VARIANTS.values())
         self.game_selector = StringVar(self, value="Spider")
@@ -411,19 +442,19 @@ class Spider(CardGame):
             lambda _event: self.toggle_game(self.game_selector.get()),
         )
 
-    def _draw_mode_text(self):
-        return "Switch to Draw 3" if self.draw_count == 1 else "Switch to Draw 1"
+    def _refresh_mode_text(self):
+        return "Disable Relaxed" if self.relaxed_mode == True else "Enable Relaxed"
 
-    def toggle_draw_mode(self):
+    def toggle_relaxed_mode(self):
         """Swap between draw 1 and draw 3, then start a new game."""
-        self.draw_count = 1 if self.draw_count == 3 else 3
+        self.relaxed_mode = not self.relaxed_mode
         self._refresh_buttons()
         self.new_game()
 
     def _refresh_buttons(self):
         self.deal_button.config(text=self.deal_button_text())
         # draw 3 only means something when there is a single PlayStack
-        self.draw_mode_button.config(text=self._draw_mode_text(),
+        self.refresh_mode_button.config(text=self._refresh_mode_text(),
                                      state="normal" if self.dstacks == 1 else "disabled")
 
     def toggle_game(self, name):
