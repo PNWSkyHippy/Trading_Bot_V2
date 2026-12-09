@@ -80,6 +80,7 @@
     }
     function createStore(host) {
         let current = null, handle = null, queue = Promise.resolve(), generation = 0;
+        const prefix = host.encrypt ? 'astralDrift.campaign.encrypted.v1.' : PREFIX;
         function enqueue(operation) {
             const result = queue.then(operation);
             queue = result.catch(() => {}); // Only the internal chain recovers; caller receives rejection.
@@ -89,8 +90,15 @@
             const slots = [], invalid = [];
             for (let i = 0; i < host.localStorage.length; i++) {
                 const key = host.localStorage.key(i);
-                if (!key?.startsWith(PREFIX)) continue;
-                try { slots.push(decode(host.localStorage.getItem(key))); }
+                if (!key?.startsWith(prefix)) continue;
+                try {
+                    const raw = host.localStorage.getItem(key);
+                    if (host.encrypt) {
+                        const envelope = host.inspect(raw);
+                        if (envelope.kind !== 'save' || envelope.metadata.id !== key.slice(prefix.length)) throw new Error('Invalid encrypted slot identity');
+                        slots.push({ ...envelope.metadata, locked: true });
+                    } else slots.push(decode(raw));
+                }
                 catch (error) { invalid.push({ key, error: error.message }); }
             }
             slots.sort((a, b) => b.savedAt - a.savedAt);
@@ -126,10 +134,12 @@
                 }
                 const saved = validate({ ...captured, ...identity, savedAt: Date.now() });
                 if (capturedGeneration !== generation) throw new Error('Save belongs to a previous session');
-                const serialized = encode(saved);
+                const plain = encode(saved);
+                const serialized = host.encrypt ? await host.encrypt(plain, saved) : plain;
+                if (capturedGeneration !== generation) throw new Error('Save belongs to a previous session');
                 // A complete JSON value is one storage write: no separate index to desynchronize.
                 let local = false, localError = null;
-                try { host.localStorage.setItem(PREFIX + saved.id, serialized); local = true; }
+                try { host.localStorage.setItem(prefix + saved.id, serialized); local = true; }
                 catch (error) { localError = error.message; }
                 current = identity; handle = destination;
                 let disk = false, diskError = null;
@@ -149,7 +159,18 @@
                 return { snapshot: saved, disk, diskError, local, localError, downloaded };
             });
         }
-        return Object.freeze({ list, select, newRun, save, hasFile: () => !!handle,
+        async function read(id) {
+            const raw = host.localStorage.getItem(prefix + text(id, 80, 'save identifier'));
+            if (!raw) throw new Error('Save slot is unavailable');
+            const verified = decode(host.decrypt ? await host.decrypt(raw) : raw);
+            if (verified.id !== id) throw new Error('Save slot identity mismatch');
+            return verified;
+        }
+        function raw(id) {
+            const value = host.localStorage.getItem(prefix + text(id, 80, 'save identifier'));
+            if (!value) throw new Error('Save slot is unavailable'); return value;
+        }
+        return Object.freeze({ list, select, newRun, save, read, raw, hasFile: () => !!handle,
             current: () => current ? { ...current } : null });
     }
     return Object.freeze({ MAX_BYTES, validate, encode, decode, createStore });

@@ -1,4 +1,5 @@
 'use strict';
+(async () => {
 const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
@@ -19,9 +20,10 @@ let autosaves = 0;
 let failPath = null;
 let releaseFetch = null;
 let holdFetch = false;
-const config = JSON.parse(fs.readFileSync(path.join(__dirname, 'data/campaign.json')));
+const cryptoFiles = require('./crypto_files')(require('crypto').webcrypto);
+const config = JSON.parse(await cryptoFiles.openCampaign(fs.readFileSync(path.join(__dirname, 'data/campaign.json'), 'utf8'), require('./campaign_trust')));
 const context = {
-    AstralCampaign: campaign, console: { error: () => {} },
+    AstralCampaign: campaign, AstralCryptoFiles: cryptoFiles, AstralCampaignTrust: require('./campaign_trust'), console: { error: () => {} },
     AstralShell: { status: () => {}, hasSession: () => true }, structuredClone, preparedFirstMap: null,
     AstralSaveUI: { autosave: () => { assert.strictEqual(context.campaignLoading, false); autosaves++; } },
     campaignPlayerProgress: require('./space_sim').progression(),
@@ -39,7 +41,7 @@ const context = {
     fetch: async url => {
         if (holdFetch) await new Promise(resolve => { releaseFetch = resolve; });
         if (url === failPath) return { ok: false, status: 503 };
-        return { ok: true, json: async () => JSON.parse(fs.readFileSync(path.join(__dirname, url))) };
+        return { ok: true, json: async () => JSON.parse(fs.readFileSync(path.join(__dirname, url))), text: async () => fs.readFileSync(path.join(__dirname, url), 'utf8') };
     },
     applyTunnelMap: map => {
         loads.push(map.campaignChapter);
@@ -114,3 +116,5 @@ async function main() {
     console.log('Campaign adapter: full traversal, matching bonus handoff, failure retry and duplicate-load guard passed; inline scripts parse.');
 }
 main().catch(error => { console.error(error); process.exitCode = 1; });
+
+})().catch(error => { console.error(error); process.exitCode = 1; });

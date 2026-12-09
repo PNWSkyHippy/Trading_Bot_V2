@@ -971,6 +971,14 @@
             <div class="shell-footer">
                 <button id="shell-skip" type="button">Skip opening</button>
                 <button id="shell-music" type="button" aria-pressed="false">Enable music</button>
+                <label for="shell-theme">Music theme</label>
+                <select id="shell-theme" aria-label="Music theme">
+                    <option value="0">1 · Astral Drift</option>
+                    <option value="1">2 · Neon Pursuit</option>
+                    <option value="2">3 · Silent Nebula</option>
+                    <option value="3">4 · Frontier Signal</option>
+                    <option value="4">5 · Homeward Orbit</option>
+                </select>
                 <button id="shell-retry" type="button" hidden>Retry preparation</button>
                 <span id="shell-status" role="status">Preparing flight systems…</span>
             </div>
@@ -984,6 +992,8 @@
     <script src="space_sim.js"></script>
     <script src="space_renderer.js"></script>
     <script src="space_view.js"></script>
+    <script src="crypto_files.js"></script>
+    <script src="campaign_trust.js"></script>
     <script src="save_game.js"></script>
     <script src="campaign_save_ui.js"></script>
     <script>
@@ -6644,6 +6654,7 @@
 
         async function startPilotSession(name) {
             if (campaignLoading) return;
+            if (!await AstralSaveUI.prepare() || campaignLoading) return;
             if (!await startCampaign()) return;
             const nextPlayerName = sanitizePilotName(name);
             currentPlayerName = nextPlayerName;
@@ -7227,14 +7238,27 @@
             else startGalagaPhase();
         }
 
+        function galagaWavePlan(level, wave) {
+            const tier = Math.max(1, Math.min(10, Math.round(Number(level) || 1)));
+            return {
+                tier, rows: 2 + Math.floor((tier - 1) / 3), escorts: 6 + 2 * Math.floor((tier - 1) / 2),
+                fighterHp: 1 + Math.floor((tier - 1) / 3), bossHpScale: 1 + (tier - 1) * 0.12,
+                speedScale: 1 + (tier - 1) * 0.045, gapScale: 1 - (tier - 1) * 0.045,
+                squadBonus: Math.floor((tier - 1) / 3), lead: 0.6 + (tier - 1) * 0.025,
+                formation: (tier - 1 + Math.max(0, wave - 1)) % 10
+            };
+        }
+
         function galagaSpawnWave(n) {
             const O = GALAGA.ORIGIN;
+            const plan = galagaWavePlan(galagaPhase.level, n);
             const fighters = [];
             const mkFighter = (type, col, row, order) => {
+                const offset = plan.tier === 1 ? 0 : Math.sin((col + 1) * (plan.formation + 1) * 0.43 + row) * (20 + plan.tier * 5);
                 const slot = {
                     x: O.x + (col - 3.5) * 100,
-                    y: O.y - GALAGA.FORM_DIST - row * 120,
-                    z: O.z - 60 + row * 120,
+                    y: O.y - GALAGA.FORM_DIST - row * 120 - Math.abs(offset),
+                    z: O.z - 60 + row * 120 + offset,
                 };
                 const side = (order % 2) ? 1 : -1;
                 const spawn = { x: O.x + side * 1400, y: O.y - 300 - row * 90, z: O.z + side * 300 };
@@ -7251,11 +7275,11 @@
                 const b1 = { x: swarmPoint.x - side * 260, y: slot.y + 320, z: swarmPoint.z + 100 };
                 const b2 = { x: slot.x + side * 180, y: slot.y - 160, z: slot.z + 120 };
                 return {
-                    type, slot, hp: type === 'butterfly' ? 1 : 1,
+                    type, slot, hp: plan.fighterHp,
                     phase: 'entry', entrySeg: 0, t: 0,
                     // Two segments: the lead fighter completes its entrance in
                     // ~3.3s, with later ships naturally staggered behind it.
-                    tRate: 1 / (100 + order * 6),
+                    tRate: plan.speedScale / (100 + order * 6),
                     entryPaths: [
                         { p0: spawn, p1: a1, p2: a2, p3: swarmPoint },
                         { p0: swarmPoint, p1: b1, p2: b2, p3: slot },
@@ -7272,7 +7296,7 @@
                 const c1 = { x: O.x + 300, y: O.y - 900, z: O.z - 200 };
                 const c2 = { x: slot.x - 200, y: slot.y - 220, z: slot.z + 150 };
                 return {
-                    type: 'boss', slot, hp: tuning.BOSS_HP, maxHp: tuning.BOSS_HP,
+                    type: 'boss', slot, hp: Math.round(tuning.BOSS_HP * plan.bossHpScale), maxHp: Math.round(tuning.BOSS_HP * plan.bossHpScale),
                     phase: 'entry', entrySeg: 0, t: 0, tRate: 1 / 220,
                     entryPaths: [{ p0: spawn, p1: c1, p2: c2, p3: slot }],
                     pos: { ...spawn },
@@ -7287,12 +7311,11 @@
                 // Goal is to bring down the boss; escorts are a distraction, not a
                 // clear condition (galagaKillFighter ends the wave the instant the
                 // boss dies, even with escorts still up).
-                for (let col = 1; col < 7; col++) fighters.push(mkFighter('butterfly', col, 0, order++));
+                for (let i = 0; i < plan.escorts; i++) fighters.push(mkFighter('butterfly', 1 + i % 6, Math.floor(i / 6), order++));
                 fighters.push(mkBoss());
             } else {
-                for (let col = 0; col < 8; col++) fighters.push(mkFighter('bee', col, 0, order++));
-                for (let col = 0; col < 8; col++) {
-                    fighters.push(mkFighter(n >= 2 ? 'butterfly' : 'bee', col, 1, order++));
+                for (let row = 0; row < plan.rows; row++) for (let col = 0; col < 8; col++) {
+                    fighters.push(mkFighter(n >= 2 && row > 0 ? 'butterfly' : 'bee', col, row, order++));
                 }
             }
             galagaPhase.fighters = fighters;
@@ -7300,13 +7323,14 @@
             // extra grace on top of the normal gap so the entry swarm has
             // time to finish sweeping in before the first dive of the wave
             galagaPhase.nextDiveAt = performance.now() + 600 +
-                waveCfg.minMs + Math.random() * (waveCfg.maxMs - waveCfg.minMs);
+                (waveCfg.minMs + Math.random() * (waveCfg.maxMs - waveCfg.minMs)) * plan.gapScale;
         }
 
         function galagaFireBolt(fighter, spread, opts) {
             spread = spread || { x: 0, z: 0 };
             opts = opts || {};
             const speed = opts.speed || galagaDifficulty().BOLT_SPEED;
+            const lead = galagaWavePlan(galagaPhase.level, galagaPhase.wave).lead;
             const ship = { x: posX, y: posY, z: posZ };
             // lead the player's strafe drift: estimate time-to-close from the
             // dominant axis (fighter -> ship), then predict where the ship's
@@ -7319,10 +7343,10 @@
             const timeToImpact = Math.min(distToShip / speed, 40);
             const leadX = Math.max(GALAGA.ORIGIN.x - GALAGA.STRAFE_LIMIT,
                 Math.min(GALAGA.ORIGIN.x + GALAGA.STRAFE_LIMIT,
-                    ship.x + galagaPhase.shipVelX * timeToImpact * 0.6 + spread.x));
+                    ship.x + galagaPhase.shipVelX * timeToImpact * lead + spread.x));
             const leadZ = Math.max(GALAGA.ORIGIN.z - GALAGA.VSTRAFE_LIMIT,
                 Math.min(GALAGA.ORIGIN.z + GALAGA.VSTRAFE_LIMIT,
-                    ship.z + galagaPhase.shipVelZ * timeToImpact * 0.6 + spread.z));
+                    ship.z + galagaPhase.shipVelZ * timeToImpact * lead + spread.z));
             const aim = { x: leadX, y: ship.y, z: leadZ };
             const d = normalize({ x: aim.x - fighter.pos.x, y: aim.y - fighter.pos.y, z: aim.z - fighter.pos.z });
             galagaPhase.bolts.push({
@@ -7440,6 +7464,7 @@
             if (gameOverState.active) { endGalagaPhase(false); return; }
             const now = performance.now();
             const O = GALAGA.ORIGIN;
+            const plan = galagaWavePlan(galagaPhase.level, galagaPhase.wave);
 
             // Lock the flight frame every tick: basis fixed looking up, forward/
             // back (world y) pinned. Left/right (x) and up/down (z) are a free
@@ -7537,7 +7562,7 @@
                         }
                     }
                 } else if (f.phase === 'dive') {
-                    f.diveT = Math.min(1, f.diveT + GALAGA.DIVE_RATE * frameScale);
+                    f.diveT = Math.min(1, f.diveT + GALAGA.DIVE_RATE * plan.speedScale * frameScale);
                     f.pos = cubicPoint(f.divePath.p0, f.divePath.p1, f.divePath.p2, f.divePath.p3, f.diveT);
                     // release bolts partway down
                     if (f.boltsLeft > 0 && f.diveT >= f.nextBoltT) {
@@ -7587,7 +7612,7 @@
             if (now >= galagaPhase.nextDiveAt) {
                 const waveCfg = GALAGA.WAVE_DIVE[Math.min(3, Math.max(1, galagaPhase.wave))];
                 const candidates = galagaPhase.fighters.filter(f => f.phase === 'formation' && f.type !== 'boss');
-                const squadSize = Math.min(candidates.length, waveCfg.squadSize);
+                const squadSize = Math.min(candidates.length, waveCfg.squadSize + plan.squadBonus);
                 const squad = candidates
                     .sort(() => Math.random() - 0.5)
                     .slice(0, squadSize)
@@ -7612,7 +7637,7 @@
                         p3: { x: targetX - sweepDir * 300, y: O.y + 260, z: targetZ + (Math.random() - 0.5) * 200 },
                     };
                 });
-                galagaPhase.nextDiveAt = now + waveCfg.minMs + Math.random() * (waveCfg.maxMs - waveCfg.minMs);
+                galagaPhase.nextDiveAt = now + (waveCfg.minMs + Math.random() * (waveCfg.maxMs - waveCfg.minMs)) * plan.gapScale;
             }
 
             // tractor beam: telegraphs at a fixed dodge-plane point (where the
@@ -7957,7 +7982,7 @@
         // of any licensed maze, character, or name. Dev trigger: Alt+P.
         // See GAME_DESIGN_BONUS_LEVELS.md.
         // ═════════════════════════════════════════════════════════════════════
-        const GULLET_MAZE = [
+        const GULLET_BASE_MAZE = [
             '#########',
             '#S.#...o#',
             '#.#.#.#.#',
@@ -7966,6 +7991,41 @@
             '#o....#.#',
             '#########'
         ];
+        let GULLET_MAZE = GULLET_BASE_MAZE;
+        function gulletMazeForLevel(level) {
+            const tier = Math.max(1, Math.min(10, Math.round(Number(level) || 1)));
+            if (tier === 1) return GULLET_BASE_MAZE.slice();
+            const width = 4 + Math.floor((tier - 1) / 2), height = 3 + Math.floor((tier - 1) / 3);
+            const grid = Array.from({ length: height * 2 + 1 }, () => Array(width * 2 + 1).fill('#'));
+            let seed = 7319 + tier * 104729;
+            const random = () => { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 4294967296; };
+            const visited = new Set(['0,0']), stack = [[0, 0]];
+            grid[1][1] = '.';
+            while (stack.length) {
+                const [x, y] = stack[stack.length - 1];
+                const choices = [[1, 0], [-1, 0], [0, 1], [0, -1]].filter(([dx, dy]) =>
+                    x + dx >= 0 && x + dx < width && y + dy >= 0 && y + dy < height && !visited.has(`${x + dx},${y + dy}`));
+                if (!choices.length) { stack.pop(); continue; }
+                const [dx, dy] = choices[Math.floor(random() * choices.length)];
+                grid[y * 2 + 1 + dy][x * 2 + 1 + dx] = '.';
+                grid[(y + dy) * 2 + 1][(x + dx) * 2 + 1] = '.';
+                visited.add(`${x + dx},${y + dy}`); stack.push([x + dx, y + dy]);
+            }
+            // Extra connections give hunters multiple routes instead of a single maze tree.
+            const walls = [];
+            for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
+                if (x + 1 < width && grid[y * 2 + 1][x * 2 + 2] === '#') walls.push([x * 2 + 2, y * 2 + 1]);
+                if (y + 1 < height && grid[y * 2 + 2][x * 2 + 1] === '#') walls.push([x * 2 + 1, y * 2 + 2]);
+            }
+            for (let i = 0, count = Math.min(walls.length, 1 + tier); i < count; i++) {
+                const index = Math.floor(random() * walls.length), [x, y] = walls.splice(index, 1)[0]; grid[y][x] = '.';
+            }
+            grid[1][1] = 'S'; grid[height * 2 - 1][width * 2 - 1] = '*';
+            for (const [x, y] of [[width * 2 - 1, 1], [1, height * 2 - 1], [1 + 2 * Math.floor(width / 2), 1 + 2 * Math.floor(height / 2)]]) {
+                if (grid[y][x] === '.') grid[y][x] = 'o';
+            }
+            return grid.map(row => row.join(''));
+        }
         const GULLET = {
             ORIGIN: { x: 24000, y: 30000, z: 24000 },
             FLOORS: 3,
@@ -8267,6 +8327,7 @@
 
         function buildGulletArena(level = 1) {
             const diff = gulletDifficulty(level);
+            GULLET_MAZE = gulletMazeForLevel(diff.level);
             const floors = Math.max(1, Math.min(GULLET.FLOORS, Math.round(Number(diff.floors) || GULLET.FLOORS)));
             const rows = GULLET_MAZE.length;
             const cols = GULLET_MAZE[0].length;
@@ -8934,7 +8995,9 @@
                 gulletPhase.state = 'results';
                 gulletPhase.won = false;
                 gulletPhase.stateUntil = now + GULLET.RESULTS_MS;
-                keyboardStatus.innerText = 'GULLET attempt lost — maybe next time. Returning to the tunnel.';
+                keyboardStatus.innerText = campaignState?.phase === 'b'
+                    ? 'GULLET attempt lost — departing for space.'
+                    : 'GULLET attempt lost — maybe next time. Returning to the tunnel.';
                 return;
             }
             gulletResetActAfterTag();
@@ -9255,7 +9318,13 @@
 
         function defenderDifficulty(level = defenderPhase?.level || 1) {
             const lvl = Math.max(1, Math.min(10, Math.round(Number(level) || 1)));
-            return { level: lvl, ...(DEFENDER_LEVEL_CONFIGS[lvl] || DEFENDER_LEVEL_CONFIGS[1]) };
+            return { level: lvl, ...(DEFENDER_LEVEL_CONFIGS[lvl] || DEFENDER_LEVEL_CONFIGS[1]),
+                enemyHp: 1 + Math.floor((lvl - 1) / 3), damageScale: 1 + (lvl - 1) * 0.1,
+                decisionScale: 1 - (lvl - 1) * 0.05, mineScale: 1 - (lvl - 1) * 0.04 };
+        }
+
+        function defenderIsCampaignRound() {
+            return campaignState?.phase === 'b' && AstralCampaign.describe(campaignState).bonus === 'defender';
         }
 
         const defenderPhase = {
@@ -9544,10 +9613,10 @@
                     vz: 0,
                     state: 'patrol', // patrol, descending, abducting, mutating
                     targetHumanoidId: null,
-                    // Calm start: patrol quietly for 3-6s before hunting astronauts
-                    nextDecisionAt: performance.now() + 3000 + Math.random() * 4500,
+                    // Higher tiers shorten the opening patrol before seeking astronauts.
+                    nextDecisionAt: performance.now() + (3000 + Math.random() * 4500) * diff.decisionScale,
                     nextFireAt: performance.now() + 2500 + Math.random() * diff.fireIntervalMs,
-                    hp: 1
+                    hp: diff.enemyHp
                 });
             }
 
@@ -9560,8 +9629,8 @@
                     },
                     vx: (Math.random() > 0.5 ? 1 : -1) * diff.bomberSpeed,
                     vy: (Math.random() - 0.5) * 0.4,
-                    nextMineAt: performance.now() + 2500 + Math.random() * 3000,
-                    hp: 2
+                    nextMineAt: performance.now() + (2500 + Math.random() * 3000) * diff.mineScale,
+                    hp: diff.enemyHp + 1
                 });
             }
 
@@ -9574,7 +9643,7 @@
                     },
                     vx: (Math.random() - 0.5) * 1.2,
                     vy: (Math.random() - 0.5) * 0.6,
-                    hp: 1
+                    hp: diff.enemyHp
                 });
             }
 
@@ -9764,6 +9833,7 @@
             if (gameOverState.active || !defenderPhase.active) return;
             const now = performance.now();
             if (now < defenderPhase.invulnUntil) return;
+            dmg *= defenderDifficulty().damageScale;
 
             defenderPhase.lastHitAt = now; // Pauses shield regeneration for 4.5s
             shieldHitFlashUntil = now + 320;
@@ -9786,6 +9856,7 @@
 
         function checkLaserDefenderHits(laserPoint) {
             if (!defenderPhase.active || defenderPhase.state !== 'play') return false;
+            const diff = defenderDifficulty();
 
             const checkArray = (arr, hitRadius, scoreKey, onDeath) => {
                 for (let i = arr.length - 1; i >= 0; i--) {
@@ -9822,7 +9893,7 @@
                         vy: Math.sin(ang) * 4.5 + (Math.random() - 0.5) * 2,
                         vz: (Math.random() - 0.5) * 3,
                         bornAt: performance.now(),
-                        hp: 1
+                        hp: diff.enemyHp
                     });
                 }
                 keyboardStatus.innerText = 'POD BURST! SWARM DETECTED';
@@ -9909,6 +9980,14 @@
                 defenderPhase.score += bonus;
                 addTargetScore(bonus);
 
+                if (defenderIsCampaignRound()) {
+                    defenderPhase.state = 'results';
+                    defenderPhase.stateUntil = now + DEFENDER.RESULTS_MS;
+                    playSfx('target_chime', { intensity: 1.8 });
+                    keyboardStatus.innerText = `DEFENDER TIER ${defenderPhase.level} CLEARED · SURVIVAL BONUS +${bonus} · DEPARTING FOR SPACE`;
+                    return;
+                }
+
                 // Check if all campaign waves (1-5) are cleared!
                 if (defenderPhase.level >= DEFENDER.MAX_CAMPAIGN_WAVES) {
                     defenderPhase.score += DEFENDER.SCORES.CAMPAIGN_VICTORY_BONUS;
@@ -9944,7 +10023,7 @@
                         vz: (Math.random() - 0.5) * 8,
                         bornAt: now,
                         nextFireAt: now + 800 + Math.random() * 1000,
-                        hp: 1
+                        hp: diff.enemyHp
                     });
                 }
                 defenderPhase.landers = [];
@@ -9964,7 +10043,7 @@
                 defenderPhase.baiters.push({
                     pos: { x: defenderWrapX(posX + (Math.random() > 0.5 ? 1400 : -1400)), y: posY - 80, z: posZ },
                     vx: 0, vy: 0, vz: 0,
-                    hp: 1
+                    hp: diff.enemyHp
                 });
                 playSfx('target_explosion', { intensity: 1.4 });
                 keyboardStatus.innerText = '⚠️ WARNING: BAITER DETECTED! INTERCEPTOR INCOMING!';
@@ -9981,7 +10060,7 @@
                 if (l.state === 'patrol') {
                     l.vy = Math.sin(now * 0.002 + i) * 0.35;
                     if (now >= l.nextDecisionAt) {
-                        l.nextDecisionAt = now + 3500 + Math.random() * 4000;
+                        l.nextDecisionAt = now + (3500 + Math.random() * 4000) * diff.decisionScale;
                         // Find closest free ground humanoid
                         let bestH = null, bestDist = 2400;
                         for (const h of defenderPhase.humanoids) {
@@ -10037,7 +10116,7 @@
                             vz: (Math.random() - 0.5) * 8,
                             bornAt: now,
                             nextFireAt: now + 800 + Math.random() * 900,
-                            hp: 1
+                            hp: diff.enemyHp
                         });
                         defenderPhase.landers.splice(i, 1);
                         defenderPhase.screenFlashColor = 'rgba(255, 0, 120, 0.55)';
@@ -10131,7 +10210,7 @@
                 b.pos.y = Math.max(O.y + DEFENDER.HEIGHT_TOP + 100, Math.min(O.y + DEFENDER.HEIGHT_FLOOR - 30, b.pos.y));
 
                 if (now >= b.nextMineAt) {
-                    b.nextMineAt = now + 3500 + Math.random() * 3000;
+                    b.nextMineAt = now + (3500 + Math.random() * 3000) * diff.mineScale;
                     defenderPhase.mines.push({
                         pos: { ...b.pos },
                         bornAt: now,
@@ -11248,7 +11327,8 @@
 
             // Status bar showing clear campaign wave progress: WAVE N / 5
             const totalWaves = DEFENDER.MAX_CAMPAIGN_WAVES;
-            const waveDisplay = defenderPhase.level <= totalWaves ? `${defenderPhase.level}/${totalWaves}` : `${defenderPhase.level} (ENDLESS)`;
+            const waveDisplay = defenderIsCampaignRound() ? `TIER ${defenderPhase.level}/10` :
+                defenderPhase.level <= totalWaves ? `${defenderPhase.level}/${totalWaves}` : `${defenderPhase.level} (ENDLESS)`;
             const carriedCount = defenderPhase.carriedHumanoids.length;
             const carriedTag = carriedCount > 0 ? ` · CARRIED: ${carriedCount} [TOUCH DOWN TO SAVE]` : '';
 
@@ -11334,9 +11414,23 @@
         }
 
 
-                function triggerGameOver() {
+        function campaignBonusDefeated() {
+            if (campaignState?.phase !== 'b') return false;
+            const kind = AstralCampaign.describe(campaignState).bonus;
+            const phase = kind === 'galaga' ? galagaPhase : kind === 'defender' ? defenderPhase : null;
+            if (!phase?.active) return false;
+            if (phase.state !== 'results') {
+                phase.state = 'results';
+                phase.stateUntil = performance.now() + (kind === 'galaga' ? GALAGA.RESULTS_MS : DEFENDER.RESULTS_MS);
+            }
+            keyboardStatus.innerText = `${kind.toUpperCase()} ROUND LOST · DEPARTING FOR SPACE`;
+            return true;
+        }
+
+        function triggerGameOver() {
             if (globalThis.AstralShell?.isPreview()) return;
             if (gameOverState.active) return;
+            if (campaignBonusDefeated()) return;
             spawnTargetParticles(
                 { x: posX, y: posY, z: posZ },
                 shipRight,
@@ -34980,7 +35074,8 @@
         async function loadCampaignConfig() {
             const response = await fetch('data/campaign.json');
             if (!response.ok) throw new Error(`Campaign configuration HTTP ${response.status}`);
-            return AstralCampaign.validateConfig(await response.json());
+            const plain = await AstralCryptoFiles.openCampaign(await response.text(), AstralCampaignTrust);
+            return AstralCampaign.validateConfig(JSON.parse(plain));
         }
 
         async function enterCampaignStage(destination, spaceCheckpoint = null) {

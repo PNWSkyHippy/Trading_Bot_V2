@@ -20,23 +20,7 @@ from tkinter import StringVar, ttk
 from musicpy import C, play
 
 from arcade import load_sound, play_sound
-from card_game_logic import CARD_HEIGHT, CARD_WIDTH, CardGame, run_game
-
-# C('Cmaj', 5) builds a C major chord starting at C5 (one octave above middle C4)
-# % (1, 1) sets duration and interval to 1 bar (whole note in 4/4)
-# * 4 repeats that chord for 4 bars
-blues_12_bar = (
-    (C('C', 5) % (1, 1)) * 4 +          # Bars 1-4: C major (whole notes)
-    (C('F', 5) % (1, 1)) * 2 +          # Bars 5-6: F major
-    (C('C', 5) % (1, 1)) * 2 +          # Bars 7-8: C major
-    (C('G', 5) % (1, 1)) +              # Bar 9: G major
-    (C('F', 5) % (1, 1)) +              # Bar 10: F major
-    (C('C', 5) % (1, 1)) +              # Bar 11: C major
-    (C('G7', 5) % (1/8, 1/8)) * 8       # Bar 12: G7 turnaround (8 eighth notes)
-)
-
-# Load once during game setup
-blues_music = load_sound("blues_track.wav")
+from card_game_logic import CARD_HEIGHT, CARD_WIDTH, Card, CardDeck, RANKS, CardGame, run_game
 
 SPACING = 10
 CANVAS_SIZE = (900, 780)
@@ -396,8 +380,6 @@ class Spider(CardGame):
         
         # Play at 140 BPM; wait=False lets your game loop continue without blocking
         # Play in place of play_sound_fx (loops seamlessly)
-        play_sound(blues_music, volume=0.5, loop=True)
-#        play(blues_12_bar, bpm=140, instrument=1, wait=False)
         return cleared
 
     def move_score(self, cards, source, target):
@@ -424,8 +406,8 @@ class Spider(CardGame):
         return "Deal Card" if self.draw_count == 1 else f"Deal {self.draw_count} Cards"
 
     def add_buttons(self):
-        self.refresh_mode_button = self.add_button(self._refresh_mode_text(),
-                                                self.toggle_refresh_mode,rownum=0, colnum=4)
+        self.relaxed_mode_button = self.add_button(self._relaxed_mode_text(),
+                                                self.toggle_relaxed_mode,rownum=0, colnum=4)
 
         game_titles = tuple(item["title"] for item in GAME_VARIANTS.values())
         self.game_selector = StringVar(self, value="Spider")
@@ -442,20 +424,20 @@ class Spider(CardGame):
             lambda _event: self.toggle_game(self.game_selector.get()),
         )
 
-    def _refresh_mode_text(self):
+    def _relaxed_mode_text(self):
         return "Disable Relaxed" if self.relaxed_mode == True else "Enable Relaxed"
 
     def toggle_relaxed_mode(self):
-        """Swap between draw 1 and draw 3, then start a new game."""
+        """Allow empty tableau piles when dealing, without restarting."""
         self.relaxed_mode = not self.relaxed_mode
         self._refresh_buttons()
-        self.new_game()
 
     def _refresh_buttons(self):
         self.deal_button.config(text=self.deal_button_text())
         # draw 3 only means something when there is a single PlayStack
-        self.refresh_mode_button.config(text=self._refresh_mode_text(),
-                                     state="normal" if self.dstacks == 1 else "disabled")
+        self.relaxed_mode_button.config(text=self._relaxed_mode_text(),
+                                    state="normal")
+#                                     state="normal" if self.dstacks == 1 else "disabled")
 
     def toggle_game(self, name):
         """Switch to another spider variant, then start a new game."""
@@ -482,6 +464,141 @@ class Spider(CardGame):
         self.app.root.geometry(self.geometry)
         self._refresh_buttons()
         self.new_game()
+
+class _SpiderDeck(CardDeck):
+    def new_deck(self, num_suits=4):
+        """Build literal copies without the shared suit-count multipliers."""
+        self.cards = [Card(rank, suit) for _ in range(self.copies)
+                      for suit in self.suits for rank in RANKS]
+
+
+class Spider(Spider):
+    """Standard Spider rules; unfinished variants keep their existing hooks."""
+
+    def _standard_spider(self):
+        return self.rules in (0, 1, 2)
+
+    def layout(self):
+        if not self._standard_spider():
+            return super().layout()
+        self.stock = self.add_pile("stock", 60, 80, grab="none", label="Deck")
+        for i in range(8):
+            self.add_pile("waste", 180 + i * 85, 80, grab="none",
+                          show_last=1, label="Completed")
+        for i in range(10):
+            self.add_pile("tableau", 60 + i * 86, 240, fan=(0, 24),
+                          grab="run", flip_top=True, label=f"Stack {i + 1}")
+
+    def new_game(self):
+        if not self._standard_spider():
+            return super().new_game()
+        suits = SUITS_LIST[(3, 0, 1)[self.rules]]
+        self.deck = _SpiderDeck(suits=suits, copies=8 // len(suits))
+        self._unblocked_history = []
+        self.piles.clear()
+        self.layout()
+        CardGame.new_game(self)
+
+    def can_grab(self, pile, index):
+        if not self._standard_spider():
+            return super().can_grab(pile, index)
+        if self.game_over or pile.kind != "tableau" or not 0 <= index < len(pile):
+            return False
+        cards = pile[index:]
+        return (all(c.face_up for c in cards)
+                and all(a.suit == b.suit and a.value == b.value + 1
+                        for a, b in zip(cards, cards[1:])))
+
+    def can_drop(self, cards, source, target):
+        if not self._standard_spider():
+            return super().can_drop(cards, source, target)
+        if (self.game_over or not cards or source is target
+                or source.kind != "tableau" or target.kind != "tableau"):
+            return False
+        index = len(source) - len(cards)
+        return (index >= 0 and source[index:] == list(cards)
+                and self.can_grab(source, index)
+                and (not target or (target[-1].face_up
+                                    and target[-1].value == cards[0].value + 1)))
+
+    def move(self, source, index, target):
+        if not self._standard_spider():
+            return super().move(source, index, target)
+        return CardGame.move(self, source, index, target)
+
+    def auto_move(self, source, index):
+        if not self._standard_spider():
+            return super().auto_move(source, index)
+        return any(self.move(source, index, target)
+                   for target in self.piles_of("tableau") if target is not source)
+
+    def _finish_runs(self):
+        for pile in self.piles_of("tableau"):
+            while len(pile) >= 13:
+                run = pile[-13:]
+                if (not all(c.face_up and c.suit == run[0].suit for c in run)
+                        or [c.value for c in run] != list(range(13, 0, -1))):
+                    break
+                free = next((p for p in self.piles_of("waste") if not p), None)
+                if free is None:
+                    break
+                free.extend(run)
+                del pile[-13:]
+                self.score += 100
+                if pile:
+                    pile[-1].face_up = True
+            for card in pile:
+                card._unblocked = card.face_up
+
+    def after_move(self, cards, source, target):
+        if not self._standard_spider():
+            return super().after_move(cards, source, target)
+        CardGame.after_move(self, cards, source, target)
+        self._finish_runs()
+        self._check_loss()
+
+    def stock_clicked(self):
+        if not self._standard_spider():
+            return super().stock_clicked()
+        if self.game_over or not self.stock:
+            return
+        targets = self.piles_of("tableau")
+        if not self.relaxed_mode and any(not pile for pile in targets):
+            return
+        self.save_undo()
+        for pile in targets:
+            if not self.stock:
+                break
+            card = self.stock.pop()
+            card.face_up = True
+            pile.append(card)
+        self._finish_runs()
+        self._check_loss()
+        self.sound("deal")
+
+    def _has_moves(self):
+        if not self._standard_spider():
+            return super()._has_moves()
+        tableau = self.piles_of("tableau")
+        return any(self.can_drop(source[i:], source, target)
+                   for source in tableau for i in range(len(source))
+                   if self.can_grab(source, i)
+                   for target in tableau if target is not source)
+
+    def _check_loss(self):
+        if not self.stock and not self.is_won() and not self._has_moves():
+            self.is_lost(True)
+
+    def is_won(self, trigger=False):
+        if not self._standard_spider():
+            return super().is_won(trigger)
+        waste = self.piles_of("waste")
+        return (len(waste) == 8 and all(len(p) == 13 for p in waste)
+                and not any(self.piles_of("tableau")) and not self.stock)
+
+    def deal_button_text(self):
+        return "Deal Row" if self._standard_spider() else super().deal_button_text()
+
 
 if __name__ == "__main__":
     run_game(Spider, size=CANVAS_SIZE)

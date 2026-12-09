@@ -1,125 +1,17 @@
 {
+    "format": "astral-drift-encrypted",
     "version": 1,
-    "tunnels": [
-        {
-            "name": "Sector 01",
-            "path": "data/campaign/tunnel-01.json"
-        },
-        {
-            "name": "Sector 02",
-            "path": "data/campaign/tunnel-02.json"
-        },
-        {
-            "name": "Sector 03",
-            "path": "data/campaign/tunnel-03.json"
-        },
-        {
-            "name": "Sector 04",
-            "path": "data/campaign/tunnel-04.json"
-        },
-        {
-            "name": "Sector 05",
-            "path": "data/campaign/tunnel-05.json"
-        },
-        {
-            "name": "Sector 06",
-            "path": "data/campaign/tunnel-06.json"
-        },
-        {
-            "name": "Sector 07",
-            "path": "data/campaign/tunnel-07.json"
-        },
-        {
-            "name": "Sector 08",
-            "path": "data/campaign/tunnel-08.json"
-        },
-        {
-            "name": "Sector 09",
-            "path": "data/campaign/tunnel-09.json"
-        },
-        {
-            "name": "Sector 10",
-            "path": "data/campaign/tunnel-10.json"
-        },
-        {
-            "name": "Sector 11",
-            "path": "data/campaign/tunnel-11.json"
-        },
-        {
-            "name": "Sector 12",
-            "path": "data/campaign/tunnel-12.json"
-        },
-        {
-            "name": "Sector 13",
-            "path": "data/campaign/tunnel-13.json"
-        },
-        {
-            "name": "Sector 14",
-            "path": "data/campaign/tunnel-14.json"
-        },
-        {
-            "name": "Sector 15",
-            "path": "data/campaign/tunnel-15.json"
-        },
-        {
-            "name": "Sector 16",
-            "path": "data/campaign/tunnel-16.json"
-        },
-        {
-            "name": "Sector 17",
-            "path": "data/campaign/tunnel-17.json"
-        },
-        {
-            "name": "Sector 18",
-            "path": "data/campaign/tunnel-18.json"
-        },
-        {
-            "name": "Sector 19",
-            "path": "data/campaign/tunnel-19.json"
-        },
-        {
-            "name": "Sector 20",
-            "path": "data/campaign/tunnel-20.json"
-        },
-        {
-            "name": "Sector 21",
-            "path": "data/campaign/tunnel-21.json"
-        },
-        {
-            "name": "Sector 22",
-            "path": "data/campaign/tunnel-22.json"
-        },
-        {
-            "name": "Sector 23",
-            "path": "data/campaign/tunnel-23.json"
-        },
-        {
-            "name": "Sector 24",
-            "path": "data/campaign/tunnel-24.json"
-        },
-        {
-            "name": "Sector 25",
-            "path": "data/campaign/tunnel-25.json"
-        },
-        {
-            "name": "Sector 26",
-            "path": "data/campaign/tunnel-26.json"
-        },
-        {
-            "name": "Sector 27",
-            "path": "data/campaign/tunnel-27.json"
-        },
-        {
-            "name": "Sector 28",
-            "path": "data/campaign/tunnel-28.json"
-        },
-        {
-            "name": "Sector 29",
-            "path": "data/campaign/tunnel-29.json"
-        },
-        {
-            "name": "Sector 30",
-            "path": "data/campaign/tunnel-30.json"
-        }
-    ]
+    "kind": "campaign",
+    "cipher": "AES-256-GCM",
+    "kdf": "bundle-key",
+    "iterations": 0,
+    "salt": "",
+    "iv": "kgDoOlaUcPU0GnuM",
+    "metadata": {
+        "id": "campaign",
+        "name": "Astral Drift map sequence",
+        "savedAt": 1796831695877
+    },
+    "ciphertext": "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",
+    "signature": "/AIevSVgH3bBg9HVKQh4QugFPKh6rmopu04AbQL76LPcSZ6CrgQl3+7qWV6Do1od9oqe131vk0BJtaZLCh48yA=="
 }

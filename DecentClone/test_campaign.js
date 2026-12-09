@@ -1,4 +1,5 @@
 'use strict';
+(async () => {
 const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
@@ -19,7 +20,8 @@ for (const tiers of Object.values(counts)) assert.deepStrictEqual(tiers, [1,2,3,
 for (const bad of [0, 31, -1, NaN, 1.5, '1']) assert.throws(() => campaign.stage(bad));
 assert.throws(() => campaign.stage(1, 'd'));
 assert.throws(() => campaign.validateConfig({ version: 2, tunnels: [] }));
-const config = campaign.validateConfig(JSON.parse(fs.readFileSync(path.join(__dirname, 'data/campaign.json'))));
+const cryptoFiles = require('./crypto_files')(require('crypto').webcrypto);
+const config = campaign.validateConfig(JSON.parse(await cryptoFiles.openCampaign(fs.readFileSync(path.join(__dirname, 'data/campaign.json'), 'utf8'), require('./campaign_trust'))));
 const badConfig = structuredClone(config);
 badConfig.tunnels[0].path = 'data/../secret.json';
 assert.throws(() => campaign.validateConfig(badConfig));
@@ -62,3 +64,5 @@ for (let chapter = 1; chapter <= 30; chapter++) {
     }
 }
 console.log('Campaign: 90 stages, ten tiers per bonus, invalid states/paths rejected, all thirty maps reproducible and connected.');
+
+})().catch(error => { console.error(error); process.exitCode = 1; });

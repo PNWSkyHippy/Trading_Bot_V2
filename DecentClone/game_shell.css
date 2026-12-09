@@ -9,8 +9,8 @@
 .shell-tagline { color: #b2c6dc; max-width: 500px; line-height: 1.7; font-size: 16px; }
 #shell-shot { min-height: 20px; color: #84edf0; font-size: 12px; letter-spacing: .2em; margin-top: 32px; }
 #shell-menu-actions { display: grid; grid-template-columns: repeat(2, minmax(130px, 210px)); gap: 12px; margin: 30px 0; }
-#astral-shell button { border: 1px solid #83e7ed65; border-radius: 4px; background: #07192be0; color: #e5faff; padding: 13px 20px; text-align: left; font: inherit; cursor: pointer; }
-#astral-shell button:hover:enabled, #astral-shell button:focus-visible { outline: 2px solid #80e8eb; background: #123751; }
+#astral-shell button, #shell-theme { border: 1px solid #83e7ed65; border-radius: 4px; background: #07192be0; color: #e5faff; padding: 13px 20px; text-align: left; font: inherit; cursor: pointer; }
+#astral-shell button:hover:enabled, #astral-shell button:focus-visible, #shell-theme:focus-visible { outline: 2px solid #80e8eb; background: #123751; }
 #astral-shell button:disabled { cursor: default; opacity: .35; }
 #astral-shell #shell-new { background: #80e8eb; color: #05101c; font-weight: 750; }
 .shell-footer { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; margin-top: 28px; }

@@ -191,3 +191,119 @@ Space simulation and WebGL/station modules now exist but are unintegrated. To re
 ## Encryption/tamper requirement — check_code design review before edits
 User now explicitly requires encrypted map sequence and player save files. Implement AES-256-GCM with fresh random12-byte IV and128-bit authentication tag; save key PBKDF2-SHA256, random16-byte salt, fixed bounded600000 iterations, passphrase-based portable format. Require authenticated header metadata and reject modified ciphertext/header/wrong password, unsupported format, oversized input, malformed Base64 and unbounded work factors. Map manifest: AES-GCM container plus ECDSA P-256/SHA256 signature, build-only private key kept outside served project/repo, trusted public verification key in client. Bundled map decryption key is intentionally public reading material, not a security secret; signature prevents manifest forgery under the shipped client, while editing the client itself remains outside this trust boundary. CRC is not being presented as authentication.
 Eight-part review: dedicated crypto envelope module; explicit codecs at storage boundary; fail-closed validation before gameplay; WebCrypto APIs verified against W3C specification and Chrome guidance; random nonces/salts/no plaintext passphrase logging or persistence; size/KDF bounds and async operations; save queue retains immutable ordering across encryption; tests alter ciphertext/IV/salt/metadata/signatures and wrong passwords, plus complete export/import roundtrip. Build tooling must not leak private key or accidentally serve it. Final implementation review and browser coverage still required.
+
+## Admin utility — design review before edits
+User explicitly requests authorized decryption/edit/re-encryption for map order and player test saves. Use Node/WebCrypto helper with stdin request (never password argv), existing strict campaign/save validation on encrypt; campaign re-signs with local private key outside served tree. Tk GUI edits JSON and masks passphrase, executes fixed helper path with subprocess argument list/stdin/capture_output, no shell. Atomic output replacement and explicit Save As dialog. Crypto material must not enter logs or repository. Bound input and messages. Browser only receives public verification/read material; admin private key remains local. Test both encrypted file types and wrong keys/passwords. Utility is not a game bypass exposed inside player menus.
+# Encrypted administration utility implementation review — 2026-12-09
+
+Scoped check_code review: admin_files.js, astral_admin.py, start_astral_admin.bat and their integration with campaign_security/crypto_files/save_game. This is a local authorized administration tool, not a remote endpoint.
+
+1. Architecture: Tk owns dialogs/editor; a fixed Node bridge reuses the game's crypto/schema modules. No duplicate encryption algorithm or additional package dependency.
+2. Logic: tests actually decrypt, edit score/credits, change passphrase, decrypt again and reorder/re-sign campaign maps. Signing must match the current build's public trust. Overwrite backs up existing ciphertext before atomic replacement.
+3. Edges/errors: bridge rejects malformed/oversized documents, wrong passphrases and unsupported schema; GUI surfaces errors and preserves edits. Cancelled file dialogs return without mutation. GUI construction/shutdown passed; interactive picker behavior remains unverified.
+4. Security: passwords use stdin and masked UI, not shell/argv/logs. Fixed subprocess argument list, no shell/eval. Private signing material remains outside served/repo paths. Editor intentionally holds plaintext in memory; no plaintext temporary document is written. Map read material is public by design, not a hidden client secret.
+5. APIs: Node WebCrypto/fs/child_process tests execute successfully; Python standard-library Tk/thread/subprocess imports and widget construction execute successfully. Windows launcher targets the existing repository environment.
+6. Resources/performance: one worker, bounded bridge request/document sizes and subprocess timeout. File handles use context managers; own temporary ciphertext removed in finally; worker shut down on close. No per-frame work introduced by this utility.
+7. Concurrency: one operation at a time disables editor/actions; worker performs file/crypto operations only; Tk callbacks poll on main thread. Close while busy is refused. Encrypted save integration tests also verify a session change while crypto awaits prevents stale writes.
+8. Maintainability: dedicated usage document explains both file types, backups, key recovery, generator reset behavior and current session-only game file handles. Full game/space/browser clearance is explicitly pending.
+# Space renderer initialization review — 2026-12-09
+
+Focused pre-edit check_code: architecture, logic, bounded edge handling, security, API existence, concurrency and maintainability pass for the resource ownership path. Resource management fails: fragment compilation throws before the vertex shader is deleted; initialization after program link has no cleanup if a buffer allocation/upload throws. Null WebGL allocations are not checked. Planned repair, authorized by the ongoing game repair request:
+
+```diff
++ Track shaders, program and buffers from allocation onward.
++ Dispose all owned objects on initialization failure; reject null allocations.
++ Make successful renderer disposal idempotent and reject drawing after disposal.
++ Exercise compile/link/allocation/upload failures with a deterministic WebGL test double.
+```
+
+# Menu music choices pre-edit review — 2026-12-09
+
+check_code: architecture fits shell ownership; current logic fails requested five-choice behavior (one fixed melody) and mute permits scheduled notes to ring out. Plan five bounded original procedural arrangements with explicit selector, gain mute, and active-note cleanup when switching. Missing/invalid selection falls back safely; no external audio/package/security dependency. Verify WebAudio calls with an executing test double, scheduling bounded after long pauses, rapid toggle requests serialized, stopped nodes disconnected on ended. Remaining seven checklist categories show no new defect in this scoped design; actual listening/browser playback remains required.
+
+```diff
++ Five named arrangements, a theme selector and immediate master-gain mute.
++ Stop tracked active notes on theme change; serialize asynchronous audio enable.
++ Test theme changes, mute, autoplay gesture boundary and audio allocation counts.
+```
+
+# Renderer/music post-edit check_code evidence — 2026-12-09
+
+1. Architecture PASS: renderer exclusively owns its GPU resources; shell owns menu soundtrack and selection.
+2. Logic PASS for tested paths: four draw batches, exactly-once resource deletion, five distinct arrangements, immediate mute and serialized enable.
+3. Edges PASS for tested allocation/compile/link/upload/context-loss/dispose cases and invalid theme fallback. Actual browser context recovery is still a pending usability check.
+4. Security PASS within scope: no new network/file/secret/eval surface; static arrangement values and bounded selector index.
+5. API flow PASS with executing WebGL/WebAudio doubles and JS syntax; actual driver/audio behavior remains unverified and is not inferred from doubles.
+6. Resources PASS: partial initialization cleanup, normal disposal, tracked notes stopped on switch and disconnected on ended; bounded scheduler prevents post-suspension backlog. Static sector geometry uploads once.
+7. Concurrency PASS within scope: async music toggle guarded while resume awaits; synchronous renderer setup/disposal owns per-instance state. No worker-shared mutation.
+8. Maintainability PASS: one cleanup owner, explicit disposed state, five named arrangements with shared scheduling, native labeled selector using menu styling. No external dependency introduced. Tests renderer/shell_music/game_shell/campaign_integration/space_sim/campaign_saves passed. Browser verification remains pending after repeated same-tab attachment timeout.
+# Gullet ten-layout pre-edit review — 2026-12-09
+
+check_code content/logic FAIL: all difficulty tiers build GULLET_MAZE's same 9x7 floor plan. Proposed deterministic iterative depth-first grid carving with seeded loop additions, ten distinct layouts, increasing dimensions, entrance/nest/power markers and bounded maximum size. Preserve current level-one layout. Geometry continues through existing aligned rectangular room builder. Architecture/API/security/concurrency pass design: synchronous pure generator, no imports/network/eval/shared async state. Edge checks include clamp invalid tier, guaranteed connected lattice and boundary walls. Performance bounded at 17x13 tiles across three floors; actual topology/render frame time still requires browser measurement. Maintainability: keep one authoritative active maze for existing geometry/graph helpers.
+
+```diff
++ Preserve level-one template; generate deterministic higher-tier floor plans.
++ Select tier layout before arena graph/rooms are built.
++ Verify ten distinct layouts, connectivity, boundaries, markers and growth.
+```
+
+# Galaga tier content pre-edit review — 2026-12-09
+
+check_code Logic/Fit FAIL against requested tier content: fighters have hardcoded one HP, fixed two-row waves, fixed entry/dive timing; boss HP interpolation has identical endpoints. Plan pure bounded galagaWavePlan(level,wave): increasing rows/escorts/HP/squads, ten formation offset profiles, faster entry/dive and shorter gaps, stronger aim lead, boss HP scaling from existing user-authored baseline. Preserve level-one count/HP/timing and fixed learnable attack lanes. Other categories pass scoped design: no dependencies/security surface, bounded maximum 40 fighters, synchronous plan, reuse current engine movement/combat. Test all ten real spawned waves through extracted engine functions, monotonic counts/HP, finite positions and distinct formation signatures. Browser balance/performance still pending.
+
+```diff
++ Derive tier wave plan and consume it in spawn, aim and dive director.
++ Scale ordinary HP/counts and boss HP; retain existing damage/projectile tuning.
++ Verify actual three-wave spawn for all ten tiers without simulating a full playthrough.
+```
+
+# Bonus tier implementation post-review — 2026-12-09
+
+1. Architecture PASS: pure deterministic Gullet layout function feeds existing geometry/graph, Galaga wave plan feeds existing spawn/AI/combat. No parallel competing game loop.
+2. Logic PASS in executed tests: ten distinct connected mazes, ten formations, actual three-wave spawning per tier, increasing counts/HP/boss strength. Tier1 layout and Galaga combat baseline preserved. Full win/loss playthrough still unverified.
+3. Edges PASS within scope: invalid numeric tiers clamp, finite paths, fixed wall boundaries, one entrance/nest, pickups reachable, null/empty external map input not introduced. Maximum maze17x13 and40fighters.
+4. Security PASS: no external imports, network, secrets, eval or untrusted HTML; values are bounded numeric/internal maze characters.
+5. APIs PASS: standard JS Array/Set/Math only; actual extracted engine spawn functions execute, inline scripts parse. No invented package.
+6. Performance PARTIAL: iterative maze generation bounded; per-frame plan allocated once. Existing arena target-room lookup and tunnel topology can remain quadratic at initialization. Larger generated arena browser FPS/loading measurements are pending; no performance clearance claimed.
+7. Concurrency PASS: maze selection/build synchronous on existing main engine path, serialized campaign loads already tested. No asynchronous generation mutates a live arena mid-frame.
+8. Maintainability PASS: original template separately named, one active maze consumed by all existing helpers, tier plan centralizes new scaling. Comments and durable progress state distinguish tile/spawn tests from actual browser play. Tests gullet_layouts/galaga_tiers/exact_room_containment/tunnel_arcade/campaign_integration/campaign_saves/flight_camera_thrust_alignment passed.
+# Defender campaign/tier pre-edit check_code — 2026-12-09
+
+Confirmed Logic/Fit FAIL: campaign enters assigned Defender tier, but clearing it follows old five-wave progression and waits indefinitely at mission_complete; tiers above5 immediately reach old victory choice. HP/damage remain fixed despite speed/count configs. Plan matching campaign-round predicate, results timer after one cleared campaign round, automatic existing end->campaignBonusEnded->space handoff, standalone legacy progression retained. Extend bounded difficulty data with HP/damage/decision/mine timing; consume actual spawn/hit paths. Architecture/API/security/concurrency/maintainability pass scoped design (existing engine path, synchronous bounded values, no package/network/eval). Performance: no additional per-enemy searches; difficulty once per tick except existing hit helper. Tests execute actual cleared-round tick branches plus spawn and hit functions across10tiers. Browser play remains pending.
+
+```diff
++ Detect matching Defender campaign bonus; clear -> timed results -> space.
++ Scale enemy durability/damage and decision pressure with assigned tier.
++ Preserve standalone five-wave mode and make HUD distinguish tier rounds.
+```
+
+# Defender post-edit eight-part review — 2026-12-09
+
+1. Architecture PASS: existing phase state machine and campaign handoff reused; predicate only matches Defender phaseb.
+2. Logic PASS for executed clear/results paths at all10tiers: one assigned round finishes, results expires to exit, tier stays fixed; standalone legacy wave/victory choices preserved. Defeat/game-over semantics still need separate review.
+3. Edge cases PASS within tests: all10tiers bounded, finite spawn positions, empty hostile arrays clear, nonmatching campaign bonus rejected. Gameplay enemy-array mutation remains existing behavior, no blanket clearance.
+4. Security PASS: numeric/internal state only, no new file/network/eval/secret surface.
+5. APIs PASS: actual functions execute in Node VM with engine adapters; inline JS compilation passes. No dependencies added.
+6. Performance PASS for change: existing per-tick difficulty object reused for new spawn decisions; no new searches or unbounded loops. Browser performance unverified.
+7. Concurrency PASS for scoped synchronous state transition; result state prevents repeat rewards; campaign adapter loading guards remain covered by integration tests.
+8. Maintainability PASS: assigned round predicate and difficulty values centralized, HUD/comments updated, standalone behavior explicit. test_defender_campaign_tiers/campaign_integration/campaign_saves/galaga_tiers/gullet_layouts pass. Older defender renderer suite FAILS final root mirror byte equality after passing assets/syntax/pipeline checks; packaging remains open, no suite-wide pass claimed.
+# Campaign bonus defeat pre-edit review — 2026-12-09
+
+Confirmed check_code Logic/Async FAIL: triggerGameOver ends Galaga/Defender (which initiates async campaign advancement), then decrements hull lives and opens shared death overlay while stage entry also resets state. Required behavior is won/lost bonus ->matching space. Plan intercept matching campaign Galaga/Defender defeat into their existing timed results state, without shared life/leaderboard/profile mutations; results tick performs single end/handoff. Gullet already owns three local lives and timed loss results, preserve it. Architecture/security/API/performance/maintainability pass scoped design: one helper, no dependency/network/eval, no per-frame new work, regular tunnel/standalone paths unchanged. Edge test all30bonus slots, matching-kind restriction, repeat defeat calls and Gullet exclusion. Browser timing still pending.
+
+```diff
++ Match current campaign bonus before shared death side effects.
++ Set Galaga/Defender results timeout and return from triggerGameOver.
++ Test no shared death/life/profile/leaderboard writes and one timed exit.
+```
+
+# Bonus defeat post-edit eight-part review — 2026-12-09
+
+1. Architecture PASS: one campaign-specific gate before shared death path; existing per-bonus result timers own exit.
+2. Logic PASS under actual trigger/helper tests for30slots: matching Galaga/Defender no longer decrement shared lives/open overlay; Gullet delegates existing local-life code. Repeat hits preserve deadline.
+3. Edges PASS within scope: absent/tunnel/mismatched bonus not intercepted; preview/shared already-active guards preserved. Defender already sets results deadline before trigger; helper preserves it.
+4. Security PASS: no data access, secrets, eval or network added.
+5. API PASS: actual engine functions execute in VM, inline scripts parse through campaign integration harness.
+6. Performance PASS: only death event path changes, bounded constant work.
+7. Async PASS for identified race: shared death mutation no longer runs after campaign bonus handoff initiation; handoff waits for results exit. Browser real-time transition still pending, no blanket concurrency clearance.
+8. Maintainability PASS: helper names purpose, existing standalone/tunnel life semantics retained, Gullet status corrected. Tests campaign_bonus_defeat/defender_campaign_tiers/campaign_integration/campaign_saves/gullet_exact_room_containment pass. Root packaging remains separately open; no mirror tests claimed green.

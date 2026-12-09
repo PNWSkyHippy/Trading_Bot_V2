@@ -9,6 +9,15 @@
     let mode = 'opening', ready = false, live = false, preview = true;
     let adapter = null, introStarted = null, previewShot = -1;
     let audio = null, musicEnabled = false, nextNote = 0, musicStep = 0;
+    let theme = 0, audioPending = false;
+    const activeNotes = new Set();
+    const themes = [
+        { base: 110, step: 0.28, wave: 'triangle', notes: [0, 7, 12, 10, 3, 7, 15, 12, 0, 7, 14, 12, 5, 10, 17, 14] },
+        { base: 130.81, step: 0.19, wave: 'square', notes: [0, 12, 7, 15, 0, 10, 7, 14, 3, 15, 10, 19, 5, 17, 12, 7] },
+        { base: 82.41, step: 0.52, wave: 'sine', notes: [0, 7, 14, 19, 12, 7, 3, 10, 17, 22, 15, 10] },
+        { base: 98, step: 0.32, wave: 'triangle', notes: [0, 0, 7, 12, 5, 5, 12, 17, 3, 3, 10, 15, 7, 14, 10, 7] },
+        { base: 130.81, step: 0.4, wave: 'sine', notes: [0, 4, 7, 12, 16, 12, 7, 4, 5, 9, 12, 17, 14, 12, 7, 2] }
+    ];
     const document = host.document;
     const ui = document?.getElementById('astral-shell');
     const byId = id => document?.getElementById(id);
@@ -79,37 +88,49 @@
     }
     function attach(value) { adapter = value; refresh(); }
     async function enableMusic() {
+        if (audioPending) return;
+        audioPending = true;
         try {
             if (!audio) {
                 const AudioContext = host.AudioContext || host.webkitAudioContext;
                 if (!AudioContext) throw new Error('Audio is unavailable in this browser');
                 audio = new AudioContext();
-                const master = audio.createGain(); master.gain.value = 0.11;
+                const master = audio.createGain(); master.gain.value = 0;
                 master.connect(audio.destination); audio.master = master;
             }
             await audio.resume();
             musicEnabled = !musicEnabled;
+            audio.master.gain.setValueAtTime(musicEnabled ? 0.11 : 0, audio.currentTime);
             nextNote = audio.currentTime;
             byId('shell-music').textContent = musicEnabled ? 'Music: on' : 'Music: off';
             byId('shell-music').setAttribute('aria-pressed', String(musicEnabled));
         } catch (error) { status(error.message); }
+        finally { audioPending = false; }
+    }
+    function changeTheme() {
+        const selected = Number(byId('shell-theme').value);
+        theme = Number.isInteger(selected) && selected >= 0 && selected < themes.length ? selected : 0;
+        for (const oscillator of activeNotes) oscillator.stop();
+        activeNotes.clear();
+        musicStep = 0; nextNote = audio?.currentTime || 0;
     }
     function soundtrack() {
         if (!audio || !musicEnabled || audio.state !== 'running') return;
         const t = audio.currentTime;
         if (nextNote < t - 0.3) nextNote = t;
-        const melody = [0, 7, 12, 10, 3, 7, 15, 12, 0, 7, 14, 12, 5, 10, 17, 14];
+        const arrangement = themes[theme];
         while (nextNote < t + 0.12) {
             const oscillator = audio.createOscillator(), gain = audio.createGain();
-            oscillator.type = musicStep % 4 === 0 ? 'sine' : 'triangle';
-            oscillator.frequency.value = 110 * Math.pow(2, melody[musicStep % melody.length] / 12);
+            oscillator.type = musicStep % 4 === 0 ? 'sine' : arrangement.wave;
+            oscillator.frequency.value = arrangement.base * Math.pow(2, arrangement.notes[musicStep % arrangement.notes.length] / 12);
             gain.gain.setValueAtTime(0, nextNote);
             gain.gain.linearRampToValueAtTime(0.16, nextNote + 0.04);
             gain.gain.exponentialRampToValueAtTime(0.001, nextNote + 0.7);
             oscillator.connect(gain); gain.connect(audio.master);
-            oscillator.onended = () => { oscillator.disconnect(); gain.disconnect(); };
+            activeNotes.add(oscillator);
+            oscillator.onended = () => { activeNotes.delete(oscillator); oscillator.disconnect(); gain.disconnect(); };
             oscillator.start(nextNote); oscillator.stop(nextNote + 0.75);
-            nextNote += 0.28; musicStep++;
+            nextNote += arrangement.step; musicStep++;
         }
     }
     function animate() {
@@ -133,6 +154,7 @@
         byId('shell-skip').addEventListener('click', menu);
         byId('shell-return').addEventListener('click', menu);
         byId('shell-music').addEventListener('click', enableMusic);
+        byId('shell-theme').addEventListener('change', changeTheme);
         for (const [id, action] of [['shell-load', 'load'], ['shell-save', 'save'], ['shell-save-as', 'saveAs']]) {
             byId(id).addEventListener('click', () => adapter?.[action]?.());
         }

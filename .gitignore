@@ -25,6 +25,7 @@ javascript/
 Zcode*
 OneDrive/
 *.exe
+*.sf2
 # Comprehensive Nuitka & Python cleaning
 __pycache__/
 *.pyc
