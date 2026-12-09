@@ -844,6 +844,7 @@
             to { opacity: 1; }
         }
     </style>
+    <link rel="stylesheet" href="game_shell.css">
 </head>
 <body>
 
@@ -950,10 +951,45 @@
             <p class="hint">Enter pilot name to start or continue this local arcade profile.</p>
             <input id="pilot-name-input" type="text" maxlength="24" autocomplete="nickname" placeholder="Pilot name">
             <button id="pilot-start-btn" type="button">Launch</button>
+            <button id="pilot-cancel-btn" type="button">Back to menu</button>
         </div>
     </div>
 
+    <section id="astral-shell" data-mode="opening" aria-label="Astral Drift main menu">
+        <div class="shell-card">
+            <div class="shell-eyebrow">A SIGNAL FROM THE OUTER FRONTIER</div>
+            <h1>ASTRAL<strong>DRIFT</strong></h1>
+            <p class="shell-tagline">Breach the labyrinth. Break the blockade.<br>Bring your ship home.</p>
+            <p id="shell-shot">ESTABLISHING FLIGHT LINK</p>
+            <nav id="shell-menu-actions" aria-label="Main menu" hidden>
+                <button id="shell-new" type="button" disabled>New Game</button>
+                <button id="shell-resume" type="button" disabled>Resume Game</button>
+                <button id="shell-load" type="button" disabled>Load Game</button>
+                <button id="shell-save" type="button" disabled>Save Game</button>
+                <button id="shell-save-as" type="button" disabled>Save As…</button>
+            </nav>
+            <div class="shell-footer">
+                <button id="shell-skip" type="button">Skip opening</button>
+                <button id="shell-music" type="button" aria-pressed="false">Enable music</button>
+                <button id="shell-retry" type="button" hidden>Retry preparation</button>
+                <span id="shell-status" role="status">Preparing flight systems…</span>
+            </div>
+        </div>
+    </section>
+    <button id="shell-return" type="button" hidden>Main Menu · Esc</button>
+    <script src="game_shell.js"></script>
+    <script src="campaign.js"></script>
+    <script src="mission_layout.js"></script>
+    <script src="mission_editor.js"></script>
+    <script src="space_sim.js"></script>
+    <script src="space_renderer.js"></script>
+    <script src="space_view.js"></script>
+    <script src="save_game.js"></script>
+    <script src="campaign_save_ui.js"></script>
     <script>
+        // Let the lightweight opening paint before the engine allocates textures/geometry.
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+        const performance = { now: () => AstralShell.now() };
         /*
          * Astral Drift is intentionally a one-file browser game. Almost every
          * system below talks through these DOM handles and global state objects:
@@ -2497,8 +2533,11 @@
 
         function loadTextureManifest() {
             if (RUNNING_FROM_FILE) return;
-            fetch('Textures/texture_manifest.json', { cache: 'no-store' })
-                .then(response => response.ok ? response.json() : null)
+            return fetch('Textures/texture_manifest.json', { cache: 'no-store' })
+                .then(response => {
+                    if (!response.ok) throw new Error(`Texture manifest HTTP ${response.status}`);
+                    return response.json();
+                })
                 .then(manifest => {
                     if (!manifest) return;
                     mergeTextureLibrary('walls', manifest.walls);
@@ -2512,7 +2551,10 @@
                         DEFAULT_WALL_TEXTURE_ID
                     );
                 })
-                .catch(() => {});
+                .catch(error => {
+                    console.error('Astral Drift texture manifest failed:', error);
+                    throw error;
+                });
         }
 
         function getWallTextureEntry(id) {
@@ -2555,6 +2597,7 @@
         }
 
         const textureImageCache = new Map();
+        const preparedWallImages = new Map();
         function getTextureImage(entry) {
             if (!entry?.path || RUNNING_FROM_FILE) return null;
             if (textureImageCache.has(entry.path)) return textureImageCache.get(entry.path);
@@ -3513,7 +3556,7 @@
         }
 
         function getFlightCameraFrame() {
-            // syncViewToShip already applies branch blend + roll; do not re-blend or world-up-lock here.
+            // syncViewToShip follows the ship nose and roll; do not re-blend or world-up-lock here.
             const now = performance.now();
             if (rocketConcussion.until > now && rocketConcussion.duration > 0) {
                 const elapsed = now - rocketConcussion.startedAt;
@@ -4532,6 +4575,12 @@
             gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
             tunnelWebGL.textureCache.set(entry.id, placeholder);
 
+            const prepared = preparedWallImages.get(entry.path);
+            if (prepared) {
+                configureWebGLTexture(placeholder, prepared, entry);
+                return placeholder;
+            }
+
             if (!RUNNING_FROM_FILE && !tunnelWebGL.textureLoading.has(entry.id)) {
                 tunnelWebGL.textureLoading.add(entry.id);
                 const image = new Image();
@@ -4674,6 +4723,11 @@
             tunnelWebGL.texture = gl.createTexture();
             gl.bindTexture(gl.TEXTURE_2D, tunnelWebGL.texture);
             gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([48, 42, 38, 255]));
+            const prepared = preparedWallImages.get(getWallTextureEntry(defaultWallTextureId)?.path);
+            if (prepared) {
+                uploadWebGLRockTexture(prepared, 'webgl-prepared-hd');
+                return;
+            }
             uploadWebGLRockTexture(createProceduralWebGLRockImage(), 'webgl-procedural');
 
             if (RUNNING_FROM_FILE) return;
@@ -5656,7 +5710,6 @@
         }
 
         function initTunnelWallSystem() {
-            loadTextureManifest();
             if (TUNNEL_TEXTURE_MODE === 'webgl') {
                 if (initWebGLTunnelRenderer()) {
                     tunnelWallTextures.ready = true;
@@ -5678,7 +5731,6 @@
             }
             loadTunnelWallTextures();
         }
-        initTunnelWallSystem();
         window.addEventListener('resize', () => {
             if (TUNNEL_TEXTURE_MODE !== 'jpg' || !tunnelWallTextures.ready) return;
             refreshTunnelWallPatterns();
@@ -6577,6 +6629,7 @@
         }
 
         function savePlayerProfile() {
+            if (globalThis.AstralShell?.isPreview()) return;
             localStorage.setItem(PLAYER_PROFILE_STORAGE_KEY, JSON.stringify({
                 name: currentPlayerName,
                 lives: livesRemaining,
@@ -6589,24 +6642,28 @@
             if (livesVal) livesVal.textContent = String(livesRemaining);
         }
 
-        function startPilotSession(name) {
+        async function startPilotSession(name) {
+            if (campaignLoading) return;
+            if (!await startCampaign()) return;
             const nextPlayerName = sanitizePilotName(name);
-            const changingPilot = nextPlayerName !== currentPlayerName;
             currentPlayerName = nextPlayerName;
-            if (changingPilot) resetShipInventory();
+            resetShipInventory();
             livesRemaining = STARTING_LIVES;
             targetScore = 0;
+            campaignPlayerProgress = AstralSpaceSim.progression();
             updateScoreHud();
             resetPlayerCombatState();
             placeShipAtTunnelStart();
             savePlayerProfile();
             updatePlayerHud();
             if (pilotStartOverlay) pilotStartOverlay.style.display = 'none';
+            AstralShell.beginSession();
+            AstralSaveUI.newRun(currentPlayerName);
+            void AstralSaveUI.autosave();
             canvas.focus();
         }
 
         function showPilotStart(force = false) {
-            loadPlayerProfile();
             updatePlayerHud();
             if (!pilotStartOverlay || (!force && currentPlayerName !== 'Pilot')) return;
             pilotStartOverlay.style.display = 'flex';
@@ -6628,6 +6685,10 @@
                 startPilotSession(pilotNameInput ? pilotNameInput.value : currentPlayerName);
             });
         }
+        document.getElementById('pilot-cancel-btn')?.addEventListener('click', () => {
+            pilotStartOverlay.style.display = 'none';
+            AstralShell.menu();
+        });
         if (pilotNameInput) {
             const stopPilotInputEvent = (event) => event.stopPropagation();
             const refocusPilotInput = () => {
@@ -6660,7 +6721,7 @@
             pilotNameInput.addEventListener('blur', refocusPilotInput);
         }
         if (changePilotBtn) {
-            changePilotBtn.addEventListener('click', () => showPilotStart(true));
+            changePilotBtn.addEventListener('click', () => AstralShell.beginName());
         }
         if (inventoryBtn) {
             inventoryBtn.addEventListener('click', () => {
@@ -6691,8 +6752,13 @@
         }
 
         function addTargetScore(points) {
+            if (globalThis.AstralShell?.isPreview()) return;
             if (!points) return;
             targetScore += points;
+            if (Number.isFinite(points) && points > 0 && campaignState && !campaignState.complete) {
+                campaignPlayerProgress.credits = Math.min(1e12, campaignPlayerProgress.credits + Math.floor(points / 20));
+                AstralSpaceSim.gainExperience(campaignPlayerProgress, Math.min(1e12, Math.floor(points / 10)));
+            }
             updateScoreHud();
         }
 
@@ -6821,6 +6887,7 @@
         }
 
         function saveLeaderboard(entries) {
+            if (globalThis.AstralShell?.isPreview()) return;
             localStorage.setItem(LEADERBOARD_STORAGE_KEY, JSON.stringify(entries));
         }
 
@@ -6973,7 +7040,8 @@
             const now = performance.now();
             if (now < playerSpawnInvulnUntil) return;
             const ship = getPlayerWorldPos();
-            const shieldDamage = sentryShieldDamageForHit(sentry, ship);
+            const chapterDamage = Number.isFinite(sentry?.campaignDamageScale) ? sentry.campaignDamageScale : 1;
+            const shieldDamage = sentryShieldDamageForHit(sentry, ship) * chapterDamage;
             shieldHitFlashUntil = performance.now() + 320;
             if (!shieldsBreached && shieldCurrent > 0) {
                 shieldCurrent = Math.max(0, shieldCurrent - shieldDamage);
@@ -6983,7 +7051,7 @@
                 }
                 return;
             }
-            hullCurrent = Math.max(0, hullCurrent - SENTRY_HULL_DAMAGE);
+            hullCurrent = Math.max(0, hullCurrent - SENTRY_HULL_DAMAGE * chapterDamage);
             hullFlashUntil = performance.now() + 900;
             if (hullCurrent <= 0) {
                 triggerGameOver();
@@ -7151,6 +7219,7 @@
             galagaPhase.saved = null;
             keyboardStatus.innerText =
                 `GALAGA phase over — score +${galagaPhase.score} (${galagaPhase.kills} kills)`;
+            campaignBonusEnded('galaga');
         }
 
         function toggleGalagaPhase() {
@@ -8614,6 +8683,7 @@
             gulletPhase.host = null;
             keyboardStatus.innerText =
                 `GULLET over — ${gulletPhase.won ? 'cleared' : 'failed'}  +${gulletPhase.score}`;
+            campaignBonusEnded('gullet');
         }
 
         function toggleGulletPhase() {
@@ -9609,6 +9679,7 @@
             defenderPhase.saved = null;
             keyboardStatus.innerText =
                 `DEFENDER stage over — score +${defenderPhase.score} (${defenderPhase.kills} kills)`;
+            campaignBonusEnded('defender');
         }
 
         function toggleDefenderPhase() {
@@ -11264,6 +11335,7 @@
 
 
                 function triggerGameOver() {
+            if (globalThis.AstralShell?.isPreview()) return;
             if (gameOverState.active) return;
             spawnTargetParticles(
                 { x: posX, y: posY, z: posZ },
@@ -11444,7 +11516,7 @@
         function isDialogInputTarget(el) {
             return !!el?.closest?.(
                 'input, textarea, select, ' +
-                '#join-edit-dialog, #map-library-dialog, #game-over-overlay, #pilot-start-overlay'
+                '#join-edit-dialog, #map-library-dialog, #game-over-overlay, #pilot-start-overlay, #astral-shell, #campaign-save-dialog, #campaign-notice, #mission-edit-dialog, #space-station-dialog, #space-controls'
             );
         }
 
@@ -14548,6 +14620,8 @@
 
         function serializeTunnelMap() {
             return {
+                mission: builder.mission || null,
+                campaignChapter: builder.campaignChapter || null,
                 tunnelVisualMode,
                 defaultWallTextureId,
                 defaultRibColor,
@@ -15131,6 +15205,8 @@
                 return false;
             }
             builder.segments = map.segments;
+            builder.mission = map.mission && typeof map.mission === 'object' ? map.mission : null;
+            builder.campaignChapter = Number.isInteger(map.campaignChapter) ? map.campaignChapter : null;
             // Invalidate now, before builder.radius/targets/etc. are set up below and
             // before the conditional syncBuilderTargetsFromGeometry() a few lines down
             // -- otherwise that read (and any other geometry read in this setup block)
@@ -15376,6 +15452,10 @@
 
             const toolRow = document.createElement('div');
             toolRow.className = 'map-library-actions';
+            const missionButton = document.createElement('button');
+            missionButton.type = 'button'; missionButton.textContent = 'Mission Objectives';
+            missionButton.addEventListener('click', showMissionObjectiveEditor);
+            toolRow.append(missionButton);
 
             const importButton = document.createElement('button');
             importButton.type = 'button';
@@ -16645,7 +16725,11 @@
                 playSfx('target_chime', { intensity: 2.5 });
                 shipInventory.rocketLoaded = ROCKET_MAGAZINE_SIZE;
                 updateRocketHud();
-                ensureTunnelMissionSquadrons(true);
+                if (campaignState && campaignState.phase === 'a') {
+                    void advanceCampaign();
+                } else {
+                    ensureTunnelMissionSquadrons(true);
+                }
                 savePlayerProfile();
             } else {
                 keyboardStatus.innerText = 'hyperspace transit complete';
@@ -18748,16 +18832,15 @@
         }
 
         function syncViewToShip() {
-            const ctx = getBranchFlightContext();
             // Fully continuous 6DOF (matches repairBasis): never rebuild the view basis from
             // WORLD_UP. buildWorldUpBasis's right flips sign when forward crosses the vertical
             // pole, so the camera snapped to the mirrored convention after a 180 deg nose-over
             // even once the ship basis itself was continuous. The stored shipRight/shipDown are
             // the unrolled attitude (see repairBasis) — roll is applied exactly once, below.
             const worldBasis = buildStableBasisFromHints(shipForward, shipRight, shipDown);
-            easeViewAssist(ctx);
-            const basis = blendFlightBasis(worldBasis, viewAssist.basis, viewAssist.blend);
-            const rolled = applyPlayerRollToBasis(basis, shipRollAngle);
+            // Forward thrust uses the ship nose. A camera-only corridor blend makes
+            // that thrust appear diagonal and detaches aiming from the flight path.
+            const rolled = applyPlayerRollToBasis(worldBasis, shipRollAngle);
             viewForward = rolled.forward;
             viewRight = rolled.right;
             viewDown = rolled.down;
@@ -25811,6 +25894,8 @@
             const previousRuntime = new Map(
                 tunnelSentries.map(sentry => [sentry.id, {
                     health: sentry.health,
+                    maxHealth: sentry.maxHealth,
+                    campaignDamageScale: sentry.campaignDamageScale,
                     destroyedAt: sentry.destroyedAt,
                     regenCycle: sentry.regenCycle,
                     x: sentry.x,
@@ -25839,11 +25924,13 @@
                 const prior = previousRuntime.get(saved.id);
                 const runtime = createRuntimeSentry(saved);
                 if (prior) {
+                    runtime.maxHealth = prior.maxHealth || SENTRY_HEALTH_MAX;
+                    runtime.campaignDamageScale = prior.campaignDamageScale || 1;
                     runtime.destroyedAt = prior.destroyedAt ?? null;
                     runtime.regenCycle = prior.regenCycle ?? 0;
                     runtime.health = runtime.destroyedAt
                         ? 0
-                        : Math.max(0, Math.min(SENTRY_HEALTH_MAX, prior.health ?? SENTRY_HEALTH_MAX));
+                        : Math.max(0, Math.min(runtime.maxHealth, prior.health ?? runtime.maxHealth));
                     if (sentryIsActive(runtime)) {
                         runtime.x = prior.x ?? runtime.x;
                         runtime.y = prior.y ?? runtime.y;
@@ -25937,7 +26024,7 @@
 
         function respawnSentry(sentry) {
             sentry.destroyedAt = null;
-            sentry.health = SENTRY_HEALTH_MAX;
+            sentry.health = sentry.maxHealth || SENTRY_HEALTH_MAX;
             sentry.regenCycle = (sentry.regenCycle || 0) + 1;
             resetSentryToSpawn(sentry);
         }
@@ -27057,6 +27144,44 @@
             bulkheads: [],
             initialized: false
         };
+        let resolvedMissionCache = null;
+
+        function showMissionObjectiveEditor() {
+            if (!builder.segments.length || gulletPhase.active || galagaPhase.active || defenderPhase.active) {
+                keyboardStatus.innerText = 'Mission editing is available on tunnel maps'; return;
+            }
+            const layout = getResolvedMissionLayout();
+            const selected = mapMouse.anchor?.segmentIndex;
+            mapLibraryDialog.style.display = 'none';
+            AstralShell.menu();
+            AstralMissionEditor.show({ count: builder.segments.length, selected, mission: builder.mission,
+                warnings: layout.warnings, apply: next => {
+                    const resolved = AstralMissionLayout.resolve(builder.segments.length, getTunnelTopologyNeighbors(), next);
+                    if (resolved.warnings.length) throw new Error(resolved.warnings.join('; '));
+                    builder.mission = { ...builder.mission, captains: next.captains, bossSegment: next.bossSegment,
+                        exitSegment: next.exitSegment, checkpoints: next.checkpoints };
+                    tunnelMission.keys = { crimson: false, cobalt: false, amber: false };
+                    tunnelMission.initialized = false;
+                    tunnelBoss.defeatedAt = 0; tunnelBoss.bullets.length = 0; tunnelBoss.mines.length = 0;
+                    ensureTunnelMissionSquadrons(true);
+                    if (campaignState?.phase === 'a') scaleCampaignCombat(campaignState.chapter);
+                    campaignVisitedCheckpoints.clear(); campaignCheckpoint = { id: 'entry', segmentIndex: 0 };
+                    saveTunnelMap();
+                    AstralShell.status('Mission settings applied. Resume to inspect; export the map to distribute it.');
+                } });
+        }
+
+        function getResolvedMissionLayout() {
+            const segments = builder.segments;
+            if (resolvedMissionCache && !tunnelTopologyCache.stale && resolvedMissionCache.segments === segments
+                && resolvedMissionCache.count === segments.length && resolvedMissionCache.authored === builder.mission) {
+                return resolvedMissionCache.layout;
+            }
+            const layout = AstralMissionLayout.resolve(segments.length, getTunnelTopologyNeighbors(), builder.mission,
+                builder.campaignChapter || segments.length * 7919);
+            resolvedMissionCache = { segments, count: segments.length, authored: builder.mission, layout };
+            return layout;
+        }
 
         const tunnelBoss = {
             active: false,
@@ -27409,14 +27534,15 @@
 
         function ensureTunnelMissionSquadrons(force = false) {
             const segs = builder.segments;
-            if (!segs || segs.length < 3) return;
+            if (!segs || !segs.length) return;
 
             const n = segs.length;
             const idxScout = Math.min(n - 1, Math.max(6, Math.min(10, Math.floor(n * 0.18))));
-            const idx1 = Math.max(idxScout + 4, Math.min(n - 1, Math.floor(n * 0.38)));
-            const idx2 = Math.max(idx1 + 4, Math.min(n - 1, Math.floor(n * 0.65)));
-            const idx3 = Math.max(idx2 + 4, Math.min(n - 1, Math.floor(n * 0.85)));
-            const lastIdx = n - 1;
+            const layout = getResolvedMissionLayout();
+            const idx1 = layout.captains.crimson;
+            const idx2 = layout.captains.cobalt;
+            const idx3 = layout.captains.amber;
+            const lastIdx = layout.bossSegment;
 
             const p1 = getSegmentMidpoint(segs[idx1]);
             const p2 = getSegmentMidpoint(segs[idx2]);
@@ -27438,8 +27564,9 @@
                 tunnelBoss.y = pBoss.y;
                 tunnelBoss.z = pBoss.z;
                 tunnelBoss.segmentIndex = lastIdx;
-                tunnelBoss.exitPortalPoint = copyVec(pBoss);
+                tunnelBoss.exitPortalPoint = getSegmentMidpoint(segs[layout.exitSegment]);
                 tunnelBoss.initialized = true;
+                tunnelBoss.phase = 1;
                 tunnelBoss.active = false;
                 tunnelBoss.alive = true;
                 tunnelBoss.hp = 1200;
@@ -27454,6 +27581,8 @@
             if (!hasCaptains || tunnelSentries.length < 6 || force) {
                 if (force) {
                     tunnelSentries.length = 0;
+                    // Restore authored map guards before adding the mission squadrons.
+                    if (typeof rebuildTunnelSentries === 'function') rebuildTunnelSentries();
                     if (typeof tunnelSectorAlarm !== 'undefined') {
                         tunnelSectorAlarm.active = false;
                         tunnelSectorAlarm.until = 0;
@@ -27468,7 +27597,7 @@
                     const srgt = copyVec(scoutSeg.right);
                     const sdwn = copyVec(scoutSeg.down);
                     tunnelSentries.push({
-                        id: `forward_recon_${Date.now()}`,
+                        id: 'forward_recon_mission',
                         x: smid.x, y: smid.y, z: smid.z,
                         spawn: { point: copyVec(smid), right: copyVec(srgt), down: copyVec(sdwn), forward: copyVec(sfwd), segmentIndex: idxScout, segmentT: 0.5 },
                         right: copyVec(srgt), down: copyVec(sdwn), forward: copyVec(sfwd),
@@ -27499,7 +27628,7 @@
 
                     // 1. Patrol Captain (Carries cipher card, elite armor)
                     tunnelSentries.push({
-                        id: `captain_${sq.type}_${Date.now()}`,
+                        id: `captain_${sq.type}_mission`,
                         x: mid.x, y: mid.y, z: mid.z,
                         spawn: { point: copyVec(mid), right: copyVec(rgt), down: copyVec(dwn), forward: copyVec(fwd), segmentIndex: sq.idx, segmentT: 0.5 },
                         right: copyVec(rgt), down: copyVec(dwn), forward: copyVec(fwd),
@@ -27519,7 +27648,7 @@
                         z: mid.z + rgt.z * 32 - fwd.z * 24
                     };
                     tunnelSentries.push({
-                        id: `runner_${sq.type}_${Date.now()}`,
+                        id: `runner_${sq.type}_mission`,
                         x: scoutPos.x, y: scoutPos.y, z: scoutPos.z,
                         spawn: { point: copyVec(scoutPos), right: copyVec(rgt), down: copyVec(dwn), forward: copyVec(fwd), segmentIndex: sq.idx, segmentT: 0.5 },
                         right: copyVec(rgt), down: copyVec(dwn), forward: copyVec(fwd),
@@ -27539,7 +27668,7 @@
                         z: mid.z - rgt.z * 32 - fwd.z * 24
                     };
                     tunnelSentries.push({
-                        id: `guard_${sq.type}_${Date.now()}`,
+                        id: `guard_${sq.type}_mission`,
                         x: wingPos.x, y: wingPos.y, z: wingPos.z,
                         spawn: { point: copyVec(wingPos), right: copyVec(rgt), down: copyVec(dwn), forward: copyVec(fwd), segmentIndex: sq.idx, segmentT: 0.5 },
                         right: copyVec(rgt), down: copyVec(dwn), forward: copyVec(fwd),
@@ -32600,6 +32729,7 @@
         }
 
         function renderMiniMapHud() {
+            if (globalThis.AstralShell?.isPreview()) return;
             // Exploration continues even when the pilot hides the HUD with Shift+H;
             // visibility is presentation state, not gameplay/progress state.
             if (!mapView && builder.segments.length) updateMiniMapExploration();
@@ -34104,6 +34234,13 @@
         let lastShotAt = 0;
 
         function updateFlightPhysics(frameScale = 1) {
+            if (AstralShell.isPreview()) {
+                tickGalagaPhase(frameScale);
+                tickGulletPhase(frameScale);
+                tickDefenderPhase(frameScale);
+                syncViewToShip();
+                return;
+            }
             if (gameOverState.active) {
                 mouseInput.pitch = 0;
                 mouseInput.yaw = 0;
@@ -34403,6 +34540,19 @@
          * errors on-screen, and schedules the next frame at the very bottom.
          */
         function renderEngineLoop() {
+            if (AstralShell.isPaused() || campaignLoading || campaignState?.complete) {
+                renderEngineLoop.lastSpatialAt = performance.now();
+                requestAnimationFrame(renderEngineLoop);
+                return;
+            }
+            if (campaignState?.phase === 'c') {
+                const now = performance.now();
+                const delta = Math.min(0.05, Math.max(0, (now - (renderEngineLoop.lastSpatialAt || now)) / 1000));
+                renderEngineLoop.lastSpatialAt = now;
+                AstralSpaceView.tick(delta);
+                requestAnimationFrame(renderEngineLoop);
+                return;
+            }
             try {
                 const spatialNow = performance.now();
                 if (!renderEngineLoop.lastSpatialAt) renderEngineLoop.lastSpatialAt = spatialNow;
@@ -34416,6 +34566,7 @@
                 updatePortalTransit();
                 tickSentries(frameScale);
                 tickTunnelArcadeSystems(frameScale);
+                tickCampaignCheckpoints();
 
                 updateWebGLCanvasVisibility();
                 const webglTunnelActive =
@@ -34457,6 +34608,7 @@
                 renderMovementStreaks(centerX, centerY, fov);
                 renderRocketScorches(centerX, centerY, fov, texturedSegmentIndices, forwardPathOverlaySet);
                 renderRocketCaches(centerX, centerY, fov, texturedSegmentIndices, forwardPathOverlaySet);
+                renderCampaignCheckpoints(centerX, centerY, fov, texturedSegmentIndices, forwardPathOverlaySet);
 
                 // Render dual plasma bolts as actual streaks. A single fillRect at
                 // the bolt's latest position becomes a barely visible dot whenever
@@ -34612,31 +34764,411 @@
             requestAnimationFrame(renderEngineLoop);
         }
 
-        async function initGame() {
-            const bootstrap = await bootstrapMapStorageFromDataFolder();
-            if (bootstrap.loaded) {
-                updateBuildStamp(`maps: ${bootstrap.path || 'data/'}`);
-            }
-            await bootstrapGulletMazeIfMissing();
-            if (!loadTunnelMap()) {
-                createDefaultTunnelMap();
-            }
-            rebuildTunnelSentries();
-            rebuildRocketCaches();
-            if (shipSegmentIndex === null || shipSegmentIndex < 0) {
-                placeShipAtTunnelStart();
-            } else {
-                containShipInTunnel();
-                snapShipToTunnelCenterline(false);
-            }
-            initModularHelp();
-        updateCheatsheet();
-            updateRocketHud();
-            showPilotStart(false);
-            renderEngineLoop();
+        let campaignConfig = null;
+        let campaignState = null;
+        let campaignLoading = false;
+        let campaignNotice = null;
+        let preparedFirstMap = null;
+        let bootRunning = false;
+        let engineLoopStarted = false;
+        let campaignCheckpoint = { id: 'entry', segmentIndex: 0 };
+        const campaignVisitedCheckpoints = new Set();
+        let campaignPlayerProgress = AstralSpaceSim.progression();
+
+        function captureCampaignSave(identity) {
+            if (!campaignState || campaignState.complete || campaignLoading) throw new Error('No active stage to save');
+            return {
+                format: 'astral-drift-save', version: 1,
+                id: identity?.id || 'unsaved', name: identity?.name || `${currentPlayerName} campaign`, savedAt: Date.now(),
+                stage: { chapter: campaignState.chapter, phase: campaignState.phase },
+                map: campaignConfig.tunnels[campaignState.chapter - 1].path,
+                space: campaignState.phase === 'c' ? AstralSpaceView.snapshot() : null,
+                player: { name: currentPlayerName, score: targetScore, lives: livesRemaining, ...campaignPlayerProgress },
+                inventory: serializeShipInventory(), checkpoint: { ...campaignCheckpoint, visited: [...campaignVisitedCheckpoints] },
+                progress: { keys: { ...tunnelMission.keys }, bossHp: Math.max(0, tunnelBoss.hp),
+                    bossShields: Math.max(0, tunnelBoss.shields), bossDefeated: !tunnelBoss.alive,
+                    enemies: tunnelSentries.map(enemy => ({ id: enemy.id, health: Math.max(0, enemy.health) })),
+                    collected: [...rocketCollectedCacheIds] }
+            };
         }
 
-        initGame();
+        function campaignCheckpointList() {
+            return builder.segments.length ? getResolvedMissionLayout().checkpoints : [];
+        }
+
+        function tickCampaignCheckpoints() {
+            if (!AstralShell.hasSession() || AstralShell.isPreview() || campaignLoading || campaignState?.phase !== 'a'
+                || mapView || builderMode || portalTransit.active || gameOverState.active) return;
+            for (const point of campaignCheckpointList()) {
+                if (campaignVisitedCheckpoints.has(point.id)) continue;
+                const segment = builder.segments[point.segmentIndex];
+                const mid = addVec(segment.from, scaleVec(segment.forward, segment.length * 0.5));
+                if (Math.hypot(posX - mid.x, posY - mid.y, posZ - mid.z) > Math.max(90, segment.radius || builder.radius)) continue;
+                campaignVisitedCheckpoints.add(point.id);
+                campaignCheckpoint = { id: point.id, segmentIndex: point.segmentIndex };
+                void AstralSaveUI.autosave();
+                break;
+            }
+        }
+
+        function renderCampaignCheckpoints(centerX, centerY, fov, texturedSegmentIndices, forwardPathOverlaySet) {
+            if (!AstralShell.hasSession() || AstralShell.isPreview() || campaignState?.phase !== 'a' || mapView || builderMode) return;
+            ctx.save();
+            ctx.strokeStyle = '#6dffe6'; ctx.fillStyle = '#bafff1'; ctx.lineWidth = 2;
+            ctx.textAlign = 'center'; ctx.font = 'bold 11px monospace';
+            for (const checkpoint of campaignCheckpointList()) {
+                if (campaignVisitedCheckpoints.has(checkpoint.id)) continue;
+                if (checkpoint.segmentIndex !== shipSegmentIndex && !forwardPathOverlaySet?.has(checkpoint.segmentIndex)) continue;
+                const segment = builder.segments[checkpoint.segmentIndex];
+                const mid = addVec(segment.from, scaleVec(segment.forward, segment.length * 0.5));
+                if (shouldSuppressOpaqueOverlay(checkpoint.segmentIndex, texturedSegmentIndices, forwardPathOverlaySet)
+                    || !pointVisibleThroughCurrentTunnel(mid)) continue;
+                const point = projectPoint(mid, centerX, centerY, fov);
+                if (!point) continue;
+                const size = Math.max(8, Math.min(30, 28 * fov / Math.max(65, point.z)));
+                ctx.beginPath(); ctx.arc(point.x, point.y, size, 0, Math.PI * 2); ctx.stroke();
+                ctx.fillText('CHECKPOINT', point.x, point.y - size - 8);
+            }
+            ctx.restore();
+        }
+
+        async function restoreCampaignSave(raw) {
+            if (campaignLoading) throw new Error('A stage is already loading');
+            const saved = AstralSaves.validate(raw);
+            if (campaignConfig.tunnels[saved.stage.chapter - 1].path !== saved.map) throw new Error('Save map does not match the campaign configuration');
+            campaignLoading = true;
+            try {
+                // Fetch/decode and check map-relative references before replacing the live stage.
+                const map = await preparedCampaignMap(saved.stage.chapter);
+                if (saved.checkpoint.segmentIndex >= map.segments.length) throw new Error('Checkpoint is outside the saved map');
+                await enterCampaignStage(AstralCampaign.stage(saved.stage.chapter, 'a'));
+                currentPlayerName = saved.player.name;
+                targetScore = saved.player.score; livesRemaining = saved.player.lives;
+                campaignPlayerProgress = AstralSpaceSim.progression(saved.player);
+                shipInventory.rocketLoaded = sanitizeInventoryCount(saved.inventory.rocketLoaded, ROCKET_MAGAZINE_SIZE);
+                for (const [key, definition] of Object.entries(LOOT_ITEM_DEFS)) {
+                    shipInventory.items[key] = sanitizeInventoryCount(saved.inventory.items[key] ?? 0, definition.maxStack);
+                }
+                if (saved.stage.phase !== 'a') await enterCampaignStage(saved.stage, saved.space);
+                campaignCheckpoint = { ...saved.checkpoint };
+                for (const id of saved.checkpoint.visited) campaignVisitedCheckpoints.add(id);
+                campaignVisitedCheckpoints.add(saved.checkpoint.id);
+                if (saved.stage.phase === 'a') {
+                    Object.assign(tunnelMission.keys, saved.progress.keys);
+                    for (const item of tunnelMission.keyItems) item.collected = !!saved.progress.keys[item.type];
+                    const enemies = new Map(saved.progress.enemies.map(enemy => [enemy.id, enemy.health]));
+                    for (const enemy of tunnelSentries) {
+                        if (!enemies.has(enemy.id)) continue;
+                        enemy.health = Math.min(enemy.maxHealth || SENTRY_HEALTH_MAX, enemies.get(enemy.id));
+                        enemy.destroyedAt = enemy.health <= 0 ? Math.max(1, performance.now()) : null;
+                    }
+                    tunnelBoss.hp = Math.min(tunnelBoss.maxHp, saved.progress.bossHp);
+                    tunnelBoss.shields = Math.min(tunnelBoss.maxShields, saved.progress.bossShields);
+                    tunnelBoss.alive = !saved.progress.bossDefeated;
+                    tunnelBoss.defeatedAt = saved.progress.bossDefeated ? Math.max(1, performance.now() - 2500) : 0;
+                    rocketCollectedCacheIds.clear(); rocketCacheRespawnAt.clear();
+                    const knownCaches = new Set(builder.rocketCaches.map(cache => cache.id));
+                    for (const id of saved.progress.collected) if (knownCaches.has(id)) rocketCollectedCacheIds.add(id);
+                    rocketCacheGeometryDirty = true;
+                    const segment = builder.segments[saved.checkpoint.segmentIndex];
+                    const position = addVec(segment.from, scaleVec(segment.forward, segment.length * 0.5));
+                    posX = position.x; posY = position.y; posZ = position.z;
+                    shipForward = copyVec(segment.forward); shipRight = copyVec(segment.right); shipDown = copyVec(segment.down);
+                    shipSegmentIndex = saved.checkpoint.segmentIndex; shipRollAngle = 0;
+                    repairBasis(); syncViewToShip(); containShipInTunnel();
+                }
+                lasers.length = 0; sentryBeams.length = 0;
+                updatePlayerHud(); updateScoreHud(); updateRocketHud(); updateShieldHud(); updateHullHud();
+            } finally { campaignLoading = false; }
+        }
+
+        async function prepareMapTextures(map) {
+            const entries = new Map();
+            for (const segment of map.segments) {
+                const entry = getWallTextureEntry(segment.wallTextureId || map.defaultWallTextureId);
+                if (entry?.path) entries.set(entry.path, entry);
+            }
+            let completed = 0;
+            let failed = null;
+            const paths = [...entries.keys()];
+            // Limit concurrent image decode/upload pressure for maps with many wall packs.
+            async function worker() {
+                while (paths.length && !failed) {
+                    const path = paths.shift();
+                    try {
+                    if (!preparedWallImages.has(path)) {
+                        const image = await new Promise((resolve, reject) => {
+                            const image = new Image();
+                            const timer = setTimeout(() => {
+                                image.onload = image.onerror = null;
+                                reject(new Error(`Texture preparation timed out: ${path}`));
+                            }, 45000);
+                            image.onload = () => { clearTimeout(timer); resolve(image); };
+                            image.onerror = () => { clearTimeout(timer); reject(new Error(`Texture unavailable: ${path}`)); };
+                            image.src = path;
+                        });
+                        if (typeof image.decode === 'function') await image.decode();
+                        preparedWallImages.set(path, image);
+                    }
+                    completed++;
+                    AstralShell.status(`Preparing tunnel textures ${completed}/${entries.size}`);
+                    } catch (error) {
+                        failed = failed || error;
+                    }
+                }
+            }
+            await Promise.all(Array.from({ length: Math.min(3, paths.length) }, worker));
+            if (failed) throw failed;
+        }
+
+        async function preparedCampaignMap(chapter) {
+            const entry = campaignConfig.tunnels[chapter - 1];
+            let map;
+            if (chapter === 1 && preparedFirstMap) map = structuredClone(preparedFirstMap);
+            else {
+                const response = await fetch(entry.path);
+                if (!response.ok) throw new Error(`${entry.name}: HTTP ${response.status}`);
+                map = await response.json();
+            }
+            if (!map?.segments?.length || map.segments.length > MAP_IMPORT_MAX_SEGMENTS) {
+                throw new Error(`${entry.name}: invalid map segment count`);
+            }
+            await prepareMapTextures(map);
+            if (chapter === 1 && !preparedFirstMap) preparedFirstMap = structuredClone(map);
+            return map;
+        }
+
+        function showCampaignNotice(title, message, actionLabel = '', action = null) {
+            if (!campaignNotice) {
+                campaignNotice = document.createElement('section');
+                campaignNotice.id = 'campaign-notice';
+                campaignNotice.setAttribute('role', 'dialog');
+                campaignNotice.setAttribute('aria-label', 'Campaign stage');
+                Object.assign(campaignNotice.style, {
+                    position: 'fixed', inset: '0', zIndex: '10020', background: '#050b19f5',
+                    color: '#d4f5ff', display: 'flex', flexDirection: 'column',
+                    alignItems: 'center', justifyContent: 'center', padding: '32px', textAlign: 'center'
+                });
+                document.body.appendChild(campaignNotice);
+                campaignNotice.addEventListener('keydown', event => event.stopPropagation());
+                campaignNotice.addEventListener('mousedown', event => event.stopPropagation());
+            }
+            campaignNotice.replaceChildren();
+            const heading = document.createElement('h1');
+            heading.textContent = title;
+            const description = document.createElement('p');
+            description.textContent = message;
+            campaignNotice.append(heading, description);
+            campaignNotice.style.display = 'flex';
+            clearKeyboardState(true);
+            if (document.pointerLockElement) document.exitPointerLock();
+            updateEngineHum(0, false, 0);
+            if (action && actionLabel) {
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.textContent = actionLabel;
+                button.style.cssText = 'padding:14px 28px;margin-top:24px;font:inherit;cursor:pointer';
+                button.addEventListener('click', event => {
+                    event.stopPropagation();
+                    action();
+                });
+                campaignNotice.append(button);
+                button.focus();
+            }
+        }
+
+        async function loadCampaignConfig() {
+            const response = await fetch('data/campaign.json');
+            if (!response.ok) throw new Error(`Campaign configuration HTTP ${response.status}`);
+            return AstralCampaign.validateConfig(await response.json());
+        }
+
+        async function enterCampaignStage(destination, spaceCheckpoint = null) {
+            const info = AstralCampaign.describe(destination);
+            if (destination.complete) {
+                AstralSpaceView.stop();
+                campaignState = destination;
+                showCampaignNotice('ASTRAL DRIFT — CAMPAIGN COMPLETE',
+                    `${currentPlayerName}, all thirty sectors are cleared. Final score: ${targetScore}.`,
+                    'New campaign', () => {
+                        campaignNotice.style.display = 'none';
+                        showPilotStart(true);
+                    });
+                return;
+            }
+            if (info.kind === 'tunnel') {
+                const entry = campaignConfig.tunnels[destination.chapter - 1];
+                const map = await preparedCampaignMap(destination.chapter);
+                AstralSpaceView.stop();
+                if (gulletPhase.active) endGulletPhase(false);
+                if (galagaPhase.active) endGalagaPhase(false);
+                if (defenderPhase.active) endDefenderPhase(false);
+                if (!applyTunnelMap(map, `${info.label} — ${entry.name}`)) throw new Error('Map rejected');
+                mapView = false;
+                builderMode = false;
+                tunnelMission.keys = { crimson: false, cobalt: false, amber: false };
+                tunnelMission.initialized = false;
+                tunnelBoss.defeatedAt = 0;
+                tunnelBoss.bullets.length = 0;
+                tunnelBoss.mines.length = 0;
+                tunnelBoss.lastFireAt = 0;
+                tunnelBoss.lastMineAt = 0;
+                ensureTunnelMissionSquadrons(true);
+                scaleCampaignCombat(destination.chapter);
+            }
+            campaignCheckpoint = { id: 'entry', segmentIndex: 0 };
+            campaignVisitedCheckpoints.clear();
+            if (campaignNotice) campaignNotice.style.display = 'none';
+            clearKeyboardState(true);
+            resetPlayerCombatState();
+            if (info.kind === 'bonus') {
+                AstralSpaceView.stop();
+                if (info.bonus === 'galaga') startGalagaPhase(info.difficulty);
+                else if (info.bonus === 'gullet') startGulletPhase(info.difficulty);
+                else startDefenderPhase(info.difficulty);
+            } else if (info.kind === 'space') {
+                AstralSpaceView.start(destination.chapter, campaignPlayerProgress, {
+                    onProgress: progress => { campaignPlayerProgress = progress; },
+                    onCheckpoint: () => { if (!campaignLoading) void AstralSaveUI.autosave(); },
+                    onExit: () => { void advanceCampaign(); }
+                }, spaceCheckpoint);
+            }
+            campaignState = destination;
+            keyboardStatus.innerText = `${info.label} — ${info.kind.toUpperCase()}`;
+            focusGameSurface();
+        }
+
+        function scaleCampaignCombat(chapter) {
+            const tuning = AstralCampaign.difficulty(chapter);
+            for (const sentry of tunnelSentries) {
+                const baseHealth = Number.isFinite(sentry.maxHealth) ? sentry.maxHealth : sentry.health;
+                sentry.health = sentry.maxHealth = Math.round(baseHealth * tuning.health);
+                sentry.campaignDamageScale = tuning.damage;
+            }
+            tunnelBoss.hp = tunnelBoss.maxHp = Math.round(1200 * tuning.bossHealth);
+            tunnelBoss.shields = tunnelBoss.maxShields = Math.round(600 * tuning.bossHealth);
+        }
+
+        async function startCampaign() {
+            campaignLoading = true;
+            try {
+                if (!campaignConfig) campaignConfig = await loadCampaignConfig();
+                await enterCampaignStage(AstralCampaign.stage());
+                return true;
+            } catch (error) {
+                console.error('Astral Drift campaign start failed:', error);
+                showCampaignNotice('Campaign could not start', error.message,
+                    'Try again', () => { void startPilotSession(pilotNameInput?.value || currentPlayerName); });
+                return false;
+            } finally {
+                campaignLoading = false;
+            }
+        }
+
+        async function advanceCampaign() {
+            if (campaignLoading || !campaignState || campaignState.complete) return;
+            campaignLoading = true;
+            let advanced = false;
+            const destination = AstralCampaign.next(campaignState);
+            showCampaignNotice(`Preparing ${AstralCampaign.describe(destination).label}`, 'Loading the next stage…');
+            try {
+                await enterCampaignStage(destination);
+                advanced = true;
+            } catch (error) {
+                console.error('Astral Drift stage transition failed:', error);
+                showCampaignNotice('Stage transition failed', error.message,
+                    'Retry transition', () => { void advanceCampaign(); });
+            } finally {
+                campaignLoading = false;
+                if (advanced && AstralShell.hasSession() && !campaignState.complete) void AstralSaveUI.autosave();
+            }
+        }
+
+        function campaignBonusEnded(kind) {
+            if (campaignState?.phase === 'b' && AstralCampaign.describe(campaignState).bonus === kind) {
+                void advanceCampaign();
+            }
+        }
+
+        function stopOpeningPreview() {
+            if (gulletPhase.active) endGulletPhase(false);
+            if (galagaPhase.active) endGalagaPhase(false);
+            if (defenderPhase.active) endDefenderPhase(false);
+            campaignState = null;
+            clearKeyboardState(true);
+            updateEngineHum(0, false, 0);
+        }
+
+        function previewOpeningShot(shot) {
+            try {
+                if (gulletPhase.active) endGulletPhase(true);
+                if (galagaPhase.active) endGalagaPhase(true);
+                if (defenderPhase.active) endDefenderPhase(true);
+                playerSpawnInvulnUntil = Infinity;
+                if (shot === 1) startGalagaPhase(1);
+                else if (shot === 2) startGulletPhase(1);
+                else if (shot === 3) startDefenderPhase(1);
+                else placeShipAtTunnelStart();
+            } catch (error) {
+                console.error('Opening scene failed:', error);
+                AstralShell.status('Opening scene unavailable; flight systems remain ready');
+            }
+        }
+
+        async function initGame() {
+            if (bootRunning) return;
+            bootRunning = true;
+            AstralShell.setReady(false);
+            try {
+                AstralShell.status('Preparing campaign and texture library…');
+                if (RUNNING_FROM_FILE) throw new Error('Open the game with start_astral.bat to load maps and textures');
+                const results = await Promise.all([
+                    loadCampaignConfig(), loadTextureManifest(), bootstrapMapStorageFromDataFolder()
+                ]);
+                campaignConfig = results[0];
+                if (results[2].loaded) updateBuildStamp(`maps: ${results[2].path || 'data/'}`);
+                await preparedCampaignMap(1);
+                AstralShell.status('Building flight renderer…');
+                if (!tunnelWebGL.ready) initTunnelWallSystem();
+                await bootstrapGulletMazeIfMissing();
+                await enterCampaignStage(AstralCampaign.stage());
+                loadPlayerProfile();
+                updatePlayerHud();
+                initModularHelp();
+                updateCheatsheet();
+                updateRocketHud();
+                playerSpawnInvulnUntil = Infinity;
+                AstralShell.attach({
+                    newGame: () => showPilotStart(true),
+                    save: () => AstralSaveUI.save(),
+                    saveAs: () => AstralSaveUI.saveAs(),
+                    load: () => AstralSaveUI.load(),
+                    pause: () => {
+                        clearKeyboardState(true);
+                        autoBoostActive = autoBoostTurbo = false;
+                        updateEngineHum(0, false, 0);
+                        silenceDefenderAudio();
+                        stopTunnelKlaxonAudio();
+                        AstralSpaceView.clearInput();
+                    },
+                    resume: () => { clearKeyboardState(true); AstralSpaceView.clearInput(); canvas.focus(); },
+                    preview: previewOpeningShot,
+                    stopPreview: stopOpeningPreview
+                });
+                AstralSaveUI.attach({ capture: captureCampaignSave, restore: restoreCampaignSave,
+                    status: message => { keyboardStatus.innerText = message; } });
+                AstralShell.setReady();
+                if (!engineLoopStarted) { engineLoopStarted = true; renderEngineLoop(); }
+            } catch (error) {
+                console.error('Astral Drift preparation failed:', error);
+                AstralShell.failure(error, initGame);
+            } finally {
+                bootRunning = false;
+            }
+        }
+
+        void initGame();
+        }));
     </script>
 </body>
 </html>
