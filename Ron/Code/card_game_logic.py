@@ -925,7 +925,7 @@ class CardGame(ToolView):
         """The deck was clicked (canvas or Deal button)."""
         self.stock_clicked()
         self.redraw()
-
+ 
     def undo_move(self):
         """Put the table back as it was before the last move or deal."""
         if not self.undo_history:

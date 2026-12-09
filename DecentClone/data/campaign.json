@@ -1,0 +1,125 @@
+{
+    "version": 1,
+    "tunnels": [
+        {
+            "name": "Sector 01",
+            "path": "data/campaign/tunnel-01.json"
+        },
+        {
+            "name": "Sector 02",
+            "path": "data/campaign/tunnel-02.json"
+        },
+        {
+            "name": "Sector 03",
+            "path": "data/campaign/tunnel-03.json"
+        },
+        {
+            "name": "Sector 04",
+            "path": "data/campaign/tunnel-04.json"
+        },
+        {
+            "name": "Sector 05",
+            "path": "data/campaign/tunnel-05.json"
+        },
+        {
+            "name": "Sector 06",
+            "path": "data/campaign/tunnel-06.json"
+        },
+        {
+            "name": "Sector 07",
+            "path": "data/campaign/tunnel-07.json"
+        },
+        {
+            "name": "Sector 08",
+            "path": "data/campaign/tunnel-08.json"
+        },
+        {
+            "name": "Sector 09",
+            "path": "data/campaign/tunnel-09.json"
+        },
+        {
+            "name": "Sector 10",
+            "path": "data/campaign/tunnel-10.json"
+        },
+        {
+            "name": "Sector 11",
+            "path": "data/campaign/tunnel-11.json"
+        },
+        {
+            "name": "Sector 12",
+            "path": "data/campaign/tunnel-12.json"
+        },
+        {
+            "name": "Sector 13",
+            "path": "data/campaign/tunnel-13.json"
+        },
+        {
+            "name": "Sector 14",
+            "path": "data/campaign/tunnel-14.json"
+        },
+        {
+            "name": "Sector 15",
+            "path": "data/campaign/tunnel-15.json"
+        },
+        {
+            "name": "Sector 16",
+            "path": "data/campaign/tunnel-16.json"
+        },
+        {
+            "name": "Sector 17",
+            "path": "data/campaign/tunnel-17.json"
+        },
+        {
+            "name": "Sector 18",
+            "path": "data/campaign/tunnel-18.json"
+        },
+        {
+            "name": "Sector 19",
+            "path": "data/campaign/tunnel-19.json"
+        },
+        {
+            "name": "Sector 20",
+            "path": "data/campaign/tunnel-20.json"
+        },
+        {
+            "name": "Sector 21",
+            "path": "data/campaign/tunnel-21.json"
+        },
+        {
+            "name": "Sector 22",
+            "path": "data/campaign/tunnel-22.json"
+        },
+        {
+            "name": "Sector 23",
+            "path": "data/campaign/tunnel-23.json"
+        },
+        {
+            "name": "Sector 24",
+            "path": "data/campaign/tunnel-24.json"
+        },
+        {
+            "name": "Sector 25",
+            "path": "data/campaign/tunnel-25.json"
+        },
+        {
+            "name": "Sector 26",
+            "path": "data/campaign/tunnel-26.json"
+        },
+        {
+            "name": "Sector 27",
+            "path": "data/campaign/tunnel-27.json"
+        },
+        {
+            "name": "Sector 28",
+            "path": "data/campaign/tunnel-28.json"
+        },
+        {
+            "name": "Sector 29",
+            "path": "data/campaign/tunnel-29.json"
+        },
+        {
+            "name": "Sector 30",
+            "path": "data/campaign/tunnel-30.json"
+        }
+    ]
+}

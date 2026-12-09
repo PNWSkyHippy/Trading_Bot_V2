@@ -1,0 +1,41 @@
+#astral-shell[hidden], #shell-return[hidden], #shell-menu-actions[hidden], #shell-skip[hidden], #shell-retry[hidden] { display: none !important; }
+#astral-shell { position: fixed; inset: 0; z-index: 10000; display: flex; align-items: center; justify-content: center; color: #e8f9ff; background: linear-gradient(90deg, #020713e8, #02071360 65%, #02071385); font-family: system-ui, sans-serif; overflow: auto; }
+#astral-shell::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 76% 28%, #2967bb33, transparent 55%); }
+#astral-shell::after { content: ''; position: absolute; inset: 0; pointer-events: none; border-block: 5vh solid #02050c; }
+.shell-card { position: relative; width: min(1100px, 88vw); padding: 7vh 0; }
+.shell-eyebrow { color: #78e7ec; letter-spacing: .32em; font-size: 12px; font-weight: 700; }
+#astral-shell h1 { margin: 24px 0 12px; font-size: clamp(48px, 8vw, 112px); font-weight: 300; letter-spacing: .12em; line-height: .96; text-shadow: 0 0 46px #66bdff50; }
+#astral-shell h1 strong { font-weight: 800; display: block; }
+.shell-tagline { color: #b2c6dc; max-width: 500px; line-height: 1.7; font-size: 16px; }
+#shell-shot { min-height: 20px; color: #84edf0; font-size: 12px; letter-spacing: .2em; margin-top: 32px; }
+#shell-menu-actions { display: grid; grid-template-columns: repeat(2, minmax(130px, 210px)); gap: 12px; margin: 30px 0; }
+#astral-shell button { border: 1px solid #83e7ed65; border-radius: 4px; background: #07192be0; color: #e5faff; padding: 13px 20px; text-align: left; font: inherit; cursor: pointer; }
+#astral-shell button:hover:enabled, #astral-shell button:focus-visible { outline: 2px solid #80e8eb; background: #123751; }
+#astral-shell button:disabled { cursor: default; opacity: .35; }
+#astral-shell #shell-new { background: #80e8eb; color: #05101c; font-weight: 750; }
+.shell-footer { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; margin-top: 28px; }
+#shell-status { color: #b6c9d8; font: 12px monospace; }
+#shell-return { position: fixed; right: 20px; bottom: 20px; z-index: 10010; background: #07192be8; color: #bff9ff; border: 1px solid #6dd6dd; padding: 10px 18px; cursor: pointer; }
+body.astral-menu-visible #ui-overlay { visibility: hidden; }
+#astral-shell[data-mode='opening'] .shell-card { animation: shell-reveal 1.3s ease-out both; }
+@keyframes shell-reveal { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { #astral-shell[data-mode='opening'] .shell-card { animation: none; } }
+#campaign-save-dialog, #mission-edit-dialog { position: fixed; inset: 0; z-index: 10040; display: grid; place-items: center; background: #030712df; color: #e5faff; font: 15px system-ui, sans-serif; }
+.campaign-save-card { width: min(720px, 90vw); max-height: 85vh; overflow: auto; padding: 28px; background: #0b1929; border: 1px solid #83e7ed65; }
+.campaign-save-card button { display: block; margin: 12px 0; padding: 12px; background: #123751; color: #e5faff; border: 1px solid #83e7ed65; cursor: pointer; }
+.campaign-save-card input { padding: 10px; margin: 12px; max-width: 90%; }
+#space-flight { position: fixed; inset: 0; z-index: 5000; background: #020511; color: #e0f7ff; font: 14px system-ui, sans-serif; }
+#space-webgl, #space-overlay { position: absolute; inset: 0; width: 100%; height: 100%; }
+#space-overlay { pointer-events: none; }
+#space-controls { position: absolute; right: 20px; top: 20px; display: flex; gap: 10px; }
+#space-flight button { background: #102c42; color: #dcfaff; border: 1px solid #7adbdc88; padding: 10px 14px; cursor: pointer; }
+#space-flight button:disabled { opacity: .4; cursor: default; }
+#space-station-dialog { position: absolute; inset: 0; display: grid; place-items: center; background: #020716d9; }
+.space-station-card { width: min(1000px, 94vw); max-height: 91vh; overflow: auto; padding: 24px; box-sizing: border-box; background: #0b1929f5; border: 1px solid #83e7ed65; }
+.space-station-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.space-station-grid button { display: block; margin: 8px 0; width: 100%; text-align: left; }
+.space-station-grid h4 { margin-bottom: 6px; }
+.space-station-actions { display: flex; gap: 20px; margin-top: 24px; }
+body.astral-space-visible #ui-overlay, body.astral-space-visible #hud-mode-btn { visibility: hidden; }
+body.astral-menu-visible #space-controls, body.astral-menu-visible #space-station-dialog { visibility: hidden; }
+@media (max-width: 700px) { .space-station-grid { grid-template-columns: 1fr; } #space-controls { top: 8px; right: 8px; gap: 4px; } }

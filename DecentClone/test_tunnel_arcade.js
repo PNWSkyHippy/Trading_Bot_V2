@@ -23,6 +23,8 @@ const context = {
     performance: { now: () => 1000 },
     Math: Math,
     Date: Date,
+    AstralMissionLayout: require('./mission_layout'), resolvedMissionCache: null,
+    tunnelTopologyCache: { stale: true },
     copyVec: (v) => ({ x: v.x, y: v.y, z: v.z }),
     getSegmentMidpoint: (seg) => seg && seg.from && seg.to ? { x: (seg.from.x + seg.to.x) * 0.5, y: (seg.from.y + seg.to.y) * 0.5, z: (seg.from.z + seg.to.z) * 0.5 } : { x: 0, y: 0, z: 0 },
     playSfx: () => {},
@@ -77,6 +79,11 @@ function extractFn(fnName) {
 
 vm.runInContext(extractFn('getActiveTunnelMissionTarget'), context);
 vm.runInContext(extractFn('ensureTunnelMissionSquadrons'), context);
+context.getTunnelTopologyNeighbors = () => {
+    context.tunnelTopologyCache.stale = false;
+    return context.builder.segments.map((_, i) => [i - 1, i + 1].filter(j => j >= 0 && j < context.builder.segments.length));
+};
+vm.runInContext(extractFn('getResolvedMissionLayout'), context);
 vm.runInContext(extractFn('checkExitVaultUnlock'), context);
 
 context.ensureTunnelMissionSquadrons();
@@ -117,3 +124,42 @@ assert.strictEqual(target.type, 'portal');
 console.log('✔ Target advanced to: ' + target.title);
 
 console.log('\n★ ALL TUNNEL ARCADE UNIT TESTS PASSED SUCCESSFULLY! ★');
+// Small authored maps must keep mission actors on real segments.
+const fullMap = context.builder.segments;
+for (const count of [1, 2, 3, 4, 8, 12, 20]) {
+    context.builder.segments = fullMap.slice(0, count);
+    context.ensureTunnelMissionSquadrons(true);
+    for (const actor of context.tunnelSentries) {
+        assert(actor.spawn.segmentIndex >= 0 && actor.spawn.segmentIndex < count,
+            `${count}-segment map: ${actor.id} has invalid segment ${actor.spawn.segmentIndex}`);
+    }
+    for (const key of context.tunnelMission.keyItems) {
+        assert(key.segmentIndex >= 0 && key.segmentIndex < count,
+            `${count}-segment map: ${key.id} has invalid segment ${key.segmentIndex}`);
+    }
+}
+context.builder.segments = fullMap;
+console.log('Small-map mission placement passed.');
+
+context.builder.mission = {
+    captains: { crimson: 2, cobalt: 7, amber: 12 }, bossSegment: 20, exitSegment: 23
+};
+context.rebuildTunnelSentries = () => {
+    context.tunnelSentries.push({ id: 'authored-guard', health: 40, spawn: { segmentIndex: 4 } });
+};
+context.ensureTunnelMissionSquadrons(true);
+assert(context.tunnelSentries.some(s => s.id === 'authored-guard'), 'Force initialization must preserve authored guards');
+for (const [type, index] of Object.entries(context.builder.mission.captains)) {
+    assert.strictEqual(context.tunnelMission.keyItems.find(k => k.type === type).segmentIndex, index);
+    assert.strictEqual(context.tunnelSentries.find(s => s.captainKey === type).spawn.segmentIndex, index);
+}
+assert.strictEqual(context.tunnelBoss.segmentIndex, 20);
+assert.strictEqual(context.tunnelBoss.exitPortalPoint.z, context.getSegmentMidpoint(fullMap[23]).z);
+console.log('Authored captain/boss/exit locations and authored guards survive mission initialization.');
+const missionIds = context.tunnelSentries.map(actor => actor.id).sort();
+context.tunnelBoss.phase = 3;
+context.ensureTunnelMissionSquadrons(true);
+assert.strictEqual(context.tunnelBoss.phase, 1, 'New mission must not inherit the previous boss attack phase');
+assert.deepStrictEqual(context.tunnelSentries.map(actor => actor.id).sort(), missionIds,
+    'Mission actor identifiers must survive regeneration for saved HP to match');
+console.log('Mission actor identifiers remain stable across map reinitialization.');
