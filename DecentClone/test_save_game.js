@@ -2,7 +2,7 @@
 const assert = require('assert');
 const saves = require('./save_game');
 const snapshot = () => ({ format: 'astral-drift-save', version: 1, id: 'run-1', name: 'Test campaign', savedAt: 100,
-    stage: { chapter: 1, phase: 'a' }, map: 'data/campaign/tunnel-01.json', space: null,
+    stage: { chapter: 1, phase: 'a' }, map: 'data/campaign/tunnel-01.json', space: null, exploration: [],
     player: { name: 'Test', score: 50, lives: 5, ...require('./space_sim').progression({ credits: 0 }) },
     inventory: { rocketLoaded: 3, items: { empBomb: 0, rocketPack: 1 } },
     checkpoint: { id: 'entry', segmentIndex: 0, visited: ['entry'] },
@@ -15,11 +15,22 @@ function storage() {
 }
 async function run() {
     assert.deepStrictEqual(saves.decode(saves.encode(snapshot())), snapshot());
+    const complete = snapshot(); complete.stage = { chapter: 30, phase: 'c', complete: true };
+    assert.strictEqual(saves.decode(saves.encode(complete)).stage.complete, true, 'completed campaign must survive save validation');
+    for (const stage of [{ chapter: 29, phase: 'c', complete: true }, { chapter: 30, phase: 'b', complete: true }, { chapter: 30, phase: 'c', complete: 'yes' }]) {
+        assert.throws(() => saves.validate({ ...complete, stage }));
+    }
+    const legacy = snapshot(); delete legacy.exploration;
+    assert.deepStrictEqual(saves.validate(legacy).exploration, []);
     for (const mutate of [s => s.version = 2, s => s.stage.chapter = 31, s => s.stage.phase = 'z',
         s => s.player.score = -1, s => s.player.score = Infinity, s => s.player.name = '',
         s => s.checkpoint.segmentIndex = -1, s => s.inventory.items.empBomb = -1,
         s => s.progress.keys.amber = 1, s => s.progress.bossDefeated = 'yes',
-        s => s.progress.enemies[0].health = NaN]) {
+        s => s.progress.enemies[0].health = NaN,
+        s => s.exploration = [{ segmentIndex: 0, min: 0.8, max: 0.2 }],
+        s => s.exploration = [{ segmentIndex: -1, min: 0, max: 1 }],
+        s => s.exploration = [{ segmentIndex: 0, min: NaN, max: 1 }],
+        s => s.exploration = [{ segmentIndex: 0, min: 0, max: 1 }, { segmentIndex: 0, min: 0, max: 1 }]]) {
         const bad = snapshot(); mutate(bad); assert.throws(() => saves.validate(bad));
     }
     assert.throws(() => saves.decode('{broken'));
@@ -66,6 +77,37 @@ async function run() {
     store.newRun('New pilot');
     await assert.rejects(stale, /previous session/);
     assert.strictEqual(store.current().name, 'New pilot campaign');
+    let releaseEncryption, signalEncryption, pickerCalls = 0;
+    const encryptionStarted = new Promise(resolve => { signalEncryption = resolve; });
+    const gestureStore = saves.createStore({ ...host, localStorage: storage(),
+        encrypt: async plain => { signalEncryption(); await new Promise(resolve => { releaseEncryption = resolve; }); return plain; },
+        showSaveFilePicker: () => { pickerCalls++; return Promise.resolve(disk); } });
+    gestureStore.newRun('Gesture test');
+    const checkpoint = gestureStore.save(snapshot(), { auto: true });
+    await encryptionStarted;
+    const gestureSave = gestureStore.save(snapshot(), { saveAs: true, name: 'Gesture save' });
+    assert.strictEqual(pickerCalls, 1, 'Save As must request picker before waiting on previous encryption');
+    releaseEncryption(); await checkpoint;
+    // The second save starts its own encryption after the queued checkpoint finishes.
+    await new Promise(resolve => setImmediate(resolve)); releaseEncryption();
+    assert((await gestureSave).disk);
+    const syncCancel = saves.createStore({ ...host, localStorage: storage(), showSaveFilePicker() {
+        const error = Error('cancelled synchronously'); error.name = 'AbortError'; throw error;
+    } });
+    syncCancel.newRun('Sync cancel');
+    assert((await syncCancel.save(snapshot(), { saveAs: true })).cancelled);
+    assert.strictEqual(syncCancel.list().slots.length, 0);
+    assert.strictEqual(syncCancel.current().name, 'Sync cancel campaign');
+    let resolvePicker;
+    const acquiredStale = saves.createStore({ ...host, localStorage: storage(),
+        showSaveFilePicker: () => new Promise(resolve => { resolvePicker = resolve; }) });
+    acquiredStale.newRun('Previous');
+    const pendingPicker = acquiredStale.save(snapshot(), { saveAs: true });
+    await new Promise(resolve => setImmediate(resolve));
+    acquiredStale.newRun('Replacement'); resolvePicker(disk);
+    await assert.rejects(pendingPicker, /previous session/);
+    assert.strictEqual(acquiredStale.list().slots.length, 0);
+    assert.strictEqual(acquiredStale.current().name, 'Replacement campaign');
     console.log('Saves: schema/bounds, roundtrip, slots, immutable writes, autosave permissions, disk failure/retry, cancellation and quota passed.');
 }
 run().catch(error => { console.error(error); process.exitCode = 1; });

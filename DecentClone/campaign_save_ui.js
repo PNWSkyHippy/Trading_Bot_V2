@@ -5,6 +5,7 @@
     let cryptoSession = null, pendingUnlock = null;
     const store = host.AstralSaves.createStore({
         localStorage: host.localStorage, crypto: host.crypto,
+        rememberHandle: (id, handle) => host.AstralFileHandles.put(id, handle),
         inspect: serialized => host.AstralCryptoFiles.inspect(serialized),
         encrypt: (plain, snapshot) => {
             if (!cryptoSession) throw new Error('Unlock encrypted saves with a passphrase first');
@@ -105,6 +106,7 @@
                 ? `Saved in browser; disk failed: ${result.diskError}`
                 : result.downloaded ? result.local ? 'Saved in browser and downloaded a save file' : `Downloaded save file; browser slot failed: ${result.localError}`
                 : 'Checkpoint saved in this browser; use Save As for a portable file');
+            if (result.linkError) status(`Saved; file link will need reconnecting after reload: ${result.linkError}`);
             if (!options.auto) close();
         } catch (error) { status(`Save failed: ${error.message}`); }
     }
@@ -114,34 +116,67 @@
         const input = element('input', '', label); input.maxLength = 80;
         input.value = store.current()?.name || 'Astral Drift campaign';
         const button = element('button', 'Choose file and save', card);
-        button.onclick = () => {
+        button.onclick = async () => {
+            if (button.disabled) return;
             const name = input.value.trim();
             if (!name) { input.focus(); return; }
-            void save({ saveAs: true, name });
+            button.disabled = true;
+            try { await save({ saveAs: true, name }); }
+            finally { button.disabled = false; }
         };
         input.focus();
     }
-    async function restore(snapshot, session = cryptoSession) {
-        if (busy) return;
+    async function restore(snapshot, session = cryptoSession, diskHandle = null, linkWarning = '') {
+        if (busy) return false;
         busy = true;
         try {
             const verified = host.AstralSaves.validate(snapshot);
             await adapter.restore(verified);
-            store.select(verified);
+            store.select(verified, diskHandle);
             cryptoSession = session;
+            if (diskHandle) {
+                try { if (!await host.AstralFileHandles.put(verified.id, diskHandle)) linkWarning = 'File link is available for this session only'; }
+                catch (error) { linkWarning = error.message; }
+            }
             close(); host.AstralShell.beginSession();
-            status('Campaign loaded; Save As reconnects an imported file for disk autosaves');
-        } catch (error) { status(`Load failed: ${error.message}`); }
+            status(linkWarning || (diskHandle ? 'Campaign loaded with linked file; Save renews disk permission if needed'
+                : 'Campaign loaded; Save As connects a file for disk autosaves'));
+            return true;
+        } catch (error) { status(`Load failed: ${error.message}`); return false; }
         finally { busy = false; }
     }
-    async function restoreEncrypted(serialized) {
+    async function restoreEncrypted(serialized, diskHandle) {
         try {
             const unlocked = await unlock(serialized);
-            if (unlocked) await restore(unlocked.snapshot, unlocked.session);
-        } catch (error) { status(`Load failed: ${error.message}`); }
+            if (!unlocked) return false;
+            let warning = '';
+            if (diskHandle === undefined) {
+                try { diskHandle = await host.AstralFileHandles.get(unlocked.snapshot.id); }
+                catch (error) { diskHandle = null; warning = `File link unavailable: ${error.message}. Use Save As to reconnect.`; }
+            }
+            return await restore(unlocked.snapshot, unlocked.session, diskHandle, warning);
+        } catch (error) { status(`Load failed: ${error.message}`); return false; }
     }
     function load() {
         const card = panel('Load campaign');
+        if (host.showOpenFilePicker) {
+            const open = element('button', 'Open local save file & connect autosaves', card);
+            open.onclick = async () => {
+                if (open.disabled) return;
+                open.disabled = true;
+                try {
+                    const [handle] = await host.showOpenFilePicker({ multiple: false,
+                        types: [{ description: 'Astral Drift save', accept: { 'application/json': ['.json'] } }] });
+                    let permission = await handle.queryPermission({ mode: 'readwrite' });
+                    if (permission !== 'granted' && handle.requestPermission) permission = await handle.requestPermission({ mode: 'readwrite' });
+                    const file = await handle.getFile();
+                    if (file.size > host.AstralCryptoFiles.MAX_FILE) throw new Error('Save file is too large');
+                    const restored = await restoreEncrypted(await file.text(), permission === 'granted' ? handle : null);
+                    if (restored && permission !== 'granted') status('Loaded read-only; use Save As to connect disk autosaves');
+                } catch (error) { status(error.name === 'AbortError' ? 'Open cancelled' : `Open failed: ${error.message}`); }
+                finally { open.disabled = false; }
+            };
+        }
         try {
             const { slots, invalid } = store.list();
             if (!slots.length) element('p', 'No browser saves yet. Import a saved game file below.', card);
@@ -159,8 +194,24 @@
             const file = input.files?.[0]; if (!file) return;
             try {
                 if (file.size > host.AstralCryptoFiles.MAX_FILE) throw new Error('Save file is too large');
-                await restoreEncrypted(await file.text());
+                await restoreEncrypted(await file.text(), null);
             } catch (error) { status(`Import failed: ${error.message}`); }
+        };
+        const alternate = element('details', '', card);
+        element('summary', 'Paste an encrypted save instead', alternate);
+        element('p', 'Paste the complete contents of an exported encrypted save file. Its passphrase is still required.', alternate);
+        const pasteLabel = element('label', 'Encrypted save contents ', alternate);
+        const pasted = element('textarea', '', pasteLabel);
+        pasted.maxLength = host.AstralCryptoFiles.MAX_FILE; pasted.rows = 5;
+        pasted.spellcheck = false; pasted.autocomplete = 'off';
+        const importText = element('button', 'Load encrypted text', alternate);
+        importText.onclick = async () => {
+            if (importText.disabled) return;
+            const serialized = pasted.value.trim();
+            if (!serialized) { pasted.focus(); return; }
+            importText.disabled = true;
+            try { await restoreEncrypted(serialized, null); }
+            finally { importText.disabled = false; }
         };
     }
     host.AstralSaveUI = Object.freeze({ attach: value => { adapter = value; },

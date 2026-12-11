@@ -72,8 +72,13 @@
         const width = 5 + Math.floor((chapter - 1) / 3);
         const height = 4 + Math.floor((chapter - 1) / 4);
         const spacing = 800;
+        const elevationStep = chapter === 1 ? 0 : 160 + Math.floor(chapter / 5) * 30;
+        // Two-cell terraces keep intersections level along one axis and use gentle ramps along the other.
+        const terrace = coordinate => { const band = Math.floor(coordinate / 2) % 4; return band <= 2 ? band : 1; };
         const nodes = Array.from({ length: width * height }, (_, i) => ({
-            x: (i % width) * spacing, y: 0, z: Math.floor(i / width) * spacing
+            x: (i % width) * spacing,
+            y: elevationStep * (terrace(i % width) + terrace(Math.floor(i / width))),
+            z: Math.floor(i / width) * spacing
         }));
         const graph = nodes.map(() => []);
         const edges = [];
@@ -106,10 +111,12 @@
         const radius = 120;
         const segments = edges.map(([a, b]) => {
             const from = nodes[a], to = nodes[b];
-            const forward = { x: (to.x - from.x) / spacing, y: 0, z: (to.z - from.z) / spacing };
+            const length = Math.hypot(to.x - from.x, to.y - from.y, to.z - from.z);
+            const forward = { x: (to.x - from.x) / length, y: (to.y - from.y) / length, z: (to.z - from.z) / length };
+            const right = { x: (to.z - from.z) / spacing, y: 0, z: -(to.x - from.x) / spacing || 0 };
+            const down = { x: forward.y * right.z || 0, y: forward.z * right.x - forward.x * right.z, z: -forward.y * right.x || 0 };
             return {
-                from, to, forward, right: { x: forward.z, y: 0, z: -forward.x || 0 },
-                down: { x: 0, y: 1, z: 0 }, length: spacing, radius,
+                from, to, forward, right, down, length, radius,
                 kind: 'straight', wallTextureId: 'rock060', wallOpaque: true,
                 capStart: graph[a].length === 1, capEnd: graph[b].length === 1
             };
@@ -128,14 +135,37 @@
         const captains = { crimson: choose(0.30), cobalt: choose(0.58), amber: choose(0.82) };
         const checkpoints = [0.15, 0.45, 0.70, 0.93].map((f, i) => ({ id: `checkpoint-${i + 1}`, segmentIndex: choose(f) }));
         const loot = graph.map((edges, i) => edges.length === 1 && i !== 0 ? incoming[i] : -1).filter(i => i >= 0);
+        const stashRooms = [];
+        for (const parentIndex of loot.slice(0, 1 + Math.floor(chapter / 4))) {
+            const parent = segments[parentIndex];
+            const [a, b] = edges[parentIndex];
+            const leafAtEnd = graph[b].length === 1;
+            const leaf = leafAtEnd ? nodes[b] : nodes[a];
+            const direction = leafAtEnd ? 1 : -1;
+            const forward = { x: parent.forward.x * direction || 0, y: parent.forward.y * direction || 0, z: parent.forward.z * direction || 0 };
+            const right = { x: parent.right.x * direction || 0, y: 0, z: parent.right.z * direction || 0 };
+            const length = 320 + Math.floor(chapter / 6) * 20;
+            const width = 360 + Math.floor(chapter / 5) * 20;
+            if (leafAtEnd) parent.capEnd = false; else parent.capStart = false;
+            stashRooms.push(segments.length);
+            segments.push({
+                from: { ...leaf }, to: { x: leaf.x + forward.x * length, y: leaf.y + forward.y * length, z: leaf.z + forward.z * length },
+                forward, right, down: { ...parent.down },
+                length, radius: width / 2, kind: 'rect-room', rectRoom: true, roomWidth: width, roomHeight: 280,
+                wallTextureId: 'rock060', wallOpaque: true, capStart: false, capEnd: true,
+                roomFloorTextureId: '__solid__', roomCeilingTextureId: '__solid__',
+                roomFloorColor: ['#1c2630', '#232c20', '#30251c'][chapter % 3], roomCeilingColor: '#101820',
+                autoJoinLocked: true
+            });
+        }
         const tuning = difficulty(chapter);
         const pointOnSegment = (index, t) => {
             const seg = segments[index];
-            return { x: seg.from.x + seg.forward.x * spacing * t, y: 0,
-                z: seg.from.z + seg.forward.z * spacing * t };
+            return { x: seg.from.x + seg.forward.x * seg.length * t, y: seg.from.y + seg.forward.y * seg.length * t,
+                z: seg.from.z + seg.forward.z * seg.length * t };
         };
         const sentries = Array.from({ length: tuning.guards }, (_, i) => {
-            const index = 2 + Math.floor(rng() * (segments.length - 2));
+            const index = 2 + Math.floor(rng() * (edges.length - 2));
             const seg = segments[index];
             const t = 0.25 + rng() * 0.5;
             return { id: `sector-${chapter}-guard-${i + 1}`, label: `Sector ${chapter} guard`, mode: 'guard',
@@ -143,7 +173,7 @@
                     forward: seg.forward, segmentIndex: index, segmentT: t }, path: [] };
         });
         const rocketCaches = Array.from({ length: tuning.loot }, (_, i) => {
-            const index = loot.length ? loot[i % loot.length] : choose((i + 1) / (tuning.loot + 1));
+            const index = stashRooms.length ? stashRooms[i % stashRooms.length] : choose((i + 1) / (tuning.loot + 1));
             const seg = segments[index];
             return { id: `sector-${chapter}-loot-${i + 1}`, itemType: ['rocketPack', 'empBomb', 'oilSlick'][i % 3],
                 quantity: 1 + Math.floor(chapter / 10), respawnSeconds: 0,
@@ -152,12 +182,12 @@
         });
         return {
             version: 1, name: `Sector ${String(chapter).padStart(2, '0')}`,
-            generator: { version: 1, seed: 0xAD1200 + chapter, width, height },
+            generator: { version: 3, seed: 0xAD1200 + chapter, width, height, elevationStep },
             tunnelVisualMode: 'textured', defaultWallTextureId: 'rock060', radius,
             segments, portals: [], targets: [], sentries, rocketCaches,
-            mission: { captains, bossSegment: choose(0.98), exitSegment: choose(1), checkpoints, stashSegments: loot },
+            mission: { captains, bossSegment: choose(0.98), exitSegment: choose(1), checkpoints, stashSegments: stashRooms },
             campaignChapter: chapter, tuning,
-            spawn: { point: { x: (segments[0].from.x + segments[0].to.x) / 2, y: 0,
+            spawn: { point: { x: (segments[0].from.x + segments[0].to.x) / 2, y: (segments[0].from.y + segments[0].to.y) / 2,
                 z: (segments[0].from.z + segments[0].to.z) / 2 }, segmentIndex: 0,
                 forward: segments[0].forward, right: segments[0].right, down: segments[0].down }
         };

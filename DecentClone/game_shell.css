@@ -1,13 +1,17 @@
 #astral-shell[hidden], #shell-return[hidden], #shell-menu-actions[hidden], #shell-skip[hidden], #shell-retry[hidden] { display: none !important; }
-#astral-shell { position: fixed; inset: 0; z-index: 10000; display: flex; align-items: center; justify-content: center; color: #e8f9ff; background: linear-gradient(90deg, #020713e8, #02071360 65%, #02071385); font-family: system-ui, sans-serif; overflow: auto; }
+#astral-shell { position: fixed; inset: 0; z-index: 10000; display: flex; align-items: flex-start; justify-content: center; color: #e8f9ff; background: linear-gradient(90deg, #020713e8, #02071360 65%, #02071385); font-family: system-ui, sans-serif; overflow: auto; }
 #astral-shell::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 76% 28%, #2967bb33, transparent 55%); }
 #astral-shell::after { content: ''; position: absolute; inset: 0; pointer-events: none; border-block: 5vh solid #02050c; }
-.shell-card { position: relative; width: min(1100px, 88vw); padding: 7vh 0; }
+.shell-card { position: relative; width: min(1100px, 88vw); margin-block: auto; padding: 7vh 0; }
 .shell-eyebrow { color: #78e7ec; letter-spacing: .32em; font-size: 12px; font-weight: 700; }
 #astral-shell h1 { margin: 24px 0 12px; font-size: clamp(48px, 8vw, 112px); font-weight: 300; letter-spacing: .12em; line-height: .96; text-shadow: 0 0 46px #66bdff50; }
 #astral-shell h1 strong { font-weight: 800; display: block; }
 .shell-tagline { color: #b2c6dc; max-width: 500px; line-height: 1.7; font-size: 16px; }
 #shell-shot { min-height: 20px; color: #84edf0; font-size: 12px; letter-spacing: .2em; margin-top: 32px; }
+#shell-briefing { min-height: 54px; font-size: 14px; }
+#shell-guide { max-width: 700px; padding: 12px 0; color: #bed3e4; font-size: 14px; line-height: 1.6; }
+#shell-guide summary { color: #84edf0; cursor: pointer; }
+#shell-guide[hidden] { display: none; }
 #shell-menu-actions { display: grid; grid-template-columns: repeat(2, minmax(130px, 210px)); gap: 12px; margin: 30px 0; }
 #astral-shell button, #shell-theme { border: 1px solid #83e7ed65; border-radius: 4px; background: #07192be0; color: #e5faff; padding: 13px 20px; text-align: left; font: inherit; cursor: pointer; }
 #astral-shell button:hover:enabled, #astral-shell button:focus-visible, #shell-theme:focus-visible { outline: 2px solid #80e8eb; background: #123751; }
@@ -15,6 +19,10 @@
 #astral-shell #shell-new { background: #80e8eb; color: #05101c; font-weight: 750; }
 .shell-footer { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; margin-top: 28px; }
 #shell-status { color: #b6c9d8; font: 12px monospace; }
+#shell-volume { width: 110px; vertical-align: middle; accent-color: #80e8eb; }
+#flight-diagnostics { margin-top: 16px; max-width: 800px; color: #bed3e4; font-size: 12px; }
+#flight-diagnostics summary { cursor: pointer; color: #84edf0; }
+#flight-diagnostics-output { white-space: pre-wrap; overflow-wrap: anywhere; padding: 12px; background: #020713d9; line-height: 1.6; }
 #shell-return { position: fixed; right: 20px; bottom: 20px; z-index: 10010; background: #07192be8; color: #bff9ff; border: 1px solid #6dd6dd; padding: 10px 18px; cursor: pointer; }
 body.astral-menu-visible #ui-overlay { visibility: hidden; }
 #astral-shell[data-mode='opening'] .shell-card { animation: shell-reveal 1.3s ease-out both; }
@@ -24,6 +32,9 @@ body.astral-menu-visible #ui-overlay { visibility: hidden; }
 .campaign-save-card { width: min(720px, 90vw); max-height: 85vh; overflow: auto; padding: 28px; background: #0b1929; border: 1px solid #83e7ed65; }
 .campaign-save-card button { display: block; margin: 12px 0; padding: 12px; background: #123751; color: #e5faff; border: 1px solid #83e7ed65; cursor: pointer; }
 .campaign-save-card input { padding: 10px; margin: 12px; max-width: 90%; }
+.campaign-save-card details { margin-top: 20px; }
+.campaign-save-card summary { cursor: pointer; }
+.campaign-save-card textarea { display: block; width: 100%; box-sizing: border-box; margin-top: 10px; padding: 10px; color: #e5faff; background: #07121f; border: 1px solid #83e7ed65; }
 #space-flight { position: fixed; inset: 0; z-index: 5000; background: #020511; color: #e0f7ff; font: 14px system-ui, sans-serif; }
 #space-webgl, #space-overlay { position: absolute; inset: 0; width: 100%; height: 100%; }
 #space-overlay { pointer-events: none; }

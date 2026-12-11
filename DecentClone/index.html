@@ -844,7 +844,7 @@
             to { opacity: 1; }
         }
     </style>
-    <link rel="stylesheet" href="game_shell.css">
+    <link rel="stylesheet" href="game_shell.css?v=1e8aee248b3325ad">
 </head>
 <body>
 
@@ -864,6 +864,8 @@
                 <div class="hud-card"><label>Lives</label><span id="lives-val">5</span></div>
                 <div class="hud-card"><label>Score</label><span id="score-val">0</span></div>
                 <div class="hud-card"><label>Rockets</label><span id="rocket-val">10 loaded · 0 packs</span></div>
+                <div class="hud-card"><label>Stage</label><span id="campaign-stage-val">Free flight</span></div>
+                <div class="hud-card"><label>Ship</label><span id="campaign-ship-val">Drift Scout · LV 1</span></div>
                 <div class="hud-card"><label>Status</label><span id="keyboard-val">tap screen</span></div>
             </div>
             <div id="shield-row">
@@ -948,7 +950,7 @@
     <div id="pilot-start-overlay" aria-live="polite">
         <div id="pilot-start-card">
             <h2>ASTRAL DRIFT</h2>
-            <p class="hint">Enter pilot name to start or continue this local arcade profile.</p>
+            <p class="hint">Choose a pilot name for a new campaign. Use Load Game to restore a saved campaign.</p>
             <input id="pilot-name-input" type="text" maxlength="24" autocomplete="nickname" placeholder="Pilot name">
             <button id="pilot-start-btn" type="button">Launch</button>
             <button id="pilot-cancel-btn" type="button">Back to menu</button>
@@ -961,6 +963,7 @@
             <h1>ASTRAL<strong>DRIFT</strong></h1>
             <p class="shell-tagline">Breach the labyrinth. Break the blockade.<br>Bring your ship home.</p>
             <p id="shell-shot">ESTABLISHING FLIGHT LINK</p>
+            <p id="shell-briefing" class="shell-tagline">Preparing your ship, campaign map and tunnel textures.</p>
             <nav id="shell-menu-actions" aria-label="Main menu" hidden>
                 <button id="shell-new" type="button" disabled>New Game</button>
                 <button id="shell-resume" type="button" disabled>Resume Game</button>
@@ -968,6 +971,14 @@
                 <button id="shell-save" type="button" disabled>Save Game</button>
                 <button id="shell-save-as" type="button" disabled>Save As…</button>
             </nav>
+            <details id="shell-guide" hidden>
+                <summary>Flight briefing — how to play</summary>
+                <p><strong>Your mission:</strong> defeat the three cipher captains and the Aegis Dreadnought, then enter the extraction portal.</p>
+                <p><strong>Campaign route:</strong> tunnel 1a → bonus 1b → space 1c → tunnel 2a. Bonus rounds rotate swarm combat, Gullet maze chase and Defender rescue. Clear all thirty sectors to finish.</p>
+                <p><strong>Tunnels:</strong> W/S thrust, A/D strafe, R/F rise/dive, arrows steer, Q/E roll, Shift boost, Space brake, V lasers, X rockets. I opens inventory.</p>
+                <p><strong>Open space:</strong> arrows steer, W/S thrust, A/D strafe, Q/Z rise/dive, Shift boost, X brake, Space fire. E docks within 300 m below 90 m/s. Follow the gold quest marker, clear its guards and approach the site, then return to claim the reward.</p>
+                <p><strong>Pause & saves:</strong> Esc returns to this menu; Resume keeps the live round. Checkpoints autosave. Save As selects a portable encrypted file; remember its passphrase. Loading returns to a tunnel checkpoint or restarts a bonus round.</p>
+            </details>
             <div class="shell-footer">
                 <button id="shell-skip" type="button">Skip opening</button>
                 <button id="shell-music" type="button" aria-pressed="false">Enable music</button>
@@ -979,23 +990,32 @@
                     <option value="3">4 · Frontier Signal</option>
                     <option value="4">5 · Homeward Orbit</option>
                 </select>
+                <label for="shell-volume">Music volume</label>
+                <input id="shell-volume" type="range" min="0" max="100" step="5" value="50">
+                <output id="shell-volume-value" for="shell-volume">50%</output>
                 <button id="shell-retry" type="button" hidden>Retry preparation</button>
                 <span id="shell-status" role="status">Preparing flight systems…</span>
             </div>
+            <details id="flight-diagnostics">
+                <summary>Flight diagnostics — loading &amp; frame timing</summary>
+                <pre id="flight-diagnostics-output">Timing observations appear here after preparation.</pre>
+            </details>
         </div>
     </section>
     <button id="shell-return" type="button" hidden>Main Menu · Esc</button>
-    <script src="game_shell.js"></script>
-    <script src="campaign.js"></script>
-    <script src="mission_layout.js"></script>
-    <script src="mission_editor.js"></script>
-    <script src="space_sim.js"></script>
-    <script src="space_renderer.js"></script>
-    <script src="space_view.js"></script>
-    <script src="crypto_files.js"></script>
-    <script src="campaign_trust.js"></script>
-    <script src="save_game.js"></script>
-    <script src="campaign_save_ui.js"></script>
+    <script src="game_shell.js?v=86fd237ec3aba781"></script>
+    <script src="flight_diagnostics.js?v=64a7ee428d37b4a4"></script>
+    <script src="campaign.js?v=cac1f6dbc2436423"></script>
+    <script src="mission_layout.js?v=a39930f5045c7da5"></script>
+    <script src="mission_editor.js?v=ac2f6717784afc32"></script>
+    <script src="space_sim.js?v=e546a2f92e16c9a7"></script>
+    <script src="space_renderer.js?v=b9b185180e5d95f3"></script>
+    <script src="space_view.js?v=7d2396664a881576"></script>
+    <script src="crypto_files.js?v=27c8564a685c2c52"></script>
+    <script src="campaign_trust.js?v=30e77c73643f71ab"></script>
+    <script src="file_handles.js?v=12691867c68a99b2"></script>
+    <script src="save_game.js?v=60495bf9e8dfacb5"></script>
+    <script src="campaign_save_ui.js?v=443fd9f1bd174848"></script>
     <script>
         // Let the lightweight opening paint before the engine allocates textures/geometry.
         requestAnimationFrame(() => requestAnimationFrame(() => {
@@ -1026,6 +1046,8 @@
         const playerHudPanel = document.getElementById('player-hud-panel');
         const developerHudPanel = document.getElementById('developer-hud-panel');
         const playerNameVal = document.getElementById('player-name-val');
+        const campaignStageVal = document.getElementById('campaign-stage-val');
+        const campaignShipVal = document.getElementById('campaign-ship-val');
         const livesVal = document.getElementById('lives-val');
         const rocketVal = document.getElementById('rocket-val');
         const devModeVal = document.getElementById('dev-mode-val');
@@ -3220,16 +3242,63 @@
             return mouths;
         }
 
+        function tunnelTopologyBounds(seg) {
+            const bounds = segmentSpatialBounds(seg);
+            if (!bounds) return null;
+            const endpointReach = Math.abs(Number(seg.radius) || builder.radius || 0);
+            for (const point of [seg.from, seg.to]) {
+                if (!point || ![point.x, point.y, point.z].every(Number.isFinite)) return null;
+                bounds.minX = Math.min(bounds.minX, point.x - endpointReach);
+                bounds.minY = Math.min(bounds.minY, point.y - endpointReach);
+                bounds.minZ = Math.min(bounds.minZ, point.z - endpointReach);
+                bounds.maxX = Math.max(bounds.maxX, point.x + endpointReach);
+                bounds.maxY = Math.max(bounds.maxY, point.y + endpointReach);
+                bounds.maxZ = Math.max(bounds.maxZ, point.z + endpointReach);
+            }
+            // Face portals accept a neighboring room mouth within its diagonal
+            // radius, which can extend beyond the room's physical box.
+            const dims = segmentIsJunctionCube(seg) ? rectRoomDimensions(seg) : null;
+            const reach = dims ? Math.max(40, Math.hypot(dims.halfWidth, dims.halfHeight)) : 0;
+            return { minX: bounds.minX - reach, minY: bounds.minY - reach, minZ: bounds.minZ - reach,
+                maxX: bounds.maxX + reach, maxY: bounds.maxY + reach, maxZ: bounds.maxZ + reach };
+        }
+
+        function forEachTunnelTopologyCandidate(visit) {
+            const cells = new Map(), global = new Set(), memberships = [], bounds = [];
+            for (let index = 0; index < builder.segments.length; index++) {
+                const box = tunnelTopologyBounds(builder.segments[index]); bounds.push(box);
+                const keys = []; memberships.push(keys);
+                if (!box || Object.values(box).some(value => !Number.isFinite(value))) { global.add(index); continue; }
+                const min = [box.minX, box.minY, box.minZ].map(value => Math.floor(value / TUNNEL_SPATIAL_CELL_SIZE));
+                const max = [box.maxX, box.maxY, box.maxZ].map(value => Math.floor(value / TUNNEL_SPATIAL_CELL_SIZE));
+                if (![...min, ...max].every(Number.isSafeInteger)) { global.add(index); continue; }
+                const count = (max[0] - min[0] + 1) * (max[1] - min[1] + 1) * (max[2] - min[2] + 1);
+                if (!Number.isFinite(count) || count < 1 || count > TUNNEL_SPATIAL_MAX_CELLS_PER_SEGMENT) { global.add(index); continue; }
+                for (let x = min[0]; x <= max[0]; x++) for (let y = min[1]; y <= max[1]; y++) for (let z = min[2]; z <= max[2]; z++) {
+                    const key = tunnelSpatialCellKey(x, y, z); keys.push(key);
+                    if (!cells.has(key)) cells.set(key, []);
+                    cells.get(key).push(index);
+                }
+            }
+            for (let i = 0; i < builder.segments.length; i++) {
+                const candidates = global.has(i) ? new Set(builder.segments.map((_, index) => index)) : new Set(global);
+                for (const key of memberships[i]) for (const index of cells.get(key)) candidates.add(index);
+                for (const j of [...candidates].filter(index => index > i).sort((a, b) => a - b)) {
+                    const a = bounds[i], b = bounds[j];
+                    if (!global.has(i) && !global.has(j) && a && b &&
+                        (a.maxX < b.minX || b.maxX < a.minX || a.maxY < b.minY || b.maxY < a.minY || a.maxZ < b.minZ || b.maxZ < a.minZ)) continue;
+                    visit(i, j);
+                }
+            }
+        }
+
         function getTunnelTopologyNeighbors() {
             if (!tunnelTopologyCache.stale) return tunnelTopologyCache.neighbors;
             const neighbors = builder.segments.map(() => new Set());
-            for (let i = 0; i < builder.segments.length; i++) {
-                for (let j = i + 1; j < builder.segments.length; j++) {
-                    if (!tunnelSegmentsConnected(builder.segments[i], builder.segments[j])) continue;
-                    neighbors[i].add(j);
-                    neighbors[j].add(i);
-                }
-            }
+            forEachTunnelTopologyCandidate((i, j) => {
+                if (!tunnelSegmentsConnected(builder.segments[i], builder.segments[j])) return;
+                neighbors[i].add(j); neighbors[j].add(i);
+            });
             tunnelTopologyCache.neighbors = neighbors;
             tunnelTopologyCache.stale = false;
             return neighbors;
@@ -4534,6 +4603,7 @@
         function configureWebGLTexture(texture, image, entry = null) {
             const gl = tunnelWebGL.gl;
             if (!gl || !texture) return;
+            const uploadTimer = AstralShell.diagnostics?.start('Texture upload submit (CPU)');
             const uploadImage = prepareRepeatableTextureImage(image);
             gl.bindTexture(gl.TEXTURE_2D, texture);
             gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, uploadImage);
@@ -4547,6 +4617,7 @@
             );
             gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
             gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+            AstralShell.diagnostics?.finish(uploadTimer);
         }
 
         function uploadWebGLRockTexture(image, source) {
@@ -6367,10 +6438,11 @@
             levelLockUntil: 0,
             cockpitResetCooldownUntil: 0
         };
-        const SHIELD_MAX = 100;
+        let SHIELD_MAX = 100;
+        let campaignShipTuning = { hull: 100, shields: 100, damage: 1, regeneration: 1, speed: 1, acceleration: 1 };
         const SHIELD_REGEN_PER_SEC = 8;
         const SHIELD_REGEN_UNDER_SENTRY_FIRE = 1.5;
-        const HULL_MAX = 100;
+        let HULL_MAX = 100;
         const SENTRY_MAX_COUNT = 100;
         // Saved and imported patrol paths use the same bounded admission rule.
         const SENTRY_MAX_PATROL_POINTS = 256;
@@ -6650,6 +6722,9 @@
         function updatePlayerHud() {
             if (playerNameVal) playerNameVal.textContent = currentPlayerName;
             if (livesVal) livesVal.textContent = String(livesRemaining);
+            if (campaignStageVal) campaignStageVal.textContent = campaignState?.complete ? 'Campaign complete' : campaignState
+                ? `${campaignState.chapter}${campaignState.phase} · ${AstralCampaign.describe(campaignState).kind}` : 'Free flight';
+            if (campaignShipVal) campaignShipVal.textContent = `${AstralSpaceSim.SHIPS[campaignPlayerProgress.ship].name} · LV ${campaignPlayerProgress.level}`;
         }
 
         async function startPilotSession(name) {
@@ -6662,6 +6737,7 @@
             livesRemaining = STARTING_LIVES;
             targetScore = 0;
             campaignPlayerProgress = AstralSpaceSim.progression();
+            syncCampaignShipStats();
             updateScoreHud();
             resetPlayerCombatState();
             placeShipAtTunnelStart();
@@ -6793,10 +6869,11 @@
             lastShieldTickAt = now;
             if (mapView || wallHit.active || gameOverState.active) return;
             if (isPlayerUnderActiveSentryFire()) return;
+            if (Number.isFinite(tunnelBoss.lastPlayerHitAt) && now - tunnelBoss.lastPlayerHitAt < 4500) return;
             // In Defender, pause shield regeneration for 4.5s after taking damage
             if (defenderPhase.active && (now - (defenderPhase.lastHitAt || 0) < 4500)) return;
             if (shieldCurrent < SHIELD_MAX) {
-                const regenRate = defenderPhase.active ? 4.0 : SHIELD_REGEN_PER_SEC;
+                const regenRate = (defenderPhase.active ? 4.0 : SHIELD_REGEN_PER_SEC) * campaignShipTuning.regeneration;
                 shieldCurrent = Math.min(SHIELD_MAX, shieldCurrent + regenRate * dt);
                 // In Defender, shields must reach 25% to recover from breach
                 if (shieldCurrent >= (defenderPhase.active ? 25 : 1)) {
@@ -6857,6 +6934,7 @@
         }
 
         function resetPlayerCombatState() {
+            resetTunnelTransientEffects();
             shieldCurrent = SHIELD_MAX;
             hullCurrent = HULL_MAX;
             shieldsBreached = false;
@@ -6876,11 +6954,6 @@
                 sentry.engaged = false;
                 sentry.patrolBroken = false;
                 resetSentryToSpawn(sentry);
-            }
-            sentryBeams.length = 0;
-            sentryMuzzleFlashes.length = 0;
-            if (typeof tunnelSectorAlarm !== 'undefined') {
-                tunnelSectorAlarm.active = false;
             }
             if (typeof ensureTunnelMissionSquadrons === 'function') {
                 ensureTunnelMissionSquadrons();
@@ -7099,7 +7172,7 @@
             HULL_DMG: 30,                         // was 12
             INTRO_MS: 2600,
             RESULTS_MS: 4200,
-            BOSS_HP: 5550,                          // was 550 wave 3: boss fight, hits to kill -- long enough to actually see its attacks
+            BOSS_HP: 180,                       // tier 1: ~27s of perfect baseline laser hits; dodging/misses add time
             BOSS_HIT_R: 70,
             BOSS_COLLIDE_R: 90,
             BOSS_SCORE: 500,
@@ -7139,7 +7212,7 @@
         };
         const GALAGA_LEVEL_1 = {
             BOLT_SPEED: 2, BOLT_HIT_R: 34, SHIELD_DMG: 14, HULL_DMG: 12,
-            BOSS_HP: 5550, BOSS_LASER_SPEED: 4, BOSS_LASER_DMG_MULT: 1.6,
+            BOSS_HP: 180, BOSS_LASER_SPEED: 4, BOSS_LASER_DMG_MULT: 1.6,
             BOSS_MISSILE_SPEED: 2, BOSS_MISSILE_DMG_MULT: 4,
         };
 
@@ -7242,7 +7315,7 @@
             const tier = Math.max(1, Math.min(10, Math.round(Number(level) || 1)));
             return {
                 tier, rows: 2 + Math.floor((tier - 1) / 3), escorts: 6 + 2 * Math.floor((tier - 1) / 2),
-                fighterHp: 1 + Math.floor((tier - 1) / 3), bossHpScale: 1 + (tier - 1) * 0.12,
+                fighterHp: 1 + Math.floor((tier - 1) / 3), bossHpScale: 1 + (tier - 1) * 0.5,
                 speedScale: 1 + (tier - 1) * 0.045, gapScale: 1 - (tier - 1) * 0.045,
                 squadBonus: Math.floor((tier - 1) / 3), lead: 0.6 + (tier - 1) * 0.025,
                 formation: (tier - 1 + Math.max(0, wave - 1)) % 10
@@ -7436,6 +7509,15 @@
             }
         }
 
+        function galagaDamageFighter(index, damage, diving = false) {
+            const fighter = galagaPhase.fighters[index];
+            if (!fighter || !Number.isFinite(damage) || damage <= 0) return false;
+            fighter.hp = Math.max(0, fighter.hp - damage);
+            if (fighter.hp > 0) return false;
+            galagaKillFighter(index, diving);
+            return true;
+        }
+
         function checkLaserGalagaHits(laserPoint) {
             if (!galagaPhase.active || galagaPhase.state !== 'play') return false;
             // pick whichever fighter the shot is actually closest to, not just
@@ -7454,8 +7536,7 @@
             }
             if (bestIndex === -1) return false;
             const f = galagaPhase.fighters[bestIndex];
-            f.hp -= 1;
-            if (f.hp <= 0) galagaKillFighter(bestIndex, f.phase === 'dive');
+            galagaDamageFighter(bestIndex, campaignShipTuning.damage, f.phase === 'dive');
             return true;
         }
 
@@ -7995,7 +8076,7 @@
         function gulletMazeForLevel(level) {
             const tier = Math.max(1, Math.min(10, Math.round(Number(level) || 1)));
             if (tier === 1) return GULLET_BASE_MAZE.slice();
-            const width = 4 + Math.floor((tier - 1) / 2), height = 3 + Math.floor((tier - 1) / 3);
+            const width = 4 + Math.floor(tier / 2), height = 3 + Math.floor((tier - 1) / 2);
             const grid = Array.from({ length: height * 2 + 1 }, () => Array(width * 2 + 1).fill('#'));
             let seed = 7319 + tier * 104729;
             const random = () => { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 4294967296; };
@@ -8369,6 +8450,7 @@
             };
 
             const segments = [];
+            const tileSegments = new Map();
             const corridorDone = new Set();
             for (let floor = 0; floor < floors; floor++) {
                 const floorColor = GULLET.FLOOR_COLORS[floor] || GULLET.FLOOR_COLORS[0];
@@ -8409,7 +8491,12 @@
                             { start: true, end: true },
                             { floorColor }
                         );
-                        if (hall) segments.push(hall);
+                        if (hall) {
+                            const segmentIndex = segments.length; segments.push(hall);
+                            for (let step = 1; step < steps; step++) {
+                                tileSegments.set(gulletTileKey(a.c + dir.dc * step, a.r + dir.dr * step, floor), segmentIndex);
+                            }
+                        }
                     }
                     const opens = ensureOpens(floor, node.c, node.r);
                     if (floor < floors - 1) opens.ceiling = true;
@@ -8429,7 +8516,10 @@
                         ensureOpens(floor, node.c, node.r),
                         { junction: true, floorColor }
                     );
-                    if (cube) segments.push(cube);
+                    if (cube) {
+                        tileSegments.set(gulletTileKey(node.c, node.r, floor), segments.length);
+                        segments.push(cube);
+                    }
                     if (floor < floors - 1) {
                         const upper = gulletTileWorld(node.c, node.r, floor + 1);
                         const lowerCeil = { x: center.x, y: center.y - half, z: center.z };
@@ -8515,7 +8605,7 @@
                         size: isPower ? 70 : 42,
                         branch: false,
                         junction: gulletIsIntersection(tile.c, tile.r),
-                        segmentIndex: gulletContainingSegmentIndex(point, null, segments)
+                        segmentIndex: tileSegments.get(gulletTileKey(tile.c, tile.r, floor)) ?? gulletContainingSegmentIndex(point, null, segments)
                     });
                 }
             }
@@ -9864,7 +9954,7 @@
                     const dx = defenderWrapDx(e.pos.x, laserPoint.x);
                     const dSq = dx * dx + (e.pos.y - laserPoint.y) ** 2 + (e.pos.z - laserPoint.z) ** 2;
                     if (dSq <= hitRadius * hitRadius) {
-                        e.hp = (e.hp || 1) - 1;
+                        e.hp = (e.hp || 1) - campaignShipTuning.damage;
                         if (e.hp <= 0) {
                             spawnTargetParticles(e.pos, shipRight, shipDown, '#ffaa33', 32, 4.5, 40);
                             playSfx('target_explosion', { intensity: 0.9, worldPos: e.pos });
@@ -11664,6 +11754,7 @@
         }
 
         function persistMiniMapExploration(force = false) {
+            if (campaignLoading || campaignState) return;
             if (!miniMapHud.explorationDirty && !force) return;
             const now = performance.now();
             if (!force && now - miniMapHud.lastExplorationSaveAt < 1000) return;
@@ -11692,6 +11783,7 @@
         // the server just adds cross-session/cross-device durability with
         // tamper-evident storage on top.
         function syncMiniMapExplorationToServer(storageId, segments) {
+            if (campaignLoading || campaignState) return;
             if (!storageId || !Object.keys(segments).length) return;
             fetch(`${EXPLORATION_API_BASE}/exploration/${encodeURIComponent(ASTRAL_PLAYER_ID)}/${encodeURIComponent(storageId)}`, {
                 method: 'POST',
@@ -11702,11 +11794,12 @@
         }
 
         function pullMiniMapExplorationFromServer(storageId) {
+            if (campaignLoading || campaignState) return;
             if (!storageId) return;
             fetch(`${EXPLORATION_API_BASE}/exploration/${encodeURIComponent(ASTRAL_PLAYER_ID)}/${encodeURIComponent(storageId)}`)
                 .then(res => (res.ok ? res.json() : null))
                 .then(data => {
-                    if (!data || !data.segments || miniMapHud.explorationStorageId !== storageId) return;
+                    if (campaignLoading || campaignState || !data || !data.segments || miniMapHud.explorationStorageId !== storageId) return;
                     let changed = false;
                     for (const [key, value] of Object.entries(data.segments)) {
                         if (!Array.isArray(value) || value.length < 2) continue;
@@ -11727,6 +11820,10 @@
         }
 
         function loadMiniMapExploration() {
+            if (campaignLoading || campaignState) {
+                restoreCampaignExploration([]);
+                return;
+            }
             if (miniMapHud.explorationStorageId) persistMiniMapExploration(true);
             const storageId = currentMiniMapExplorationStorageId();
             const explored = new Map();
@@ -24091,6 +24188,7 @@
         }
 
         function obliterateRocketEnemies(origin) {
+            const equipment = getTunnelEquipmentStats();
             const blastSq = ROCKET_BLAST_RADIUS * ROCKET_BLAST_RADIUS;
             let kills = 0;
             const now = performance.now();
@@ -24116,10 +24214,10 @@
                 sentry.hitFlashUntil = now + 350;
                 hudHitMarkerUntil = now + 200;
 
-                // Inner core <= 120 units: instant obliteration (>240 HP)
-                // Outer zone 120..220 units: 75 to 140 HP falloff
+                // Base inner core <= 120 units: 250 HP damage.
+                // Base outer zone 120..220 units: falloff; equipment scales both zones.
                 const splashFactor = Math.max(0, 1 - (dist / ROCKET_BLAST_RADIUS));
-                const damage = dist <= 120 ? 250 : Math.round(75 + splashFactor * 125);
+                const damage = Math.round((dist <= 120 ? 250 : 75 + splashFactor * 125) * equipment.rocketDamage);
                 sentry.health = Math.max(0, (sentry.health || SENTRY_HEALTH_MAX) - damage);
 
                 if (sentry.health <= 0) {
@@ -24153,7 +24251,7 @@
                 const bDistSq = distanceSq(origin, tunnelBoss);
                 if (bDistSq <= blastSq * 1.5) {
                     const dist = Math.sqrt(bDistSq);
-                    const dmg = Math.round(200 * Math.max(0.4, 1 - dist / (ROCKET_BLAST_RADIUS * 1.2)));
+                    const dmg = Math.round(200 * Math.max(0.4, 1 - dist / (ROCKET_BLAST_RADIUS * 1.2)) * equipment.rocketDamage);
                     applyBossDamage(dmg, 'rocket');
                     spawnTargetParticles(tunnelBoss, shipRight, shipDown, '#ffaa00', 50, 6.5, 50);
                 }
@@ -24226,8 +24324,9 @@
                     }
                 }
                 if (bossIndex >= 0) {
-                    galagaKillFighter(bossIndex, true);
-                    kills += 1;
+                    const boss = galagaPhase.fighters[bossIndex];
+                    if (galagaDamageFighter(bossIndex, Math.ceil(boss.maxHp * 0.22), true)) kills += 1;
+                    hudHitMarkerUntil = now + 200;
                 } else {
                     for (let i = galagaPhase.fighters.length - 1; i >= 0; i--) {
                         if (distanceSq(origin, galagaPhase.fighters[i].pos) > blastSq) continue;
@@ -26175,7 +26274,7 @@
             sentry.hitFlashUntil = now + 200;
             hudHitMarkerUntil = now + 150;
             const hitPos = impactPoint || { x: sentry.x, y: sentry.y, z: sentry.z };
-            sentry.health = Math.max(0, sentry.health - SENTRY_DAMAGE_PER_HIT);
+            sentry.health = Math.max(0, sentry.health - SENTRY_DAMAGE_PER_HIT * campaignShipTuning.damage);
             addTargetScore(25);
             playSfx('wall_bump', { intensity: 0.75, worldPos: hitPos });
             spawnTargetParticles(
@@ -27158,13 +27257,32 @@
             moveSentryToward(sentry, target, SENTRY_PATROL_SPEED, dt);
         }
 
+        function selectSentryDecoy(sentry, now) {
+            let selected = null, nearestSq = Infinity;
+            const sentryIndex = sentryOverlaySegmentIndex(sentry);
+            for (const flare of tunnelDecoyFlares) {
+                const age = now - flare.bornAt;
+                if (!Number.isFinite(age) || age < 0 || age >= flare.durationMs) continue;
+                const rangeSq = distanceSq(sentry, flare);
+                const range = flare.attractionRadius ?? 450;
+                if (!Number.isFinite(rangeSq) || rangeSq > range * range || rangeSq > nearestSq) continue;
+                const flareIndex = overlaySegmentIndexForPoint(flare);
+                if (!tunnelSightlineClear(sentry, flare, sentryIndex, flareIndex, 14)) continue;
+                selected = flare; nearestSq = rangeSq;
+            }
+            return selected;
+        }
+
         function fireSentryBeam(sentry, ship) {
             const now = performance.now();
             alertNearbySentries(sentry, ship, now);
+            const decoy = selectSentryDecoy(sentry, now);
+            const aim = decoy || ship;
             sentryBeams.push({
                 sentryId: sentry.id,
                 from: getSentryBeamOrigin(sentry),
-                to: { x: ship.x, y: ship.y, z: ship.z },
+                to: { x: aim.x, y: aim.y, z: aim.z },
+                diverted: !!decoy,
                 life: 0,
                 maxLife: SENTRY_BEAM_MAX_LIFE,
                 damageApplied: false,
@@ -27187,6 +27305,7 @@
         function applySentryBeamImpact(beam, beamSentry, ship) {
             if (beam.damageApplied) return;
             beam.damageApplied = true;
+            if (beam.diverted) return;
             if (!beamSentry || !sentryCorridorVisibleToPlayer(beamSentry)) return;
             applySentryDamageToPlayer(beamSentry);
             spawnTargetParticles(
@@ -27226,6 +27345,26 @@
         const tunnelOilSlicks = [];
         const tunnelEmpShockwaves = [];
         const tunnelDecoyFlares = [];
+
+        function resetTunnelTransientEffects() {
+            // These belong to the current encounter, not the pilot's inventory or saved mission progress.
+            for (const effects of [lasers, rockets, rocketBlastClouds, rocketScorches, vfxParticles,
+                sentryBeams, sentryMuzzleFlashes, tunnelOilSlicks, tunnelEmpShockwaves, tunnelDecoyFlares,
+                tunnelBoss.bullets, tunnelBoss.mines, tunnelBoss.escorts]) effects.length = 0;
+            tunnelBoss.stunnedUntil = 0;
+            tunnelBoss.lastFireAt = 0;
+            tunnelBoss.lastMineAt = 0;
+            tunnelBoss.lastPlayerHitAt = -Infinity;
+            tunnelSectorAlarm.active = false;
+            tunnelSectorAlarm.startedAt = 0;
+            tunnelSectorAlarm.until = 0;
+            tunnelSectorAlarm.reinforcementsSpawned = 0;
+            rocketConcussion.startedAt = 0;
+            rocketConcussion.until = 0;
+            rocketConcussion.duration = 0;
+            rocketConcussion.intensity = 0;
+            stopTunnelKlaxonAudio();
+        }
 
         const tunnelMission = {
             active: true,
@@ -27290,6 +27429,7 @@
             lastFireAt: 0,
             lastMineAt: 0,
             stunnedUntil: 0,
+            lastPlayerHitAt: -Infinity,
             alive: true,
             defeatedAt: 0,
             bullets: [],
@@ -27464,7 +27604,12 @@
             }
         }
 
+        function getTunnelEquipmentStats() {
+            return AstralSpaceSim.consumableStats(campaignState?.phase === 'a' ? campaignPlayerProgress : {});
+        }
+
         function deployTunnelOilSlick() {
+            const equipment = getTunnelEquipmentStats();
             const origin = {
                 x: posX - shipForward.x * 35,
                 y: posY - shipForward.y * 35,
@@ -27475,9 +27620,11 @@
                 y: origin.y,
                 z: origin.z,
                 radius: 14,
-                maxRadius: 75,
+                maxRadius: equipment.slickRadius,
                 bornAt: performance.now(),
-                durationMs: 16000
+                durationMs: equipment.slickDurationMs,
+                damage: equipment.slickDamage,
+                slipMs: equipment.slickSlipMs
             });
             playProceduralSlickAudio();
             spawnTargetParticles(origin, shipRight, shipDown, '#bb33ff', 35, 4.0, 35);
@@ -27485,6 +27632,7 @@
         }
 
         function detonateTunnelEmpShockwave() {
+            const equipment = getTunnelEquipmentStats();
             const now = performance.now();
             const origin = { x: posX, y: posY, z: posZ };
             tunnelEmpShockwaves.push({
@@ -27492,7 +27640,7 @@
                 y: origin.y,
                 z: origin.z,
                 radius: 15,
-                maxRadius: 380,
+                maxRadius: equipment.empRadius,
                 bornAt: now,
                 durationMs: 700
             });
@@ -27504,8 +27652,8 @@
             for (const sentry of tunnelSentries) {
                 if (!sentryIsActive(sentry)) continue;
                 const d = Math.hypot(sentry.x - origin.x, sentry.y - origin.y, sentry.z - origin.z);
-                if (d <= 380) {
-                    sentry.empStunnedUntil = now + 5000;
+                if (d <= equipment.empRadius) {
+                    sentry.empStunnedUntil = now + equipment.empStunMs;
                     sentry.engaged = false;
                     sentry.spinAngle = (Math.random() - 0.5) * 6;
                     spawnTargetParticles(sentry, sentry.right, sentry.down, '#00ffff', 25, 4.5, 30);
@@ -27515,17 +27663,18 @@
 
             if (tunnelBoss.active && tunnelBoss.hp > 0) {
                 const bd = Math.hypot(tunnelBoss.x - origin.x, tunnelBoss.y - origin.y, tunnelBoss.z - origin.z);
-                if (bd <= 450) {
-                    tunnelBoss.stunnedUntil = now + 2500;
-                    tunnelBoss.shields = Math.max(0, tunnelBoss.shields - 200);
+                if (bd <= equipment.empBossRadius) {
+                    tunnelBoss.stunnedUntil = now + equipment.empBossStunMs;
+                    tunnelBoss.shields = Math.max(0, tunnelBoss.shields - equipment.empShieldDamage);
                     spawnTargetParticles(tunnelBoss, shipRight, shipDown, '#00ffff', 45, 6.0, 45);
                 }
             }
 
-            keyboardStatus.innerText = `⚡ EMP SHOCKWAVE DETONATED! (${stunnedCount} SENTRIES STUNNED) · SYSTEMS OFFLINE 5s`;
+            keyboardStatus.innerText = `⚡ EMP SHOCKWAVE DETONATED! (${stunnedCount} SENTRIES STUNNED) · SYSTEMS OFFLINE ${(equipment.empStunMs / 1000).toFixed(1)}s`;
         }
 
         function deployTunnelDecoyFlare() {
+            const equipment = getTunnelEquipmentStats();
             const origin = {
                 x: posX - shipForward.x * 25,
                 y: posY - shipForward.y * 25,
@@ -27539,7 +27688,8 @@
                 vy: -shipForward.y * 4 + (Math.random() - 0.5) * 2,
                 vz: -shipForward.z * 4 + (Math.random() - 0.5) * 2,
                 bornAt: performance.now(),
-                durationMs: 4500
+                durationMs: equipment.decoyDurationMs,
+                attractionRadius: equipment.decoyRange
             });
             playSfx('wall_bump', { intensity: 1.2, worldPos: origin });
             spawnTargetParticles(origin, shipRight, shipDown, '#ffffaa', 25, 3.5, 25);
@@ -27624,6 +27774,11 @@
                 };
             }
             return null;
+        }
+
+        function tunnelCipherAvailable(key) {
+            return !!key && !key.collected && !tunnelSentries.some(sentry =>
+                sentry.captainKey === key.type && sentryIsActive(sentry));
         }
 
         function ensureTunnelMissionSquadrons(force = false) {
@@ -27812,7 +27967,7 @@
                     if (!sentryIsActive(sentry) || (sentry.slippingUntil && sentry.slippingUntil > now)) continue;
                     const d = Math.hypot(sentry.x - slick.x, sentry.y - slick.y, sentry.z - slick.z);
                     if (d <= curRad) {
-                        sentry.slippingUntil = now + 3200;
+                        sentry.slippingUntil = now + (slick.slipMs ?? 3200);
                         const dx = (sentry.x - slick.x) || (Math.random() - 0.5);
                         const dy = (sentry.y - slick.y) || (Math.random() - 0.5);
                         const dz = (sentry.z - slick.z) || (Math.random() - 0.5);
@@ -27820,10 +27975,11 @@
                         sentry.slipVx = (dx / mag) * 16;
                         sentry.slipVy = (dy / mag) * 16;
                         sentry.slipVz = (dz / mag) * 16;
-                        sentry.health = Math.max(0, sentry.health - 45);
+                        const slickDamage = slick.damage ?? 45;
+                        sentry.health = Math.max(0, sentry.health - slickDamage);
                         playSfx('wall_bump', { intensity: 1.5, worldPos: sentry });
                         spawnTargetParticles(sentry, sentry.right, sentry.down, '#bb33ff', 24, 3.8, 25);
-                        keyboardStatus.innerText = '★ PURSUING SENTRY HIT OIL SLICK! SPUN OUT INTO WALL (-45 HP) ★';
+                        keyboardStatus.innerText = `★ PURSUING SENTRY HIT OIL SLICK! SPUN OUT INTO WALL (-${slickDamage} HP) ★`;
                         if (sentry.health <= 0) destroySentry(sentry);
                     }
                 }
@@ -27850,7 +28006,7 @@
 
             // 6. Tri-Key Pickups
             for (const key of tunnelMission.keyItems) {
-                if (key.collected) continue;
+                if (!tunnelCipherAvailable(key)) continue;
                 const d = Math.hypot(posX - key.x, posY - key.y, posZ - key.z);
                 if (d < 50) {
                     key.collected = true;
@@ -27935,9 +28091,7 @@
                     bb.z += bb.vz * frameScale;
                     bb.life += 1;
                     if (Math.hypot(posX - bb.x, posY - bb.y, posZ - bb.z) < 32) {
-                        shieldCurrent = Math.max(0, shieldCurrent - 18);
-                        shieldHitFlashUntil = now + 280;
-                        if (shieldCurrent <= 0) hullCurrent = Math.max(0, hullCurrent - 15);
+                        applyTunnelBossHit(18, 15);
                         tunnelBoss.bullets.splice(i, 1);
                         continue;
                     }
@@ -27950,8 +28104,7 @@
                     if (Math.hypot(posX - bm.x, posY - bm.y, posZ - bm.z) < 42) {
                         spawnTargetParticles(bm, shipRight, shipDown, '#ff0033', 35, 5.0, 35);
                         playSfx('target_explosion', { intensity: 1.5, worldPos: bm });
-                        shieldCurrent = Math.max(0, shieldCurrent - 30);
-                        shieldHitFlashUntil = now + 350;
+                        applyTunnelBossHit(30, 24);
                         tunnelBoss.mines.splice(i, 1);
                         continue;
                     }
@@ -27976,7 +28129,7 @@
         function checkLaserArcadeHits(laserPoint) {
             // Check Tri-Keys
             for (const key of tunnelMission.keyItems) {
-                if (key.collected) continue;
+                if (!tunnelCipherAvailable(key)) continue;
                 if (Math.hypot(laserPoint.x - key.x, laserPoint.y - key.y, laserPoint.z - key.z) < 42) {
                     key.collected = true;
                     tunnelMission.keys[key.type] = true;
@@ -28002,8 +28155,28 @@
             return false;
         }
 
+        function applyTunnelBossHit(shieldDamage, hullDamage) {
+            // Incoming boss damage follows the same shield-first policy as sentry fire.
+            const now = performance.now();
+            if (gameOverState.active || now < playerSpawnInvulnUntil) return false;
+            if (!Number.isFinite(shieldDamage) || shieldDamage <= 0 || !Number.isFinite(hullDamage) || hullDamage <= 0) return false;
+            const scale = campaignState?.phase === 'a' ? AstralCampaign.difficulty(campaignState.chapter).damage : 1;
+            tunnelBoss.lastPlayerHitAt = now;
+            shieldHitFlashUntil = now + 350;
+            if (!shieldsBreached && shieldCurrent > 0) {
+                shieldCurrent = Math.max(0, shieldCurrent - Math.round(shieldDamage * scale));
+                if (shieldCurrent <= 0) { shieldsBreached = true; shieldFlashUntil = now + 1600; }
+                return true;
+            }
+            hullCurrent = Math.max(0, hullCurrent - Math.round(hullDamage * scale));
+            hullFlashUntil = now + 900;
+            if (hullCurrent <= 0) triggerGameOver();
+            return true;
+        }
+
         function applyBossDamage(dmg, type = 'laser') {
             if (!tunnelBoss.active || !tunnelBoss.alive) return;
+            if (type === 'laser') dmg *= campaignShipTuning.damage;
             const now = performance.now();
             if (tunnelBoss.shields > 0) {
                 tunnelBoss.shields = Math.max(0, tunnelBoss.shields - dmg);
@@ -28106,7 +28279,7 @@
 
             // 4. Render Tri-Key Data Cores (Floating rotating glowing crystals, with corridor occlusion)
             for (const key of tunnelMission.keyItems) {
-                if (key.collected) continue;
+                if (!tunnelCipherAvailable(key)) continue;
                 const cam = worldToCamera(key);
                 if (!cam || cam.z <= 8 || cam.z > 850) continue;
 
@@ -28688,7 +28861,7 @@
                 if (beamSentry && sentryIsActive(beamSentry)) {
                     beam.from = getSentryBeamOrigin(beamSentry);
                 }
-                beam.to = liveShip;
+                if (!beam.diverted) beam.to = liveShip;
                 beam.life += frameScale;
                 const travelT = beam.life / beam.maxLife;
                 if (!beam.damageApplied && travelT >= 1) {
@@ -34378,8 +34551,10 @@
             const boosting = isKeyActive('shift', THRUST_KEY_HOLD_GRACE_MS) || gamepad.boost || (autoBoostActive && autoBoostTurbo);
             const recentlyScrapedWall = performance.now() - wallHit.last < TUNNEL_WALL_SPEED_DRAG_MS;
             const wallDrag = recentlyScrapedWall ? (boosting ? 0.65 : 0.78) : 1;
-            let currentSpeed = (boosting ? FLIGHT_BOOST_SPEED : FLIGHT_CRUISE_SPEED) * wallDrag;
-            const strafeSpeed = (boosting ? FLIGHT_BOOST_STRAFE_SPEED : FLIGHT_STRAFE_SPEED) * wallDrag;
+            const campaignTunnelFlight = campaignState?.phase === 'a' && !mapView && !builderMode;
+            const shipSpeedScale = campaignTunnelFlight ? campaignShipTuning.speed : 1;
+            let currentSpeed = (boosting ? FLIGHT_BOOST_SPEED : FLIGHT_CRUISE_SPEED) * wallDrag * shipSpeedScale;
+            const strafeSpeed = (boosting ? FLIGHT_BOOST_STRAFE_SPEED : FLIGHT_STRAFE_SPEED) * wallDrag * shipSpeedScale;
             const rawKeyPitch = (isKeyActive('arrowup') ? 1 : 0) - (isKeyActive('arrowdown') ? 1 : 0);
             const keyPitch = mobileInputMode ? -rawKeyPitch : rawKeyPitch;
             const keyYaw = (isKeyActive('arrowright') ? 1 : 0) - (isKeyActive('arrowleft') ? 1 : 0);
@@ -34530,9 +34705,13 @@
                 shipVelocity.z = 0;
                 shipDriftActive = false;
             } else {
-                shipVelocity.x = targetVelX;
-                shipVelocity.y = targetVelY;
-                shipVelocity.z = targetVelZ;
+                const targetVelocity = { x: targetVelX, y: targetVelY, z: targetVelZ };
+                const velocity = campaignTunnelFlight
+                    ? AstralSpaceSim.approachVelocity(shipVelocity, targetVelocity, 0.3 * campaignShipTuning.acceleration, frameScale)
+                    : targetVelocity;
+                shipVelocity.x = velocity.x;
+                shipVelocity.y = velocity.y;
+                shipVelocity.z = velocity.z;
                 shipDriftActive = false;
             }
 
@@ -34634,228 +34813,233 @@
          * errors on-screen, and schedules the next frame at the very bottom.
          */
         function renderEngineLoop() {
-            if (AstralShell.isPaused() || campaignLoading || campaignState?.complete) {
-                renderEngineLoop.lastSpatialAt = performance.now();
-                requestAnimationFrame(renderEngineLoop);
-                return;
-            }
-            if (campaignState?.phase === 'c') {
-                const now = performance.now();
-                const delta = Math.min(0.05, Math.max(0, (now - (renderEngineLoop.lastSpatialAt || now)) / 1000));
-                renderEngineLoop.lastSpatialAt = now;
-                AstralSpaceView.tick(delta);
-                requestAnimationFrame(renderEngineLoop);
-                return;
-            }
+            const diagnosticFrame = AstralShell.diagnostics?.frame(AstralShell.isPaused() || campaignLoading || campaignState?.complete ? null
+                : AstralShell.isPreview() ? 'opening' : campaignState?.phase === 'c' ? 'space'
+                : galagaPhase.active ? 'galaga' : gulletPhase.active ? 'gullet' : defenderPhase.active ? 'defender' : 'tunnel');
             try {
-                const spatialNow = performance.now();
-                if (!renderEngineLoop.lastSpatialAt) renderEngineLoop.lastSpatialAt = spatialNow;
-                const spatialDt = Math.min(0.05, (spatialNow - renderEngineLoop.lastSpatialAt) / 1000);
-                renderEngineLoop.lastSpatialAt = spatialNow;
-                const frameScale = spatialDt > 0 ? spatialDt * 60 : 1;
-                updateSpatialListener(spatialDt);
-                renderFrameCounter += 1;
-                updateFlightPhysics(frameScale);
-                updateCheatsheet();
-                updatePortalTransit();
-                tickSentries(frameScale);
-                tickTunnelArcadeSystems(frameScale);
-                tickCampaignCheckpoints();
-
-                updateWebGLCanvasVisibility();
-                const webglTunnelActive =
-                    tunnelVisualMode === 'textured' &&
-                    TUNNEL_TEXTURE_MODE === 'webgl' && tunnelWebGL.ready && !mapView && !builderMode;
-                if (webglTunnelActive) {
-                    ctx.clearRect(0, 0, canvas.width, canvas.height);
-                } else {
-                    ctx.fillStyle = '#050510';
-                    ctx.fillRect(0, 0, canvas.width, canvas.height);
+                if (AstralShell.isPaused() || campaignLoading || campaignState?.complete) {
+                    renderEngineLoop.lastSpatialAt = performance.now();
+                    requestAnimationFrame(renderEngineLoop);
+                    return;
                 }
-
-                const centerX = canvas.width / 2;
-                const centerY = canvas.height / 2;
-                let fov = 300 * getPortalTransitFovStretch(); // Focal layer projection boundary
-                if (boostingForward && lastForwardAmount > 0.01) {
-                    fov *= BOOST_FOV_STRETCH + Math.min(0.02, lastForwardAmount * 0.015);
+                if (campaignState?.phase === 'c' || (AstralShell.isPreview() && AstralSpaceView.isActive())) {
+                    const now = performance.now();
+                    const delta = Math.min(0.05, Math.max(0, (now - (renderEngineLoop.lastSpatialAt || now)) / 1000));
+                    renderEngineLoop.lastSpatialAt = now;
+                    AstralSpaceView.tick(delta);
+                    requestAnimationFrame(renderEngineLoop);
+                    return;
                 }
-
-                const coverageSegments = tunnelWallsReady()
-                    ? collectVisibleTunnelSegments(TUNNEL_COVERAGE_MAX_SEGMENTS, { coverageMode: true })
-                    : null;
-                const streakSegments = tunnelWallsReady()
-                    ? collectVisibleTunnelSegments(TUNNEL_TEXTURE_MAX_SEGMENTS)
-                    : null;
-                const texturedSegmentIndices = coverageSegments
-                    ? new Set(coverageSegments.map(entry => entry.index))
-                    : null;
-                const forwardPathOverlaySet = new Set(collectForwardPathSegmentIndices(TUNNEL_FORWARD_LOOKAHEAD));
-                renderTunnelWorld(centerX, centerY, fov, coverageSegments, streakSegments);
-                renderBuilderWorld(centerX, centerY, fov);
-                renderMiniMapHud();
-                renderSegmentRibs(centerX, centerY, fov, texturedSegmentIndices, forwardPathOverlaySet);
-                renderBranchMouths(centerX, centerY, fov, texturedSegmentIndices, forwardPathOverlaySet);
-                ctx.globalCompositeOperation = 'source-over';
-                ctx.globalAlpha = 1;
-                ctx.setTransform(1, 0, 0, 1, 0, 0);
-                renderTunnelStarStreaksOverlay(centerX, centerY, fov, streakSegments, texturedSegmentIndices, forwardPathOverlaySet);
-                renderMovementStreaks(centerX, centerY, fov);
-                renderRocketScorches(centerX, centerY, fov, texturedSegmentIndices, forwardPathOverlaySet);
-                renderRocketCaches(centerX, centerY, fov, texturedSegmentIndices, forwardPathOverlaySet);
-                renderCampaignCheckpoints(centerX, centerY, fov, texturedSegmentIndices, forwardPathOverlaySet);
-
-                // Render dual plasma bolts as actual streaks. A single fillRect at
-                // the bolt's latest position becomes a barely visible dot whenever
-                // a rendered frame spans several simulation frames.
-                for (let i = lasers.length - 1; i >= 0; i--) {
-                    let l = lasers[i];
-                    const laserSteps = Math.max(1, Math.ceil(frameScale));
-                    const laserStepScale = frameScale / laserSteps;
-                    let laserHit = false;
-                    for (let step = 0; step < laserSteps; step++) {
-                        const prevPoint = { x: l.x, y: l.y, z: l.z };
-                        l.x += l.vx * laserStepScale;
-                        l.y += l.vy * laserStepScale;
-                        l.z += l.vz * laserStepScale;
-                        laserHit = checkLaserTargetHits(l, prevPoint) || checkLaserSentryHits(l, prevPoint) || checkLaserGalagaHits(l) || checkLaserDefenderHits(l) || checkLaserArcadeHits(l);
-                        if (laserHit) break;
-                    }
-                    l.life += frameScale;
-                    if (laserHit) {
-                        lasers.splice(i, 1);
-                        continue;
-                    }
-                    const laserProjection = projectPoint(l, centerX, centerY, fov);
-
-                    // Delete old lasers that go too far
-                    if (l.life > 60 || !laserProjection) {
-                        lasers.splice(i, 1);
-                        continue;
-                    }
-
-                    const tailProjection = projectPoint({
-                        x: l.x - l.vx * 2.4,
-                        y: l.y - l.vy * 2.4,
-                        z: l.z - l.vz * 2.4
-                    }, centerX, centerY, fov);
-                    const lSize = Math.max(2.5, (1 - laserProjection.z / 900) * 7);
-                    ctx.save();
-                    ctx.lineCap = 'round';
-                    ctx.shadowColor = '#ff00ff';
-                    ctx.shadowBlur = 12;
-                    if (tailProjection) {
-                        ctx.globalAlpha = 0.72;
-                        ctx.strokeStyle = '#ff00ff';
-                        ctx.lineWidth = Math.max(6, lSize * 1.7);
-                        ctx.beginPath();
-                        ctx.moveTo(tailProjection.x, tailProjection.y);
-                        ctx.lineTo(laserProjection.x, laserProjection.y);
-                        ctx.stroke();
-                        ctx.globalAlpha = 1;
-                        ctx.strokeStyle = '#fff0ff';
-                        ctx.lineWidth = Math.max(2.5, lSize * 0.62);
-                        ctx.stroke();
-                    }
-                    ctx.fillStyle = '#ffffff';
-                    ctx.beginPath();
-                    ctx.arc(laserProjection.x, laserProjection.y, lSize * 0.55, 0, Math.PI * 2);
-                    ctx.fill();
-                    ctx.restore();
-                }
-
-                updateAndRenderRockets(centerX, centerY, fov, frameScale);
-                const inBonusPhase = defenderPhase.active || galagaPhase.active || gulletPhase.active;
-                if (!inBonusPhase) {
-                    renderTunnelTargets(centerX, centerY, fov, texturedSegmentIndices, forwardPathOverlaySet);
-                    renderTunnelSentries(centerX, centerY, fov, texturedSegmentIndices, forwardPathOverlaySet);
-                }
-                renderGalagaPhase(centerX, centerY, fov);
-                renderGulletPhase(centerX, centerY, fov);
-                renderDefenderPhase(centerX, centerY, fov);
-                if (!inBonusPhase) {
-                    renderTunnelArcadeSystems(centerX, centerY, fov, texturedSegmentIndices, forwardPathOverlaySet);
-                }
-                renderLaserAimCrosshair(centerX, centerY, fov);
-                updateAndRenderParticles(centerX, centerY, fov, frameScale);
-                renderRocketBlastClouds(centerX, centerY, fov);
-                if (!inBonusPhase) {
-                    renderPortalGatewaysFlight(centerX, centerY, fov, texturedSegmentIndices, forwardPathOverlaySet);
-                }
-                renderPortalTransitVfx(centerX, centerY);
-                if (!inBonusPhase) {
-                    renderSentryBeams(centerX, centerY, fov, texturedSegmentIndices, forwardPathOverlaySet);
-                    renderSentryMuzzleFlashes(centerX, centerY, fov, texturedSegmentIndices, forwardPathOverlaySet);
-                }
-
-                // Text telemetry is human-readable at 10 Hz; rebuilding it at the
-                // display refresh rate only creates DOM/layout and garbage pressure.
-                if (!(renderFrameCounter % 6)) {
-                    positionStatus.innerText =
-                        `${Math.round(posX)}, ${Math.round(posY)}, ${Math.round(posZ)} ` +
-                        `| yaw ${Math.round(yaw * 57.3)} pitch ${Math.round(pitch * 57.3)} roll ${Math.round(roll * 57.3)}`;
-                    gamepadStatus.innerText = currentGamepadInput.connected ? currentGamepadInput.name : 'none';
-                    const viewLabel =
-                        isKeyActive('1') ? 'snap front' :
-                        isKeyActive('2') ? 'snap left' :
-                        isKeyActive('3') ? 'snap right' :
-                        isKeyActive('4') ? 'snap rear' :
-                        isKeyActive('5') ? 'snap up' :
-                        isKeyActive('6') ? 'snap down' :
-                        isKeyActive('c') ? 'turret freelook' :
-                        'nose locked';
-                    const autoBoostText = autoBoostActive ? ` ${autoBoostLabel().toUpperCase()}` : '';
-                    const spawnShieldText = (typeof playerSpawnInvulnUntil === 'number' && performance.now() < playerSpawnInvulnUntil) ? ' [🛡️ SPAWN SHIELD]' : '';
-                    viewModeStatus.innerText =
-                        `${viewLabel} | ${tunnelVisualMode === 'wireframe' ? 'TRON' : 'TEXTURED'} | builder ${builderMode ? 'ON' : 'off'} ` +
-                        `map ${mapView ? 'ON' : 'off'} bend ${builder.bendDeg}/${builder.bendRollDeg} segs ${builder.segments.length} portals ${builder.portals.length} sentries ${tunnelSentries.length}` +
-                        `${autoBoostText}${spawnShieldText}${wallHit.active ? ' WALL' : ''}${shieldCurrent <= 0 ? ' SHIELD DEPLETED' : ''}${hullCurrent <= 25 ? ' HULL CRITICAL' : ''}${getPortalProximityHint()}`;
-                }
-
-                updateShieldHud();
-                updateHullHud();
-                updateScoreHud();
-                updatePlayerHud();
-                updateRocketHud();
-                renderMapOverlay();
-                renderEngineLoop.consecutiveErrors = 0;
-            } catch (err) {
-                console.error('Astral Drift engine error:', err);
-                renderEngineLoop.consecutiveErrors = (renderEngineLoop.consecutiveErrors || 0) + 1;
-                clearKeyboardState(true);
-                renderEngineLoop.lastSpatialAt = performance.now();
                 try {
+                    const spatialNow = performance.now();
+                    if (!renderEngineLoop.lastSpatialAt) renderEngineLoop.lastSpatialAt = spatialNow;
+                    const spatialDt = Math.min(0.05, (spatialNow - renderEngineLoop.lastSpatialAt) / 1000);
+                    renderEngineLoop.lastSpatialAt = spatialNow;
+                    const frameScale = spatialDt > 0 ? spatialDt * 60 : 1;
+                    updateSpatialListener(spatialDt);
+                    renderFrameCounter += 1;
+                    updateFlightPhysics(frameScale);
+                    updateCheatsheet();
+                    updatePortalTransit();
+                    tickSentries(frameScale);
+                    tickTunnelArcadeSystems(frameScale);
+                    tickCampaignCheckpoints();
+
+                    updateWebGLCanvasVisibility();
+                    const webglTunnelActive =
+                        tunnelVisualMode === 'textured' &&
+                        TUNNEL_TEXTURE_MODE === 'webgl' && tunnelWebGL.ready && !mapView && !builderMode;
+                    if (webglTunnelActive) {
+                        ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    } else {
+                        ctx.fillStyle = '#050510';
+                        ctx.fillRect(0, 0, canvas.width, canvas.height);
+                    }
+
+                    const centerX = canvas.width / 2;
+                    const centerY = canvas.height / 2;
+                    let fov = 300 * getPortalTransitFovStretch(); // Focal layer projection boundary
+                    if (boostingForward && lastForwardAmount > 0.01) {
+                        fov *= BOOST_FOV_STRETCH + Math.min(0.02, lastForwardAmount * 0.015);
+                    }
+
+                    const coverageSegments = tunnelWallsReady()
+                        ? collectVisibleTunnelSegments(TUNNEL_COVERAGE_MAX_SEGMENTS, { coverageMode: true })
+                        : null;
+                    const streakSegments = tunnelWallsReady()
+                        ? collectVisibleTunnelSegments(TUNNEL_TEXTURE_MAX_SEGMENTS)
+                        : null;
+                    const texturedSegmentIndices = coverageSegments
+                        ? new Set(coverageSegments.map(entry => entry.index))
+                        : null;
+                    const forwardPathOverlaySet = new Set(collectForwardPathSegmentIndices(TUNNEL_FORWARD_LOOKAHEAD));
+                    renderTunnelWorld(centerX, centerY, fov, coverageSegments, streakSegments);
+                    renderBuilderWorld(centerX, centerY, fov);
+                    renderMiniMapHud();
+                    renderSegmentRibs(centerX, centerY, fov, texturedSegmentIndices, forwardPathOverlaySet);
+                    renderBranchMouths(centerX, centerY, fov, texturedSegmentIndices, forwardPathOverlaySet);
                     ctx.globalCompositeOperation = 'source-over';
                     ctx.globalAlpha = 1;
                     ctx.setTransform(1, 0, 0, 1, 0, 0);
-                    ctx.fillStyle = '#050510';
-                    ctx.fillRect(0, 0, canvas.width, canvas.height);
-                    ctx.fillStyle = '#ff6688';
-                    ctx.font = '16px monospace';
-                    ctx.fillText(`Engine error: ${err.message}`, 20, 42);
-                    ctx.fillStyle = '#8ca3a0';
-                    ctx.font = '13px monospace';
-                    ctx.fillText(
-                        renderEngineLoop.consecutiveErrors <= 3
-                            ? 'Recovering renderer…'
-                            : 'Renderer stopped after repeated errors. Hard refresh, then report this message.',
-                        20,
-                        72
-                    );
-                } catch (drawErr) {
-                    console.error('Astral Drift recovery drawing failed:', drawErr);
-                }
-                keyboardStatus.innerText =
-                    `engine error ${renderEngineLoop.consecutiveErrors}/3: ${err.message}`;
-                // A pointer-lock or WebGL transition can throw for one frame.
-                // Recover transient failures, but stop after repeated deterministic
-                // errors instead of spinning an exception loop forever.
-                if (renderEngineLoop.consecutiveErrors <= 3) {
-                    requestAnimationFrame(renderEngineLoop);
-                }
-                return;
-            }
+                    renderTunnelStarStreaksOverlay(centerX, centerY, fov, streakSegments, texturedSegmentIndices, forwardPathOverlaySet);
+                    renderMovementStreaks(centerX, centerY, fov);
+                    renderRocketScorches(centerX, centerY, fov, texturedSegmentIndices, forwardPathOverlaySet);
+                    renderRocketCaches(centerX, centerY, fov, texturedSegmentIndices, forwardPathOverlaySet);
+                    renderCampaignCheckpoints(centerX, centerY, fov, texturedSegmentIndices, forwardPathOverlaySet);
 
-            requestAnimationFrame(renderEngineLoop);
+                    // Render dual plasma bolts as actual streaks. A single fillRect at
+                    // the bolt's latest position becomes a barely visible dot whenever
+                    // a rendered frame spans several simulation frames.
+                    for (let i = lasers.length - 1; i >= 0; i--) {
+                        let l = lasers[i];
+                        const laserSteps = Math.max(1, Math.ceil(frameScale));
+                        const laserStepScale = frameScale / laserSteps;
+                        let laserHit = false;
+                        for (let step = 0; step < laserSteps; step++) {
+                            const prevPoint = { x: l.x, y: l.y, z: l.z };
+                            l.x += l.vx * laserStepScale;
+                            l.y += l.vy * laserStepScale;
+                            l.z += l.vz * laserStepScale;
+                            laserHit = checkLaserTargetHits(l, prevPoint) || checkLaserSentryHits(l, prevPoint) || checkLaserGalagaHits(l) || checkLaserDefenderHits(l) || checkLaserArcadeHits(l);
+                            if (laserHit) break;
+                        }
+                        l.life += frameScale;
+                        if (laserHit) {
+                            lasers.splice(i, 1);
+                            continue;
+                        }
+                        const laserProjection = projectPoint(l, centerX, centerY, fov);
+
+                        // Delete old lasers that go too far
+                        if (l.life > 60 || !laserProjection) {
+                            lasers.splice(i, 1);
+                            continue;
+                        }
+
+                        const tailProjection = projectPoint({
+                            x: l.x - l.vx * 2.4,
+                            y: l.y - l.vy * 2.4,
+                            z: l.z - l.vz * 2.4
+                        }, centerX, centerY, fov);
+                        const lSize = Math.max(2.5, (1 - laserProjection.z / 900) * 7);
+                        ctx.save();
+                        ctx.lineCap = 'round';
+                        ctx.shadowColor = '#ff00ff';
+                        ctx.shadowBlur = 12;
+                        if (tailProjection) {
+                            ctx.globalAlpha = 0.72;
+                            ctx.strokeStyle = '#ff00ff';
+                            ctx.lineWidth = Math.max(6, lSize * 1.7);
+                            ctx.beginPath();
+                            ctx.moveTo(tailProjection.x, tailProjection.y);
+                            ctx.lineTo(laserProjection.x, laserProjection.y);
+                            ctx.stroke();
+                            ctx.globalAlpha = 1;
+                            ctx.strokeStyle = '#fff0ff';
+                            ctx.lineWidth = Math.max(2.5, lSize * 0.62);
+                            ctx.stroke();
+                        }
+                        ctx.fillStyle = '#ffffff';
+                        ctx.beginPath();
+                        ctx.arc(laserProjection.x, laserProjection.y, lSize * 0.55, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.restore();
+                    }
+
+                    updateAndRenderRockets(centerX, centerY, fov, frameScale);
+                    const inBonusPhase = defenderPhase.active || galagaPhase.active || gulletPhase.active;
+                    if (!inBonusPhase) {
+                        renderTunnelTargets(centerX, centerY, fov, texturedSegmentIndices, forwardPathOverlaySet);
+                        renderTunnelSentries(centerX, centerY, fov, texturedSegmentIndices, forwardPathOverlaySet);
+                    }
+                    renderGalagaPhase(centerX, centerY, fov);
+                    renderGulletPhase(centerX, centerY, fov);
+                    renderDefenderPhase(centerX, centerY, fov);
+                    if (!inBonusPhase) {
+                        renderTunnelArcadeSystems(centerX, centerY, fov, texturedSegmentIndices, forwardPathOverlaySet);
+                    }
+                    renderLaserAimCrosshair(centerX, centerY, fov);
+                    updateAndRenderParticles(centerX, centerY, fov, frameScale);
+                    renderRocketBlastClouds(centerX, centerY, fov);
+                    if (!inBonusPhase) {
+                        renderPortalGatewaysFlight(centerX, centerY, fov, texturedSegmentIndices, forwardPathOverlaySet);
+                    }
+                    renderPortalTransitVfx(centerX, centerY);
+                    if (!inBonusPhase) {
+                        renderSentryBeams(centerX, centerY, fov, texturedSegmentIndices, forwardPathOverlaySet);
+                        renderSentryMuzzleFlashes(centerX, centerY, fov, texturedSegmentIndices, forwardPathOverlaySet);
+                    }
+
+                    // Text telemetry is human-readable at 10 Hz; rebuilding it at the
+                    // display refresh rate only creates DOM/layout and garbage pressure.
+                    if (!(renderFrameCounter % 6)) {
+                        positionStatus.innerText =
+                            `${Math.round(posX)}, ${Math.round(posY)}, ${Math.round(posZ)} ` +
+                            `| yaw ${Math.round(yaw * 57.3)} pitch ${Math.round(pitch * 57.3)} roll ${Math.round(roll * 57.3)}`;
+                        gamepadStatus.innerText = currentGamepadInput.connected ? currentGamepadInput.name : 'none';
+                        const viewLabel =
+                            isKeyActive('1') ? 'snap front' :
+                            isKeyActive('2') ? 'snap left' :
+                            isKeyActive('3') ? 'snap right' :
+                            isKeyActive('4') ? 'snap rear' :
+                            isKeyActive('5') ? 'snap up' :
+                            isKeyActive('6') ? 'snap down' :
+                            isKeyActive('c') ? 'turret freelook' :
+                            'nose locked';
+                        const autoBoostText = autoBoostActive ? ` ${autoBoostLabel().toUpperCase()}` : '';
+                        const spawnShieldText = (typeof playerSpawnInvulnUntil === 'number' && performance.now() < playerSpawnInvulnUntil) ? ' [🛡️ SPAWN SHIELD]' : '';
+                        viewModeStatus.innerText =
+                            `${viewLabel} | ${tunnelVisualMode === 'wireframe' ? 'TRON' : 'TEXTURED'} | builder ${builderMode ? 'ON' : 'off'} ` +
+                            `map ${mapView ? 'ON' : 'off'} bend ${builder.bendDeg}/${builder.bendRollDeg} segs ${builder.segments.length} portals ${builder.portals.length} sentries ${tunnelSentries.length}` +
+                            `${autoBoostText}${spawnShieldText}${wallHit.active ? ' WALL' : ''}${shieldCurrent <= 0 ? ' SHIELD DEPLETED' : ''}${hullCurrent <= 25 ? ' HULL CRITICAL' : ''}${getPortalProximityHint()}`;
+                    }
+
+                    updateShieldHud();
+                    updateHullHud();
+                    updateScoreHud();
+                    updatePlayerHud();
+                    updateRocketHud();
+                    renderMapOverlay();
+                    renderEngineLoop.consecutiveErrors = 0;
+                } catch (err) {
+                    console.error('Astral Drift engine error:', err);
+                    renderEngineLoop.consecutiveErrors = (renderEngineLoop.consecutiveErrors || 0) + 1;
+                    clearKeyboardState(true);
+                    renderEngineLoop.lastSpatialAt = performance.now();
+                    try {
+                        ctx.globalCompositeOperation = 'source-over';
+                        ctx.globalAlpha = 1;
+                        ctx.setTransform(1, 0, 0, 1, 0, 0);
+                        ctx.fillStyle = '#050510';
+                        ctx.fillRect(0, 0, canvas.width, canvas.height);
+                        ctx.fillStyle = '#ff6688';
+                        ctx.font = '16px monospace';
+                        ctx.fillText(`Engine error: ${err.message}`, 20, 42);
+                        ctx.fillStyle = '#8ca3a0';
+                        ctx.font = '13px monospace';
+                        ctx.fillText(
+                            renderEngineLoop.consecutiveErrors <= 3
+                                ? 'Recovering renderer…'
+                                : 'Renderer stopped after repeated errors. Hard refresh, then report this message.',
+                            20,
+                            72
+                        );
+                    } catch (drawErr) {
+                        console.error('Astral Drift recovery drawing failed:', drawErr);
+                    }
+                    keyboardStatus.innerText =
+                        `engine error ${renderEngineLoop.consecutiveErrors}/3: ${err.message}`;
+                    // A pointer-lock or WebGL transition can throw for one frame.
+                    // Recover transient failures, but stop after repeated deterministic
+                    // errors instead of spinning an exception loop forever.
+                    if (renderEngineLoop.consecutiveErrors <= 3) {
+                        requestAnimationFrame(renderEngineLoop);
+                    }
+                    return;
+                }
+
+                requestAnimationFrame(renderEngineLoop);
+            } finally { AstralShell.diagnostics?.finishFrame(diagnosticFrame); }
         }
 
         let campaignConfig = null;
@@ -34869,14 +35053,51 @@
         const campaignVisitedCheckpoints = new Set();
         let campaignPlayerProgress = AstralSpaceSim.progression();
 
+        function applyStationCargo(items) {
+            for (const [key, definition] of Object.entries(LOOT_ITEM_DEFS)) {
+                if (!Number.isSafeInteger(items?.[key]) || items[key] < 0 || items[key] > definition.maxStack) throw new Error('Invalid station cargo');
+            }
+            for (const key of Object.keys(LOOT_ITEM_DEFS)) shipInventory.items[key] = items[key];
+        }
+
+        function syncCampaignShipStats() {
+            campaignShipTuning = AstralSpaceSim.tunnelStats(campaignPlayerProgress);
+            SHIELD_MAX = campaignShipTuning.shields;
+            HULL_MAX = campaignShipTuning.hull;
+            shieldCurrent = Math.min(shieldCurrent, SHIELD_MAX);
+            hullCurrent = Math.min(hullCurrent, HULL_MAX);
+        }
+
+        function captureCampaignExploration() {
+            const host = gulletPhase.active ? gulletPhase.host : null;
+            const segments = host?.segments || builder.segments;
+            const intervals = host?.exploration?.intervals || miniMapHud.exploredIntervals;
+            const result = [];
+            for (let index = 0; index < Math.min(2000, segments.length); index++) {
+                const interval = intervals.get(miniMapSegmentExplorationKey(segments[index]));
+                if (interval) result.push({ segmentIndex: index, min: interval.min, max: interval.max });
+            }
+            return result;
+        }
+
+        function restoreCampaignExploration(entries) {
+            miniMapHud.exploredIntervals = new Map(entries.map(entry => [miniMapSegmentKey(entry.segmentIndex), { min: entry.min, max: entry.max }]));
+            miniMapHud.explorationStorageId = 'campaign';
+            miniMapHud.lastExploreSegmentIndex = null;
+            miniMapHud.lastExploreT = null;
+            miniMapHud.lastExplorePoint = null;
+            miniMapHud.explorationDirty = false;
+        }
+
         function captureCampaignSave(identity) {
-            if (!campaignState || campaignState.complete || campaignLoading) throw new Error('No active stage to save');
+            if (!campaignState || campaignLoading) throw new Error('No active stage to save');
             return {
                 format: 'astral-drift-save', version: 1,
                 id: identity?.id || 'unsaved', name: identity?.name || `${currentPlayerName} campaign`, savedAt: Date.now(),
-                stage: { chapter: campaignState.chapter, phase: campaignState.phase },
+                stage: { chapter: campaignState.chapter, phase: campaignState.phase, ...(campaignState.complete ? { complete: true } : {}) },
                 map: campaignConfig.tunnels[campaignState.chapter - 1].path,
                 space: campaignState.phase === 'c' ? AstralSpaceView.snapshot() : null,
+                exploration: captureCampaignExploration(),
                 player: { name: currentPlayerName, score: targetScore, lives: livesRemaining, ...campaignPlayerProgress },
                 inventory: serializeShipInventory(), checkpoint: { ...campaignCheckpoint, visited: [...campaignVisitedCheckpoints] },
                 progress: { keys: { ...tunnelMission.keys }, bossHp: Math.max(0, tunnelBoss.hp),
@@ -34935,10 +35156,14 @@
                 // Fetch/decode and check map-relative references before replacing the live stage.
                 const map = await preparedCampaignMap(saved.stage.chapter);
                 if (saved.checkpoint.segmentIndex >= map.segments.length) throw new Error('Checkpoint is outside the saved map');
+                if (saved.exploration.some(entry => entry.segmentIndex >= map.segments.length)) throw new Error('Exploration is outside the saved map');
                 await enterCampaignStage(AstralCampaign.stage(saved.stage.chapter, 'a'));
+                restoreCampaignExploration(saved.exploration);
                 currentPlayerName = saved.player.name;
                 targetScore = saved.player.score; livesRemaining = saved.player.lives;
                 campaignPlayerProgress = AstralSpaceSim.progression(saved.player);
+                syncCampaignShipStats();
+                resetPlayerCombatState();
                 shipInventory.rocketLoaded = sanitizeInventoryCount(saved.inventory.rocketLoaded, ROCKET_MAGAZINE_SIZE);
                 for (const [key, definition] of Object.entries(LOOT_ITEM_DEFS)) {
                     shipInventory.items[key] = sanitizeInventoryCount(saved.inventory.items[key] ?? 0, definition.maxStack);
@@ -34977,6 +35202,7 @@
         }
 
         async function prepareMapTextures(map) {
+            const preparationTimer = AstralShell.diagnostics?.start('Map texture preparation');
             const entries = new Map();
             for (const segment of map.segments) {
                 const entry = getWallTextureEntry(segment.wallTextureId || map.defaultWallTextureId);
@@ -34991,6 +35217,7 @@
                     const path = paths.shift();
                     try {
                     if (!preparedWallImages.has(path)) {
+                        const imageTimer = AstralShell.diagnostics?.start('Texture image load');
                         const image = await new Promise((resolve, reject) => {
                             const image = new Image();
                             const timer = setTimeout(() => {
@@ -35001,7 +35228,10 @@
                             image.onerror = () => { clearTimeout(timer); reject(new Error(`Texture unavailable: ${path}`)); };
                             image.src = path;
                         });
+                        AstralShell.diagnostics?.finish(imageTimer);
+                        const decodeTimer = AstralShell.diagnostics?.start('Texture decode');
                         if (typeof image.decode === 'function') await image.decode();
+                        AstralShell.diagnostics?.finish(decodeTimer);
                         preparedWallImages.set(path, image);
                     }
                     completed++;
@@ -35012,27 +35242,30 @@
                 }
             }
             await Promise.all(Array.from({ length: Math.min(3, paths.length) }, worker));
+            AstralShell.diagnostics?.finish(preparationTimer);
             if (failed) throw failed;
         }
 
         async function preparedCampaignMap(chapter) {
+            const readTimer = AstralShell.diagnostics?.start('Campaign map read');
             const entry = campaignConfig.tunnels[chapter - 1];
             let map;
             if (chapter === 1 && preparedFirstMap) map = structuredClone(preparedFirstMap);
             else {
-                const response = await fetch(entry.path);
+                const response = await fetch(entry.path, { cache: 'no-cache' });
                 if (!response.ok) throw new Error(`${entry.name}: HTTP ${response.status}`);
                 map = await response.json();
             }
             if (!map?.segments?.length || map.segments.length > MAP_IMPORT_MAX_SEGMENTS) {
                 throw new Error(`${entry.name}: invalid map segment count`);
             }
+            AstralShell.diagnostics?.finish(readTimer);
             await prepareMapTextures(map);
             if (chapter === 1 && !preparedFirstMap) preparedFirstMap = structuredClone(map);
             return map;
         }
 
-        function showCampaignNotice(title, message, actionLabel = '', action = null) {
+        function showCampaignNotice(title, message, actionLabel = '', action = null, withMenu = false) {
             if (!campaignNotice) {
                 campaignNotice = document.createElement('section');
                 campaignNotice.id = 'campaign-notice';
@@ -35069,10 +35302,17 @@
                 campaignNotice.append(button);
                 button.focus();
             }
+            if (withMenu) {
+                const menu = document.createElement('button');
+                menu.type = 'button'; menu.textContent = 'Main Menu';
+                menu.style.cssText = 'padding:14px 28px;margin-top:12px;font:inherit;cursor:pointer';
+                menu.addEventListener('click', () => { campaignNotice.style.display = 'none'; AstralShell.menu(); });
+                campaignNotice.append(menu);
+            }
         }
 
         async function loadCampaignConfig() {
-            const response = await fetch('data/campaign.json');
+            const response = await fetch('data/campaign.json', { cache: 'no-cache' });
             if (!response.ok) throw new Error(`Campaign configuration HTTP ${response.status}`);
             const plain = await AstralCryptoFiles.openCampaign(await response.text(), AstralCampaignTrust);
             return AstralCampaign.validateConfig(JSON.parse(plain));
@@ -35083,12 +35323,13 @@
             if (destination.complete) {
                 AstralSpaceView.stop();
                 campaignState = destination;
+                updatePlayerHud();
                 showCampaignNotice('ASTRAL DRIFT — CAMPAIGN COMPLETE',
                     `${currentPlayerName}, all thirty sectors are cleared. Final score: ${targetScore}.`,
                     'New campaign', () => {
                         campaignNotice.style.display = 'none';
                         showPilotStart(true);
-                    });
+                    }, true);
                 return;
             }
             if (info.kind === 'tunnel') {
@@ -35115,6 +35356,7 @@
             campaignVisitedCheckpoints.clear();
             if (campaignNotice) campaignNotice.style.display = 'none';
             clearKeyboardState(true);
+            syncCampaignShipStats();
             resetPlayerCombatState();
             if (info.kind === 'bonus') {
                 AstralSpaceView.stop();
@@ -35123,6 +35365,8 @@
                 else startDefenderPhase(info.difficulty);
             } else if (info.kind === 'space') {
                 AstralSpaceView.start(destination.chapter, campaignPlayerProgress, {
+                    getCargo: () => serializeShipInventory().items,
+                    setCargo: applyStationCargo,
                     onProgress: progress => { campaignPlayerProgress = progress; },
                     onCheckpoint: () => { if (!campaignLoading) void AstralSaveUI.autosave(); },
                     onExit: () => { void advanceCampaign(); }
@@ -35175,7 +35419,7 @@
                     'Retry transition', () => { void advanceCampaign(); });
             } finally {
                 campaignLoading = false;
-                if (advanced && AstralShell.hasSession() && !campaignState.complete) void AstralSaveUI.autosave();
+                if (advanced && AstralShell.hasSession()) void AstralSaveUI.autosave();
             }
         }
 
@@ -35186,6 +35430,7 @@
         }
 
         function stopOpeningPreview() {
+            AstralSpaceView.stop();
             if (gulletPhase.active) endGulletPhase(false);
             if (galagaPhase.active) endGalagaPhase(false);
             if (defenderPhase.active) endDefenderPhase(false);
@@ -35196,6 +35441,7 @@
 
         function previewOpeningShot(shot) {
             try {
+                AstralSpaceView.stop();
                 if (gulletPhase.active) endGulletPhase(true);
                 if (galagaPhase.active) endGalagaPhase(true);
                 if (defenderPhase.active) endDefenderPhase(true);
@@ -35203,6 +35449,7 @@
                 if (shot === 1) startGalagaPhase(1);
                 else if (shot === 2) startGulletPhase(1);
                 else if (shot === 3) startDefenderPhase(1);
+                else if (shot === 4) AstralSpaceView.preview();
                 else placeShipAtTunnelStart();
             } catch (error) {
                 console.error('Opening scene failed:', error);
@@ -35216,17 +35463,21 @@
             AstralShell.setReady(false);
             try {
                 AstralShell.status('Preparing campaign and texture library…');
-                if (RUNNING_FROM_FILE) throw new Error('Open the game with start_astral.bat to load maps and textures');
+                const dataTimer = AstralShell.diagnostics?.start('Campaign and texture library');
+                if (RUNNING_FROM_FILE) throw new Error('Open the game with start-astral.bat to load maps and textures');
                 const results = await Promise.all([
                     loadCampaignConfig(), loadTextureManifest(), bootstrapMapStorageFromDataFolder()
                 ]);
                 campaignConfig = results[0];
+                AstralShell.diagnostics?.finish(dataTimer);
                 if (results[2].loaded) updateBuildStamp(`maps: ${results[2].path || 'data/'}`);
                 await preparedCampaignMap(1);
+                const buildTimer = AstralShell.diagnostics?.start('Renderer and first map build');
                 AstralShell.status('Building flight renderer…');
                 if (!tunnelWebGL.ready) initTunnelWallSystem();
                 await bootstrapGulletMazeIfMissing();
                 await enterCampaignStage(AstralCampaign.stage());
+                AstralShell.diagnostics?.finish(buildTimer);
                 loadPlayerProfile();
                 updatePlayerHud();
                 initModularHelp();
@@ -35239,6 +35490,7 @@
                     saveAs: () => AstralSaveUI.saveAs(),
                     load: () => AstralSaveUI.load(),
                     pause: () => {
+                        if (campaignState?.complete && campaignNotice) campaignNotice.style.display = 'none';
                         clearKeyboardState(true);
                         autoBoostActive = autoBoostTurbo = false;
                         updateEngineHum(0, false, 0);
@@ -35246,13 +35498,17 @@
                         stopTunnelKlaxonAudio();
                         AstralSpaceView.clearInput();
                     },
-                    resume: () => { clearKeyboardState(true); AstralSpaceView.clearInput(); canvas.focus(); },
+                    resume: () => {
+                        clearKeyboardState(true); AstralSpaceView.clearInput(); canvas.focus();
+                        if (campaignState?.complete && campaignNotice) campaignNotice.style.display = 'flex';
+                    },
                     preview: previewOpeningShot,
                     stopPreview: stopOpeningPreview
                 });
                 AstralSaveUI.attach({ capture: captureCampaignSave, restore: restoreCampaignSave,
                     status: message => { keyboardStatus.innerText = message; } });
                 AstralShell.setReady();
+                AstralShell.diagnostics?.ready();
                 if (!engineLoopStarted) { engineLoopStarted = true; renderEngineLoop(); }
             } catch (error) {
                 console.error('Astral Drift preparation failed:', error);

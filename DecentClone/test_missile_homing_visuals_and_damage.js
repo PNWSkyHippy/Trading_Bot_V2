@@ -122,11 +122,5 @@ function runTestSuite(filePath) {
 }
 
 runTestSuite('DecentClone/index.html');
-runTestSuite('index.html');
-
-// Check byte-for-byte identical match between DecentClone and root
-const f1 = fs.readFileSync('DecentClone/index.html');
-const f2 = fs.readFileSync('index.html');
-assert.strictEqual(f1.length, f2.length, `File lengths must match (${f1.length} vs ${f2.length})`);
-assert.strictEqual(f1.compare(f2), 0, 'DecentClone/index.html and root index.html must be identical byte-for-byte');
-console.log('\nALL 6 TEST SUITES PASSED — Byte-for-byte synchronization verified!');
+require('./test_game_entry').verifyGameEntry();
+console.log('\nALL MISSILE TESTS PASSED — Canonical launch routing verified!');

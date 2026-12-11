@@ -26,9 +26,17 @@ async function run() {
         addEventListener() {}, requestAnimationFrame(callback) { frames.push(callback); } });
     assert.strictEqual(constructions, 0, 'audio must wait for user action');
     const click = node('shell-music').handlers.click;
+    node('shell-volume').value = '25'; node('shell-volume').handlers.input();
+    assert.strictEqual(constructions, 0, 'volume input cannot enable audio without a music gesture');
+    node('shell-volume').value = '50'; node('shell-volume').handlers.input();
     await Promise.all([click(), click()]);
     assert.strictEqual(constructions, 1);
     assert.strictEqual(node('shell-music').textContent, 'Music: on', 'concurrent clicks do not reverse pending enable');
+    assert.strictEqual(context.master.gain.value, 0.11, 'default volume preserves original loudness');
+    for (const [value, expected] of [['0', 0], ['25', 0.055], ['100', 0.22], ['200', 0.22], ['-20', 0], ['invalid', 0.11]]) {
+        node('shell-volume').value = value; node('shell-volume').handlers.input();
+        assert.strictEqual(context.master.gain.value, expected);
+    }
     const signatures = new Set();
     for (let theme = 0; theme < 5; theme++) {
         const previous = notes.slice();
@@ -41,6 +49,8 @@ async function run() {
     }
     assert.strictEqual(signatures.size, 5, 'five arrangements produce distinct sequences');
     await click(); assert.strictEqual(context.master.gain.value, 0, 'mute immediately silences scheduled notes');
+    node('shell-volume').value = '100'; node('shell-volume').handlers.input();
+    assert.strictEqual(context.master.gain.value, 0, 'changing volume cannot unmute');
     const before = notes.length; frames.shift()(); assert.strictEqual(notes.length, before);
     await click(); context.currentTime += 600;
     frames.shift()(); assert(notes.length - before <= 2, 'long suspension cannot schedule a backlog');

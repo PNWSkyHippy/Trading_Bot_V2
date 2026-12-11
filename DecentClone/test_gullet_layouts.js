@@ -13,7 +13,8 @@ for (let tier = 1; tier <= 10; tier++) {
     const maze = generate(tier), height = maze.length, width = maze[0].length;
     assert.deepStrictEqual(maze, generate(tier), 'layout must reproduce after save/load');
     assert(width >= lastWidth && height >= lastHeight, 'later tiers cannot shrink');
-    assert(width <= 17 && height <= 13, 'layout complexity stays bounded');
+    assert(width <= 19 && height <= 15, 'layout complexity stays bounded');
+    assert(width * height > lastWidth * lastHeight, 'every tier has a larger footprint');
     lastWidth = width; lastHeight = height;
     fingerprints.add(maze.join('\n'));
     const walkable = new Set(), markers = { S: 0, '*': 0, o: 0 };

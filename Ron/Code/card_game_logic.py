@@ -856,6 +856,23 @@ class CardGame(ToolView):
     def add_buttons(self):
         """Add game-specific buttons with self.add_button(text, command)."""
 
+    # rules shown by the Help button, keyed by the game's title
+    HELP_RULES = {}
+
+    def help_key(self) -> str:
+        """Title of the game being played (variant games keep it in game_title)."""
+        return getattr(self, "game_title", self.title)
+
+    def help_text(self) -> str:
+        return self.HELP_RULES.get(self.help_key(), "No rules written for this game yet.")
+
+    def show_help(self):
+        """Open the rules for the current game, replacing any rules window already open."""
+        old = getattr(self, "_help_window", None)
+        if old is not None and old.winfo_exists():
+            old.destroy()
+        self._help_window = show_rules(self, self.help_key(), self.help_text())
+
     def deal_button_text(self) -> str:
         return "Deal"
 
@@ -1026,8 +1043,32 @@ class CardGame(ToolView):
         if DEBUG_MODE:
             self.add_button("Test Win Game", self.test_win_game,rownum=0, colnum=5)
         self.add_buttons()
+        # column 18 stretches, so Help always sits at the far right
+        self.add_button("Help", self.show_help, rownum=0, colnum=19)
 
         self.new_game()
+
+
+def show_rules(parent, title, text):
+    """Open a scrollable, read-only window showing a game's rules."""
+    window = tk.Toplevel(parent)
+    window.title(f"{title} - Rules")
+    window.geometry("560x600")
+    window.transient(parent.winfo_toplevel())
+    frame = ttk.Frame(window)
+    frame.pack(fill="both", expand=True)
+    rules = tk.Text(frame, wrap="word", padx=14, pady=10, font=("Segoe UI", 11),
+                    relief="flat")
+    scroll = ttk.Scrollbar(frame, command=rules.yview)
+    rules.config(yscrollcommand=scroll.set)
+    scroll.pack(side="right", fill="y")
+    rules.pack(side="left", fill="both", expand=True)
+    rules.tag_configure("heading", font=("Segoe UI", 15, "bold"))
+    rules.insert("1.0", title + "\n\n", "heading")
+    rules.insert("end", text.strip())
+    rules.config(state="disabled")
+    ttk.Button(window, text="Close", command=window.destroy).pack(pady=6)
+    return window
 
 
 def run_game(game_class, title=None, size=(900, 780), theme="Dark Obsidian"):

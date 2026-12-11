@@ -17,12 +17,11 @@ from pathlib import Path
 from tkinter import messagebox, ttk
 from typing import NamedTuple, Tuple
 
-from Code.TKBlackjack import CANVAS_HEIGHT
-
 from quick_tk import QuickApp, ToolView
-from TKBlackjack import launch_blackjack
+from TKBlackjack import CANVAS_HEIGHT, launch_blackjack
 from TKKlondike import Klondike
 from TKPyramid import Pyramid
+from TKSpider import Spider
 
 CONSOLE_TITLE = "TK Game Console"
 CONSOLE_SIZE = "900x780"
@@ -86,9 +85,10 @@ def start_game(game: ExternalGame):
 
 class GameMenu(ToolView):
     """Felt-table launcher for the available games."""
+    """Felt-table launcher for the available games."""
 
     title = "Games"
-    CARD_GAMES = ("Blackjack", "Klondike", "Pyramid")
+    CARD_GAMES = ("Blackjack", "Klondike", "Pyramid", "Spider")
     GAME_CHOICES = CARD_GAMES + tuple(game.name for game in EXTERNAL_GAMES)
     FELT = "#0d472a"
     RAIL = "#3b2411"
@@ -238,10 +238,10 @@ class GameMenu(ToolView):
 
         if game_name in self.CARD_GAMES:
             app.return_to_game_menu = lambda app=app: launch_game_menu(app)
-            if game_name in ("Klondike", "Pyramid"):
+            if game_name in ("Klondike", "Pyramid", "Spider"):
                 app.root.title(CONSOLE_TITLE)
                 app.root.geometry(CONSOLE_SIZE)
-                app.set_single_tool(Pyramid if game_name == "Pyramid" else Klondike)
+                app.set_single_tool(Pyramid if game_name == "Pyramid" else Spider if game_name == "Spider" else Klondike)
             else:
                 launch_blackjack(app)
         else:

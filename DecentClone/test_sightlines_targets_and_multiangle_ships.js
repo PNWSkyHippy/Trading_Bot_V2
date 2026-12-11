@@ -143,5 +143,5 @@ function runTests(filePath) {
 }
 
 runTests('DecentClone/index.html');
-runTests('index.html');
+require('./test_game_entry').verifyGameEntry();
 console.log('\nAll sightline, target destruction, and multi-angle 3D ship checks passed successfully!\n');

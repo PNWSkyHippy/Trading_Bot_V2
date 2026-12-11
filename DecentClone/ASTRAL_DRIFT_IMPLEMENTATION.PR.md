@@ -1,7 +1,7 @@
 # Astral Drift implementation PR
 
 Date: 2026-12-09
-Status: planning complete; diagnosis next. This is a local planning report, not a published GitHub PR.
+Status: original pre-code planning report; implementation and verification are underway. See `ASTRAL_DRIFT_ACCEPTANCE.md` for current requirement-by-requirement evidence and open gates. The checklist below retains the original acceptance scope. This is a local report, not a published GitHub PR.
 
 ## Intended result
 A cohesive, playable campaign with an immediate opening montage, asynchronous preparation, a main menu, persistent checkpoints, thirty tunnel maps, thirty rotating bonus rounds and thirty space stages. Repair existing visual and movement defects before expanding gameplay.

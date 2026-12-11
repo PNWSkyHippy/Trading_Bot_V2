@@ -4,7 +4,7 @@
 
 const fs = require('fs');
 
-for (const target of ['DecentClone/index.html', 'index.html']) {
+for (const target of ['DecentClone/index.html']) {
     console.log(`\n--- Testing ${target} ---`);
     const html = fs.readFileSync(target, 'utf8');
 
@@ -46,5 +46,6 @@ for (const target of ['DecentClone/index.html', 'index.html']) {
     assert(html.includes('if (!sentryCorridorVisibleToPlayer(sentry)) continue;'), 'checkLaserSentryHits respects sightlines');
     assert(html.includes('if (!beamSentry || !sentryCorridorVisibleToPlayer(beamSentry)) return;'), 'applySentryBeamImpact respects sightlines');
 }
+require('./test_game_entry').verifyGameEntry();
 
 console.log('\nAll combat rebalance, spawn grace, sightline, and 3D model checks passed successfully!');

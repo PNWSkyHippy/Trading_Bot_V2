@@ -163,18 +163,11 @@ def read_file(path):
     """
     return Path(path).read_text()
 
+from random import randint
+from timeit import repeat
+
 
 def run_sorting_algorithm(algorithm, array):
-    """Time a sorting function on an array and print the fastest run.
-
-    The function is looked up by name in ``__main__``, unless it is the
-    built-in ``sorted``. It is timed with ``timeit.repeat`` (3 repeats of
-    10 calls each).
-
-    Args:
-        algorithm (str): Name of the sorting function to time.
-        array (list): The data passed to the function on each call.
-    """
     # Set up the context and prepare the call to the specified
     # algorithm using the supplied array. Only import the
     # algorithm function if it's not the built-in `sorted()`.
@@ -190,7 +183,7 @@ def run_sorting_algorithm(algorithm, array):
     # Finally, display the name of the algorithm and the
     # minimum time it took to run
     print(f"Algorithm: {algorithm}. Minimum execution time: {min(times)}")
-    
+
 def describe(thing):
     """Print useful inspection information for a module, class, or function.
     Usaage

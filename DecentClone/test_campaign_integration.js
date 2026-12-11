@@ -17,6 +17,7 @@ function extract(name) {
 const loads = [], bonuses = [], notices = [];
 const spaces = [];
 let autosaves = 0;
+let completionHudUpdated = false;
 let failPath = null;
 let releaseFetch = null;
 let holdFetch = false;
@@ -27,7 +28,9 @@ const context = {
     AstralShell: { status: () => {}, hasSession: () => true }, structuredClone, preparedFirstMap: null,
     AstralSaveUI: { autosave: () => { assert.strictEqual(context.campaignLoading, false); autosaves++; } },
     campaignPlayerProgress: require('./space_sim').progression(),
+    AstralSpaceSim: require('./space_sim'), SHIELD_MAX: 100, HULL_MAX: 100, shieldCurrent: 100, hullCurrent: 100,
     AstralSpaceView: { stop() {}, start: chapter => spaces.push(chapter) },
+    updatePlayerHud: () => { completionHudUpdated = !!context.campaignState?.complete; },
     prepareMapTextures: async () => {},
     campaignConfig: campaign.validateConfig(config), campaignState: null, campaignLoading: false,
     campaignCheckpoint: null, campaignVisitedCheckpoints: new Set(),
@@ -56,7 +59,7 @@ const context = {
     startDefenderPhase: tier => bonuses.push(['defender', tier])
 };
 vm.createContext(context);
-for (const name of ['loadCampaignConfig', 'preparedCampaignMap', 'scaleCampaignCombat', 'enterCampaignStage', 'startCampaign', 'advanceCampaign', 'campaignBonusEnded']) {
+for (const name of ['applyStationCargo', 'syncCampaignShipStats', 'loadCampaignConfig', 'preparedCampaignMap', 'scaleCampaignCombat', 'enterCampaignStage', 'startCampaign', 'advanceCampaign', 'campaignBonusEnded']) {
     vm.runInContext(extract(name), context);
 }
 async function main() {
@@ -103,10 +106,11 @@ async function main() {
     assert.deepStrictEqual(loads, Array.from({ length: 30 }, (_, i) => i + 1));
     assert.strictEqual(bonuses.length, 30);
     assert.deepStrictEqual(spaces, Array.from({ length: 30 }, (_, i) => i + 1));
-    assert.strictEqual(autosaves, 89, 'Every non-final stage handoff autosaves after the loading guard clears');
+    assert.strictEqual(autosaves, 90, 'Every stage handoff including completion autosaves after the loading guard clears');
     assert.deepStrictEqual(bonuses.slice(-3), [['galaga', 10], ['gullet', 10], ['defender', 10]]);
     assert.strictEqual(context.campaignState.chapter, 30);
     assert.strictEqual(context.campaignState.complete, true);
+    assert(completionHudUpdated, 'final HUD refresh displays completed state');
     assert.strictEqual(context.tunnelSentries[0].maxHealth, Math.round(40 * campaign.difficulty(30).health));
     assert.strictEqual(context.tunnelSentries[1].maxHealth, Math.round(160 * campaign.difficulty(30).health));
     assert.strictEqual(notices.at(-1)[0], 'ASTRAL DRIFT — CAMPAIGN COMPLETE');

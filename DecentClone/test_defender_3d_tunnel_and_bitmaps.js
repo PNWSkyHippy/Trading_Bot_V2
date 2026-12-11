@@ -30,10 +30,9 @@ for (const relPath of expectedAssets) {
 }
 console.log('PASS: All 9 Defender deep space, planet, and entity texture assets verified on disk');
 
-// 2. Test both index files
+// 2. Test the canonical game; root entry forwarding is verified separately.
 const filesToTest = [
-    path.join(__dirname, 'index.html'),
-    path.join(__dirname, '..', 'index.html')
+    path.join(__dirname, 'index.html')
 ];
 
 for (const filePath of filesToTest) {
@@ -72,11 +71,8 @@ for (const filePath of filesToTest) {
     console.log(`PASS: Pipeline calls renderDefenderDeepSpaceBackdrop & renderDefender3DTunnel in ${fileName}`);
 }
 
-// 3. Verify byte-for-byte sync
-const b1 = fs.readFileSync(filesToTest[0]);
-const b2 = fs.readFileSync(filesToTest[1]);
-assert(b1.equals(b2), 'DecentClone/index.html and root index.html must match byte-for-byte');
-console.log(`\nPASS: DecentClone/index.html and index.html match byte-for-byte (${b1.length} bytes)`);
+// 3. Verify the root launches the canonical game and its current dependencies.
+require('./test_game_entry').verifyGameEntry();
 
 // 4. Test 3D Tunnel Rib Projection Math
 const DEFENDER = { ORIGIN: { x: 0, y: -45000, z: 0 }, WIDTH: 7000, HALF_W: 3500, HEIGHT_TOP: -1800, HEIGHT_FLOOR: 420 };

@@ -5,6 +5,7 @@
     const keys = new Set();
     let state = null, renderer = null, root = null, canvas = null, overlay = null, stationPanel = null;
     let callbacks = null, message = '', messageUntil = 0, lastCheckpoint = null;
+    let previewMode = false;
     const flightKeys = new Set(['w', 's', 'a', 'd', 'q', 'z', 'arrowleft', 'arrowright', 'arrowup', 'arrowdown', ' ', 'shift', 'x', 'e']);
     function announce(text) { message = text; messageUntil = (state?.time || 0) + 7; }
     function element(tag, text, parent) {
@@ -12,6 +13,7 @@
         parent?.append(node); return node;
     }
     function changed() {
+        if (previewMode) return;
         callbacks?.onProgress?.(structuredClone(state.progress));
         lastCheckpoint = Sim.snapshot(state);
         callbacks?.onCheckpoint?.();
@@ -38,13 +40,38 @@
         button(`Repair hull & recharge shields — ${Sim.repairCost(state)} credits`, () => perform(() => Sim.repair(state)), garage);
         for (const [type, label] of Object.entries(Sim.UPGRADE_NAMES)) {
             const level = state.progress.upgrades[type];
-            button(`${label} ${level}/10 — ${Sim.upgradePrice(state, type)} credits`, () => perform(() => Sim.upgrade(state, type)), garage, level >= 10);
+            const locked = level >= Sim.upgradeLimit(state, type);
+            button(`${label} ${level}/10 — ${Sim.upgradePrice(state, type)} credits${locked && level < 10 ? ` · requires pilot level ${level + 1}` : ''}`,
+                () => perform(() => Sim.upgrade(state, type)), garage, locked || state.progress.credits < Sim.upgradePrice(state, type));
         }
+        const equipment = Sim.consumableStats(state.progress);
+        element('p', `Tunnel equipment: rockets ×${equipment.rocketDamage.toFixed(2)} damage; EMP ${equipment.empRadius} m / ${(equipment.empStunMs / 1000).toFixed(1)} s stun / ${equipment.empShieldDamage} boss shield damage; slick ${equipment.slickDamage} damage / ${(equipment.slickDurationMs / 1000).toFixed(0)} s; decoy ${equipment.decoyRange} m / ${(equipment.decoyDurationMs / 1000).toFixed(1)} s.`, garage);
         element('h3', 'Ship showroom', garage);
         for (const [id, ship] of Object.entries(Sim.SHIPS)) {
             const owned = state.progress.owned.includes(id), current = state.progress.ship === id;
             button(`${ship.name} — ${current ? 'CURRENT' : owned ? 'Launch owned ship' : `${ship.price} credits`}`,
                 () => perform(() => Sim.buyShip(state, id)), garage, current);
+        }
+        if (callbacks.getCargo && callbacks.setCargo) {
+            element('h3', 'Supply market — sell loot & restock', garage);
+            const cargo = callbacks.getCargo();
+            for (const [type, definition] of Object.entries(Sim.SUPPLIES)) {
+                const prices = Sim.supplyPrices(state, type), count = cargo[type] || 0;
+                element('p', `${definition.name} · aboard ${count}/${prices.capacity} · pilot level ${prices.level}`, garage);
+                const trade = (quantity, direction) => perform(() => {
+                    const quote = Sim.quoteCargoTrade(state, callbacks.getCargo(), type, quantity, direction);
+                    callbacks.setCargo(quote.items);
+                    state.progress.credits = quote.credits;
+                    announce(`${direction === 'buy' ? 'Bought' : 'Sold'} ${quantity} ${definition.name} — ${quote.total} credits`);
+                });
+                const locked = state.progress.level < prices.level;
+                button(`Buy 1 ${definition.name} — ${prices.buy} credits`, () => trade(1, 'buy'), garage,
+                    locked || count >= prices.capacity || state.progress.credits < prices.buy);
+                button(`Buy 5 ${definition.name} — ${prices.buy * 5} credits`, () => trade(5, 'buy'), garage,
+                    locked || count + 5 > prices.capacity || state.progress.credits < prices.buy * 5);
+                button(`Sell 1 ${definition.name} — ${prices.sell} credits`, () => trade(1, 'sell'), garage, count < 1);
+                button(`Sell all ${count} ${definition.name} — ${prices.sell * count} credits`, () => trade(count, 'sell'), garage, count < 1);
+            }
         }
         const board = element('section', '', tabs); element('h3', 'Space Runner Guild — quest board', board);
         for (const quest of state.spec.quests) {
@@ -126,6 +153,16 @@
     }
     function tick(delta) {
         if (!state || host.AstralShell.isPaused()) return;
+        if (previewMode) {
+            state.time += Math.max(0, Math.min(0.05, Number(delta) || 0));
+            const angle = state.time * 0.18;
+            state.position = { x: Math.sin(angle) * 720, y: 160 + Math.sin(angle * 0.7) * 60, z: -Math.cos(angle) * 720 };
+            state.yaw = Math.atan2(-state.position.x, -state.position.z);
+            state.pitch = Math.atan2(-state.position.y, Math.hypot(state.position.x, state.position.z));
+            try { renderer.draw(state, Math.max(1, host.innerWidth), Math.max(1, host.innerHeight)); }
+            catch (error) { host.AstralShell.status(error.message); host.AstralShell.menu(); }
+            return;
+        }
         const axis = (positive, negative) => Number(keys.has(positive)) - Number(keys.has(negative));
         Sim.tick(state, { thrust: axis('w', 's'), strafe: axis('d', 'a'), lift: axis('q', 'z'),
             yaw: axis('arrowright', 'arrowleft'), pitch: axis('arrowup', 'arrowdown'), boost: keys.has('shift'), brake: keys.has('x'), fire: keys.has(' ') }, delta);
@@ -141,9 +178,10 @@
     }
     function stop() {
         keys.clear(); closeStation();
-        if (document.pointerLockElement === canvas) document.exitPointerLock();
+        if (canvas && document.pointerLockElement === canvas) document.exitPointerLock();
         renderer?.dispose(); renderer = null; root?.remove(); root = canvas = overlay = null; state = null;
         document.body.classList.remove('astral-space-visible');
+        previewMode = false;
     }
     function start(chapter, progress, adapter, checkpoint = null) {
         stop(); callbacks = adapter;
@@ -154,6 +192,8 @@
         catch (error) { nextRoot.remove(); throw error; }
         root = nextRoot; canvas = nextCanvas; overlay = element('canvas', '', root); overlay.id = 'space-overlay';
         state = next; lastCheckpoint = checkpoint; document.body.classList.add('astral-space-visible');
+        previewMode = !!adapter.preview;
+        if (previewMode) { overlay.hidden = true; tick(0); return; }
         const controls = element('div', '', root); controls.id = 'space-controls';
         const dockButton = element('button', 'Dock / Undock (E)', controls); dockButton.onclick = dock;
         const mouse = element('button', 'Mouse flight', controls);
@@ -183,7 +223,7 @@
         state.yaw += event.movementX * 0.002;
         state.pitch = Math.max(-1.5, Math.min(1.5, state.pitch - event.movementY * 0.002));
     });
-    host.AstralSpaceView = Object.freeze({ start, stop, tick, clearInput: () => keys.clear(),
-        snapshot: () => state ? Sim.snapshot(state) : lastCheckpoint,
-        progression: () => state ? structuredClone(state.progress) : null, isActive: () => !!state });
+    host.AstralSpaceView = Object.freeze({ start, stop, tick, preview: () => start(1, Sim.progression(), { preview: true }), clearInput: () => keys.clear(),
+        snapshot: () => previewMode ? null : state ? Sim.snapshot(state) : lastCheckpoint,
+        progression: () => state && !previewMode ? structuredClone(state.progress) : null, isActive: () => !!state });
 })(window);

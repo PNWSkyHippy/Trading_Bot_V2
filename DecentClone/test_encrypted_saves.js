@@ -30,6 +30,11 @@ async function run() {
     assert(!diskWrites[0].includes('777123'));
     const portable = saves.decode(await cryptoFiles.session('a sufficiently long test passphrase').decrypt(diskWrites[0]));
     assert.strictEqual(portable.player.score, 777123);
+    const completed = { ...snapshot, stage: { chapter: 30, phase: 'c', complete: true } };
+    const finalSave = await store.save(completed, { auto: true });
+    const finalReload = await store.read(finalSave.snapshot.id);
+    assert.strictEqual(finalReload.stage.complete, true, 'authenticated store preserves completion after reload');
+    assert.strictEqual(saves.decode(await session.decrypt(diskWrites.at(-1))).stage.complete, true, 'linked portable file preserves final completion');
     const changed = JSON.parse(serialized); changed.metadata.name = 'Forged name';
     data.set('astralDrift.campaign.encrypted.v1.' + slot.id, JSON.stringify(changed));
     await assert.rejects(store.read(slot.id), /altered/);

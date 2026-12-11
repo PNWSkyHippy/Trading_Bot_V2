@@ -1,315 +1,465 @@
 """
-TKSpider.py - Spider solitaire on card_game_logic.
+TKSpider.py - Spider solitaire and its variants on card_game_logic.
 
-This file is the template for the other games. A game is only its rules:
-the numbered sections below are all you rewrite for Spider, FreeCell or
-Pyramid. Drawing, dragging, double-click, right-click deal, undo, scoring
+A game is only its rules: drawing, dragging, double-click, undo, scoring
 display and the win fireworks all come from card_game_logic.CardGame.
-Games:
-Spider             	ToDo
-Spider 1 Suit       ToDo
-Spider 2 Suits      ToDo
-Relaxed             ToDo
-Spiderette          ToDo
-Will o'the Wisp     ToDo
-Simple Simon        ToDo
-Mrs. Mop            ToDo
+Variants (pick one from the drop-down):
+    Spider, Spider 1 Suit, Spider 2 Suits, Beetle, 3 Blind Mice, Chinese,
+    Spiderette, Will o'the Wisp, Simple Simon, Mrs. Mop
+Relaxed mode allows dealing onto empty columns; Dragon mode deals 5 cards
+(not 4) into columns 5-10.
 """
 from tkinter import StringVar, ttk
 
-from musicpy import C, play
+from card_game_logic import CARD_WIDTH, RANKS, Card, CardDeck, CardGame, run_game
 
-from arcade import load_sound, play_sound
-from card_game_logic import CARD_HEIGHT, CARD_WIDTH, Card, CardDeck, RANKS, CardGame, run_game
-
-SPACING = 10
-CANVAS_SIZE = (900, 780)
-CANVAS_HEIGHT = 780
+CANVAS_SIZE = (1000, 780)
 
 SUITS_LIST = [
     ("Spades",),
     ("Spades", "Hearts"),
-    ("Spades", "Hearts", "Clubs"),
-    ("Spades", "Hearts", "Clubs", "Diamonds")
-
+    ("Spades", "Hearts", "Diamonds"),
+    ("Spades", "Hearts", "Clubs", "Diamonds"),
 ]
 
 GAME_RULES = (
     "spider",
     "spider_1st",
     "spider_2st",
+    "beetle",
+    "3blindmice",
+    "chinese",
     "spiderette",
     "willo_wisp",
     "smp_simon",
     "mrs_mop",
 )
-STD_RULES = (
-    "spider", "spider_1st", "spider_2st", "spiderette", "willo_wisp", "smp_simon", "mrs_mop"
-)
 
 GAME_VARIANTS = {
     "spider": {
-        "title": "Spider", "size": "900x780", "decks": 2, "rows": 10, "rules": 0, "dstacks": 8, "passes": 1, "suits": 4
-    }, 
+        "title": "Spider", "size": "1000x780", "decks": 2, "rows": 10, "rules": 0, "dstacks": 8, "suits": 4
+    },
     "spider_1st": {
-        "title": "Spider 1 Suit","size":  "900x780", "decks": 2, "rows": 10, "rules": 1, "dstacks": 8, "passes": 1, "suits": 1
-    }, 
+        "title": "Spider 1 Suit", "size": "1000x780", "decks": 2, "rows": 10, "rules": 1, "dstacks": 8, "suits": 1
+    },
     "spider_2st": {
-        "title": "Spider 2 Suits", "size":  "900x780", "decks": 2, "rows": 10, "rules": 2, "dstacks": 8, "passes": 1, "suits": 2
+        "title": "Spider 2 Suits", "size": "1000x780", "decks": 2, "rows": 10, "rules": 2, "dstacks": 8, "suits": 2
+    },
+    "beetle": {
+        "title": "Beetle", "size": "1000x780", "decks": 2, "rows": 10, "rules": 3, "dstacks": 8, "suits": 4
+    },
+    "3blindmice": {
+        "title": "3 Blind Mice", "size": "1000x780", "decks": 1, "rows": 10, "rules": 4, "dstacks": 4, "suits": 4
+    },
+    "chinese": {
+        "title": "Chinese", "size": "1200x780", "decks": 4, "rows": 12, "rules": 5, "dstacks": 12, "suits": 3
     },
     "spiderette": {
-        "title": "Spiderette", "size":  "900x780", "decks": 2, "rows": 7, "rules": 4, "dstacks": 8, "passes": 1, "suits": 4
+        "title": "Spiderette", "size": "1000x780", "decks": 1, "rows": 7, "rules": 6, "dstacks": 4, "suits": 4
     },
     "willo_wisp": {
-        "title": "Will o'the Wisp","size":  "900x880", "decks": 2, "rows": 9, "rules": 4, "dstacks": 8, "passes": 2, "suits": 4
+        "title": "Will o'the Wisp", "size": "1000x880", "decks": 1, "rows": 8, "rules": 7, "dstacks": 4, "suits": 4
     },
     "smp_simon": {
-        "title": "Simple Simon","size":  "900x780", "decks": 1, "rows": 7, "rules": 5, "dstacks": 8, "passes": 1, "suits": 4
+        "title": "Simple Simon", "size": "1000x780", "decks": 1, "rows": 10, "rules": 8, "dstacks": 4, "suits": 4
     },
     "mrs_mop": {
-        "title": "Mrs. Mop","size":  "900x770", "decks": 1, "rows": 7, "rules": 6, "dstacks": 8, "passes": 0, "suits": 4
-    }
+        "title": "Mrs. Mop", "size": "1300x770", "decks": 2, "rows": 13, "rules": 9, "dstacks": 8, "suits": 4
+    },
 }
+
+# (cards in columns 1-4, cards in columns 5+) for variants that differ from
+# Spider's 6 / 4 (5 in Dragon mode)
+FIRST_REST = {"3blindmice": (5, 5), "chinese": (6, 6),
+              "willo_wisp": (3, 3), "mrs_mop": (8, 8)}
+ALL_FACE_UP = ("beetle", "mrs_mop", "smp_simon")
+NO_STOCK = ("smp_simon", "mrs_mop")
+
+_GOAL = ("Build complete King-to-Ace runs of one suit inside the columns. A finished "
+         "run moves to a Completed pile by itself. Fill every Completed pile to win.")
+_BUILD = ("Any card goes on a card one rank higher, whatever the suit, but only a "
+          "run of the SAME suit can be moved as a unit.")
+_EMPTY_ANY = "Any card or same-suit run can go into an empty column."
+_ROW = ("\"Deal Row\" deals one face-up card onto every column. You can't deal "
+        "while a column is empty unless Relaxed mode is on.")
+_MODES = ("Relaxed button: allows dealing onto empty columns (applies right away). "
+          "Dragon button: deals 5 cards instead of 4 into columns 5-10 (starts a new game).")
+
+HELP_RULES = {
+    "Spider": f"""
+GOAL: {_GOAL}
+
+DEAL: 2 decks, 4 suits. 10 columns: 6 cards in columns 1-4, 4 in columns 5-10,
+only the top card face up. The other 50 cards are the Deck (5 deals).
+
+PLAY:
+- {_BUILD}
+- {_EMPTY_ANY}
+- {_ROW}
+- {_MODES}
+
+SCORE: +100 for each completed run.""",
+
+    "Spider 1 Suit": f"""
+The easiest Spider: all 104 cards are Spades.
+
+GOAL: {_GOAL}
+
+DEAL: 10 columns: 6 cards in columns 1-4, 4 in columns 5-10, top card face up.
+The rest is the Deck.
+
+PLAY:
+- Any card goes on a card one rank higher; runs move together.
+- {_EMPTY_ANY}
+- {_ROW}
+- {_MODES}""",
+
+    "Spider 2 Suits": f"""
+Spider with only Spades and Hearts (4 copies of each).
+
+GOAL: {_GOAL}
+
+DEAL: 10 columns: 6 cards in columns 1-4, 4 in columns 5-10, top card face up.
+The rest is the Deck.
+
+PLAY:
+- {_BUILD}
+- {_EMPTY_ANY}
+- {_ROW}
+- {_MODES}""",
+
+    "Beetle": f"""
+Spider with every card dealt FACE UP, so you can plan from the start.
+
+GOAL: {_GOAL}
+
+DEAL: 2 decks. 10 columns: 6 cards in columns 1-4, 4 in columns 5-10, all face up.
+The rest is the Deck.
+
+PLAY:
+- {_BUILD}
+- {_EMPTY_ANY}
+- {_ROW}
+- {_MODES}""",
+
+    "3 Blind Mice": """
+GOAL: Build complete King-to-Ace runs of one suit. Fill all 4 Completed piles to win.
+
+DEAL: 1 deck. 10 columns of 5 cards. In columns 1-4 only the top card is face
+up; columns 5-10 are all face up. The last 2 cards sit face up in
+the Deck; only the top one is playable.
+
+PLAY:
+- A card goes only on the next HIGHER card of the SAME suit.
+- ANY face-up card can be moved, taking every card on top of it along.
+- Only a King (with whatever is on it) can go into an empty column.
+- Drag the open Deck card to a column, or click "Deal Card" to play it to the
+  first column where it fits. Then the second Deck card opens.""",
+
+    "Chinese": f"""
+GOAL: {_GOAL}
+
+DEAL: 4 decks with 3 suits only (Spades, Hearts, Diamonds), 156 cards.
+12 columns of 6 cards, top card face up. The rest is the Deck.
+
+PLAY:
+- {_BUILD}
+- {_EMPTY_ANY}
+- {_ROW}
+- Relaxed button: allows dealing onto empty columns.""",
+
+    "Spiderette": f"""
+One-deck Spider in the Klondike shape.
+
+GOAL: {_GOAL}
+
+DEAL: 1 deck. 7 columns of 1 to 7 cards, only the top card face up.
+The other 24 cards are the Deck.
+
+PLAY:
+- {_BUILD}
+- {_EMPTY_ANY}
+- {_ROW}
+- Relaxed button: allows dealing onto empty columns.""",
+
+    "Will o'the Wisp": f"""
+GOAL: {_GOAL}
+
+DEAL: 1 deck. 8 columns of 3 cards (2 face down, 1 face up).
+The other 28 cards are the Deck.
+
+PLAY:
+- {_BUILD}
+- {_EMPTY_ANY}
+- {_ROW}
+- Relaxed button: allows dealing onto empty columns.""",
+
+    "Simple Simon": f"""
+GOAL: {_GOAL}
+
+DEAL: 1 deck, ALL cards face up: 10 columns of 8, 8, 8, 7, 6, 5, 4, 3, 2, 1.
+There is no Deck.
+
+PLAY:
+- {_BUILD}
+- {_EMPTY_ANY}""",
+
+    "Mrs. Mop": f"""
+GOAL: {_GOAL}
+
+DEAL: 2 decks, ALL cards face up: 13 columns of 8. There is no Deck.
+
+PLAY:
+- {_BUILD}
+- {_EMPTY_ANY}""",
+}
+
+
+class _SpiderDeck(CardDeck):
+    def new_deck(self, num_suits=4):
+        """Build literal copies without the shared suit-count multipliers."""
+        self.cards = [Card(rank, suit) for _ in range(self.copies)
+                      for suit in self.suits for rank in RANKS]
+
 
 class Spider(CardGame):
     title = "Spider"
     CARD_BACK = "CardBackRed"
-    AUTO_MOVE_ORDER = ("foundation",)
-    MAX_DECK_PASS = 3
+    AUTO_MOVE_ORDER = ("tableau",)      # double-click: first legal column
+    HELP_RULES = HELP_RULES
     game_title = "Spider"
-    geometry = "900x780"
-    tab_rows = 10     # Rows in the tableau
-    rules = 0
-    dstacks = 1 
+    geometry = "1000x780"
+    tab_rows = 10       # columns in the tableau
+    rules = 0           # index into GAME_RULES
+    dstacks = 8         # "Completed" piles, one per K..A run
     relaxed_mode = False
-    dstacks = 8
+    dragon_mode = False
 
-    MAX_DECK_PASS = 1
-    draw_count = 1
-        # layout() only ever add
-# inherited 
-#   draw_count          # How many cads to deal per playstack pile
-#   deck.copies         # How many decks of cards to use
+    def _variant(self):
+        return GAME_RULES[self.rules]
+
+    def _mice(self):
+        return self._variant() == "3blindmice"
+
     # --------------------------------------------------------------------------
-    # 1. LAYOUT: where every pile sits and how it is drawn
+    # 1. LAYOUT
     # --------------------------------------------------------------------------
     def layout(self):
-        _, y_offs = self.geometry.split("x")
-        y_offs = int(y_offs) - 180 - int(f'{self.draw_count * 24 if GAME_RULES[self.rules] == "giza" else 0}')
-        x_offs = 340 if self.dstacks < 4 else 150
-
-        if GAME_RULES[self.rules] == 8:
-            self.stock = []     # no deck, and forget the last game's stock pile
+        mice = self._mice()
+        if self._variant() == "smp_simon":
+            self.stock = []         # Simple Simon has no stock: every card is dealt
         else:
-            self.stock = self.add_pile("stock", 100, 100, show_last=1,
-                                grab="none", label="Deck")
-
-        waste_offs = 24 if GAME_RULES[self.rules] != "spiderette" else 0
-        waste_fan = (
-            (0, waste_offs)
-            if waste_offs
-            else (22 if self.draw_count > 1 else 0, 1)
-        )
-        
-        if GAME_RULES[self.rules] == 8:
-            for idx in range(self.dstacks):
-                self.waste = self.add_pile("waste", x_offs + idx * 80, y_offs,
-                                fan=waste_fan,
-                                show_last=3 if self.draw_count > 1 else 2,
-                                grab="top", label="PlayStack")
-
-        for row in range(8):					
-        	self.foundation = self.add_pile("foundation", 250 + (row * 80), 100,
-                            fan=(0, 1), grab="top", label="Discards")
-
-        x_offset = 100
-        y_offset = 250
-        for row in range(self.tab_rows):
-#            for col in range(int(f'{6 if row < 4 else 4}')):
-            x = x_offset + row * (CARD_WIDTH + 10)
-            y = y_offset
-            #  + col * (CARD_HEIGHT // 4)
-            self.add_pile("tableau", x, y,
-                            fan=(0, 24), grab="run", flip_top=True,
-                            label=f"Stack{row * (row + 1) // 2}")
-            x_offset -= CARD_WIDTH / 9
- 
-
-    # --------------------------------------------------------------------------
-    # 2. DEAL: one face-up card per tableau slot, then the first draw.
-    #    Whatever is left in the deck becomes the stock automatically.
-    # --------------------------------------------------------------------------
-    def deal(self, deck):
-        # index of the first card in the bottom row: 21 for 7 rows, 36 for 9
-        unlocked_start = self.tab_rows * (self.tab_rows - 1) // 2
-        for index, pile in enumerate(self.piles_of("tableau")):
-            if index < 4:
-                for j in range(6):
-                    f_up = not (j < 5)   
-                    if not deck.cards:
-                        break
-                    pile.append(deck.deal_card(face_up=f_up, unblocked=f_up))
-            else:
-                for j in range (5):
-                    f_up = not (j < 4)
-                    if not deck.cards:
-                        break
-                    pile.append(deck.deal_card(face_up=f_up, unblocked=f_up))
-
-    #----------------------------------------------------------------------------
-    # 3. MOVE RULES
-    #    Tableau cards may only be picked when no cards overlap them.
-    # --------------------------------------------------------------------------
-    def can_grab(self, pile, index):
-        if pile.kind == "tableau":
-            return (
-                0 <= index < len(pile)
-                and index == len(pile) - 1
-                and pile[index].face_up
-                and pile[index].unblocked
+            self.stock = self.add_pile(
+                "stock", 60, 80,
+                fan=(CARD_WIDTH // 4, 0) if mice else (0, 0),
+                show_last=2 if mice else None,
+                grab="none", label="Deck",
             )
-        return super().can_grab(pile, index)
+        for i in range(self.dstacks):
+            self.add_pile("waste", 180 + i * 85, 80, grab="none",
+                          show_last=1, label="Completed")
+        for i in range(self.tab_rows):
+            self.add_pile("tableau", 60 + i * 86, 240, fan=(0, 24),
+                          grab="run", flip_top=True, label=f"Stack {i + 1}")
+
+    # --------------------------------------------------------------------------
+    # 2. DEAL: (cards, face_down) per column; the rest becomes the stock
+    # --------------------------------------------------------------------------
+    def _column_plan(self):
+        name = self._variant()
+        if name == "spiderette":     # 1..7, only the top card up
+            return [(n, n - 1) for n in range(1, self.tab_rows + 1)]
+        if name == "smp_simon":      # 8,8,8,7..1, everything face up
+            return [(n, 0) for n in (8, 8, 8, 7, 6, 5, 4, 3, 2, 1)]
+        first, rest = FIRST_REST.get(name, (6, 5 if self.dragon_mode else 4))
+        plan = []
+        for col in range(self.tab_rows):
+            count = first if col < 4 else rest
+            face_up = name in ALL_FACE_UP or (self._mice() and col >= 4)
+            plan.append((count, 0 if face_up else count - 1))
+        return plan
+
+    def deal(self, deck):
+        for pile, (count, face_down) in zip(self.piles_of("tableau"), self._column_plan()):
+            for j in range(min(count, len(deck.cards))):
+                face_up = j >= face_down
+                pile.append(deck.deal_card(face_up=face_up, unblocked=face_up))
+        if self._mice():        # 2 face-up stock cards, only the top one open
+            self.stock.append(deck.deal_card(face_up=True, unblocked=False))
+            self.stock.append(deck.deal_card(face_up=True, unblocked=True))
+
+    def new_game(self):
+        config = GAME_VARIANTS[self._variant()]
+        suit_count = int(config["suits"])
+        suits = SUITS_LIST[suit_count - 1]
+        copies = 8 // len(suits) if suit_count in (1, 2) else int(config["decks"])
+        self.deck = _SpiderDeck(suits=suits, copies=copies)
+        self._unblocked_history = []
+        # layout() only ever adds piles, so throw the old table away first
+        self.piles.clear()
+        self.layout()
+        super().new_game()
+
+    # --------------------------------------------------------------------------
+    # 3. MOVE RULES
+    # --------------------------------------------------------------------------
+    def _fits(self, card, target):
+        """3 Blind Mice drop rule: same suit, one lower than the target's top card;
+        an empty pile takes only a King (and whatever is on top of it)."""
+        if not target:
+            return card.value == 13
+        return (target[-1].face_up and target[-1].suit == card.suit
+                and target[-1].value == card.value + 1)
+
+    def can_grab(self, pile, index):
+        if self.game_over or not 0 <= index < len(pile):
+            return False
+        if self._mice() and pile.kind == "stock" and index == len(pile) - 1:
+            return pile[index].unblocked     # 3 Blind Mice: drag the open stock card
+        if pile.kind != "tableau":
+            return False
+        cards = pile[index:]
+        if not all(c.face_up for c in cards):
+            return False
+        # 3 Blind Mice: any face-up card, with everything on top of it
+        return self._mice() or all(a.suit == b.suit and a.value == b.value + 1
+                                   for a, b in zip(cards, cards[1:]))
 
     def can_drop(self, cards, source, target):
-        if self.game_over or not cards:
+        source_ok = source.kind == "tableau" or (self._mice() and source.kind == "stock")
+        if (self.game_over or not cards or source is target
+                or not source_ok or target.kind != "tableau"):
             return False
-        first = cards[0]
-        if target.kind == "foundation":
-            return (
-                GAME_RULES[self.rules] in STD_RULES
-                and len(cards) == 1
-                and source.kind in ("tableau")
-                and (source.kind == "tableau" or first.unblocked)
-            )
-        return target.kind in ("tableau") and self._pair_is(cards, source, target)
+        index = len(source) - len(cards)
+        if not (index >= 0 and source[index:] == list(cards)
+                and self.can_grab(source, index)):
+            return False
+        if self._mice():
+            return self._fits(cards[0], target)
+        return not target or (target[-1].face_up
+                              and target[-1].value == cards[0].value + 1)
 
-    def _match(self, first, second):
-        """Return whether two face-up cards pair under the current rule."""
-        if not (first.face_up and second.face_up):
-            return False
-        if GAME_RULES[self.rules] in STD_RULES:
-            return first.value == second.value - 1
-#        elif GAME_RULES[self.rules] == "eleven_triangle":
-#            return (first.value > 10 and second.value > 10 and first.value == second.value) or (first.value + second.value == 11)
-#        return abs(first.value - second.value) <= 1  # cheops: same rank or one apart
-        return False
-
-    def _pair_is(self, cards, source, target):
-        """Return whether dropping cards on target's single open card is a legal pair."""
-        if (
-            len(cards) != 1
-            or source.kind not in ("tableau")
-            or target is source
-            or not target
-        ):
-            return False
-#        if target.kind == "waste":       # PlayStack top with PlayStack top
-#            return source.kind == "waste" and self._match(cards[0], target[-1])
-        if target.kind != "tableau" or len(target) != 1:
-            return False
-        first, second = cards[0], target[-1]
-        if source.kind == "tableau" and not first.unblocked:
-            return False
-        return second.unblocked and self._match(first, second)
-
-    def move(self, source, index, target):
-        # a spider card dropped on a PlayStack is the same pair, the other way round
- #       if source.kind == "tableau" and target.kind == "tableau" and target:
- #           return self.move(target, len(target) - 1, source)
-        if (
-            not self.game_over
-            and target.kind in ("tableau")
-            and source.kind in ("tableau")
-            and self.can_grab(source, index)
-            and self._pair_is(source[index:], source, target)
-        ):
-            self.save_undo()
-            first = source.pop()
-            second = target.pop()
-            self.foundation.extend((first, second))
-            self.score += 20
-            self._refresh_tableau_unblocked(source, target)
-            self._refresh_unblocked()
-            self.sound("aces")
-            return True
-        return super().move(source, index, target)
-
-    def auto_move(self, source, index):
-        if not self.can_grab(source, index):
-            return False
-        card = source[index]
-        if GAME_RULES[self.rules] in STD_RULES:
-            return self.move(source, index, self.foundation)
-        if source.kind not in ("tableau"):
-            return False
-        if source.kind == "tableau":
-            for tabl in self.piles_of("tableau"):
-                if (
-                    tabl
-                    and self._match(card, tabl[-1])
-                    and self.move(tabl, len(tabl) - 1, source)
-                ):
-                    return True
-        return any(
-            target is not source
-            and target
-            and (target.kind == "tableau" or target[-1].unblocked)
-            and self._match(card, target[-1])
-            and self.move(source, index, target)
-            for target in self.piles_of("tableau")
-            + (self.piles_of("tableau") if source.kind == "tableau" else [])
-        )
-
-    def _has_moves(self):
-        """Can anything still be removed from the open spider and PlayStack cards?"""
-        cards = [p[-1] for p in self.piles_of("tableau") if p and p[-1].unblocked]
-        cards += [p[-1] for p in self.piles_of("tableau") if p]
-#        if GAME_RULES[self.rules] in STD_RULES and any(c.value == 13 for c in cards):
-#            return True
-        return any(self._match(a, b) for i, a in enumerate(cards) for b in cards[i + 1:])
-
-    def _refresh_unblocked(self):
-        tableau = self.piles_of("tableau")
-        for index, pile in enumerate(tableau):
-            row = 0
-            while (row + 1) * (row + 2) // 2 <= index:
-                row += 1
-            if row == self.tab_rows - 1:
-                unblocked = True
-            else:
-                row_start = row * (row + 1) // 2
-                column = index - row_start
-                child_start = (row + 1) * (row + 2) // 2
-                unblocked = not tableau[child_start + column] and not tableau[child_start + column + 1]
+    def _finish_runs(self):
+        """Move every completed same-suit K..A run to a free "Completed" pile."""
+        for pile in self.piles_of("tableau"):
+            while len(pile) >= 13:
+                run = pile[-13:]
+                if (not all(c.face_up and c.suit == run[0].suit for c in run)
+                        or [c.value for c in run] != list(range(13, 0, -1))):
+                    break
+                free = next((p for p in self.piles_of("waste") if not p), None)
+                if free is None:
+                    break
+                free.extend(run)
+                del pile[-13:]
+                self.score += 100
+                if pile:
+                    pile[-1].face_up = True
             for card in pile:
-                card._unblocked = unblocked
-                if unblocked:
-                    card.face_up = True
-                card._unblocked = unblocked
-    def _refresh_waste_unblocked(self, *piles):
-        for pile in set(piles):
-            if pile.kind != "waste":
-                continue
-            for index, card in enumerate(pile):
-                card._unblocked = index == len(pile) - 1
-
-    def _refresh_tableau_unblocked(self, *piles):
-        for pile in set(piles):
-            if pile.kind != "tableau":
-                continue
-            for index, card in enumerate(pile):
-                card._unblocked = index == len(pile) - 1
-
+                card._unblocked = card.face_up
 
     def after_move(self, cards, source, target):
         super().after_move(cards, source, target)
-#        if source.kind == "waste":
-#            self._refresh_waste_unblocked(source)
-#        if source.kind == "tableau" and target.kind == "foundation":
-#            self._refresh_unblocked()
-        if source.kind == "tableau" and target.kind == "tableau":
-            self._refresh_tableau_unblocked(source, target)
+        if source.kind == "stock":
+            self._unblock_stock_top()
+        self._finish_runs()
+        self._check_loss()
 
+    def _unblock_stock_top(self):
+        """3 Blind Mice: once the open stock card is played, the one under it opens."""
+        if self.stock:
+            self.stock[-1]._unblocked = True
+
+    # --------------------------------------------------------------------------
+    # 4. THE DECK
+    # --------------------------------------------------------------------------
+    def _mice_stock_target(self):
+        """Tableau pile the stock's top card can legally go to, or None."""
+        if not self.stock:
+            return None
+        card = self.stock[-1]
+        tableau = self.piles_of("tableau")
+        # a pile with a matching card first, an empty pile (Kings only) as a fallback
+        return (next((p for p in tableau if p and self._fits(card, p)), None)
+                or next((p for p in tableau if not p and self._fits(card, p)), None))
+
+    def stock_clicked(self):
+        if self.game_over or not self.stock:
+            return
+        targets = self.piles_of("tableau")
+        if self._mice():
+            target = self._mice_stock_target()
+            if target is None:      # no legal placement: the card stays put
+                self._check_loss()
+                return
+            self.save_undo()
+            target.append(self.stock.pop())
+            self._unblock_stock_top()
+        else:
+            if not self.relaxed_mode and not all(targets):
+                return              # no dealing while a column is empty
+            self.save_undo()
+            for pile in targets:
+                if not self.stock:
+                    break
+                card = self.stock.pop()
+                card.face_up = True
+                pile.append(card)
+        self._finish_runs()
+        self._check_loss()
+        self.sound("deal")
+
+    # --------------------------------------------------------------------------
+    # 5. WIN / LOSS
+    # --------------------------------------------------------------------------
+    def _builds_on(self, card, under):
+        """Does card already sit legally on the card under it?"""
+        suit_ok = under.suit == card.suit if self._mice() else True
+        return under.face_up and suit_ok and under.value == card.value + 1
+
+    def _useful_move(self, source, i, target):
+        """Legal AND makes progress: shuttling a card between two equal cards,
+        or a whole column into an empty one, does not count."""
+        if not self.can_drop(source[i:], source, target):
+            return False
+        if i == 0:
+            return bool(target)         # empties a column
+        under, card = source[i - 1], source[i]
+        if not self._builds_on(card, under):
+            return True                 # reveals or frees the card underneath
+        # already sits where it fits: only moving onto its own suit helps
+        return bool(target) and target[-1].suit == card.suit != under.suit
+
+    def _has_moves(self):
+        tableau = self.piles_of("tableau")
+        return any(self._useful_move(source, i, target)
+                   for source in tableau for i in range(len(source))
+                   if self.can_grab(source, i)
+                   for target in tableau if target is not source)
+
+    def _check_loss(self):
+        # the stock only blocks a loss while it can still deal (3 Blind Mice:
+        # while its open card can still be placed)
+        can_deal = self._mice_stock_target() is not None if self._mice() else bool(self.stock)
+        if not can_deal and not self.is_won() and not self._has_moves():
+            self.is_lost(True)
+
+    def is_won(self, trigger=False):
+        if trigger:
+            return True
+        waste = self.piles_of("waste")     # one "Completed" pile per K..A run
+        return (bool(waste) and all(len(p) == 13 for p in waste)
+                and not any(self.piles_of("tableau")) and not self.stock)
+
+    def status_text(self):
+        # every redraw rewrites the status line, so the loss message lives here too
+        if self.game_over:
+            return f"{self.LOSS_MESSAGE}  Total Score: {self.score}"
+        return f"Total Score: {self.score}"
+
+    # --------------------------------------------------------------------------
+    # 6. UNDO: also restores which cards were open
+    # --------------------------------------------------------------------------
     def init_game_state(self):
         super().init_game_state()
         self._unblocked_history = []
@@ -331,84 +481,19 @@ class Spider(CardGame):
             card._unblocked = unblocked
         self.redraw()
 
-    def new_game(self):
-        self._unblocked_history = []
-        if self.rules == 0:
-            self.deck.copies = 2
-            self.deck.suits = ("Spades", "Hearts", "Clubs", "Diamonds")
-        # layout() only ever adds piles, so throw the old table away first; it is
-        # then rebuilt for the current variant's rows and the current draw mode
-        self.piles.clear()
-        self.layout()
-        super().new_game()
-
     # --------------------------------------------------------------------------
-    # 4. THE DECK: deal draw_count cards; when it is empty, turn the waste over
-    #    and deal again in the same click.
+    # 7. BUTTONS: Relaxed, Dragon, variant picker
     # --------------------------------------------------------------------------
-    def stock_clicked(self):
-
-        if self.game_over:
-            return
-        if GAME_RULES[self.rules] == 8:    # no deck: only check for a dead end
-            if not self.is_won() and not self._has_moves():
-                self.is_lost(True)
-            return
-
-        targets = self.piles_of("tableau")
-        for pile in targets:
-            if len(self.stock) <= 0:
-                break
-            card = self.stock.pop()
-            card.face_up = True
-            card._unblocked = True
-            pile.append(card)
-        self.sound("deal")
-
-    # --------------------------------------------------------------------------
-    # 5. SCORING: +10 onto a foundation, -10 when a card comes back off one.
-    #    Winning: every tableau stack of the spider has been cleared.
-    #    Giza also needs every PlayStack cleared (all 52 cards).
-    # --------------------------------------------------------------------------
-    def is_won(self, trigger: bool = False) -> bool:
-        if trigger:
-            return True
-        # the discards check stops an empty, not-yet-dealt table counting as a win
-        cleared = bool(self.foundation) and not any(self.piles_of("tableau"))
-        if GAME_RULES[self.rules] == "giza":
-            return cleared and not any(self.piles_of("waste"))
-        
-        # Play at 140 BPM; wait=False lets your game loop continue without blocking
-        # Play in place of play_sound_fx (loops seamlessly)
-        return cleared
-
-    def move_score(self, cards, source, target):
-        points = 0
-        if target.kind == "foundation":
-            points += 10
-        if source.kind == "foundation":
-            points -= 10
-        return points
-
-    def status_text(self):
-        # every redraw rewrites the status line, so the loss message lives here too
-        if self.game_over:
-            return f"{self.LOSS_MESSAGE}  Total Score: {self.score}"
-        return f"Total Score: {self.score}"
-
-    # --------------------------------------------------------------------------
-    # 6. EXTRA BUTTONS: draw 1 / draw 3
-    # --------------------------------------------------------------------------
-
     def deal_button_text(self):
-        if GAME_RULES[self.rules] == "giza":
-            return "Check Moves"
-        return "Deal Card" if self.draw_count == 1 else f"Deal {self.draw_count} Cards"
+        if self._variant() in NO_STOCK:
+            return "No Deck"
+        return "Deal Card" if self._mice() else "Deal Row"
 
     def add_buttons(self):
         self.relaxed_mode_button = self.add_button(self._relaxed_mode_text(),
-                                                self.toggle_relaxed_mode,rownum=0, colnum=4)
-
+                                                   self.toggle_relaxed_mode, rownum=0, colnum=4)
+        self.dragon_mode_button = self.add_button(self._dragon_mode_text(),
+                                                  self.toggle_dragon_mode, rownum=0, colnum=5)
         game_titles = tuple(item["title"] for item in GAME_VARIANTS.values())
         self.game_selector = StringVar(self, value="Spider")
         self.spider_game_selector = ttk.Combobox(
@@ -418,186 +503,51 @@ class Spider(CardGame):
             state="readonly",
             width=max(map(len, game_titles)),
         )
-        self.spider_game_selector.grid(row=0, column=5, padx=4, pady=4)
+        self.spider_game_selector.grid(row=0, column=6, padx=4, pady=4)
         self.spider_game_selector.bind(
             "<<ComboboxSelected>>",
             lambda _event: self.toggle_game(self.game_selector.get()),
         )
 
     def _relaxed_mode_text(self):
-        return "Disable Relaxed" if self.relaxed_mode == True else "Enable Relaxed"
+        return "Disable Relaxed" if self.relaxed_mode else "Enable Relaxed"
+
+    def _dragon_mode_text(self):
+        return "Disable Dragon" if self.dragon_mode else "Enable Dragon"
+
+    def toggle_dragon_mode(self):
+        """Dragon deal (5 cards in columns 5+): restarts with the new deal."""
+        self.dragon_mode = not self.dragon_mode
+        self._refresh_buttons()
+        self.new_game()
 
     def toggle_relaxed_mode(self):
-        """Allow empty tableau piles when dealing, without restarting."""
+        """Allow dealing onto empty tableau piles, without restarting."""
         self.relaxed_mode = not self.relaxed_mode
         self._refresh_buttons()
 
     def _refresh_buttons(self):
         self.deal_button.config(text=self.deal_button_text())
-        # draw 3 only means something when there is a single PlayStack
-        self.relaxed_mode_button.config(text=self._relaxed_mode_text(),
-                                    state="normal")
-#                                     state="normal" if self.dstacks == 1 else "disabled")
+        self.relaxed_mode_button.config(text=self._relaxed_mode_text())
+        self.dragon_mode_button.config(text=self._dragon_mode_text())
 
     def toggle_game(self, name):
         """Switch to another spider variant, then start a new game."""
-        game = GAME_VARIANTS.get(name)
-        if game is None:
-            game = next(
-                (item for item in GAME_VARIANTS.values() if item["title"] == name),
-                None,
-            )
+        game = GAME_VARIANTS.get(name) or next(
+            (item for item in GAME_VARIANTS.values() if item["title"] == name), None)
         if game is None:
             raise ValueError(f"Unknown Spider game: {name}")
         self.geometry = game["size"]
         self.game_title = game["title"]
-        self.deck.copies = game["decks"]
         self.tab_rows = game["rows"]
         self.rules = game["rules"]
         self.dstacks = game["dstacks"]
-        self.deck.suits = SUITS_LIST[int(game["suits"])-1]
-        self.MAX_DECK_PASS = game["passes"]
-        self.draw_count = 3 if GAME_RULES[self.rules] in ("king_tut", "giza") else 1
         # here rather than in new_game(): at startup quick_tk adds to the title
         # after new_game() runs, and Reset Game should leave the window size alone
         self.app.root.title(self.game_title)
         self.app.root.geometry(self.geometry)
         self._refresh_buttons()
         self.new_game()
-
-class _SpiderDeck(CardDeck):
-    def new_deck(self, num_suits=4):
-        """Build literal copies without the shared suit-count multipliers."""
-        self.cards = [Card(rank, suit) for _ in range(self.copies)
-                      for suit in self.suits for rank in RANKS]
-
-
-class Spider(Spider):
-    """Standard Spider rules; unfinished variants keep their existing hooks."""
-
-    def _standard_spider(self):
-        return self.rules in (0, 1, 2)
-
-    def layout(self):
-        if not self._standard_spider():
-            return super().layout()
-        self.stock = self.add_pile("stock", 60, 80, grab="none", label="Deck")
-        for i in range(8):
-            self.add_pile("waste", 180 + i * 85, 80, grab="none",
-                          show_last=1, label="Completed")
-        for i in range(10):
-            self.add_pile("tableau", 60 + i * 86, 240, fan=(0, 24),
-                          grab="run", flip_top=True, label=f"Stack {i + 1}")
-
-    def new_game(self):
-        if not self._standard_spider():
-            return super().new_game()
-        suits = SUITS_LIST[(3, 0, 1)[self.rules]]
-        self.deck = _SpiderDeck(suits=suits, copies=8 // len(suits))
-        self._unblocked_history = []
-        self.piles.clear()
-        self.layout()
-        CardGame.new_game(self)
-
-    def can_grab(self, pile, index):
-        if not self._standard_spider():
-            return super().can_grab(pile, index)
-        if self.game_over or pile.kind != "tableau" or not 0 <= index < len(pile):
-            return False
-        cards = pile[index:]
-        return (all(c.face_up for c in cards)
-                and all(a.suit == b.suit and a.value == b.value + 1
-                        for a, b in zip(cards, cards[1:])))
-
-    def can_drop(self, cards, source, target):
-        if not self._standard_spider():
-            return super().can_drop(cards, source, target)
-        if (self.game_over or not cards or source is target
-                or source.kind != "tableau" or target.kind != "tableau"):
-            return False
-        index = len(source) - len(cards)
-        return (index >= 0 and source[index:] == list(cards)
-                and self.can_grab(source, index)
-                and (not target or (target[-1].face_up
-                                    and target[-1].value == cards[0].value + 1)))
-
-    def move(self, source, index, target):
-        if not self._standard_spider():
-            return super().move(source, index, target)
-        return CardGame.move(self, source, index, target)
-
-    def auto_move(self, source, index):
-        if not self._standard_spider():
-            return super().auto_move(source, index)
-        return any(self.move(source, index, target)
-                   for target in self.piles_of("tableau") if target is not source)
-
-    def _finish_runs(self):
-        for pile in self.piles_of("tableau"):
-            while len(pile) >= 13:
-                run = pile[-13:]
-                if (not all(c.face_up and c.suit == run[0].suit for c in run)
-                        or [c.value for c in run] != list(range(13, 0, -1))):
-                    break
-                free = next((p for p in self.piles_of("waste") if not p), None)
-                if free is None:
-                    break
-                free.extend(run)
-                del pile[-13:]
-                self.score += 100
-                if pile:
-                    pile[-1].face_up = True
-            for card in pile:
-                card._unblocked = card.face_up
-
-    def after_move(self, cards, source, target):
-        if not self._standard_spider():
-            return super().after_move(cards, source, target)
-        CardGame.after_move(self, cards, source, target)
-        self._finish_runs()
-        self._check_loss()
-
-    def stock_clicked(self):
-        if not self._standard_spider():
-            return super().stock_clicked()
-        if self.game_over or not self.stock:
-            return
-        targets = self.piles_of("tableau")
-        if not self.relaxed_mode and any(not pile for pile in targets):
-            return
-        self.save_undo()
-        for pile in targets:
-            if not self.stock:
-                break
-            card = self.stock.pop()
-            card.face_up = True
-            pile.append(card)
-        self._finish_runs()
-        self._check_loss()
-        self.sound("deal")
-
-    def _has_moves(self):
-        if not self._standard_spider():
-            return super()._has_moves()
-        tableau = self.piles_of("tableau")
-        return any(self.can_drop(source[i:], source, target)
-                   for source in tableau for i in range(len(source))
-                   if self.can_grab(source, i)
-                   for target in tableau if target is not source)
-
-    def _check_loss(self):
-        if not self.stock and not self.is_won() and not self._has_moves():
-            self.is_lost(True)
-
-    def is_won(self, trigger=False):
-        if not self._standard_spider():
-            return super().is_won(trigger)
-        waste = self.piles_of("waste")
-        return (len(waste) == 8 and all(len(p) == 13 for p in waste)
-                and not any(self.piles_of("tableau")) and not self.stock)
-
-    def deal_button_text(self):
-        return "Deal Row" if self._standard_spider() else super().deal_button_text()
 
 
 if __name__ == "__main__":

@@ -37,7 +37,7 @@ for (let tier = 1; tier <= 10; tier++) {
     assert.strictEqual(context.galagaPhase.fighters.length, plan.escorts + 1);
     assert(context.galagaPhase.nextDiveAt > 1000);
     lastBoss = boss.hp;
-    if (tier === 1) { assert.strictEqual(lastCount, 16); assert.strictEqual(lastHp, 1); assert.strictEqual(boss.hp, 5550); }
+    if (tier === 1) { assert.strictEqual(lastCount, 16); assert.strictEqual(lastHp, 1); assert.strictEqual(boss.hp, 180); }
 }
 assert.strictEqual(formations.size, 10);
 assert.strictEqual(context.galagaWavePlan(-100, 1).tier, 1);

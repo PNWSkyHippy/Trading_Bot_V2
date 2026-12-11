@@ -72,12 +72,142 @@ GAME_VARIANTS = {
         "title": "Eleven Triangle","size":  "900x780", "decks": 1, "rows": 7, "rules": 8, "pstacks": 3, "passes": 1
     }
 }
+_PAIRS_13 = ("Remove pairs that add up to 13 (Ace=1, Jack=11, Queen=12). "
+             "Kings are 13 and go to the Discards on their own.")
+_OPEN = ("A pyramid card is open once both cards covering it are gone; "
+         "the bottom row starts open.")
+_DRAW_NOTE = ("\"Switch to Draw\" swaps between turning 1 or 3 cards at a time "
+              "(starts a new game).")
+
+HELP_RULES = {
+    "Pyramid": f"""
+GOAL: Clear every card from the pyramid.
+
+DEAL: A 7-row pyramid of 28 face-up cards. The rest is the Deck.
+
+PLAY:
+- {_PAIRS_13}
+- {_OPEN}
+- Pair an open pyramid card with another open card or the PlayStack's top card
+  (drag one onto the other, or double-click).
+- Click the Deck to turn cards onto the PlayStack.
+- 3 passes through the Deck in total.
+- {_DRAW_NOTE}""",
+
+    "Dbl Pyramid": f"""
+GOAL: Clear every card from the pyramid.
+
+DEAL: 2 decks. A 9-row pyramid of 45 face-up cards. The rest is the Deck.
+
+PLAY:
+- {_PAIRS_13}
+- {_OPEN}
+- Click the Deck to turn cards onto the PlayStack. ONE pass only.
+- {_DRAW_NOTE}""",
+
+    "Cheops": f"""
+GOAL: Clear every card from the pyramid.
+
+DEAL: A 7-row pyramid of 28 face-up cards. The rest is the Deck.
+
+PLAY:
+- Remove pairs of the SAME rank or ONE RANK APART (7+7, 7+8, 7+6).
+  No wrap: King and Ace are not a pair. Kings are not removed on their own.
+- {_OPEN}
+- Click the Deck to turn cards onto the PlayStack. ONE pass only.
+- {_DRAW_NOTE}""",
+
+    "Giza": f"""
+GOAL: Clear every card: the pyramid AND all 8 PlayStacks.
+
+DEAL: A 7-row pyramid of 28 face-up cards. The other 24 cards are dealt face up
+into 8 PlayStacks of 3. There is no Deck.
+
+PLAY:
+- {_PAIRS_13}
+- {_OPEN}
+- Only the top card of each PlayStack is playable; PlayStack cards can pair with
+  each other as well as with the pyramid.
+- "Check Moves" just tells you whether you are stuck.""",
+
+    "Apophis": f"""
+GOAL: Clear every card from the pyramid.
+
+DEAL: A 7-row pyramid of 28 face-up cards. The rest is the Deck.
+
+PLAY:
+- {_PAIRS_13}
+- {_OPEN}
+- There are 3 PlayStacks: each Deck click puts one card on each of them.
+  Their top cards can pair with each other and with the pyramid.
+- 2 passes through the Deck.""",
+
+    "Anubis": f"""
+GOAL: Clear every card from the pyramid.
+
+DEAL: 2 decks. A 9-row pyramid of 45 face-up cards. The rest is the Deck.
+
+PLAY:
+- {_PAIRS_13}
+- {_OPEN}
+- 3 PlayStacks: each Deck click puts one card on each of them.
+- 2 passes through the Deck.""",
+
+    "Triangle": f"""
+GOAL: Clear every card from the pyramid.
+
+DEAL: A 7-row pyramid of 28 face-up cards. The rest is the Deck.
+
+PLAY:
+- {_PAIRS_13}
+- {_OPEN}
+- 2 PlayStacks: each Deck click puts one card on each of them.
+- ONE pass through the Deck.""",
+
+    "King Tut": f"""
+GOAL: Clear every card from the pyramid.
+
+DEAL: A 7-row pyramid of 28 face-up cards. The rest is the Deck.
+
+PLAY:
+- {_PAIRS_13}
+- {_OPEN}
+- Click the Deck to turn 3 cards onto the PlayStack.
+- UNLIMITED passes through the Deck.
+- {_DRAW_NOTE}""",
+
+    "Dark Pyramid": f"""
+GOAL: Clear every card from the pyramid.
+
+DEAL: A 7-row pyramid. Only the bottom row is face up; every other card is face
+DOWN until it is uncovered. The rest is the Deck.
+
+PLAY:
+- {_PAIRS_13}
+- {_OPEN} Cards turn face up as they open.
+- Click the Deck to turn cards onto the PlayStack. 3 passes in total.
+- {_DRAW_NOTE}""",
+
+    "Eleven Triangle": f"""
+GOAL: Clear every card from the pyramid.
+
+DEAL: A 7-row pyramid of 28 face-up cards. The rest is the Deck.
+
+PLAY:
+- Remove pairs that add up to 11 (Ace=1 ... 10).
+- Picture cards pair with the SAME picture: Jack+Jack, Queen+Queen, King+King.
+- {_OPEN}
+- 3 PlayStacks: each Deck click puts one card on each of them.
+- ONE pass through the Deck.""",
+}
+
 
 class Pyramid(CardGame):
     title = "Pyramid"
     CARD_BACK = "CardBackRed"
     AUTO_MOVE_ORDER = ("foundation",)
     MAX_DECK_PASS = 3
+    HELP_RULES = HELP_RULES
     game_title = "Pyramid"
     geometry = "900x780"
     tab_rows = 7        # Rows in the tableau

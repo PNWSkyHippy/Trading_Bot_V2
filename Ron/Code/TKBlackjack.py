@@ -88,6 +88,40 @@ if BASE_DIR not in sys.path:
     sys.path.insert(0, BASE_DIR)
 
 from quick_tk import QuickApp, ToolView
+from card_game_logic import show_rules
+
+BLACKJACK_RULES = """
+GOAL: Beat the dealer by getting closer to 21 without going over.
+
+CARD VALUES: 2-10 count face value, Jack/Queen/King count 10, an Ace counts 11
+or 1 (whichever helps). Played from a 6-deck shoe, reshuffled at the cut card.
+
+BETTING:
+- You start with $100,000 in chips. Drag chips onto up to 4 betting circles to
+  play that many hands at once (double-click a chip for a quick bet).
+- Clear Bets takes them back; Rebet repeats the last round's bets.
+- Then press DEAL.
+
+YOUR CHOICES (on each hand, in turn):
+- HIT: take another card.   STAND: keep what you have.
+- DOUBLE: on your first 2 cards, double the bet and take exactly one more card.
+- SPLIT: a pair (or two 10-value cards) splits into Hand A and Hand B, with a
+  matching second bet. Play Hand A, then Hand B. Split hands can't be re-split.
+- SURRENDER: on your first 2 cards, give up the hand and get half the bet back.
+
+INSURANCE: When the dealer shows an Ace you may take insurance (half your bet).
+It pays 2 to 1 if the dealer has Blackjack. PASS INSURANCE declines it.
+
+DEALER: Draws to 16 and stands on all 17s.
+
+PAYOUTS:
+- Blackjack (Ace + 10-value card in your first 2 cards): 3 to 2.
+- Win: 1 to 1.   Push (tie): your bet comes back.   Bust (over 21): you lose.
+
+CHIPS: Drag a chip to the centre exchange area to break it into smaller chips,
+or two $5K chips to colour up into a $10K. Right-click a chip in the rack to
+break it down instantly. Reset $100K starts your bankroll over.
+"""
 
 
 # ==============================================================================
@@ -1701,6 +1735,17 @@ class BlackjackCanvasTool(ToolView):
             self.control_bar, text="End Game", command=self.on_end_game
         )
         self.btn_end_game.grid(row=1, column=6, padx=(4, 8), pady=4)
+
+        self.btn_help = ttk.Button(self.control_bar, text="Help", command=self.show_help)
+        self.btn_help.grid(row=1, column=7, padx=(4, 8), pady=4)
+
+    def show_help(self):
+        """Open the Blackjack rules, replacing any rules window already open."""
+        old = getattr(self, "_help_window", None)
+        if old is not None and old.winfo_exists():
+            old.destroy()
+        self._help_window = show_rules(self, "Blackjack", BLACKJACK_RULES)
+
     def on_end_game(self):
         """Return to the host game's menu, or exit when run standalone."""
         return_to_menu = getattr(self.app, "return_to_game_menu", None)

@@ -92,13 +92,6 @@ function runTestSuite(filePath) {
 }
 
 runTestSuite('DecentClone/index.html');
-runTestSuite('index.html');
-
-// Check byte-for-byte identical match
-const f1 = fs.readFileSync('DecentClone/index.html');
-const f2 = fs.readFileSync('index.html');
-assert.strictEqual(f1.length, f2.length, `File lengths must match (${f1.length} vs ${f2.length})`);
-assert(f1.equals(f2), 'DecentClone/index.html and index.html must be identical byte-for-byte');
-console.log(`\nPASS: DecentClone/index.html and index.html match byte-for-byte (${f1.length} bytes)`);
+require('./test_game_entry').verifyGameEntry();
 
 console.log('\nALL SENTRY SWEPT COLLISION & DAMAGE FEEDBACK TESTS PASSED!\n');

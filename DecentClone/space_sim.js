@@ -11,7 +11,15 @@
         spectre: { name: 'Spectre Interceptor', price: 7600, hull: 230, shields: 200, speed: 340, acceleration: 190, damage: 35 }
     });
     const UPGRADE_NAMES = Object.freeze({ hull: 'Hull plating', shields: 'Shield capacity', weapon: 'Laser strength',
-        regeneration: 'Shield regeneration', engine: 'Engine acceleration', speed: 'Maximum speed' });
+        regeneration: 'Shield regeneration', engine: 'Engine acceleration', speed: 'Maximum speed',
+        rocket: 'Rocket warheads', emp: 'EMP capacitor', slick: 'Plasma slick potency', decoy: 'Decoy amplifier' });
+    const EQUIPMENT_UPGRADES = Object.freeze(['rocket', 'emp', 'slick', 'decoy']);
+    const SUPPLIES = Object.freeze({
+        rocketPack: { name: 'Rocket reload pack', price: 140, level: 1, capacity: 99 },
+        oilSlick: { name: 'Oil / plasma slick', price: 80, level: 1, capacity: 99 },
+        empBomb: { name: 'EMP shockwave', price: 180, level: 2, capacity: 99 },
+        smokeBomb: { name: 'Decoy flare', price: 60, level: 2, capacity: 99 }
+    });
     const PLANETS = ['Giza', 'Orris', 'Vesper', 'Talos', 'Ceres', 'Nysa', 'Kepler', 'Aster', 'Erebus', 'Lyra'];
     const length = v => Math.hypot(v.x, v.y, v.z);
     const distance = (a, b) => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
@@ -38,6 +46,32 @@
         return { hull: base.hull + up.hull * 30, shields: base.shields + up.shields * 25,
             speed: base.speed * (1 + up.speed * 0.08), acceleration: base.acceleration * (1 + up.engine * 0.12),
             damage: base.damage * (1 + up.weapon * 0.18), regeneration: 4 + up.regeneration * 1.5 };
+    }
+    function tunnelStats(rawProgress) {
+        const limits = stats(progression(rawProgress));
+        return { hull: limits.hull, shields: Math.round(limits.shields * 1.25),
+            damage: limits.damage / SHIPS.scout.damage, regeneration: limits.regeneration / 4,
+            speed: limits.speed / SHIPS.scout.speed, acceleration: limits.acceleration / SHIPS.scout.acceleration };
+    }
+    function consumableStats(rawProgress = {}) {
+        const up = progression(rawProgress).upgrades;
+        return { rocketDamage: 1 + up.rocket * 0.15,
+            empRadius: 380 + up.emp * 18, empBossRadius: 450 + up.emp * 18,
+            empStunMs: 5000 + up.emp * 300, empBossStunMs: 2500 + up.emp * 150,
+            empShieldDamage: 200 + up.emp * 30,
+            slickRadius: 75 + up.slick * 4, slickDurationMs: 16000 + up.slick * 1000,
+            slickDamage: 45 + up.slick * 8, slickSlipMs: 3200 + up.slick * 180,
+            decoyDurationMs: 4500 + up.decoy * 400, decoyRange: 450 + up.decoy * 25 };
+    }
+    function upgradeLimit(state, type) {
+        if (!Object.hasOwn(UPGRADE_NAMES, type)) throw new Error('Unknown upgrade');
+        return EQUIPMENT_UPGRADES.includes(type) ? Math.min(10, state.progress.level) : 10;
+    }
+    function approachVelocity(current, target, acceleration, frameScale) {
+        const delta = subtract(target, current), magnitude = length(delta);
+        const step = Math.max(0, acceleration) * Math.max(0, Math.min(3, frameScale));
+        if (!magnitude || magnitude <= step) return { ...target };
+        return add(current, scale(delta, step / magnitude));
     }
     function seeded(seed) {
         let value = seed >>> 0;
@@ -94,6 +128,30 @@
         state.yaw = Math.PI; state.pitch = 0;
     }
     function requireDock(state) { if (!state.docked) throw new Error('Dock at the station first'); }
+    function supplyPrices(state, itemType) {
+        if (!Object.hasOwn(SUPPLIES, itemType)) throw new Error('Unknown supply');
+        integer(state.chapter, 1, 30, 'space sector');
+        const item = SUPPLIES[itemType];
+        const buy = Math.round(item.price * (1 + (state.chapter - 1) * 0.015));
+        return { buy, sell: Math.floor(buy * 0.45), level: item.level, capacity: item.capacity };
+    }
+    function quoteCargoTrade(state, cargo, itemType, quantity, direction) {
+        requireDock(state);
+        if (!cargo || typeof cargo !== 'object' || Array.isArray(cargo) || Object.keys(cargo).some(key => !Object.hasOwn(SUPPLIES, key))) throw new Error('Invalid cargo');
+        if (!['buy', 'sell'].includes(direction)) throw new Error('Choose buy or sell');
+        integer(quantity, 1, 99, 'trade quantity');
+        const prices = supplyPrices(state, itemType), items = {};
+        for (const [key, definition] of Object.entries(SUPPLIES)) items[key] = integer(cargo[key] ?? 0, 0, definition.capacity, 'cargo count');
+        const credits = integer(state.progress.credits, 0, 1e12, 'credits');
+        if (direction === 'buy' && state.progress.level < prices.level) throw new Error(`Pilot level ${prices.level} required`);
+        const total = quantity * prices[direction];
+        if (direction === 'buy' && items[itemType] + quantity > prices.capacity) throw new Error('Cargo stack is full');
+        if (direction === 'buy' && credits < total) throw new Error('Insufficient credits');
+        if (direction === 'sell' && items[itemType] < quantity) throw new Error('Not enough cargo to sell');
+        const nextCredits = integer(credits + (direction === 'sell' ? total : -total), 0, 1e12, 'credits');
+        items[itemType] += direction === 'buy' ? quantity : -quantity;
+        return { items, credits: nextCredits, total };
+    }
     function spend(state, amount) {
         integer(amount, 0, 1e12, 'price');
         if (state.progress.credits < amount) throw new Error('Insufficient credits');
@@ -107,6 +165,7 @@
         requireDock(state);
         const price = upgradePrice(state, type);
         if (state.progress.upgrades[type] >= 10) throw new Error('Upgrade already at maximum');
+        if (state.progress.upgrades[type] >= upgradeLimit(state, type)) throw new Error(`Pilot level ${state.progress.upgrades[type] + 1} required`);
         spend(state, price); state.progress.upgrades[type]++;
         return price;
     }
@@ -286,7 +345,7 @@
         state.destroyed = saved.destroyed; state.docked = !saved.destroyed;
         return state;
     }
-    return Object.freeze({ SHIPS, UPGRADE_NAMES, progression, stats, sector, create, basis, dock, undock, upgradePrice, upgrade,
+    return Object.freeze({ SHIPS, UPGRADE_NAMES, EQUIPMENT_UPGRADES, SUPPLIES, supplyPrices, quoteCargoTrade, progression, stats, tunnelStats, consumableStats, upgradeLimit, approachVelocity, sector, create, basis, dock, undock, upgradePrice, upgrade,
         buyShip, repairCost, repair, acceptQuest, claimQuest, gainExperience, applyDamage, recover, fire, tick, distance, sweptDistance,
         validateSnapshot, snapshot, restore });
 });

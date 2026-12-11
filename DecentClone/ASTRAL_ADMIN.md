@@ -23,10 +23,12 @@ Keep a private backup of that key if you want to administer the same game build 
 
 Running `generate_campaign_maps.js` regenerates the maps and restores the default sequence. Preserve your custom encrypted sequence before running that generator.
 
+Use `node generate_campaign_maps.js --maps-only` to regenerate the thirty map files while preserving your encrypted map order and current signing trust. Regenerating changes map content, so use a separate test campaign when checking edited or regenerated maps against older checkpoints.
+
 ## Protection and scope
 
 Player payloads use passphrase-derived AES-256-GCM encryption with authentication, which rejects a wrong passphrase or modified encrypted content. Save slot names and timestamps remain visible so the menu can list locked saves. The passphrase is passed to the local encryption helper through standard input, never as a command-line argument.
 
 The map sequence also has an ECDSA signature. Its map-reading key is intentionally bundled with the game so the browser can load it; the private signing key stays outside the game folder. This detects edited campaign files in the normal game build. A person who changes the game's own JavaScript can change its verification behavior. Administration is deliberately authorized to create new valid files after edits.
 
-Game save file handles currently last for the browser session. After importing a file or restarting the browser, use the game's Save As to reconnect an exported file for subsequent disk autosaves.
+Browsers that support local file handles and IndexedDB can retain a selected file link with its browser save slot. Loading that slot reconnects the handle; checkpoint writes still require the browser's existing write permission. Use manual Save to renew permission if needed. **Open local save file & connect autosaves** explicitly selects an existing file and requests write access. Ordinary file uploads and pasted saves load without reusing an older file link; use Save As to connect their destination. If local handle storage is unavailable, file links last for the current session only.
